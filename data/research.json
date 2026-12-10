@@ -1,9 +1,17 @@
 {
-  "generated": "2026-12-10T15:27:07.101051+00:00",
+  "generated": "2026-12-10T17:08:13.153684+00:00",
   "errors": [
     "BLS: collection failed (HTTPError)"
   ],
   "items": [
+    {
+      "summary": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-10T16:45:00+00:00",
+      "collected": "2026-12-10T17:08:13.153684+00:00"
+    },
     {
       "summary": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a\u2026",
       "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
