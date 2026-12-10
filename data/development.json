@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-10",
+  "milestones": [
+    [
+      "Daily command center",
+      "Committed; browser verification pending",
+      "2e062956d7daa3259a834f0557b6c0049f38eef7"
+    ],
+    [
+      "Perspective orbital emblems",
+      "Committed; browser verification pending",
+      "f3c0b3abd41e524098a6c9a2b0c25838890fd14a"
+    ],
+    [
+      "Source summaries and priority alerts",
+      "Committed; feed verification pending",
+      "e2cac909f6577ee25c24d656f886d9187bcf71b8"
+    ],
+    [
+      "Premium 3D artwork",
+      "Pending",
+      ""
+    ],
+    [
+      "Comprehensive market feeds",
+      "Partial coverage",
+      ""
+    ],
+    [
+      "Interactive economic city",
+      "Pending",
+      ""
+    ],
+    [
+      "Automated article interpretation",
+      "Pending",
+      ""
+    ],
+    [
+      "Browser smoke tests",
+      "Pending first successful run",
+      ""
+    ]
+  ],
+  "blockers": [
+    "Live browser validation not yet established",
+    "Market data coverage and article interpretation incomplete"
+  ],
+  "next": "Establish browser smoke tests, then improve artwork and data coverage."
+}
