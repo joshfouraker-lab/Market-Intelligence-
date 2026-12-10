@@ -1,9 +1,17 @@
 {
-  "generated": "2026-12-10T13:45:06.813981+00:00",
+  "generated": "2026-12-10T15:27:07.101051+00:00",
   "errors": [
     "BLS: collection failed (HTTPError)"
   ],
   "items": [
+    {
+      "summary": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a\u2026",
+      "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+      "source": "SEC",
+      "published": "2026-12-10T09:57:00-05:00",
+      "collected": "2026-12-10T15:27:07.101051+00:00"
+    },
     {
       "summary": "Real personal consumption expenditures (PCE) by state increased in 47 states and the District of Columbia in 2025, with the percent change ranging from 5.6 percent in Florida to \u20130.1 percent in Nebraska and Utah and remained unchanged in South Dakota. Real PCE for the nation increased 2.6 percent in 2025. Real personal income increased\u2026",
       "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
