@@ -1,9 +1,33 @@
 {
-  "generated": "2026-12-11T15:12:00.412731+00:00",
+  "generated": "2026-12-11T16:51:45.985677+00:00",
   "errors": [
     "BLS: collection failed (HTTPError)"
   ],
   "items": [
+    {
+      "summary": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "source": "Federal Reserve",
+      "published": "2026-12-11T16:00:00+00:00",
+      "collected": "2026-12-11T16:51:45.985677+00:00"
+    },
+    {
+      "summary": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the\u2026",
+      "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+      "source": "SEC",
+      "published": "2026-12-11T11:18:00-05:00",
+      "collected": "2026-12-11T16:51:45.985677+00:00"
+    },
+    {
+      "summary": "The Securities and Exchange Commission\u2019s Office of the Advocate for Small Business Capital Formation today published and delivered to Congress its 2026 staff report that serves as a comprehensive and data-rich resource on capital-raising\u2026",
+      "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+      "source": "SEC",
+      "published": "2026-12-11T10:20:46-05:00",
+      "collected": "2026-12-11T16:51:45.985677+00:00"
+    },
     {
       "summary": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
