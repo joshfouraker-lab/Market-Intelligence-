@@ -1,9 +1,17 @@
 {
-  "generated": "2026-12-14T15:55:14.545172+00:00",
+  "generated": "2026-12-14T17:38:06.182358+00:00",
   "errors": [
     "BLS: collection failed (HTTPError)"
   ],
   "items": [
+    {
+      "summary": "The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting support fee.The 2027 PCAOB budget totals $349.9 million. The 2027 budget reflects a 3.4% ($12.2\u2026",
+      "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
+      "source": "SEC",
+      "published": "2026-12-14T11:45:00-05:00",
+      "collected": "2026-12-14T17:38:06.182358+00:00"
+    },
     {
       "summary": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
