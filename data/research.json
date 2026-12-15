@@ -1,9 +1,17 @@
 {
-  "generated": "2026-12-15T18:19:30.645499+00:00",
+  "generated": "2026-12-15T19:51:00.447403+00:00",
   "errors": [
     "BLS: collection failed (HTTPError)"
   ],
   "items": [
+    {
+      "summary": "As part of ongoing harmonization efforts, today senior officials from the Securities and Exchange Commission (SEC) and the Commodity Futures Trading Commission (CFTC) participated in a summit with officials from the Financial Industry Regulatory\u2026",
+      "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+      "source": "SEC",
+      "published": "2026-12-15T13:00:14-05:00",
+      "collected": "2026-12-15T19:51:00.447403+00:00"
+    },
     {
       "summary": "The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting support fee.The 2027 PCAOB budget totals $349.9 million. The 2027 budget reflects a 3.4% ($12.2\u2026",
       "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
