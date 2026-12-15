@@ -1,0 +1,20 @@
+name: BLS review smoke test
+on:
+  push:
+    branches: [review/bls-validator-20261215]
+    paths:
+      - '.github/workflows/bls-review-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regression tests
+        run: python3 -m unittest discover -s scripts -p 'test_bls*.py' -v
+      - name: Live public BLS smoke test
+        run: python3 scripts/bls_collect.py > /tmp/bls-review.json
