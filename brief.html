@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .num{font-variant-numeric:tabular-nums}
 .up{color:#8cc0ff}.down{color:#ff9b93}.flat{color:var(--dim)}
-.wrap{padding:0 var(--g);max-width:3400px;margin:0 auto}
+.wrap{padding:0 var(--g);max-width:none;margin:0 auto}
 section.block{margin-top:56px}
 .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .sechead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
@@ -59,7 +59,7 @@ section.block{margin-top:56px}
  .artCaption{max-width:90%}
 }
 
-.notice{margin:18px auto 0;max-width:3400px;padding:0 var(--g)}
+.notice{margin:18px auto 0;max-width:none;padding:0 var(--g)}
 .notice p{background:#2a1f0c;border:1px solid #f5c76b55;color:#ffe3a6;border-radius:10px;padding:10px 14px;font-size:14px}
 
 /* 30-second version */
@@ -199,8 +199,9 @@ footer a{color:var(--dim)}
 .skeleton{min-height:60vh;display:grid;place-items:center;color:var(--dim)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:2800px){main .wrap:has(>section.block~section.block){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,3vw,110px);align-items:start}main .wrap>section.block[hidden]{display:none}}
 </style>
-<link rel="stylesheet" href="assets/hud.css">
+<link rel="stylesheet" href="assets/hud.css?v=20261216d">
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
 .deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
@@ -311,7 +312,7 @@ footer a{color:var(--dim)}
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js"></script>
+<script src="assets/merlin.js?v=20261216d"></script>
 <script>
 (()=>{
 'use strict';
