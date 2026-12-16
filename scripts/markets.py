@@ -12,27 +12,73 @@ OUT = pathlib.Path("data/markets.json")
 
 # id, label, group, unit, how to describe change, frequency
 SERIES = [
+    # markets
     ("SP500", "S&P 500", "markets", "index", "pct", "d"),
     ("DJIA", "Dow", "markets", "index", "pct", "d"),
     ("NASDAQCOM", "Nasdaq", "markets", "index", "pct", "d"),
     ("VIXCLS", "VIX", "markets", "level", "pts", "d"),
-    ("DGS10", "10-yr Treasury", "rates", "pct", "bp", "d"),
-    ("DGS2", "2-yr Treasury", "rates", "pct", "bp", "d"),
-    ("DFF", "Fed funds rate", "rates", "pct", "bp", "d"),
-    ("MORTGAGE30US", "30-yr mortgage", "rates", "pct", "bp", "w"),
-    ("BAMLH0A0HYM2", "High-yield spread", "rates", "pct", "bp", "d"),
     ("DCOILWTICO", "Oil (WTI)", "markets", "usd", "pct", "d"),
     ("DTWEXBGS", "US dollar", "markets", "index", "pct", "d"),
-    ("UNRATE", "Unemployment rate", "economy", "pct", "pp", "m"),
-    ("CPIAUCSL", "Inflation (CPI)", "economy", "yoy", "pp", "m"),
-    ("PAYEMS", "Payroll jobs", "economy", "jobs", "k", "m"),
-    ("USCONS", "Construction jobs", "trades", "jobs", "k", "m"),
+    # rates and credit
+    ("DGS3MO", "3-month Treasury", "rates", "pct", "bp", "d"),
+    ("DGS2", "2-yr Treasury", "rates", "pct", "bp", "d"),
+    ("DGS10", "10-yr Treasury", "rates", "pct", "bp", "d"),
+    ("DGS30", "30-yr Treasury", "rates", "pct", "bp", "d"),
+    ("DFII10", "10-yr real yield", "rates", "pct", "bp", "d"),
+    ("T10YIE", "10-yr breakeven inflation", "rates", "pct", "bp", "d"),
+    ("T10Y2Y", "10-yr minus 2-yr", "rates", "pct", "bp", "d"),
+    ("T10Y3M", "10-yr minus 3-month", "rates", "pct", "bp", "d"),
+    ("DFF", "Fed funds rate", "rates", "pct", "bp", "d"),
+    ("SOFR", "SOFR", "rates", "pct", "bp", "d"),
+    ("MORTGAGE30US", "30-yr mortgage", "rates", "pct", "bp", "w"),
+    ("BAMLH0A0HYM2", "High-yield spread", "credit", "pct", "bp", "d"),
+    ("BAMLC0A0CM", "Investment-grade spread", "credit", "pct", "bp", "d"),
+    ("BAMLH0A3HYC", "CCC and lower spread", "credit", "pct", "bp", "d"),
+    ("NFCI", "Financial conditions (NFCI)", "credit", "level", "pts", "w"),
+    ("STLFSI4", "Financial stress index", "credit", "level", "pts", "w"),
+    ("DRCCLACBS", "Credit card delinquency", "credit", "pct", "pp", "q"),
+    ("DRTSCILM", "Banks tightening business loans", "credit", "pct", "pp", "q"),
+    # Fed and liquidity
+    ("WALCL", "Fed balance sheet", "liquidity", "usd_mil", "pct", "w"),
+    ("RRPONTSYD", "Overnight reverse repo", "liquidity", "usd_bil", "pct", "d"),
+    ("WRMFNS", "Retail money market funds", "liquidity", "usd_bil", "pct", "w"),
+    ("M2SL", "M2 money supply", "liquidity", "yoy", "pp", "m"),
+    # economy: consumers
+    ("PCEC96", "Real consumer spending", "consumer", "usd_bil", "pct", "m"),
+    ("RRSFS", "Real retail sales", "consumer", "usd_mil", "pct", "m"),
+    ("PSAVERT", "Personal saving rate", "consumer", "pct", "pp", "m"),
+    ("DSPIC96", "Real disposable income", "consumer", "usd_bil", "pct", "m"),
+    ("UMCSENT", "Consumer sentiment", "consumer", "level", "pts", "m"),
+    # economy: labor
+    ("UNRATE", "Unemployment rate", "labor", "pct", "pp", "m"),
+    ("PAYEMS", "Payroll jobs", "labor", "jobs", "k", "m"),
+    ("ICSA", "Initial jobless claims", "labor", "persons", "pct", "w"),
+    ("JTSJOL", "Job openings", "labor", "jobs", "pct", "m"),
+    ("CES0500000003", "Hourly earnings growth", "labor", "yoy", "pp", "m"),
+    ("CIVPART", "Labor force participation", "labor", "pct", "pp", "m"),
+    # economy: inflation
+    ("CPIAUCSL", "Inflation (CPI)", "inflation", "yoy", "pp", "m"),
+    ("CPILFESL", "Core CPI", "inflation", "yoy", "pp", "m"),
+    ("PCEPILFE", "Core PCE (Fed's gauge)", "inflation", "yoy", "pp", "m"),
+    ("CUSR0000SAH1", "Shelter inflation", "inflation", "yoy", "pp", "m"),
+    ("CPIUFDSL", "Food inflation", "inflation", "yoy", "pp", "m"),
+    # economy: growth and business
+    ("GDPC1", "Real GDP growth", "growth", "yoy", "pp", "q"),
+    ("INDPRO", "Industrial production", "growth", "yoy", "pp", "m"),
+    ("DGORDER", "Durable goods orders", "growth", "usd_mil", "pct", "m"),
+    # housing and the trades
     ("HOUST", "Housing starts", "trades", "rate_k", "pct", "m"),
+    ("PERMIT", "Building permits", "trades", "rate_k", "pct", "m"),
+    ("USCONS", "Construction jobs", "trades", "jobs", "k", "m"),
+    ("TTLCONS", "Construction spending", "trades", "usd_mil", "pct", "m"),
     ("WPUSI012011", "Construction materials prices", "trades", "yoy", "pp", "m"),
+    ("CSUSHPINSA", "Home prices", "trades", "yoy", "pp", "m"),
+    # global
+    ("BOPGSTB", "Trade balance", "global", "usd_mil", "abs", "m"),
 ]
 
 # Enough history for a 3-month chart, and 13 months for year-over-year.
-LOOKBACK = {"d": 150, "w": 200, "m": 800}
+LOOKBACK = {"d": 190, "w": 430, "m": 1150, "q": 2300}
 
 
 def parse(text):
@@ -89,7 +135,8 @@ def main():
     except (OSError, ValueError, KeyError, TypeError):
         old, age = {}, None
     # The research workflow runs every 15 minutes; FRED updates daily.
-    if age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
+    same_list = set(old) == {row[0] for row in SERIES}
+    if same_list and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
         print(f"markets.json is {age} old; skipping")
         return 0
     today = date.today()
@@ -103,7 +150,7 @@ def main():
                 rows = yoy(rows)
             if not rows:
                 raise ValueError("no observations")
-            entry["obs"] = rows[-130:] if freq == "d" else rows[-26:]
+            entry["obs"] = rows[-{"d": 130, "w": 60, "m": 26, "q": 20}[freq]:]
         except Exception as e:
             errors.append(f"{label}: collection failed ({type(e).__name__})")
             if sid in old and old[sid].get("obs"):
