@@ -193,6 +193,7 @@ footer a{color:var(--dim)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="assets/hud.css">
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
 .deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
@@ -410,7 +411,7 @@ function heroArt(){
  const c=$('art'),ctx=c.getContext('2d'),hero=c.parentElement,zoneEl=$('artZone'),tip=$('artTip');
  if(!ctx)return;
  let W=0,H=0,Z={x:0,y:0,w:0,h:0},t=0,last=0,raf=0,visible=true,ptr=null;
- const FX=window.MERLIN?.fx?MERLIN.fx({accent:'#a77bff'}):null;const core=()=>{const narrow=W<860;return{cx:Z.x+Z.w*(narrow?.5:.55),cy:Z.y+Z.h*(narrow?.3:.33),cr:Math.max(28,Math.min(Z.w,Z.h)*(narrow?.13:.12)),mood:Art.mood,dir:Art.dir}};
+ const FX=window.MERLIN?.fx?MERLIN.fx({accent:'#a77bff'}):null;const core=()=>{const narrow=W<860;return{cx:Z.x+Z.w*(narrow?.5:.55),cy:Z.y+Z.h*(narrow?.3:.33),cr:Math.max(28,Math.min(Z.w,Z.h)*(narrow?.13:.12)),mood:Art.mood,dir:Art.dir,zone:Z}};
  const stars=Array.from({length:200},(_,i)=>{const r=rng(i*977+13);return[r(),r(),r()*1.2+.2,r()*6]});
  const cities=Array.from({length:46},(_,i)=>{const r=rng(i*331+7);return[r()*2-1,r()*.5+.02,r()]});
  const arcs=Array.from({length:9},(_,i)=>{const r=rng(i*71+5);return[Math.floor(r()*46),Math.floor(r()*46),r()]});
@@ -457,6 +458,7 @@ function heroArt(){
    placed.push({n,x,y,on})});
   const boxes=[];placed.filter(p=>p.on||(!Art.active&&!narrow)).sort((a,b)=>b.on-a.on).forEach(p=>{ctx.font=(p.on?'600 13px':'500 11px')+' system-ui';ctx.textAlign='left';ctx.textBaseline='middle';const txt=p.n.label+(p.on?'  '+p.n.change:''),tw=ctx.measureText(txt).width,bx=[p.x+10,p.y-11,tw+12,22];if(boxes.some(q=>bx[0]<q[0]+q[2]&&q[0]<bx[0]+bx[2]&&bx[1]<q[1]+q[3]&&q[1]<bx[1]+bx[3]))return;if(!p.on&&Math.hypot(p.x-cx,p.y-cy)<cr+8)return;boxes.push(bx);ctx.fillStyle='#0b1328d9';ctx.fillRect(bx[0],p.y-10,tw+12,20);ctx.fillStyle=p.on?'#fff':'#d9dcf2';ctx.fillText(txt,p.x+16,p.y)});
   // data ribbon (selected series)
+  if(FX?.hud)FX.hud(ctx,t,CI,Art.ribbon);
   const g=ribbonGeom();
   if(g){const{pts,x0,x1,yBot,yTop}=g;
    const fill=ctx.createLinearGradient(0,yTop,0,yBot+30);fill.addColorStop(0,'rgba(245,199,107,.32)');fill.addColorStop(1,'rgba(245,199,107,0)');
@@ -483,7 +485,7 @@ function setRibbon(key){
  const n=Art.nodes.find(x=>x.key===key)||Art.nodes[0];if(!n||!n.obs?.length)return;
  Art.active=key&&n.key===key?key:null;
  const s=n.series,obs=n.obs;
- Art.ribbon={pts:obs,fmtPt:p=>[fmtDay(p[0],{month:'short',day:'numeric',year:'numeric'}),s?fmtVal(s,p[1]):p[1].toFixed(2)+(n.ptsSuffix||'')]};
+ Art.ribbon={label:n.label,series:s||null,pts:obs,fmtPt:p=>[fmtDay(p[0],{month:'short',day:'numeric',year:'numeric'}),s?fmtVal(s,p[1]):p[1].toFixed(2)+(n.ptsSuffix||'')]};
  $('artCaption').replaceChildren(el('strong',{text:n.label}),' · '+n.caption+(Art.active?'':matchMedia('(pointer:coarse)').matches?' · tap a tile below for its chart':' · hover a tile below to light up its chart'));
  Art.redraw?.();
 }
@@ -648,5 +650,6 @@ heroArt();
 Promise.all([get('data/brief.json'),get('data/markets.json')]).then(([B,mk])=>{M=mk&&Array.isArray(mk.series)?mk:null;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B)});
 })();
 </script>
+<script>window.MERLIN&&MERLIN.hud()</script>
 </body>
 </html>
