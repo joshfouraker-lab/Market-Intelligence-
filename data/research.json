@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T16:16:07.993884+00:00",
+  "generated": "2026-12-16T16:16:53.360638+00:00",
   "errors": [],
   "items": [
     {
@@ -17,6 +17,22 @@
       "source": "SEC",
       "published": "2026-12-15T13:00:14-05:00",
       "collected": "2026-12-15T19:51:00.447403+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor has launched an online workforce development pilot tool offering personalized employment planning, career preparation, and placement support to transitioning service members, veterans, and eligible military spouses.Administered by the department\u2019s Veterans\u2019 Employment and Training Service, the Veteran Opportunity Management and Advancement pilot tool is designed to help participants translate\u2026",
+      "title": "US Department of Labor launches workforce development pilot tool to provide personalized career transition support for service members and veterans",
+      "url": "https://www.dol.gov/newsroom/releases/vets/vets20261215",
+      "source": "DOL",
+      "published": "2026-12-15T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced the availability of $65 million in funding for programs that help community colleges rapidly and effectively meet the hiring needs of employers while also filling critical gaps in high-demand sectors, including nuclear energy and shipbuilding. Administered by the department\u2019s Employment and Training Administration, this seventh round\u2026",
+      "title": "US Department of Labor announces availability of $65M in grants to help community colleges build Workforce Pell programs",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261214",
+      "source": "DOL",
+      "published": "2026-12-14T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
     },
     {
       "summary": "The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB) and the related accounting support fee.The 2027 PCAOB budget totals $349.9 million. The 2027 budget reflects a 3.4% ($12.2\u2026",
@@ -51,6 +67,22 @@
       "collected": "2026-12-11T18:12:35.235506+00:00"
     },
     {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor and its Office of Inspector General are coordinating with state workforce agencies and federal law enforcement in response to cyberattacks targeting state-administered unemployment insurance systems. No federal cyber infrastructure has been compromised or made vulnerable. The Office of Inspector General is now leading an active criminal investigation.\u201cThe Department\u2026",
+      "title": "US Department of Labor issues statement on cyber incident targeting state unemployment insurance systems",
+      "url": "https://www.dol.gov/newsroom/releases/osec/osec20261211-0",
+      "source": "DOL",
+      "published": "2026-12-11T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 Following revelations of antisemitic acts by students from the Quentin N. Burdick Job Corps Center in Minot, North Dakota, the Department of Labor released the following statement:\u201cEvery student who took part in these heinous actions has been expelled from the center. At my direction, the department has opened a federal investigation into the\u2026",
+      "title": "US Department of Labor takes action following antisemitic event at Job Corps Center",
+      "url": "https://www.dol.gov/newsroom/releases/osec/osec20261211",
+      "source": "DOL",
+      "published": "2026-12-11T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
       "summary": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as a Board Member of the Public Company Accounting Oversight Board (PCAOB). Mr. Laughton joined the Board on Feb. 10, 2026, filling the\u2026",
       "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
@@ -73,6 +105,38 @@
       "source": "Federal Reserve",
       "published": "2026-12-10T16:45:00+00:00",
       "collected": "2026-12-10T17:08:13.153684+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor finalized a historic rule that updates the Office of Foreign Labor Certification\u2019s regulations governing prevailing wages for certain EB-2 and EB-3 employment-based immigrant visas under the permanent labor certification program, known as PERM, and for H-1B, H-1B1 and E-3 nonimmigrant visas through the labor condition application process.Employers who\u2026",
+      "title": "US Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261210-1",
+      "source": "DOL",
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
+      "summary": "In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's unrevised level of 181,000. The 4-week moving average was 191,750, a decrease of 2,250 from the previous week's unrevised average of 194,000.",
+      "title": "Unemployment Insurance Weekly Claims Report",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261210",
+      "source": "DOL",
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor recently finalized the Fiduciary Duties in Selecting Designated Investment Alternatives rule, which has drawn broad support from retirement industry leaders, lawmakers, and policy experts, who say it reinforces fiduciary discretion, expands investment choice, and preserves important protections for retirement savers.Here\u2019s what they are saying:Martin Small, BlackRock Chief Financial\u2026",
+      "title": "ICYMI: US Department of Labor finalizes landmark 401(k) investment selection rule",
+      "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261210",
+      "source": "DOL",
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today suspended processing of Permanent Labor Certification applications for The Kroger Co. amid ongoing investigations by the department related to wage payments and potential misrepresentations, fraud, and abuse involving Kroger\u2019s use of foreign labor programs. These enforcement efforts reflect the department\u2019s ongoing coordination with the White House Task\u2026",
+      "title": "US Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices",
+      "url": "https://www.dol.gov/newsroom/releases/eta/eta20261210-0",
+      "source": "DOL",
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
     },
     {
       "summary": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a\u2026",
@@ -105,6 +169,14 @@
       "source": "Federal Reserve",
       "published": "2026-12-09T19:00:00+00:00",
       "collected": "2026-12-09T20:20:07.596077+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor\u2019s Employee Benefits Security Administration today issued a historic final regulation increasing potential retirement investment options for more than 90 million Americans. The final rule, Fiduciary Duties in Selecting Designated Investment Alternatives, explains the factors that fiduciaries of 401(k) plans should consider when selecting investments for their investment lineups.\u2026",
+      "title": "US Department of Labor finalizes landmark investment selection rule for 401(k) plan fiduciaries",
+      "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261208",
+      "source": "DOL",
+      "published": "2026-12-08T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
     },
     {
       "summary": "The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to provide a comprehensive framework for the application of the broker-dealer financial responsibility requirements to tokenized securities and non\u2026",
@@ -145,6 +217,14 @@
       "source": "SEC",
       "published": "2026-12-07T12:09:00-05:00",
       "collected": "2026-12-08T22:02:22.155057+00:00"
+    },
+    {
+      "summary": "WASHINGTON \u2013 The U.S. Department of Labor today announced that its Employee Benefits Security Administration joined the Internal Revenue Service and Pension Benefit Guaranty Corp. in releasing informational copies of the 2026 Form 5500, Form 5500-SF, IRS Form 5500-EZ, IRS Form 5558 and related instructions online. The IRS will release paper copies of Form 5500-EZ\u2026",
+      "title": "US Department of Labor, IRS, Pension Benefit Guaranty Corp. release information for annual benefits plan report/return filings",
+      "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261207",
+      "source": "DOL",
+      "published": "2026-12-07T12:00:00+00:00",
+      "collected": "2026-12-16T16:16:53.360638+00:00"
     },
     {
       "summary": "Federal Reserve Board announces approval of application by First Bancorp",
