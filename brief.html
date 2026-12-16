@@ -193,13 +193,16 @@ footer a{color:var(--dim)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.dept{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
+.dept:hover{transform:translateY(-2px);border-color:var(--c)}.dept span{color:#a9b0cf;font-size:14px}</style>
 </head>
 <body>
 <header class="bar">
  <div class="wrap">
   <a class="mark" href="immersive.html" aria-label="MERLIN headquarters">M.E.R.L.I.N.</a>
   <span class="title">Morning Brief</span>
-  <nav aria-label="Site"><a href="immersive.html">HQ</a><a href="index.html#home">Terminal</a><a class="opt" href="#talk">Talking points</a></nav>
+  <nav aria-label="Site"><a href="#departments">Departments</a><a href="immersive.html">HQ</a><a class="opt" href="index.html#home">Classic terminal</a></nav>
  </div>
  <div class="progress" id="progress"></div>
 </header>
@@ -274,6 +277,10 @@ footer a{color:var(--dim)}
    <p class="eyebrow">That's the brief</p>
    <button class="cta" id="readBtn" type="button">Mark today's brief as read</button>
    <p id="readMsg"></p>
+  </section>
+  <section class="block" id="departments" aria-labelledby="deptH">
+   <div class="sechead"><div><p class="eyebrow">Go deeper</p><h2 id="deptH">Departments</h2></div><p>Each department opens in the same style as this brief.</p></div>
+   <div class="depts"><a class="dept" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="dept" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="dept" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="dept" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="dept" href="innovation.html" style="--c:#22d3ee"><strong>Advisor Innovation →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="dept" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="dept" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
   </section>
  </div>
 </main>

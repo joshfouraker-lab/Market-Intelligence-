@@ -5,6 +5,15 @@ on:
     paths:
       - index.html
       - brief.html
+      - markets.html
+      - economy.html
+      - politics.html
+      - financial-policy.html
+      - innovation.html
+      - industry.html
+      - resource-atlas.html
+      - learn.html
+      - assets/**
       - immersive.html
       - data/brief.json
       - tests/**

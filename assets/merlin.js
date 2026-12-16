@@ -19,7 +19,7 @@ M.arrow=v=>v>0?'▲ ':v<0?'▼ ':'';
 M.DEPTS={markets:['Markets','#a77bff'],trades:['The trades','#f5a35b'],economy:['Economy','#2dd4bf'],benefits:['Benefits','#f472b6'],policy:['Policy','#60a5fa']};
 
 /* ---------- navigation ---------- */
-M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portfolio','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','financialPolicy'],['innovation.html','Advisor Innovation','innovation'],['resource-atlas.html','Industry','industry'],['learn.html','Learn','learn']];
+M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portfolio','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','financialPolicy'],['innovation.html','Advisor Innovation','innovation'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
 M.nav=active=>{
  const nav=el('nav',{'aria-label':'MERLIN departments'},M.PAGES.map(([href,label,key])=>el('a',{href,class:key==='brief'?'brief':null,'aria-current':key===active?'page':null,text:label})));
  const prog=el('div',{class:'mprogress'});
@@ -198,6 +198,24 @@ M.releases=(box,{sources=null,limit=8,match=null}={})=>{
  items.forEach(x=>box.append(el('a',{class:'rel',href:M.safeUrl(x.url),target:'_blank',rel:'noopener noreferrer'},el('span',{class:'badge',style:`--c:${SRC_COL[x.source]||'#f5c76b'}`,text:x.source}),el('span',{},el('strong',{text:x.title}),x.summary?el('span',{class:'s',text:x.summary.length>220?x.summary.slice(0,217)+'…':x.summary}):null),el('time',{datetime:(x.published||'').slice(0,10),text:x.published?fmtDay(x.published.slice(0,10),{month:'short',day:'numeric'}):''}))));
  return items.length};
 
+
+/* ---------- local storage (fails quietly in private mode) ---------- */
+M.store={get(k,d){try{const v=localStorage.getItem('merlin.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('merlin.'+k,JSON.stringify(v))}catch{}}};
+const ext=(t,u,cls)=>M.safeUrl(u)?el('a',{href:u,target:'_blank',rel:'noopener noreferrer',class:cls||null,text:t+' ↗'}):null;
+M.ext=ext;
+/* Cards with generated artwork. items: {tag,title,text,links:[[t,u]],motif,color,status:{label,kind},extra} */
+M.infoCards=(box,items,{art=true}={})=>{box.replaceChildren();const seen={};
+ items.forEach(it=>{const m=it.motif||'idea',v=seen[m]=(seen[m]??-1)+1,col=it.color||'var(--accent)';
+  box.append(el('article',{class:'card',style:`--dc:${it.color||''}`},art?el('span',{class:'art'},M.cardArt(it.title,m,it.color||'#a77bff',v)):null,
+   el('div',{class:'body'},el('p',{class:'tag',text:it.tag||''}),it.status?el('span',{class:'sig '+(it.status.kind||'neutral'),style:'justify-self:start',text:it.status.label}):null,el('h3',{text:it.title}),it.text?el('p',{text:it.text}):null,it.extra||null,
+    it.links?.length?el('div',{class:'links'},it.links.map(([t,u])=>ext(t,u))):null)))});return items.length};
+/* Study links with a "studied" checkmark saved in the browser. topics: [[name, khanUrl, direct]] */
+M.studyPanel=(topics,key)=>{const done=M.store.get('studied',{});
+ const yt=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' explained finance');
+ const rows=topics.map(([n,k,direct])=>{const id=key+':'+n,cb=el('input',{type:'checkbox',checked:!!done[id],onchange:e=>{const d=M.store.get('studied',{});if(e.target.checked)d[id]=1;else delete d[id];M.store.set('studied',d)}});
+  return el('div',{class:'study'},el('label',{},cb,el('span',{text:n})),el('div',{class:'links'},ext(/khanacademy/.test(k)?(direct?'Khan Academy lesson':'Khan Academy course'):'Official guide',k),ext('Videos',yt(n))))});
+ return el('details',{class:'panel learnbox'},el('summary',{},el('strong',{text:'Learn the concepts behind this page'}),el('span',{class:'note',text:' · tick each one off as you study it'})),
+  el('p',{class:'note',text:'Course and video links are starting points, not vetted lessons. Check current tax and regulatory rules against primary sources.'}),...rows)};
 /* ---------- hero artwork engine ---------- */
 /* opts: {accent, motif:'none'|'skyline'|'capitol'|'shield'|'circuit'|'constellation', nodes:[{key,label,change,d}], mood:0..2, dir:-1|0|1} */
 M.hero=(host,opts={})=>{
@@ -260,7 +278,7 @@ M.hero=(host,opts={})=>{
  const api={
   set(o){Object.assign(A,o);kick()},
   /* show a series as the ribbon; key highlights a node */
-  ribbon(item,key=null,hint=''){A.active=key;if(!item?.obs?.length){A.rib=null;if(cap)cap.textContent='';kick();return}const s=item.series;A.rib={pts:item.obs,fmtPt:p=>[fmtDay(p[0]),s?M.fmtVal(s,p[1]):Number(p[1]).toFixed(2)]};
+  ribbon(item,key=null,hint=''){A.active=key;if(!item?.obs?.length){A.rib=null;if(cap)cap.textContent='';kick();return}const s=item.series;A.rib={pts:item.obs,fmtPt:item.fmt||(p=>[fmtDay(p[0]),s?M.fmtVal(s,p[1]):Number(p[1]).toFixed(2)])};
    if(cap)cap.replaceChildren(el('strong',{text:item.label}),' · '+(s?M.span(s)+' window':item.caption||'')+(hint?' · '+hint:''));kick()}};
  return api;
 };
