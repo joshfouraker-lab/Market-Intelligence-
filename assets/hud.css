@@ -81,3 +81,36 @@ body.hud .sechead h2::before{content:'◢ ';color:var(--holo);font-size:.6em;ver
 @media(prefers-reduced-motion:reduce){.hud-pre{opacity:1;transform:none;filter:none}.hud-bar .tape div{animation:none}.hud-ret,.hud-boot{display:none!important}.hud-tilt{transform:none!important}}
 @media(pointer:coarse){.hud-ret{display:none}}
 @media print{.hud-pre{opacity:1!important;transform:none!important;filter:none!important}.hud-bar,.hud-frame,.hud-ret,.hud-boot{display:none!important}}
+
+/* ---- visor: inside-the-helmet overlay ---- */
+.hud-visor,.hud-lens{position:fixed;left:0;top:0;width:100%;pointer-events:none;z-index:58;display:none}
+.hud-lens{height:calc(100% - var(--hudbar));background:radial-gradient(ellipse 120% 100% at 50% 50%,transparent 68%,rgba(2,10,26,.42) 92%,rgba(2,8,20,.7)),linear-gradient(90deg,rgba(94,231,255,.05),transparent 6%,transparent 94%,rgba(94,231,255,.05));box-shadow:inset 0 0 120px -30px rgba(94,231,255,.35)}
+body.visor .hud-visor,body.visor .hud-lens{display:block}
+.hud-band{position:fixed;left:0;right:0;height:58px;z-index:29;display:none;background:linear-gradient(180deg,rgba(4,9,22,.94),rgba(4,9,22,.86));backdrop-filter:blur(10px);border-bottom:1px solid rgba(94,231,255,.35);box-shadow:0 8px 26px -14px rgba(94,231,255,.6)}
+body.visor .hud-band:not([hidden]){display:block}
+body.visor .hud-visor{animation:visorOn .9s cubic-bezier(.16,.84,.3,1) both}
+body.visor .hud-lens{animation:lensOn 1.1s ease both}
+@keyframes visorOn{0%{clip-path:inset(50% 0 50% 0);opacity:0}40%{clip-path:inset(49.6% 0 49.6% 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes lensOn{from{opacity:0}}
+@media(min-width:900px){body.visor main .wrap{padding-inline:max(var(--g),96px)}body.visor .mhero .text{padding-left:max(var(--g),96px);padding-top:84px}}
+/* lock-on bracket */
+.hud-lock{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .2s}
+.hud-lock.on{opacity:1}
+.hud-lock i{position:absolute;width:16px;height:16px;border:2px solid #f5c76b;filter:drop-shadow(0 0 6px rgba(245,199,107,.8));transition:inset .25s}
+.hud-lock i:nth-child(1){left:-4px;top:-4px;border-right:0;border-bottom:0}.hud-lock i:nth-child(2){right:-4px;top:-4px;border-left:0;border-bottom:0}
+.hud-lock i:nth-child(3){left:-4px;bottom:-4px;border-right:0;border-top:0}.hud-lock i:nth-child(4){right:-4px;bottom:-4px;border-left:0;border-top:0}
+.hud-lock.locked i{border-color:#5ee7ff;filter:drop-shadow(0 0 8px rgba(94,231,255,.9))}
+.hud-lock.locked i:nth-child(1){left:0;top:0}.hud-lock.locked i:nth-child(2){right:0;top:0}.hud-lock.locked i:nth-child(3){left:0;bottom:0}.hud-lock.locked i:nth-child(4){right:0;bottom:0}
+.hud-lock .tag{position:absolute;left:0;bottom:100%;margin-bottom:6px;max-width:min(520px,90vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#06101f;background:#f5c76b;padding:4px 7px;border-radius:3px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);padding-right:14px}
+.hud-lock.locked .tag{background:#5ee7ff;animation:lockblink .5s steps(2) 2}
+@keyframes lockblink{50%{opacity:.3}}
+/* section scan sweep */
+body.visor section.block.hud-scan .sechead{position:relative}
+body.visor section.block.hud-scan .sechead::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:2px;background:linear-gradient(90deg,transparent,#5ee7ff 40%,#f5c76b 50%,#5ee7ff 60%,transparent);box-shadow:0 0 14px #5ee7ff;transform-origin:0 50%;animation:scanline 1.2s cubic-bezier(.16,.84,.3,1) both;opacity:0}
+@keyframes scanline{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.hud-bar button.visorbtn{background:transparent;color:var(--holo);border:1px solid rgba(94,231,255,.5);box-shadow:none}
+.hud-bar button.visorbtn[aria-pressed=true]{background:rgba(94,231,255,.18);box-shadow:0 0 12px rgba(94,231,255,.5)}
+@media(max-width:700px){.hud-bar button.visorbtn{padding:4px 7px}}
+@media(prefers-reduced-motion:reduce){body.visor .hud-visor,body.visor .hud-lens,.hud-lock.locked .tag{animation:none}body.visor section.block.hud-scan .sechead::after{display:none}}
+@media print{.hud-visor,.hud-lens,.hud-lock{display:none!important}}
+@media(forced-colors:active){.hud-visor,.hud-lens{display:none!important}}

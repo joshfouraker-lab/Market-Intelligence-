@@ -507,9 +507,97 @@ M.hud=(opts={})=>{
  if(!M.reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hud-in');e.target.classList.remove('hud-pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   const arm=()=>document.querySelectorAll('section.block:not(.hud-in):not(.hud-pre)').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight*.92){s.classList.add('hud-pre');io.observe(s)}});
   requestAnimationFrame(arm);new MutationObserver(()=>requestAnimationFrame(arm)).observe(document.body,{childList:true,subtree:true})}
+ if(opts.visor!==false)M.visor();
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
 };
+/* ---------- visor: the view from inside the helmet ----------
+   Lens edge, heading strip (page sections as bearings), sector ladder (scroll depth), a live VIX
+   threat gauge, corner readouts and a lock-on bracket. Every figure shown is real page or data state. */
+M.visor=()=>{
+ if(M._visor)return;M._visor=1;const bar=document.querySelector('.hud-bar');
+ const canDefault=!M.coarse&&innerWidth>=900;let on=M.store.get('visor',canDefault);
+ const btn=el('button',{type:'button',class:'visorbtn','aria-pressed':String(on),title:'Show or hide the helmet visor overlay',text:'◉ VISOR'});
+ if(bar)bar.insertBefore(btn,bar.querySelector('button'));
+ const cv=el('canvas',{class:'hud-visor','aria-hidden':'true'}),lens=el('div',{class:'hud-lens','aria-hidden':'true'}),band=el('div',{class:'hud-band','aria-hidden':'true'});
+ const lock=el('div',{class:'hud-lock','aria-hidden':'true'},el('i'),el('i'),el('i'),el('i'),el('span',{class:'tag'}));
+ document.body.append(lens,band,cv,lock);const BH=58;const ctx=cv.getContext('2d');
+ const C=a=>`rgba(94,231,255,${a})`,G=a=>`rgba(245,199,107,${a})`,mono=s=>`500 ${s}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
+ let W=0,H=0,dpr=1,top=0,secs=[],ptr={x:.5,y:.5},px=0,py=0,raf=0,maxS=1;
+ const hasSecs=()=>secs.length>1;
+ const measure=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight-(parseFloat(getComputedStyle(document.body).getPropertyValue('--hudbar'))||0);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';top=(document.querySelector('header.mbar')?.getBoundingClientRect().bottom||0);top=Math.max(0,top);
+  maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  secs=[...document.querySelectorAll('main section.block:not([hidden])')].map(s=>{const h=s.querySelector('h2');if(!h||!s.offsetHeight)return null;
+   return{p:Math.min(1,Math.max(0,(s.getBoundingClientRect().top+scrollY-top-BH-20)/maxS)),name:h.textContent.trim().replace(/\s+/g,' ')}}).filter(Boolean).sort((a,b)=>a.p-b.p);
+  const b=hasSecs();band.style.top=top+'px';band.hidden=!b;document.body.classList.toggle('visorband',b);document.documentElement.style.scrollPaddingTop=b?(top+BH+12)+'px':''};
+ const vix=()=>{const s=M.S?.('VIXCLS'),L=s&&M.latest(s);return L?L.v:null};
+ const spx=()=>{const s=M.S?.('SP500'),L=s&&M.latest(s);return L&&L.prev?(L.v/L.prev-1)*100:null};
+ const age=()=>{const g=M.markets?.generated;if(!g)return'—';const m=Math.round((Date.now()-new Date(g))/6e4);return m<60?m+'M':m<2880?Math.round(m/60)+'H':Math.round(m/1440)+'D'};
+ function text(s,x,y,col,al='left',sz=11){ctx.font=mono(sz);ctx.textAlign=al;ctx.fillStyle=col;ctx.fillText(s,x,y)}
+ function draw(){raf=0;if(!on)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  px+=((ptr.x-.5)*-10-px)*(M.reduced?1:.2);py+=((ptr.y-.5)*-7-py)*(M.reduced?1:.2);ctx.save();ctx.translate(px,py);
+  ctx.shadowColor=C(.8);ctx.shadowBlur=6;ctx.lineWidth=1.2;
+  /* helmet rim: arcs top and bottom with segment ticks */
+  const rim=(y0,dir)=>{ctx.strokeStyle=C(.32);ctx.beginPath();ctx.moveTo(W*.04,y0+dir*H*.07);ctx.quadraticCurveTo(W/2,y0-dir*H*.035,W*.96,y0+dir*H*.07);ctx.stroke();
+   for(let i=0;i<=40;i++){const t=i/40;if(t>.42&&t<.58)continue;const x=(1-t)*(1-t)*W*.04+2*(1-t)*t*W/2+t*t*W*.96,y=(1-t)*(1-t)*(y0+dir*H*.07)+2*(1-t)*t*(y0-dir*H*.035)+t*t*(y0+dir*H*.07);
+    ctx.strokeStyle=C(i%5?.25:.55);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dir*(i%5?4:8));ctx.stroke()}};
+  rim(H-14,1);
+  /* corner readouts */
+  const ms=M.marketStatus(),v=vix(),sp=spx();ctx.shadowBlur=4;
+  if(hasSecs()&&W>=1100){text('MERLIN MK·VII  VISOR',W*.03,top+24,C(.85));text('DATA LINK  FRED '+age()+' AGO',W*.03,top+41,C(.6));
+   text(ms.text,W*.97,top+24,ms.open?C(.85):G(.85),'right');text(M.brief?('BRIEF  '+(M.brief.date===M.todayNY?'CURRENT ✓':'EARLIER DAY')):'BRIEF  —',W*.97,top+41,C(.6),'right')}
+  /* heading strip: page sections laid out as compass bearings */
+  const p=Math.min(1,Math.max(0,scrollY/maxS));
+  if(hasSecs()){const cw=Math.min(980,W*(W<1100?.86:.5)),cx=W/2,y=top+24,deg=3.2,hd=p*360;ctx.save();ctx.beginPath();ctx.rect(cx-cw/2,top,cw,BH);ctx.clip();
+   for(let d=Math.floor((hd-cw/2/deg)/5)*5;d<=hd+cw/2/deg;d+=5){const x=cx+(d-hd)*deg,f=1-Math.abs(x-cx)/(cw/2);ctx.strokeStyle=C(.15+.5*f);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+(d%45?4:9));ctx.stroke()}
+   const used=[];ctx.font=mono(10);secs.map(s=>({s,x:cx+(s.p*360-hd)*deg})).sort((a,b)=>Math.abs(a.x-cx)-Math.abs(b.x-cx)).forEach(({s,x})=>{if(Math.abs(x-cx)>cw/2+60)return;const f=Math.max(0,1-Math.abs(x-cx)/(cw/2));ctx.fillStyle=G(.3+.6*f);ctx.beginPath();ctx.moveTo(x,y-1);ctx.lineTo(x+3,y-5);ctx.lineTo(x,y-9);ctx.lineTo(x-3,y-5);ctx.fill();
+    const t=s.name.slice(0,22).toUpperCase(),w=ctx.measureText(t).width+14;if(used.some(([a,b])=>x-w/2<b&&x+w/2>a))return;used.push([x-w/2,x+w/2]);text(t,x,y-13,G(.25+.6*f),'center',10)});
+   ctx.restore();let cur=secs[0];secs.forEach(s=>{if(s.p<=p+.004)cur=s});
+   ctx.fillStyle='rgba(4,10,24,.85)';const lab=('◢ '+cur.name).toUpperCase().slice(0,34);ctx.font=mono(11);const lw=ctx.measureText(lab).width+18;ctx.fillRect(cx-lw/2,y+14,lw,17);ctx.strokeStyle=C(.6);ctx.strokeRect(cx-lw/2,y+14,lw,17);text(lab,cx,y+26,'#e8fbff','center');
+   ctx.fillStyle=C(.95);ctx.beginPath();ctx.moveTo(cx,y+2);ctx.lineTo(cx-5,y+11);ctx.lineTo(cx+5,y+11);ctx.fill()}
+  /* left: sector ladder (how far down the page you are), sections marked */
+  const ly0=top+BH+60,ly1=H-60,lx=26;if(W<900)return ctx.restore();
+  if(hasSecs()&&ly1-ly0>200){const mid=(ly0+ly1)/2,u=7;ctx.save();ctx.beginPath();ctx.rect(0,ly0,lx+70,ly1-ly0);ctx.clip();
+   for(let k=Math.floor(p*100-(mid-ly0)/u)-1;k<=p*100+(ly1-mid)/u+1;k++){if(k<0||k>100)continue;const y=mid+(k-p*100)*u,f=1-Math.abs(y-mid)/((ly1-ly0)/2);ctx.strokeStyle=C(.12+.5*f);ctx.beginPath();ctx.moveTo(lx,y);ctx.lineTo(lx+(k%10?6:14),y);ctx.stroke();if(k%10===0)text(String(k),lx+18,y+4,C(.2+.5*f),'left',10)}
+   secs.forEach(s=>{const y=mid+(s.p*100-p*100)*u;ctx.fillStyle=G(.8);ctx.beginPath();ctx.moveTo(lx-2,y);ctx.lineTo(lx-8,y-4);ctx.lineTo(lx-8,y+4);ctx.fill()});ctx.restore();
+   ctx.fillStyle='rgba(4,10,24,.85)';ctx.fillRect(lx-6,mid-10,56,20);ctx.strokeStyle=C(.7);ctx.strokeRect(lx-6,mid-10,56,20);text(String(Math.round(p*100)).padStart(3,'0')+'%',lx+22,mid+4,'#e8fbff','center');
+   text('DEPTH',lx+22,ly0-8,C(.6),'center',10)}
+  /* right: VIX threat gauge, zones named, plus S&P day move */
+  const rx=W-22;if(v!=null&&hasSecs()&&ly1-ly0>200){const g0=ly0+10,g1=Math.min(ly1,ly0+Math.max(220,(ly1-ly0)*.6)),lo=10,hi=45,Y=x=>g1-(Math.min(hi,Math.max(lo,x))-lo)/(hi-lo)*(g1-g0);
+   [[10,15,'CALM','#4f9bff'],[15,20,'NORMAL','#8ea3c7'],[20,30,'ELEVATED','#f5c76b'],[30,45,'STRESS','#f0645a']].forEach(([a,b,n,c])=>{ctx.fillStyle=hexA(c,.5);ctx.fillRect(rx,Y(b)+1,5,Y(a)-Y(b)-2);text(n,rx-6,(Y(a)+Y(b))/2+3,hexA(c,.75),'right',9)});
+   const y=Y(v),zone=v<15?'CALM':v<20?'NORMAL':v<30?'ELEVATED':'STRESS';ctx.fillStyle='#e8fbff';ctx.beginPath();ctx.moveTo(rx-2,y);ctx.lineTo(rx-12,y-6);ctx.lineTo(rx-12,y+6);ctx.fill();
+   ctx.fillStyle='rgba(4,10,24,.85)';ctx.fillRect(rx-72,y-27,66,18);ctx.strokeStyle=C(.7);ctx.strokeRect(rx-72,y-27,66,18);text('VIX '+v.toFixed(1),rx-39,y-14,'#e8fbff','center',10);
+   text('FEAR GAUGE',rx+2,g0-12,C(.6),'right',10);
+   if(sp!=null){text('S&P 500',rx+2,g1+22,C(.6),'right',10);text((sp>=0?'▲ +':'▼ −')+Math.abs(sp).toFixed(2)+'%',rx+2,g1+37,sp>=0?'#9cc8ff':'#ffa49d','right',11)}void zone}
+  ctx.restore()}
+ const req=()=>{if(!raf&&on)raf=requestAnimationFrame(draw)};
+ /* lock-on bracket */
+ const SEL='.card,.ccard,.tile,.story,.step,.deptlink,.stat,.panel,.glass,.queue li,.dock a,.rel';let tgt=null,box={x:-200,y:-200,w:40,h:40},lraf=0;
+ const label=t=>{const lines=(t.innerText||t.textContent||'').split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean);if(!lines.length)return'LOCK ▸ TARGET';
+  const num=x=>/\d/.test(x)&&x.length<=18;let title=lines.find(x=>!num(x))||lines[0];const vEl=t.querySelector('.big,.val,.value,.num'),val=vEl?vEl.textContent.trim():lines.find(num);
+  return'LOCK ▸ '+title.slice(0,42).toUpperCase()+(val&&val!==title?'  ·  '+val.slice(0,18):'')};
+ const lstep=()=>{lraf=0;if(!tgt||!on){lock.classList.remove('on');return}const b=tgt.getBoundingClientRect(),k=M.reduced?1:.28,pad=6;
+  box.x+=(b.left-pad-box.x)*k;box.y+=(b.top-pad-box.y)*k;box.w+=(b.width+pad*2-box.w)*k;box.h+=(b.height+pad*2-box.h)*k;
+  lock.style.transform=`translate(${box.x}px,${box.y}px)`;lock.style.width=box.w+'px';lock.style.height=box.h+'px';
+  if(Math.abs(b.left-pad-box.x)+Math.abs(b.top-pad-box.y)+Math.abs(b.width+pad*2-box.w)>.6)lraf=requestAnimationFrame(lstep);else lock.classList.add('locked')};
+ const aim=t=>{if(!on)t=null;if(t===tgt)return;tgt=t;lock.classList.remove('locked');if(!t){lock.classList.remove('on');return}
+  if(!lock.classList.contains('on')){const b=t.getBoundingClientRect();box={x:b.left-60,y:b.top-60,w:b.width+120,h:b.height+120}}
+  lock.querySelector('.tag').textContent=label(t);lock.classList.add('on');if(!lraf)lraf=requestAnimationFrame(lstep)};
+ addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;aim(e.target.closest?.(SEL)||null)},{passive:true});
+ document.addEventListener('focusin',e=>{const t=e.target.closest?.(SEL);if(t)aim(t)});
+ document.addEventListener('mouseleave',()=>aim(null));
+ /* scan sweep the first time each section comes into view */
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hud-scan');io.unobserve(e.target)}}),{rootMargin:'0px 0px -20% 0px'});
+  const arm=()=>document.querySelectorAll('main section.block:not(.hud-scan)').forEach(s=>io.observe(s));arm();setTimeout(arm,1500)}
+ const set=v=>{on=v;M.store.set('visor',v);btn.setAttribute('aria-pressed',String(v));document.body.classList.toggle('visor',v);if(v){measure();req()}else{ctx.clearRect(0,0,cv.width,cv.height);aim(null);document.documentElement.style.scrollPaddingTop='';document.body.classList.remove('visorband')}};
+ btn.onclick=()=>set(!on);
+ addEventListener('scroll',()=>{req();if(tgt&&!lraf)lraf=requestAnimationFrame(lstep)},{passive:true});
+ addEventListener('resize',()=>{if(on){measure();req()}});
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||M.reduced)return;ptr={x:e.clientX/innerWidth,y:e.clientY/innerHeight};req()},{passive:true});
+ setInterval(req,1000);let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>{if(on){measure();req()}},300)}).observe(document.body,{childList:true,subtree:true});
+ M.load().then(()=>{if(on){measure();req()}});
+ set(on)};
 M.command=async(q='')=>{q=typeof q==='string'?q:'';
  let ov=document.querySelector('.hud-cmd');if(ov&&!ov.hidden){const i=ov.querySelector('input');if(q){i.value=q;ov._draw()}i.focus();return}
  await M.load();const back=document.activeElement;
