@@ -297,6 +297,60 @@ M.artLayers=(s,defs,r,id,col,gx,gy,W,H)=>{
  s.append(sv('path',{d:pl||'M0 0',stroke:'#c9b8ff','stroke-width':.5,opacity:.3,fill:'none'}));pts.forEach((p,i)=>s.append(sv('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:i%4?1.1:1.9,fill:i%4?'#c9b8ff':'#f5c76b',opacity:.8})));
 };
 /* motif: markets | trades | economy | benefits | policy | idea | book | shield */
+/* ---------- Philadelphia skyline: an original line drawing of the city's landmarks ----------
+   x = center (0..1 across), w = width, h = height (tallest = 1). Shapes are simplified silhouettes. */
+M.PHILLY=[
+ {x:.025,w:.03,h:.17},{x:.06,w:.032,h:.27},{x:.095,w:.03,h:.21},
+ {x:.135,w:.042,h:.47,k:'logan'},                 // Three Logan Square
+ {x:.18,w:.032,h:.3},
+ {x:.225,w:.05,h:1,k:'ctc',beacon:1},              // Comcast Technology Center
+ {x:.272,w:.036,h:.36},
+ {x:.318,w:.052,h:.87,k:'comcast',beacon:1},       // Comcast Center
+ {x:.365,w:.034,h:.31},
+ {x:.41,w:.05,h:.84,k:'liberty',beacon:1,lit:1},   // One Liberty Place
+ {x:.462,w:.044,h:.75,k:'liberty',lit:1},          // Two Liberty Place
+ {x:.52,w:.056,h:.7,k:'mellon'},                   // BNY Mellon Center
+ {x:.57,w:.034,h:.4},
+ {x:.632,w:.09,h:.5,k:'cityhall'},                 // City Hall and William Penn
+ {x:.69,w:.032,h:.29},{x:.722,w:.03,h:.22},{x:.752,w:.028,h:.16}];
+M.phillyBridge={x0:.78,x1:1,tower:[.84,.94],th:.3,deck:.09}; // Ben Franklin Bridge
+M.phillyPoly=(b)=>{const{x,w,h}=b,L=x-w/2,R=x+w/2,P=(dx,dy)=>[x+dx*w,dy*h];
+ switch(b.k){
+  case'ctc':return[[L,0],[L,h*.93],P(-.42,1),P(.42,1),[R,h*.93],[R,0]];
+  case'comcast':return[[L,0],P(-.4,.97),P(-.36,1),P(.36,.985),P(.4,.96),[R,0]];
+  case'logan':return[[L,0],[L,h],[R,h*.9],[R,0]];
+  case'liberty':return[[L,0],P(-.5,.62),P(-.4,.62),P(-.4,.7),P(-.3,.7),P(-.3,.76),P(-.17,.8),P(-.06,.88),P(-.015,.9),P(0,1),P(.015,.9),P(.06,.88),P(.17,.8),P(.3,.76),P(.3,.7),P(.4,.7),P(.4,.62),P(.5,.62),[R,0]];
+  case'mellon':return[[L,0],P(-.5,.8),P(-.36,.8),P(-.36,.87),P(-.24,.87),P(-.24,.94),P(-.12,.94),P(-.12,1),P(.12,1),P(.12,.94),P(.24,.94),P(.24,.87),P(.36,.87),P(.36,.8),P(.5,.8),[R,0]];
+  case'cityhall':return[[L,0],P(-.5,.3),P(-.12,.3),P(-.12,.7),P(-.14,.7),P(-.14,.77),P(-.1,.82),P(-.06,.88),P(-.02,.9),P(-.012,.9),P(-.012,1),P(.012,1),P(.012,.9),P(.02,.9),P(.06,.88),P(.1,.82),P(.14,.77),P(.14,.7),P(.12,.7),P(.12,.3),P(.5,.3),[R,0]];
+  default:return[[L,0],[L,h],[R,h],[R,0]]}};
+/* canvas: x0..x0+span across, base = ground y, H = pixel height of the tallest tower */
+M.drawPhilly=(ctx,x0,base,span,H,t=0,accent='#5ee7ff')=>{const X=u=>x0+u*span,Y=v=>base-v*H,flick=(a,b)=>M.reduced?.8:.45+.45*Math.abs(Math.sin(t*.8+a*3.1+b*7.7));
+ // bridge first, behind the towers
+ const B=M.phillyBridge,bx0=X(B.x0),bx1=X(B.x1),dy=Y(B.deck),[t1,t2]=B.tower.map(X),ty=Y(B.th);ctx.save();ctx.strokeStyle=M.hexA(accent,.55);ctx.lineWidth=1.4;
+ ctx.beginPath();ctx.moveTo(bx0,dy);ctx.lineTo(bx1,dy);ctx.stroke();ctx.lineWidth=2.2;[t1,t2].forEach(tx=>{ctx.beginPath();ctx.moveTo(tx,base);ctx.lineTo(tx,ty);ctx.stroke()});
+ ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(bx0,dy);ctx.quadraticCurveTo((bx0+t1)/2,dy-(dy-ty)*.15,t1,ty);ctx.quadraticCurveTo((t1+t2)/2,ty+(dy-ty)*1.5,t2,ty);ctx.quadraticCurveTo((t2+bx1)/2,dy-(dy-ty)*.15,bx1,dy);ctx.stroke();
+ for(let i=0;i<14;i++){const u=(i+.5)/14,lx=bx0+(bx1-bx0)*u;ctx.fillStyle=M.hexA('#f5c76b',flick(i,1)*.9);ctx.fillRect(lx,dy-1.5,2,2)}ctx.restore();
+ M.PHILLY.forEach((b,i)=>{const pts=M.phillyPoly(b);ctx.beginPath();pts.forEach(([u,v],j)=>j?ctx.lineTo(X(u),Y(v)):ctx.moveTo(X(u),Y(v)));ctx.closePath();
+  const g=ctx.createLinearGradient(0,Y(b.h),0,base);g.addColorStop(0,'#16224a');g.addColorStop(1,'#0b1330');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=M.hexA(b.k?accent:'#8fa3d6',b.k?.55:.18);ctx.lineWidth=b.k?1.2:1;ctx.stroke();
+  // lit windows, clipped to the silhouette
+  ctx.save();ctx.clip();const left=X(b.x-b.w/2),right=X(b.x+b.w/2),top=Y(b.h);for(let wy=top+5;wy<base-3;wy+=6)for(let wx=left+2;wx<right-2;wx+=4.5){const on=Math.sin(wx*12.9+wy*78.2+i*40)>.4;if(on){ctx.globalAlpha=flick(wx,wy);ctx.fillStyle=(Math.floor(wx+wy)%3===0)?accent:'#f5c76b';ctx.fillRect(wx,wy,1.8,2.2)}}ctx.restore();ctx.globalAlpha=1;
+  // landmark details
+  if(b.lit){ctx.save();ctx.shadowColor=accent;ctx.shadowBlur=10;ctx.strokeStyle=M.hexA(accent,.85);ctx.lineWidth=1.2;ctx.beginPath();const sp=pts.slice(5,-5);sp.forEach(([u,v],j)=>j?ctx.lineTo(X(u),Y(v)):ctx.moveTo(X(u),Y(v)));ctx.stroke();ctx.restore()}
+  if(b.k==='cityhall'){ctx.fillStyle='#f5c76b';ctx.fillRect(X(b.x)-1,Y(b.h)-1,2,3);ctx.beginPath();ctx.arc(X(b.x),Y(b.h*.74),Math.max(1.5,b.w*span*.07),0,7);ctx.fillStyle=M.hexA('#ffe6ad',.9);ctx.fill()}
+  if(b.k==='ctc'){const lx=X(b.x-b.w*.4),lw=b.w*span*.8,ly=Y(b.h)+1,lh=H*.06,g2=ctx.createLinearGradient(0,ly,0,ly+lh);g2.addColorStop(0,M.hexA(accent,.6));g2.addColorStop(1,M.hexA(accent,0));ctx.fillStyle=g2;ctx.fillRect(lx,ly,lw,lh);ctx.strokeStyle=M.hexA(accent,.5);for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(lx+lw*k/4,ly);ctx.lineTo(lx+lw*k/4,ly+lh);ctx.stroke()}}
+  if(b.beacon&&(!M.reduced?Math.sin(t*2.2+i)>.2:true)){ctx.fillStyle='#ff5a4e';ctx.beginPath();ctx.arc(X(b.x),Y(b.h)-2,1.8,0,7);ctx.fill()}});
+ ctx.fillStyle='#0a1022';ctx.fillRect(x0,base,span,3)};
+/* svg version for card art */
+M.phillySvg=(s,W,H,base,col,r)=>{const span=W,Hs=(base-10)*.95,X=u=>u*span,Y=v=>base-v*Hs,tops=[];
+ const B=M.phillyBridge,bx0=X(B.x0),bx1=X(B.x1),dy=Y(B.deck),[t1,t2]=B.tower.map(X),ty=Y(B.th);
+ s.append(sv('path',{d:`M${bx0} ${dy}H${bx1}M${t1} ${base}V${ty}M${t2} ${base}V${ty}M${bx0} ${dy}Q${(bx0+t1)/2} ${dy-(dy-ty)*.15} ${t1} ${ty}Q${(t1+t2)/2} ${ty+(dy-ty)*1.5} ${t2} ${ty}Q${(t2+bx1)/2} ${dy-(dy-ty)*.15} ${bx1} ${dy}`,fill:'none',stroke:col,'stroke-width':1.3,opacity:.7}));
+ M.PHILLY.forEach((b,i)=>{const pts=M.phillyPoly(b),d='M'+pts.map(([u,v])=>X(u).toFixed(1)+' '+Y(v).toFixed(1)).join('L')+'Z';
+  s.append(sv('path',{d,fill:'#121c3d',stroke:b.k?col:'#ffffff1a','stroke-width':b.k?1.1:1,opacity:b.k?1:.95}));
+  const left=X(b.x-b.w/2),right=X(b.x+b.w/2),topY=Y(b.k==='cityhall'?b.h*.3:b.k?b.h*.62:b.h);for(let wy=topY+5;wy<base-4;wy+=7)for(let wx=left+2.5;wx<right-4;wx+=5)if(r()>.6)s.append(sv('rect',{x:wx.toFixed(1),y:wy.toFixed(1),width:2.2,height:2.8,fill:r()>.3?'#f5c76b':col,opacity:.85}));
+  if(b.k==='cityhall')s.append(sv('rect',{x:X(b.x)-1,y:Y(b.h)-1,width:2,height:3,fill:'#f5c76b'}),sv('circle',{cx:X(b.x),cy:Y(b.h*.74),r:1.8,fill:'#ffe6ad'}));
+  if(b.beacon)s.append(sv('circle',{cx:X(b.x),cy:Y(b.h)-2,r:1.6,fill:'#ff5a4e'}));
+  if(b.h>.6)tops.push([X(b.x),Y(b.h)])});
+ return tops};
 M.cardArt=(seedText,motif,color,variant=0,sign=null)=>{
  const r=rng(hash(seedText)),col=color||'#a77bff',W=320,H=160,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'}),id='a'+hash(seedText+motif).toString(36)+Math.floor(r()*1e6);
  const defs=sv('defs'),bg=sv('radialGradient',{id:id+'b',cx:(.25+r()*.5).toFixed(2),cy:'.35',r:'.9'});bg.append(sv('stop',{offset:0,'stop-color':'#2a1f5c'}),sv('stop',{offset:.55,'stop-color':'#0d1530'}),sv('stop',{offset:1,'stop-color':'#060a16'}));
@@ -313,7 +367,7 @@ M.cardArt=(seedText,motif,color,variant=0,sign=null)=>{
   if(v===0){const cx=40+r()*60;stroke(`M${cx} ${H}V30M${cx-8} ${H}V30`,col,2,1,g);for(let y=36;y<H;y+=14)stroke(`M${cx-8} ${y}L${cx} ${y+14}`,col,1,.7,g);stroke(`M${cx-30} 30H${cx+150}M${cx} 12L${cx-30} 30M${cx} 12L${cx+150} 30`,col,2,1,g);stroke(`M${cx+70+r()*60} 30V${70+r()*20}`,'#f5c76b',1.2,1,g);const fl=2+Math.floor(r()*3);for(let f=0;f<fl;f++){const y=H-18-f*22,x0=170+r()*14;stroke(`M${x0} ${y}H${x0+110}`,'#f5c76b',3,.85,g);for(let k=0;k<5;k++)stroke(`M${x0+k*27} ${y}v22`,'#f5c76b',1.4,.5,g)}}
   else if(v===1){const x0=60+r()*40,w=170,base=H-16,eave=base-58-r()*12,peak=eave-38;stroke(`M${x0} ${base}H${x0+w}M${x0} ${eave}H${x0+w}M${x0-10} ${eave+6}L${x0+w/2} ${peak}L${x0+w+10} ${eave+6}`,'#f5c76b',2.4,1,g);for(let k=0;k<=10;k++){const x=x0+k*w/10;stroke(`M${x} ${base}V${eave}`,col,1.3,.8,g)}for(let k=1;k<6;k++){const x=x0+k*w/6;stroke(`M${x} ${eave}L${x0+w/2} ${peak}`,col,1,.45,g)}}
   else{const base=H-14;for(let row=0;row<4;row++)for(let k=0;k<6-row;k++){const x=70+k*30+row*15,y=base-row*24;g.append(sv('circle',{cx:x,cy:y-11,r:11,fill:'#16223f',stroke:row%2?'#f5c76b':col,'stroke-width':1.6}))}for(let k=0;k<5;k++)stroke(`M215 ${base-8-k*13}H${300-k*6}`,k%2?col:'#f5c76b',8,.85,g)}}
- else if(motif==='economy'){const base=H-14;let x=6;const tops=[];while(x<W){const bw=14+r()*26,bh=30+r()*90;s.append(sv('rect',{x,y:base-bh,width:bw-3,height:bh,fill:'#121c3d',stroke:'#ffffff14'}));for(let wy=base-bh+6;wy<base-6;wy+=8)for(let wx=x+3;wx<x+bw-7;wx+=6)if(r()>.62)s.append(sv('rect',{x:wx,y:wy,width:2.5,height:3,fill:r()>.3?'#f5c76b':col,opacity:.85}));tops.push([x+bw/2,base-bh]);x+=bw}for(let i=0;i<4;i++){const a=tops[Math.floor(r()*tops.length)],b=tops[Math.floor(r()*tops.length)];if(a!==b)stroke(`M${a[0]} ${a[1]}Q${(a[0]+b[0])/2} ${Math.min(a[1],b[1])-40} ${b[0]} ${b[1]}`,col,1.2,.75)}s.append(sv('rect',{x:0,y:base,width:W,height:H-base,fill:'#0a1022'}))}
+ else if(motif==='economy'){const base=H-14,tops=M.phillySvg(s,W,H,base,col,r);for(let i=0;i<3;i++){const a=tops[Math.floor(r()*tops.length)],b=tops[Math.floor(r()*tops.length)];if(a&&b&&a!==b)stroke(`M${a[0]} ${a[1]}Q${(a[0]+b[0])/2} ${Math.min(a[1],b[1])-34} ${b[0]} ${b[1]}`,col,1.2,.7)}s.append(sv('rect',{x:0,y:base,width:W,height:H-base,fill:'#0a1022'}))}
  else if(motif==='benefits'||motif==='shield'){const cx=W*(.42+r()*.16),cy=H*.48;
   if(v===0||motif==='shield'){s.append(sv('path',{d:`M${cx} ${cy-52}L${cx+44} ${cy-36}V${cy+2}Q${cx+44} ${cy+38} ${cx} ${cy+56}Q${cx-44} ${cy+38} ${cx-44} ${cy+2}V${cy-36}Z`,fill:'#1a1640',stroke:col,'stroke-width':2}));let d=`M0 ${cy}`;for(let x=0;x<=W;x+=8){const near=Math.abs(x-cx)<40;d+=`L${x} ${near?cy+(x%16?-1:1)*(10+r()*26):cy+(r()*4-2)}`}stroke(d,'#f5c76b',2);for(let i=1;i<4;i++)s.append(sv('circle',{cx,cy,r:60+i*22,fill:'none',stroke:col,opacity:.18/i}))}
   else if(v===1){const base=H-16;for(let k=0;k<5;k++){const h=3+k*2+Math.floor(r()*2),x=cx-110+k*52;for(let j=0;j<h;j++)s.append(sv('ellipse',{cx:x,cy:base-j*7,rx:18,ry:5,fill:j%2?'#e9b75a':'#f5c76b',stroke:'#7a5a1f','stroke-width':.8}))}stroke(`M${cx-130} ${base-30}Q${cx} ${base-120} ${cx+130} ${base-110}`,col,2)}
@@ -590,7 +644,7 @@ M.hero=(host,opts={})=>{
   const CI=core();FX.back(ctx,t,CI);
   const narrow=W<860,R=Math.max(W*1.15,900),pcx=Z.x+Z.w*.5,pcy=H+R-H*.17;
   // motif behind the horizon
-  if(A.motif==='skyline'){const base=pcy-R+6,x0=Z.x+Z.w*.05,span=Z.w*.9;sky.forEach(([u,hgt,ph],i)=>{const bw=span/sky.length,x=x0+i*bw,hh=hgt*Z.h*.32;ctx.fillStyle='#0e1736';ctx.fillRect(x,base-hh,bw-2,hh);for(let wy=base-hh+5;wy<base-4;wy+=7)for(let wx=x+2;wx<x+bw-5;wx+=5){const on=Math.sin(wx*12.9+wy*78.2+ph*40)>.35;if(on){ctx.globalAlpha=.45+.45*Math.abs(Math.sin(t*.8+wx+wy));ctx.fillStyle=(wx+wy)%3<1?A.accent:'#f5c76b';ctx.fillRect(wx,wy,2,2.5)}}ctx.globalAlpha=1})}
+  if(A.motif==='skyline'){const narrow=W<860,span=Z.w*(narrow?.96:.9),x0=Z.x+(Z.w-span)/2;M.drawPhilly(ctx,x0,pcy-R+4,span,Z.h*(narrow?.3:.42),t,A.accent)}
   if(A.motif==='capitol'){const cx=Z.x+Z.w*.5,base=pcy-R+4,s=Math.min(Z.w,Z.h)/420;ctx.save();ctx.translate(cx,base);ctx.scale(s,s);ctx.fillStyle='#0e1736';ctx.strokeStyle=hex2(A.accent,.7);ctx.lineWidth=1.5;ctx.fillRect(-170,-60,340,60);ctx.strokeRect(-170,-60,340,60);for(let i=0;i<13;i++){ctx.fillStyle=hex2(A.accent,.35);ctx.fillRect(-156+i*24.5,-54,7,50)}ctx.fillStyle='#111d44';ctx.fillRect(-70,-96,140,36);ctx.strokeRect(-70,-96,140,36);ctx.beginPath();ctx.arc(0,-96,62,Math.PI,0);ctx.closePath();ctx.fillStyle='#16224f';ctx.fill();ctx.stroke();ctx.strokeStyle='#f5c76b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-158);ctx.lineTo(0,-176);ctx.stroke();ctx.restore();glow(cx,base-176*s,18,'rgba(245,199,107,.9)')}
   if(A.motif==='circuit'){ctx.strokeStyle=hex2(A.accent,.35);ctx.lineWidth=1.2;for(let i=0;i<12;i++){const r=rng(i*97+3),x=Z.x+r()*Z.w,y=Z.y+Z.h*(.55+r()*.35);ctx.beginPath();ctx.moveTo(x,y);const dx=(r()-.5)*160;ctx.lineTo(x+dx,y);ctx.lineTo(x+dx,y-40-r()*60);ctx.stroke();const k=(t*.3+r())%1;glow(x+dx*Math.min(1,k*2),k<.5?y:y-(k-.5)*2*(40+r()*60),5,hex2(A.accent,.9));ctx.fillStyle='#f5c76b';ctx.fillRect(x+dx-2,y-42-r()*60,4,4)}}
   // planet, rim, cities and network arcs

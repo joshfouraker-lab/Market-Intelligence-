@@ -21,7 +21,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
 .btn:hover{border-color:var(--accent)}.btn.gold{background:linear-gradient(135deg,#f5c76b,#e9a84b);color:#1a1207;border:0;box-shadow:0 0 22px -6px #f5c76b}
 .btn.ghost{background:transparent}
 .btn:focus-visible,.att:focus-visible,.dock a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr) minmax(320px,400px);grid-template-areas:"since center attn";gap:18px 22px;padding:6px 28px 24px;min-height:calc(100vh - 90px)}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:clamp(290px,22vw,560px) minmax(0,1fr) clamp(320px,25vw,620px);grid-template-areas:"since center attn";gap:18px 22px;padding:6px 28px 24px;min-height:calc(100vh - 90px)}
 .center{grid-area:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:4px;min-height:560px}
 .center .eyebrow{font:600 11.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
 .center h1{font-size:clamp(26px,2.7vw,40px);line-height:1.12;margin:10px 0 8px;letter-spacing:-.01em;text-shadow:0 2px 24px #050913}
@@ -235,7 +235,7 @@ const stars=Array.from({length:240},(_,i)=>{const r=Math.sin(i*127.1)*43758.5453
 const deps=Object.keys(DEPT);
 let W=0,H=0,t=M.reduced?6:0,last=0,raf=0,paused=M.reduced,rate=1,ptr=null,hit=[],CI=null;
 const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
-function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(64,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.5:.46),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,330)}}
+function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.5:.46),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
 function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);CI=core();FX.resize(W,H,CI);draw()}
 function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
