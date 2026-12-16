@@ -194,8 +194,14 @@ footer a{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
-.dept{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
-.dept:hover{transform:translateY(-2px);border-color:var(--c)}.dept span{color:#a9b0cf;font-size:14px}</style>
+.deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
+.deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
+.story .art{overflow:hidden}.story .art svg{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.story:hover .art svg,.story button:focus-visible .art svg{transform:scale(1.06);filter:saturate(1.35) brightness(1.08)}
+.story .art svg .fl path{stroke-dasharray:3 9}.story:hover .art svg .fl path{animation:flowdash 2.4s linear infinite}
+.story .art svg .sig2{transform-box:fill-box;transform-origin:center}.story:hover .art svg .sig2{animation:sigspin 18s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-48}}@keyframes sigspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.story:hover .art svg{transform:none}.story .art svg .fl path,.story .art svg .sig2{animation:none!important}}</style>
 </head>
 <body>
 <header class="bar">
@@ -280,7 +286,7 @@ footer a{color:var(--dim)}
   </section>
   <section class="block" id="departments" aria-labelledby="deptH">
    <div class="sechead"><div><p class="eyebrow">Go deeper</p><h2 id="deptH">Departments</h2></div><p>Each department opens in the same style as this brief.</p></div>
-   <div class="depts"><a class="dept" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="dept" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="dept" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="dept" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="dept" href="innovation.html" style="--c:#22d3ee"><strong>Advisor Innovation →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="dept" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="dept" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
+   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="innovation.html" style="--c:#22d3ee"><strong>Advisor Innovation →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
   </section>
  </div>
 </main>
@@ -291,6 +297,7 @@ footer a{color:var(--dim)}
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
+<script src="assets/merlin.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -336,6 +343,7 @@ function spark(obs,{w=160,h=34,stroke='#f5c76b'}={}){
 function hash(str){let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function rng(seed){let a=seed||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function storyArt(story){
+ if(window.MERLIN?.cardArt){const dk=DEPTS[story.dept]?story.dept:'markets';return MERLIN.cardArt(story.title,dk,DEPTS[dk][1],story.variant||0,story.sign??null)}
  const r=rng(hash(story.title)),dept=DEPTS[story.dept]?story.dept:'markets',col=DEPTS[dept][1];
  const W=320,H=160,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'});
  const id='a'+hash(story.title+story.date).toString(36);
@@ -402,10 +410,11 @@ function heroArt(){
  const c=$('art'),ctx=c.getContext('2d'),hero=c.parentElement,zoneEl=$('artZone'),tip=$('artTip');
  if(!ctx)return;
  let W=0,H=0,Z={x:0,y:0,w:0,h:0},t=0,last=0,raf=0,visible=true,ptr=null;
+ const FX=window.MERLIN?.fx?MERLIN.fx({accent:'#a77bff'}):null;const core=()=>{const narrow=W<860;return{cx:Z.x+Z.w*(narrow?.5:.55),cy:Z.y+Z.h*(narrow?.3:.33),cr:Math.max(28,Math.min(Z.w,Z.h)*(narrow?.13:.12)),mood:Art.mood,dir:Art.dir}};
  const stars=Array.from({length:200},(_,i)=>{const r=rng(i*977+13);return[r(),r(),r()*1.2+.2,r()*6]});
  const cities=Array.from({length:46},(_,i)=>{const r=rng(i*331+7);return[r()*2-1,r()*.5+.02,r()]});
  const arcs=Array.from({length:9},(_,i)=>{const r=rng(i*71+5);return[Math.floor(r()*46),Math.floor(r()*46),r()]});
- function resize(){const b=hero.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+ function resize(){const b=hero.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX?.resize(W,H,core());draw()}
  const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
  function ribbonGeom(){
   const rb=Art.ribbon;if(!rb||rb.pts.length<2)return null;
@@ -417,6 +426,7 @@ function heroArt(){
   ctx.clearRect(0,0,W,H);
   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0b1230');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   for(const[x,y,r,ph]of stars){ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H*.8,r,r)}ctx.globalAlpha=1;
+  const CI=core();FX?.back(ctx,t,CI);
   // planet horizon with city lights and network arcs
   const R=Math.max(W*1.15,900),pcx=Z.x+Z.w*.5,pcy=H+R-H*.17;
   const pg=ctx.createRadialGradient(pcx,pcy-R,R*.2,pcx,pcy,R);pg.addColorStop(0,'#14306b');pg.addColorStop(.25,'#0b1a3f');pg.addColorStop(1,'#050913');
@@ -425,6 +435,7 @@ function heroArt(){
   const cityXY=cities.map(([u,v])=>{const a=-Math.PI/2+u*.55;return[pcx+Math.cos(a)*(R-6-v*60),pcy+Math.sin(a)*(R-6-v*60)]});
   cityXY.forEach(([x,y],i)=>{ctx.globalAlpha=.4+.5*Math.abs(Math.sin(t*1.3+i));ctx.fillStyle=i%4?'#f5c76b':'#9cc8ff';ctx.fillRect(x,y,1.8,1.8)});ctx.globalAlpha=1;
   for(const[a,b,ph]of arcs){const p=cityXY[a],q=cityXY[b];if(!p||!q||a===b)continue;const mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-Math.abs(p[0]-q[0])*.35-20;ctx.strokeStyle='#f5c76b33';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo(mx,my,q[0],q[1]);ctx.stroke();const k=(t*.25+ph)%1,ix=(1-k)*(1-k)*p[0]+2*(1-k)*k*mx+k*k*q[0],iy=(1-k)*(1-k)*p[1]+2*(1-k)*k*my+k*k*q[1];glow(ix,iy,6,'rgba(245,199,107,.9)')}
+  if(FX){FX.step(t,CI);FX.trails(ctx);FX.halo(ctx,t,CI,Art.ribbon?Art.ribbon.pts.map(p=>p[1]):null)}
   // energy core: pulse speed follows volatility
   const narrow=W<860,cx=Z.x+Z.w*(narrow?.5:.55),cy=Z.y+Z.h*(narrow?.3:.33),cr=Math.max(28,Math.min(Z.w,Z.h)*(narrow?.13:.12));
   const beat=.5+.5*Math.sin(t*(1.2+Art.mood*1.6));
@@ -462,8 +473,8 @@ function heroArt(){
  Art.redraw=kick;
  new ResizeObserver(resize).observe(hero);
  new IntersectionObserver(e=>{visible=e[0].isIntersecting;kick()}).observe(hero);
- hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top};if(Art.paused)draw()});
- hero.addEventListener('pointerleave',()=>{ptr=null;if(Art.paused)draw()});
+ hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top};FX?.pointer(ptr);if(Art.paused)draw()});
+ hero.addEventListener('pointerleave',()=>{ptr=null;FX?.pointer(null);if(Art.paused)draw()});
  const mb=$('motion');const sync=()=>{mb.textContent=Art.paused?'Play motion':'Pause motion';mb.setAttribute('aria-pressed',String(Art.paused))};
  mb.onclick=()=>{Art.paused=!Art.paused;sync();kick()};sync();
  if(reduced)t=4;resize();kick();

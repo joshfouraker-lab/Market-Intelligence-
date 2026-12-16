@@ -246,3 +246,14 @@ table.data td:not(:first-child),table.data th:not(:first-child){text-align:right
 .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .3s}
 .flow .stage:last-child{margin-right:0}
 .flow .stage .tag,.step .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+/* living card art */
+.card .art,.story .art{overflow:hidden}
+.card .art svg,.story .art svg{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.card:hover .art svg,.story:hover .art svg,.story button:focus-visible .art svg{transform:scale(1.06);filter:saturate(1.35) brightness(1.08)}
+.art svg .fl path{stroke-dasharray:3 9}
+.card:hover .art svg .fl path,.story:hover .art svg .fl path{animation:flowdash 2.4s linear infinite}
+.art svg .sig2{transform-box:fill-box;transform-origin:center}
+.card:hover .art svg .sig2,.story:hover .art svg .sig2{animation:sigspin 18s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-48}}
+@keyframes sigspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.card:hover .art svg,.story:hover .art svg{transform:none}.art svg .fl path,.art svg .sig2{animation:none!important}}
