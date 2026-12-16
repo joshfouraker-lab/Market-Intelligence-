@@ -132,7 +132,7 @@ MEAN.DJIA=MEAN.SP500;MEAN.NASDAQCOM=MEAN.SP500;
 const TONE={g:['Good sign','✓'],b:['Warning sign','⚠'],m:['Mixed','◐'],n:['Neutral','•']};
 const INFL=new Set(['CPIAUCSL','CPILFESL','PCEPILFE']);
 /* verdict for the latest move, with a level check where a target exists */
-M.meaning=s=>{const m=MEAN[s?.id];if(!m)return null;const L=M.latest(s);if(!L)return null;const d=L.ch.d;let tone,why;
+M.meaning=s=>{const m=MEAN[s?.id];if(!m)return null;const L=M.latest(s);if(!L)return null;let d=L.ch.d;if(d&&/^[+−-]?\$?0(\.0+)?(?![.\d1-9])/.test(String(L.ch.t||'').replace(/^[+−-]/,'')))d=0;let tone,why,label=null;
  if(d>0)[tone,why]=m[0];else if(d<0)[tone,why]=m[1];else{tone='n';why='No change from the prior reading.'}
  const v=L.v;
  if(INFL.has(s.id)){const lv=v>=3?'b':v>2.3?'m':'g',lt=v>=3?`At ${v.toFixed(1)}%, inflation is running well above the Fed’s 2% goal.`:v>2.3?`At ${v.toFixed(1)}%, inflation is above the Fed’s 2% goal.`:`At ${v.toFixed(1)}%, inflation is close to the Fed’s 2% goal.`;
@@ -142,9 +142,30 @@ M.meaning=s=>{const m=MEAN[s?.id];if(!m)return null;const L=M.latest(s);if(!L)re
  if(s.id==='PAYEMS_CH'){const k=Math.round(v);if(k<0){tone='b';why=`The economy lost about ${-k}k jobs last month.`}else if(k<100){tone='m';why=`Employers added about ${k}k jobs: positive, but below the roughly 100k a month that keeps unemployment steady.`}else{tone='g';why=`Employers added about ${k}k jobs, a healthy pace.`}}
  if(s.id==='USCONS_CH'){const k=Math.round(v);tone=k>0?'g':k<0?'b':'n';why=k>0?`Construction firms added about ${k}k jobs: crews are busy.`:k<0?`Construction lost about ${-k}k jobs last month.`:'Construction employment was flat.'}
  if(s.id==='GDPC1'&&v<0){tone='b';why='The economy shrank compared with a year earlier.'}
- const[label,icon]=TONE[tone];return{tone,label,icon,why:why.trim(),who:m[2]}};
+ if(s.id==='BAMLH0A0HYM2'){why+=` At ${v.toFixed(2)}%, spreads are ${v<3.5?'low: credit is calm':v<5?'in a normal range':'wide: lenders are cautious'}.`;if(v<5&&tone==='b')tone='m'}
+ if(s.id==='VIXCLS'&&v>=20&&tone==='g'){tone='m';why+=` Still elevated at ${v.toFixed(1)}; above about 20 means investors expect turbulence.`}
+ /* a routine-sized daily or weekly wiggle is not news: say so instead of calling it good or bad */
+ if((tone==='g'||tone==='b')&&!/^(SP500|DJIA|NASDAQCOM|PAYEMS_CH|USCONS_CH|GDPC1|T10Y2Y|T10Y3M)$/.test(s.id)&&!INFL.has(s.id)){const z=M.surprise(s),lim=s.freq==='d'||s.freq==='w'?.8:.35;if(z&&Math.abs(z.z)<lim){label='Small move';why=`A routine-sized move. Direction: ${why.charAt(0).toLowerCase()+why.slice(1)}`;tone='n'}}
+ const[lab0,icon]=TONE[tone];return{tone,label:label||lab0,icon,why:why.trim(),who:m[2]}};
 M.meaningBox=s=>{const x=M.meaning(s);if(!x)return null;return el('div',{class:'meaning t-'+x.tone},el('span',{class:'verdict',text:x.icon+' '+x.label}),el('p',{text:x.why}),x.who?el('p',{class:'who'},el('b',{text:'For your clients: '}),x.who):null)};
 M.MEAN=MEAN;M.TONE=TONE;
+M.MIX={
+  'hot|steady':['Mixed, leaning cautious','The good: people are working and getting paid, so spending, and demand for your contractor clients, holds up. The bad: prices are rising well above the Fed’s 2% goal, and a solid job market gives the Fed no reason to cut rates. Expect interest rates to stay higher for longer: mortgages, equipment loans and credit lines stay expensive, while cash and bonds keep paying decent yields.','“The economy is still creating jobs, but inflation means rates likely stay high for a while. Let’s make sure your borrowing plans and your cash are both working for you.”'],
+  'hot|falling':['Running warm','Hiring is strong and prices are rising fast. That is good for paychecks and business demand, but it is exactly the mix that keeps the Fed cautious, and it could even lean toward higher rates. Borrowing stays expensive; savers earn more on cash.','“Business is strong, but financing will stay pricey. This is a good time to lock in rates on anything you plan to finance and to keep building reserves.”'],
+  'hot|rising':['The toughest mix','Prices are high while jobs are weakening, sometimes called stagflation risk. The Fed is stuck between fighting inflation and supporting jobs. Households feel squeezed and businesses face higher costs with softer demand.','“It’s a tricky stretch: costs are up while the economy cools. Let’s stress-test cash flow and make sure you have a cushion.”'],
+  'above|steady':['Close to healthy','Inflation is a bit above the Fed’s goal and the job market is steady, the “soft landing” path. If it holds, the Fed can lower rates gradually, which helps borrowers and supports stocks.','“The economy is in decent shape. Rates may ease slowly, so it’s a reasonable time to plan projects and keep investing steadily.”'],
+  'above|falling':['Strong, slightly warm','The economy is strong and hiring is solid, with inflation a bit above goal. Good for business demand; the Fed may wait longer before cutting rates.','“Demand is good, but don’t count on cheaper financing soon. Build that into bids and plans.”'],
+  'above|rising':['Cooling','Unemployment is creeping up while inflation is only a bit above goal. That makes rate cuts more likely, good for borrowers, but watch for slower demand and layoffs.','“Things are cooling. Lower rates may help financing, but keep an eye on backlog and cash reserves.”'],
+  'near|steady':['The ideal mix','Inflation is near the Fed’s goal and jobs are steady, often called a Goldilocks economy. This backdrop has historically been good for stocks, borrowing costs and business planning.','“The backdrop is healthy. Stick with the plan and keep contributions going.”'],
+  'near|falling':['Very healthy','Prices are calm and hiring is strong. Watch only for the job market getting so tight that wages push inflation back up.','“Conditions are about as good as they get. A great time to fund retirement plans fully.”'],
+  'near|rising':['Slowdown risk','Inflation is tamed but jobs are weakening. The Fed is likely to cut rates, which lowers borrowing costs, but slower hiring can mean slower demand for contractors.','“Rates are likely coming down, which helps financing. Let’s make sure you have reserves if work slows.”']};
+/* big picture from inflation and jobs; S is a lookup (id => series) so pages with their own data can use it */
+M.bigPicture=(S=M.S)=>{const core=S('PCEPILFE'),cpi=S('CPIAUCSL'),un=S('UNRATE');const iv=(core||cpi)?.obs?.at(-1)?.[1],uN=un?.obs?.at(-1)?.[1],u3=un?.obs?.at(-4)?.[1];if(iv==null||uN==null||u3==null)return null;
+ const iK=iv>=3?'hot':iv>=2.3?'above':'near',lK=uN-u3>=.3?'rising':uN-u3<=-.2?'falling':'steady',mx=M.MIX[iK+'|'+lK];
+ const title=`${iK==='hot'?'Inflation is running hot':iK==='above'?'Inflation is above the Fed’s goal':'Inflation is near the Fed’s goal'} while ${lK==='rising'?'unemployment is rising':lK==='falling'?'unemployment is falling':'the job market is holding steady'}`;
+ return{tag:mx[0],title,text:mx[1],say:mx[2]}};
+/* monthly change series (jobs added) built from a level series */
+M.changeSeries=(s,id)=>s?.obs?.length>2?{...s,id,obs:s.obs.slice(1).map((p,i)=>[p[0],+(p[1]-s.obs[i][1]).toFixed(1)]),change:'abs',unit:'jobs'}:null;
 /* ---------- market regime: transparent, rule-based readings ---------- */
 M.regime=()=>{const S=M.S,L=id=>M.latest(S(id)),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,rules=[];
  const add=(key,label,sub,value,signal,rule,id)=>rules.push({key,label,sub,value,signal,rule,id});

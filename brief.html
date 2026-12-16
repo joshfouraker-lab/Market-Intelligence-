@@ -169,6 +169,13 @@ table.data td:last-child,table.data th:last-child{text-align:right}
 .stat .c{font-size:13px}
 .stat svg{width:100%;height:30px;margin-top:4px}
 .stat .read{font-size:13px;color:#c5cbe6}
+.meaning{margin:8px 0 2px;padding:9px 11px;border-radius:10px;background:#ffffff08;border-left:3px solid var(--tc,#8c97c2)}
+.meaning.t-g{--tc:#4f9bff}.meaning.t-b{--tc:#f0645a}.meaning.t-m{--tc:#f5c76b}.meaning.t-n{--tc:#8c97c2}
+.meaning .verdict{display:inline-block;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.meaning p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:#d7dcf3}.meaning .who{color:#b8c0e0;font-size:13px}.meaning .who b{color:#e8edff;font-weight:650}
+.bigpic{border-left:4px solid #f5c76b}.bigpic .tag{font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#f5c76b}.bigpic h3{font-size:21px;margin:6px 0 8px}.bigpic p{color:#d7dcf3;max-width:80ch;margin:0}.bigpic .say{margin-top:10px;color:#e8edff}.bigpic .more{margin-top:8px;font-size:13px;color:var(--dim)}
+.meangrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}.mcard{display:grid;gap:3px;align-content:start;padding:14px 16px}.mcard .k{font-size:13px;color:var(--dim)}.mcard>b{font-size:21px}
+
 
 /* week ahead */
 .week{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
@@ -238,11 +245,17 @@ footer a{color:var(--dim)}
    <div class="quick" id="quickList"></div>
   </section>
 
+  <section class="block" id="sowhat" aria-labelledby="sowhatH" hidden>
+   <div class="sechead"><div><p class="eyebrow">So what?</p><h2 id="sowhatH">Good or bad today?</h2></div><p>The day’s numbers in plain English, and how to say it to a client.</p></div>
+   <div id="sowhatBody"></div>
+  </section>
+
   <section class="block" id="markets" aria-labelledby="mktH">
    <div class="sechead"><div><p class="eyebrow">Market pulse</p><h2 id="mktH">Where things closed</h2></div><p id="asof"></p></div>
    <div class="tiles" id="tiles"></div>
    <div class="detail" id="detail" hidden aria-live="polite">
     <header><div><h3 id="dTitle"></h3><p class="sum" id="dSum"></p></div><div class="tools"><button class="ghost" id="dTable" type="button" aria-pressed="false">Show table</button><button class="ghost" id="dClose" type="button">Close</button></div></header>
+    <div id="dMean"></div>
     <div class="chart" id="dChart"></div>
     <div class="tablewrap" id="dTableWrap" hidden></div>
    </div>
@@ -522,6 +535,19 @@ function render(B){
  if(localStorage.getItem('merlinBriefRead')===todayNY)chips.append(el('span',{class:'chip',style:'--c:#2dd4bf'},el('i'),'Read today ✓'));
  setRibbon(null);
 
+ // so what? good or bad today
+ {const X=window.MERLIN,body=$('sowhatBody');body.replaceChildren();
+  if(X?.meaning&&M){const bp=X.bigPicture(series),cards=[];
+   if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title+'. What does that mean?'}),el('p',{text:bp.text}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),bp.say),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
+   const card=(label,value,box)=>box?el('div',{class:'panel mcard'},el('span',{class:'k',text:label}),el('b',{class:'num',text:value}),box):null;
+   if(sp){const box=tickMeaning(sp);cards.push(card(sp.label,`${sp.value} ${sp.change||''}`.trim(),box))}
+   const pce=series('PCEPILFE');if(pce)cards.push(card(pce.label,fmtVal(pce,pce.obs.at(-1)[1]),X.meaningBox(pce)));
+   const jobs=X.changeSeries(series('PAYEMS'),'PAYEMS_CH');if(jobs){const v=jobs.obs.at(-1)[1];cards.push(card('Jobs added last month',signed(v,0,'k'),X.meaningBox(jobs)))}
+   const mort=series('MORTGAGE30US');if(mort)cards.push(card(mort.label,fmtVal(mort,mort.obs.at(-1)[1]),X.meaningBox(mort)));
+   const mat=series('WPUSI012011');if(mat)cards.push(card(mat.label+', vs a year ago',fmtVal(mat,mat.obs.at(-1)[1]),X.meaningBox(mat)));
+   const ok=cards.filter(Boolean);if(ok.length)body.append(el('div',{class:'meangrid'},ok));
+   if(body.children.length)$('sowhat').hidden=false}}
+
  // 30-second version
  const quick=$('quickList');quick.replaceChildren();
  (leads.length?leads:stories).slice(0,3).forEach((s,i)=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;quick.append(el('article',{'data-n':String(i+1),style:`--dc:${dc}`},el('p',{class:'dept',text:dn}),el('h3',{text:s.title}),el('p',{text:s.short||s.body||''})))});
@@ -582,7 +608,7 @@ function render(B){
   ['USCONS','WPUSI012011','HOUST','MORTGAGE30US','UNRATE','CPIAUCSL','PAYEMS','BAMLH0A0HYM2'].map(series).filter(Boolean).forEach(s=>{const o=s.obs,b=o.at(-1),a=o.at(-2);let ch={t:'',d:0},diff=0;if(a){diff=s.change==='pct'?(b[1]/a[1]-1)*100:b[1]-a[1];ch=fmtChange(s,a[1],b[1])}
    const value=s.id==='PAYEMS'||s.id==='USCONS'?signed(diff,0,'k'):fmtVal(s,b[1]);const sub=s.id==='PAYEMS'||s.id==='USCONS'?'change, '+fmtDay(b[0],{month:'long',year:'numeric'}):(ch.t?ch.t+' vs prior · ':'')+fmtDay(b[0],s.freq==='m'?{month:'short',year:'numeric'}:{month:'short',day:'numeric'});
    const st=el('div',{class:'stat'},el('span',{class:'n',text:s.label+(s.stale?' (not updated)':'')}),el('span',{class:'v num',text:value}),el('span',{class:'c flat num',text:sub}));
-   st.append(spark(s.obs.slice(s.freq==='m'?-25:-65),{h:30,stroke:'#2dd4bf'}));const rd=reads[s.id];if(rd)st.append(el('p',{class:'read',text:rd(b[1],diff,s)}));stats.append(st)});
+   st.append(spark(s.obs.slice(s.freq==='m'?-25:-65),{h:30,stroke:'#2dd4bf'}));const rd=reads[s.id];if(rd)st.append(el('p',{class:'read',text:rd(b[1],diff,s)}));const X=window.MERLIN;if(X?.meaningBox){const ms=s.id==='PAYEMS'?X.changeSeries(s,'PAYEMS_CH'):s.id==='USCONS'?X.changeSeries(s,'USCONS_CH'):s;const mb=ms&&X.meaningBox(ms);if(mb)st.append(mb)}stats.append(st)});
   if(stats.children.length){$('numbers').hidden=false;$('numNote').textContent='Official data via FRED, updated '+new Date(M.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}}
 
  // week ahead
@@ -604,6 +630,11 @@ function render(B){
  $('app').setAttribute('aria-busy','false');
 }
 
+const TICK_ID=[[/s&p|500/i,'SP500'],[/dow/i,'DJIA'],[/nasdaq/i,'NASDAQCOM'],[/vix/i,'VIXCLS'],[/10.?y|10-year|treasury/i,'DGS10'],[/oil|crude|wti/i,'DCOILWTICO']];
+function tickMeaning(t){const X=window.MERLIN;if(!X?.MEAN)return null;const id=t.series?.id||(TICK_ID.find(([re])=>re.test(t.label))||[])[1];const m=id&&X.MEAN[id];if(!m)return null;
+ let d=Number(t.d)||0;if(!d){const c=String(t.change||'').trim();d=/^[+▲]/.test(c)?1:/^[−\-▼]/.test(c)?-1:0}
+ const[tone,why]=d>0?m[0]:d<0?m[1]:['n','Little changed from the prior session.'],[label,icon]=X.TONE[tone];
+ return el('div',{class:'meaning t-'+tone},el('span',{class:'verdict',text:icon+' '+label}),el('p',{text:why}),m[2]?el('p',{class:'who'},el('b',{text:'For your clients: '}),m[2]):null)}
 function copyBtn(text){const b=el('button',{class:'copy',type:'button',text:'Copy'});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1800)};return b}
 
 /* ---------- detail chart with crosshair ---------- */
@@ -614,6 +645,7 @@ function openDetail(t){
  const s=t.series,o=t.obs,a=o[0][1],b=o.at(-1)[1],ch=s?fmtChange(s,a,b):null;
  $('dTitle').textContent=`${t.label}: ${s?(s.freq==='m'?'last two years':'last three months'):'recent sessions'}`;
  $('dSum').textContent=(ch?`${ch.t} since ${fmtDay(o[0][0],{month:'short',day:'numeric',year:'numeric'})}. `:'')+(t.ctx?t.ctx+'.':'');
+ $('dMean').replaceChildren(...[tickMeaning(t)].filter(Boolean));
  drawChart($('dChart'),o,s);
  const tw=$('dTableWrap');tw.hidden=true;$('dTable').setAttribute('aria-pressed','false');$('dTable').textContent='Show table';
  const tb=el('table',{class:'data'},el('thead',{},el('tr',{},el('th',{text:'Date'}),el('th',{text:t.label}))),el('tbody',{},[...o].reverse().map(p=>el('tr',{},el('td',{text:fmtDay(p[0],{month:'short',day:'numeric',year:'numeric'})}),el('td',{class:'num',text:s?fmtVal(s,p[1]):p[1].toFixed(2)})))));tw.replaceChildren(tb);
