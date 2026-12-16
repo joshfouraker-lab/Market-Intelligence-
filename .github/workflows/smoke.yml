@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - index.html
+      - brief.html
+      - immersive.html
+      - data/brief.json
       - tests/**
       - .github/workflows/smoke.yml
 permissions:

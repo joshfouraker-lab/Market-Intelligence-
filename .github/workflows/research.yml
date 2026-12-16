@@ -18,9 +18,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/research.py
+      - name: Collect market and economic series
+        run: python scripts/markets.py
+        continue-on-error: true
       - run: |
           git config user.name "JARVIS research bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/research.json
+          git add -A data/
           git diff --cached --quiet || git commit -m "Refresh public research archive"
+          git pull --rebase --quiet origin main
           git push

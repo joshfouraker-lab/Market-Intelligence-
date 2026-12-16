@@ -19,6 +19,15 @@ const {spawn}=require('node:child_process');
     await page.evaluate(id=>location.hash=id,id);
     await page.locator('main#'+id).waitFor({state:'visible'});
   }
+  const brief=await browser.newPage({viewport:{width:1440,height:900}});
+  brief.on('pageerror',e=>errors.push('brief: '+e.message));
+  await brief.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+  await brief.goto('http://127.0.0.1:8765/brief.html',{waitUntil:'domcontentloaded'});
+  await brief.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+  assert(await brief.locator('#tiles .tile').count()>0,'brief shows market tiles');
+  assert(await brief.locator('#stories .story').count()>0,'brief shows stories');
+  const charted=brief.locator('#tiles .tile:has(svg)');
+  if(await charted.count()){await charted.first().click();await brief.locator('#detail').waitFor({state:'visible'})}
   assert.deepEqual(errors,[]);
   console.log('Local navigation and JavaScript smoke checks passed. External feeds intentionally blocked; live data not tested.');
  }finally{if(browser)await browser.close();server.kill()}
