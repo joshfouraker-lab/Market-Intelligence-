@@ -165,8 +165,8 @@ const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
 if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`; VIX ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
 else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
 // 5. advisor-related official releases
-const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>r.source==='SEC'&&ADV.test(r.title+' '+(r.summary||'')));
-if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial Policy · SEC',title:`${advRel.length} SEC release${advRel.length>1?'s':''} touch advisors or investors`,why:'Latest: '+advRel[0].title});
+const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>(r.source==='SEC'||r.source==='DOL')&&ADV.test(r.title+' '+(r.summary||'')));
+if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial Policy · SEC & DOL',title:`${advRel.length} SEC/DOL release${advRel.length>1?'s':''} touch advisors, plans or investors`,why:'Latest: '+advRel[0].title});
 const fedRel=rel.filter(r=>r.t>Math.min(since,now-2*864e5)&&r.source==='Federal Reserve');
 if(fedRel.length)items.push({dep:'markets',href:'markets.html#releases',score:24+fedRel.length*3,tag:'Markets · Federal Reserve',title:`${fedRel.length} Federal Reserve release${fedRel.length>1?'s':''}`,why:'Latest: '+fedRel[0].title});
 // 6. trades stories, your tracked bills, learning
@@ -193,7 +193,7 @@ const msTxt=(x=>x.charAt(0).toUpperCase()+x.slice(1))(mkt.text.replace(' · ',',
 
 /* ---- since feed ---- */
 const feed=[];
-newRel.slice(0,12).forEach(r=>feed.push({t:r.t,src:r.source,c:r.source==='SEC'?'#60a5fa':r.source==='BEA'?'#2dd4bf':'#a77bff',title:r.title,url:M.safeUrl(r.url)}));
+newRel.slice(0,12).forEach(r=>feed.push({t:r.t,src:r.source,c:r.source==='SEC'?'#60a5fa':r.source==='BEA'?'#2dd4bf':r.source==='DOL'?'#f472b6':'#a77bff',title:r.title,url:M.safeUrl(r.url)}));
 let printed=[];
 if(base){printed=series.filter(s=>base.last[s.id]&&base.last[s.id]!==lastDates[s.id]);const gen=Date.parse(M.markets.generated)||now;
  printed.slice(0,10).forEach(s=>{const L=M.latest(s);feed.push({t:gen,src:'DATA',c:'#f5c76b',title:`${s.label} ${M.fmtVal(s,L.v)} (${L.ch.t||'unchanged'}), ${M.dateLabel(s)}`,go:GROUP[s.group]?.[2]})})}
@@ -214,7 +214,7 @@ $('queue').replaceChildren(...top.map((it,i)=>{const a=el('a',{class:'att',href:
  a.addEventListener('pointerenter',()=>setFocus(it.dep));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(it.dep));a.addEventListener('blur',()=>setFocus(null));return el('li',{},a)}));
 
 /* ---- department dock ---- */
-const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC items',innovation:'9 situations',learn:acad+' of 12 weeks'};
+const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',innovation:'9 situations',learn:acad+' of 12 weeks'};
 $('dock').replaceChildren(...Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length,hv=heat[k]/hMax;const a=el('a',{href:h,'data-dep':k,style:`--c:${c};--h:${hv.toFixed(2)}`},el('b',{text:l}),el('span',{text:live[k]||''}),el('span',{text:n?`${n} signal${n>1?'s':''}`:'calm'}),el('span',{class:'heat'},el('i',{style:`width:${Math.round(hv*100)}%`})));
  a.addEventListener('pointerenter',()=>setFocus(k));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(k));a.addEventListener('blur',()=>setFocus(null));return a}));
 $('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Fed, SEC and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser. For your own research; not investment advice.`;

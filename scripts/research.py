@@ -14,7 +14,7 @@ from email.utils import parsedate_to_datetime
 p=pathlib.Path("data/research.json")
 try: old=json.loads(p.read_text()).get("items",[])
 except (OSError,ValueError): old=[]
-feeds={"Federal Reserve":"https://www.federalreserve.gov/feeds/press_all.xml","SEC":"https://www.sec.gov/news/pressreleases.rss","BLS":"https://www.bls.gov/feed/bls_latest.rss","BEA":"https://www.bea.gov/rss/rss.xml"}
+feeds={"Federal Reserve":"https://www.federalreserve.gov/feeds/press_all.xml","SEC":"https://www.sec.gov/news/pressreleases.rss","DOL":"https://www.dol.gov/rss/releases.xml","BEA":"https://www.bea.gov/rss/rss.xml"}
 rows={x["url"]:x for x in old}
 errors=[]
 now=datetime.now(timezone.utc).isoformat()

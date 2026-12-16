@@ -69,7 +69,7 @@ const ag=el('div',{class:'cards'});M.infoCards(ag,AG.map(([t,p,u])=>({tag:'Offic
 W.append(M.section('agencies','Who writes the rules','Agencies to check first','',ag));
 
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the SEC','Collected automatically from official feeds.',rel));
-if(!M.releases(rel,{sources:['SEC'],limit:8}))rel.closest('section').hidden=true;
+if(!M.releases(rel,{sources:['SEC','DOL'],limit:8}))rel.closest('section').hidden=true;
 
 W.append(M.studyPanel([['529 to Roth IRA rollovers','https://www.irs.gov/publications/p970',true],['Private markets in 401(k) plans','https://www.khanacademy.org/economics-finance-domain/core-finance'],['ERISA fiduciary duty','https://www.dol.gov/general/topic/retirement/fiduciaryresp',true]],'financialPolicy'));
 M.footer(['Status labels are MERLIN’s research notes, not legal or tax advice. Confirm current law and guidance before discussing with clients.']);

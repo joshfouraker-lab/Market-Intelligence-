@@ -73,7 +73,7 @@ W.append(M.section('calendar','Release calendar','What is coming up',el('div',{c
 const st=(M.brief?.stories||[]).filter(s=>s.dept==='economy'||s.dept==='trades');
 if(st.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In the news','Economy and trades stories from today’s brief','Tap a story for why it matters.',box));M.storyCards(box,st)}
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Official releases','Latest from the BEA and the Federal Reserve','Collected automatically from official feeds.',rel));
-if(!M.releases(rel,{sources:['BEA','Federal Reserve','BLS'],limit:8}))rel.closest('section').hidden=true;
+if(!M.releases(rel,{sources:['BEA','Federal Reserve','DOL'],limit:8}))rel.closest('section').hidden=true;
 
 M.footer([`Data: Federal Reserve Bank of St. Louis (FRED), collected ${new Date(M.markets.generated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Monthly and quarterly figures are revised after release.`,M.markets.errors?.length?'Not refreshed: '+M.markets.errors.join('; ')+'.':'']);
 app.setAttribute('aria-busy','false');
