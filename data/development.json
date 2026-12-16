@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "milestones": [
     [
       "Daily command center",
@@ -45,7 +45,7 @@
   "blockers": [
     "Live browser validation not yet established",
     "Market data coverage and article interpretation incomplete",
-    "BLS research collection HTTPError; no BLS articles in archive generated 2026-12-14T23:55:02Z"
+    "BLS research collection HTTPError; 0 BLS articles in archive generated 2026-12-16T12:51:15.611419+00:00"
   ],
   "next": "Repair BLS collection with batched public API v1, validate observations and freshness, then integrate Economy and Market outlooks; establish browser smoke tests. Preserve artwork; no new decorative assets.",
   "acceptance": [
@@ -81,16 +81,18 @@
     ]
   ],
   "evidence": {
-    "research_archive": "2026-12-14T23:55:02.048887+00:00",
-    "articles": 106,
+    "research_archive": "2026-12-16T12:51:15.611419+00:00",
+    "articles": 107,
     "duplicate_urls": 0,
     "source_counts": {
-      "SEC": 31,
+      "SEC": 32,
       "Federal Reserve": 24,
       "BEA": 51,
       "BLS": 0
     },
     "browser": "Not tested",
-    "bls_api_documentation": "https://www.bls.gov/developers/api_faqs.htm"
+    "bls_api_documentation": "https://www.bls.gov/developers/api_faqs.htm",
+    "archive_commit": "969ba4958d0431c9843120482ca93affb9229fad",
+    "archive_check": "All items have source, URL and publication fields; URL uniqueness passed; source accuracy not independently validated."
   }
 }
