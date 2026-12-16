@@ -276,8 +276,8 @@ M.voice=(()=>{const ok='speechSynthesis'in window;let list=[],ready=null;
  const load=()=>ready||(ready=new Promise(res=>{if(!ok)return res([]);const grab=()=>{list=speechSynthesis.getVoices().filter(v=>score(v)>-500).sort((a,b)=>score(b)-score(a));return list.length};if(grab())return res(list);
   speechSynthesis.addEventListener?.('voiceschanged',()=>{if(grab())res(list)});setTimeout(()=>{grab();res(list)},1500)}));
  const pick=()=>{const want=M.store.get('voice',null);return list.find(v=>v.voiceURI===want)||list[0]||null};
- const clean=t=>String(t).replace(/[“”"]/g,'').replace(/\bbp\b/g,'basis points').replace(/\bpts\b/g,'points').replace(/\bS&P\b/g,'S and P').replace(/\bVIX\b/g,'the VIX').replace(/\bET\b/g,'Eastern').replace(/(\d)k\b/g,'$1 thousand').replace(/\$([\d.,]+)T\b/g,'$1 trillion dollars').replace(/\$([\d.,]+)B\b/g,'$1 billion dollars').replace(/\$([\d.,]+)M\b/g,'$1 million dollars').replace(/(\d+)h (\d+)m\b/g,'$1 hours $2 minutes').replace(/\b(\d+)h\b/g,'$1 hours').replace(/−/g,'minus ').replace(/(\d)×/g,'$1 times').replace(/ · /g,'. ').replace(/\s+/g,' ').trim();
- const chunks=t=>clean(t).match(/[^.!?;]+[.!?;]*/g)?.map(x=>x.trim()).filter(Boolean)||[];
+ const clean=t=>String(t).replace(/[“”"]/g,'').replace(/\bbp\b/g,'basis points').replace(/\bpts\b/g,'points').replace(/\bS&P\b/g,'S and P').replace(/\s*\(\+\d+ more\)/g,'').replace(/\s+\./g,'.').replace(/\bET\b/g,'Eastern').replace(/(\d)k\b/g,'$1 thousand').replace(/\$([\d.,]+)T\b/g,'$1 trillion dollars').replace(/\$([\d.,]+)B\b/g,'$1 billion dollars').replace(/\$([\d.,]+)M\b/g,'$1 million dollars').replace(/(\d+)h (\d+)m\b/g,'$1 hours $2 minutes').replace(/\b(\d+)h\b/g,'$1 hours').replace(/−/g,'minus ').replace(/(\d)×/g,'$1 times').replace(/\s*·\s*/g,', ').replace(/\s+/g,' ').trim();
+ const chunks=t=>{const ss=clean(t).match(/[\s\S]+?(?:[.!?](?=\s|$)|$)/g)?.map(x=>x.trim()).filter(Boolean)||[],out=[];let cur='';ss.forEach(x=>{if(cur&&(cur+' '+x).length>230){out.push(cur);cur=x}else cur=cur?cur+' '+x:x});if(cur)out.push(cur);return out};
  let token=0;
  const api={ok,load,
   get list(){return list},
@@ -285,11 +285,16 @@ M.voice=(()=>{const ok='speechSynthesis'in window;let list=[],ready=null;
   natural(){const v=pick();return!!v&&score(v)>=95},
   speaking:()=>ok&&(speechSynthesis.speaking||speechSynthesis.pending),
   stop(){token++;if(ok)speechSynthesis.cancel()},
-  async speak(text,{onstart,onend}={}){if(!ok)return;await load();api.stop();const my=++token,v=pick(),parts=chunks(text);let i=0,started=false;
-   const next=()=>{if(my!==token)return;if(i>=parts.length){onend&&onend();return}const u=new SpeechSynthesisUtterance(parts[i++]);if(v){u.voice=v;u.lang=v.lang}
-    // natural voices sound best near normal speed; older voices a touch slower
-    u.rate=v&&score(v)>=95?1:.94;u.pitch=1;u.onstart=()=>{if(!started){started=true;onstart&&onstart()}};u.onend=()=>setTimeout(next,140);u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled'){onend&&onend();return}next()};speechSynthesis.speak(u)};
-   next()},
+  async speak(text,{onstart,onend}={}){if(!ok)return;await load();api.stop();const my=++token,v=pick(),parts=chunks(text);if(!parts.length){onend&&onend();return}
+   const nat=v&&score(v)>=95;let done=false;const fin=()=>{if(done)return;done=true;onend&&onend()};
+   parts.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);if(v){u.voice=v;u.lang=v.lang}
+    u.rate=nat?1.02:.96;u.pitch=1;u.volume=1;
+    if(i===0)u.onstart=()=>{if(my===token&&onstart)onstart()};
+    u.onerror=e=>{if(my!==token||e.error==='interrupted'||e.error==='canceled')fin()};
+    if(i===parts.length-1)u.onend=()=>{if(my===token)fin()};
+    speechSynthesis.speak(u)});
+   // some browsers stall a long queue; a gentle resume keeps it moving
+   const keep=setInterval(()=>{if(my!==token||done||!speechSynthesis.speaking){clearInterval(keep);return}if(speechSynthesis.paused)speechSynthesis.resume()},4000)},
   /* a <select> of the best voices, plus a hint when only robotic voices exist */
   picker(sample='Good morning. This is MERLIN with today’s briefing.'){const sel=M.el('select',{'aria-label':'Reading voice',class:'voicepick'}),wrap=M.el('span',{class:'voicebox'},M.el('label',{},'Voice ',sel)),hint=M.el('small',{class:'voicehint'});wrap.append(hint);
    load().then(()=>{const top=list.slice(0,14);if(!top.length){wrap.hidden=true;return}

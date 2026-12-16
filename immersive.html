@@ -163,7 +163,7 @@ const calDept=w=>/hous|build|homebuild|construct|lennar/i.test(w)?'industry':/gd
 (brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date);if(k<0||k>1)return;const dep=calDept(c.what);items.push({dep,href:DEPT[dep][1],score:k===0?64:48,tag:`${k===0?'Today':'Tomorrow'} · Calendar`,title:c.what,why:c.note||'On the calendar.'})});
 // 4. market posture
 const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
-if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`; VIX ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
+if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
 else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
 // 5. advisor-related official releases
 const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>(r.source==='SEC'||r.source==='DOL')&&ADV.test(r.title+' '+(r.summary||'')));
@@ -223,7 +223,7 @@ $('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.par
 /* ---- voice ---- */
 const wave=$('wave'),sp=$('speak');
 if(!M.voice.ok)sp.hidden=true;else $('pause').before(M.voice.picker());
-sp.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[$('headline').textContent,$('sit').textContent,...top.map((it,i)=>`Number ${i+1}. ${it.title}. ${it.why}`)].join(' ');
+sp.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[$('headline').textContent,$('sit').textContent,...top.map((it,i)=>`${['First','Second','Third','Fourth','Fifth'][i]}: ${it.title.replace(/[.!?]$/,'')}. ${/[.!?]$/.test(it.why)?it.why:it.why+'.'}`),'That’s the picture. Have a great day.'].join(' ');
  M.voice.speak(txt,{onstart:()=>{wave.classList.add('on');sp.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');sp.textContent='▶ Brief me out loud'}})};
 $('cmd').onclick=()=>M.command();
 $('app').setAttribute('aria-busy','false');

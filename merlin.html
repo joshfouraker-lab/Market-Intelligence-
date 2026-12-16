@@ -154,7 +154,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 const mic=SR?el('button',{type:'button',class:'btn small mic','aria-pressed':'false',text:'🎙 Speak',onclick:()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='en-US';rec.interimResults=true;mic.setAttribute('aria-pressed','true');wave.classList.add('on');rec.onresult=e=>{q.value=[...e.results].map(r=>r[0].transcript).join('')};rec.onend=()=>{rec=null;mic.setAttribute('aria-pressed','false');wave.classList.remove('on')};rec.start()}}):null;
 const script=()=>{const parts=[`${greet}. This is MERLIN.`,mkt.text.toLowerCase().replace('nyse','The New York Stock Exchange is').replace(' · ',', ')+'.'];
  if(reg)parts.push(`Markets read ${reg.lean}: ${reg.tally.supportive} supportive signals, ${reg.tally.neutral} neutral and ${reg.tally.caution} cautious.`);
- if(moves.length)parts.push('The most unusual moves: '+moves.slice(0,3).map(m=>`${m.s.label}, ${m.L.ch.d>0?'up':m.L.ch.d<0?'down':'unchanged'} ${m.L.ch.t.replace(/^[+−]/,'').replace('bp',' basis points').replace('pts','points')}`).join('; ')+'.');
+ if(moves.length)parts.push('The most unusual moves were '+moves.slice(0,3).map(m=>`${m.s.label} ${m.L.ch.d>0?'up':m.L.ch.d<0?'down':'unchanged'} ${m.L.ch.t.replace(/^[+−]/,'').replace('bp',' basis points').replace('pts','points')}`).reduce((t,x,i,a)=>t+(i?(i===a.length-1?' and ':', '):'')+x,'')+'.');
  if(lead)parts.push('Lead story: '+lead.title+'. '+(lead.short||''));
  const talk=[].concat(M.brief?.talk||[])[0];if(talk)parts.push('Worth raising with a client: '+talk.q.replace(/[“”]/g,''));
  return parts.join(' ')};
