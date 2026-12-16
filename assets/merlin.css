@@ -265,3 +265,4 @@ table.data td:not(:first-child),table.data th:not(:first-child){text-align:right
 .meaning .verdict{display:inline-block;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
 .meaning p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#d7dcf3}.meaning .who{color:#b8c0e0;font-size:13px}.meaning .who b{color:#e8edff;font-weight:650}
 @media(min-width:2800px){main .wrap:has(>section.block~section.block){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,3vw,110px);align-items:start}main .wrap>section.block[hidden]{display:none}}
+@media(pointer:coarse),(max-width:760px){.mbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#050913f7}}

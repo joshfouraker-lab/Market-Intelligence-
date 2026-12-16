@@ -10,6 +10,19 @@ const svText=(attrs,text)=>{const t=sv('text',attrs);t.textContent=text;return t
 M.safeUrl=u=>/^https:\/\//i.test(u||'')?u:null;
 M.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 M.coarse=matchMedia('(pointer:coarse)').matches;
+/* Canvas performance governor. tier 2 = full desktop quality, 1 = phone/tablet, 0 = minimal.
+   Phones start at 1; any device drops a tier if its frames keep running long. Artwork reads
+   M.perf.dpr() for its pixel ratio, M.perf.detail() for particle counts, M.perf.fancy() for shadow
+   blur, and asks M.perf.due(now,lastDraw) before drawing a frame (paces frames, rests while scrolling). */
+M.perf=(()=>{const low=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
+ let tier=M.coarse||innerWidth<760||low?1:2,ema=0,gem=0,n=0,prev=0,scrolled=-1e9;const subs=new Set();
+ addEventListener('scroll',()=>{scrolled=performance.now()},{passive:true});
+ return{get tier(){return tier},dpr:()=>Math.min(devicePixelRatio||1,[1,1.5,2][tier]),detail:()=>[.3,.5,1][tier],fancy:()=>tier>1,
+  due:(now,last)=>!(tier<2&&now-scrolled<180)&&now-last>=[45,31,0][tier],
+  /* run one frame's drawing; if drawing runs long, or frames arrive far apart (the GPU is behind), step down a tier */
+  time(fn){const a=performance.now(),gap=a-prev;prev=a;fn();const d=performance.now()-a;ema=n++?ema*.9+d*.1:d;if(gap<250)gem=gem?gem*.9+gap*.1:gap;
+   if(n>30&&tier>0&&(ema>(tier>1?14:20)||gem>(tier>1?30:55))){tier--;n=0;ema=0;gem=0;subs.forEach(f=>f(tier))}},
+  onChange:f=>subs.add(f)}})();
 M.todayNY=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
 const parseDay=M.parseDay=d=>{const[y,m,a]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,a||1)};
 const fmtDay=M.fmtDay=(d,o={month:'short',day:'numeric',year:'numeric'})=>parseDay(d).toLocaleDateString('en-US',o);
@@ -506,7 +519,7 @@ M.hud=(opts={})=>{
  /* sections unfold as they scroll in */
  if(!M.reduced&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hud-in');e.target.classList.remove('hud-pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   const arm=()=>document.querySelectorAll('section.block:not(.hud-in):not(.hud-pre)').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight*.92){s.classList.add('hud-pre');io.observe(s)}});
-  requestAnimationFrame(arm);new MutationObserver(()=>requestAnimationFrame(arm)).observe(document.body,{childList:true,subtree:true})}
+  requestAnimationFrame(arm);let armQ=0;new MutationObserver(()=>{if(!armQ)armQ=requestAnimationFrame(()=>{armQ=0;arm()})}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true})}
  if(opts.visor!==false)M.visor();
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
@@ -525,8 +538,8 @@ M.visor=()=>{
  const C=a=>`rgba(94,231,255,${a})`,G=a=>`rgba(245,199,107,${a})`,mono=s=>`500 ${s}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;
  let W=0,H=0,dpr=1,top=0,secs=[],ptr={x:.5,y:.5},px=0,py=0,raf=0,maxS=1;
  const hasSecs=()=>secs.length>1;
- const measure=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight-(parseFloat(getComputedStyle(document.body).getPropertyValue('--hudbar'))||0);
-  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';top=(document.querySelector('header.mbar')?.getBoundingClientRect().bottom||0);top=Math.max(0,top);
+ const measure=()=>{dpr=M.perf.dpr();W=innerWidth;H=innerHeight-(parseFloat(getComputedStyle(document.body).getPropertyValue('--hudbar'))||0);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}top=(document.querySelector('header.mbar')?.getBoundingClientRect().bottom||0);top=Math.max(0,top);
   maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   secs=[...document.querySelectorAll('main section.block:not([hidden])')].map(s=>{const h=s.querySelector('h2');if(!h||!s.offsetHeight)return null;
    return{p:Math.min(1,Math.max(0,(s.getBoundingClientRect().top+scrollY-top-BH-20)/maxS)),name:h.textContent.trim().replace(/\s+/g,' ')}}).filter(Boolean).sort((a,b)=>a.p-b.p);
@@ -537,14 +550,14 @@ M.visor=()=>{
  function text(s,x,y,col,al='left',sz=11){ctx.font=mono(sz);ctx.textAlign=al;ctx.fillStyle=col;ctx.fillText(s,x,y)}
  function draw(){raf=0;if(!on)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   px+=((ptr.x-.5)*-10-px)*(M.reduced?1:.2);py+=((ptr.y-.5)*-7-py)*(M.reduced?1:.2);ctx.save();ctx.translate(px,py);
-  ctx.shadowColor=C(.8);ctx.shadowBlur=6;ctx.lineWidth=1.2;
+  const fx=M.perf.fancy();ctx.shadowColor=C(.8);ctx.shadowBlur=fx?6:0;ctx.lineWidth=1.2;
   /* helmet rim: arcs top and bottom with segment ticks */
   const rim=(y0,dir)=>{ctx.strokeStyle=C(.32);ctx.beginPath();ctx.moveTo(W*.04,y0+dir*H*.07);ctx.quadraticCurveTo(W/2,y0-dir*H*.035,W*.96,y0+dir*H*.07);ctx.stroke();
    for(let i=0;i<=40;i++){const t=i/40;if(t>.42&&t<.58)continue;const x=(1-t)*(1-t)*W*.04+2*(1-t)*t*W/2+t*t*W*.96,y=(1-t)*(1-t)*(y0+dir*H*.07)+2*(1-t)*t*(y0-dir*H*.035)+t*t*(y0+dir*H*.07);
     ctx.strokeStyle=C(i%5?.25:.55);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dir*(i%5?4:8));ctx.stroke()}};
   rim(H-14,1);
   /* corner readouts */
-  const ms=M.marketStatus(),v=vix(),sp=spx();ctx.shadowBlur=4;
+  const ms=M.marketStatus(),v=vix(),sp=spx();ctx.shadowBlur=fx?4:0;
   if(hasSecs()&&W>=1100){text('MERLIN MK·VII  VISOR',W*.03,top+24,C(.85));text('DATA LINK  FRED '+age()+' AGO',W*.03,top+41,C(.6));
    text(ms.text,W*.97,top+24,ms.open?C(.85):G(.85),'right');text(M.brief?('BRIEF  '+(M.brief.date===M.todayNY?'CURRENT ✓':'EARLIER DAY')):'BRIEF  —',W*.97,top+41,C(.6),'right')}
   /* heading strip: page sections laid out as compass bearings */
@@ -595,7 +608,7 @@ M.visor=()=>{
  addEventListener('scroll',()=>{req();if(tgt&&!lraf)lraf=requestAnimationFrame(lstep)},{passive:true});
  addEventListener('resize',()=>{if(on){measure();req()}});
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||M.reduced)return;ptr={x:e.clientX/innerWidth,y:e.clientY/innerHeight};req()},{passive:true});
- setInterval(req,1000);let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>{if(on){measure();req()}},300)}).observe(document.body,{childList:true,subtree:true});
+ setInterval(()=>{if(!document.hidden)req()},1000);let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>{if(on){measure();req()}},300)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});M.perf.onChange(()=>{if(on){measure();req()}});
  M.load().then(()=>{if(on){measure();req()}});
  set(on)};
 M.command=async(q='')=>{q=typeof q==='string'?q:'';
@@ -640,9 +653,9 @@ M.fx=(opts={})=>{
   return c}
  const spawn=(p,info)=>{const r=Math.random;const nearCore=r()<.55&&info;if(nearCore){const a=r()*7,d=info.cr*(1.3+r()*4.5);p.x=info.cx+Math.cos(a)*d*1.4;p.y=info.cy+Math.sin(a)*d*.75}else{p.x=W*(.35+r()*.7);p.y=H*r()}p.px=p.x;p.py=p.y;p.life=60+r()*180;p.c=PAL[Math.floor(r()*PAL.length)];p.w=r()<.12?1.8:.9};
  const api={
-  resize(w,h,info){W=w;H=h;neb=nebula();trail=document.createElement('canvas');trail.width=Math.max(1,W);trail.height=Math.max(1,H);tctx=trail.getContext('2d');
-   const n=Math.round(Math.min(1100,Math.max(260,W*H/1100))*(M.coarse?.55:1));parts=Array.from({length:n},()=>{const p={};spawn(p,info);p.life*=Math.random();return p});
-   const r=rng(seed+7);mesh=Array.from({length:M.coarse?30:48},()=>({x:.42+r()*.6,y:.05+r()*.8,ph:r()*7,sp:.2+r()*.5}));
+  resize(w,h,info){const same=neb&&Math.abs(w-W)<2&&Math.abs(h-H)<120;W=w;H=h;if(!same)neb=nebula();trail=document.createElement('canvas');trail.width=Math.max(1,W);trail.height=Math.max(1,H);tctx=trail.getContext('2d');
+   const n=Math.round(Math.min(1100,Math.max(260,W*H/1100))*M.perf.detail());parts=Array.from({length:n},()=>{const p={};spawn(p,info);p.life*=Math.random();return p});
+   const r=rng(seed+7);mesh=Array.from({length:M.perf.tier>1?48:M.perf.tier?30:18},()=>({x:.42+r()*.6,y:.05+r()*.8,ph:r()*7,sp:.2+r()*.5}));
    lastT=null;if(info)for(let i=0;i<(M.reduced?140:40);i++)api.step(i*.033,info,true)},
   pointer(p){ptr=p},
   /* sky layers behind the planet */
@@ -724,7 +737,7 @@ M.hero=(host,opts={})=>{
  const arcs=Array.from({length:9},(_,i)=>{const r=rng(i*71+5);return[Math.floor(r()*46),Math.floor(r()*46),r()]});
  const sky=Array.from({length:34},(_,i)=>{const r=rng(i*53+11);return[r(),.35+r()*.65,r()]});
  const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
- function resize(){const b=host.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX.resize(W,H,core());draw()}
+ function resize(){const b=host.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=M.perf.dpr();W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX.resize(W,H,core());draw()}
  function geom(){const rb=A.rib;if(!rb||rb.pts.length<2)return null;const narrow=W<860,x0=Z.x+Z.w*.06,x1=Z.x+Z.w*(narrow?.94:.9),yTop=Z.y+Z.h*(narrow?.5:.6),yBot=Z.y+Z.h*(narrow?.72:.82);const v=rb.pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;return{x0,x1,yTop,yBot,pts:rb.pts.map((p,i)=>[x0+(x1-x0)*i/(rb.pts.length-1),yBot-(p[1]-lo)/sp*(yBot-yTop),p])}}
  function draw(){
   ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0b1230');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
@@ -737,7 +750,7 @@ M.hero=(host,opts={})=>{
   if(A.motif==='circuit'){ctx.strokeStyle=hex2(A.accent,.35);ctx.lineWidth=1.2;for(let i=0;i<12;i++){const r=rng(i*97+3),x=Z.x+r()*Z.w,y=Z.y+Z.h*(.55+r()*.35);ctx.beginPath();ctx.moveTo(x,y);const dx=(r()-.5)*160;ctx.lineTo(x+dx,y);ctx.lineTo(x+dx,y-40-r()*60);ctx.stroke();const k=(t*.3+r())%1;glow(x+dx*Math.min(1,k*2),k<.5?y:y-(k-.5)*2*(40+r()*60),5,hex2(A.accent,.9));ctx.fillStyle='#f5c76b';ctx.fillRect(x+dx-2,y-42-r()*60,4,4)}}
   // planet, rim, cities and network arcs
   const pg=ctx.createRadialGradient(pcx,pcy-R,R*.2,pcx,pcy,R);pg.addColorStop(0,'#14306b');pg.addColorStop(.25,'#0b1a3f');pg.addColorStop(1,'#050913');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(pcx,pcy,R,0,7);ctx.fill();
-  ctx.save();ctx.shadowColor='#5aa8ff';ctx.shadowBlur=24;ctx.strokeStyle='#6fb4ffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pcx,pcy,R,Math.PI*1.18,Math.PI*1.82);ctx.stroke();ctx.restore();
+  ctx.save();if(M.perf.fancy()){ctx.shadowColor='#5aa8ff';ctx.shadowBlur=24}ctx.strokeStyle='#6fb4ffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pcx,pcy,R,Math.PI*1.18,Math.PI*1.82);ctx.stroke();ctx.restore();
   const cxy=cities.map(([u,v])=>{const a=-Math.PI/2+u*.55;return[pcx+Math.cos(a)*(R-6-v*60),pcy+Math.sin(a)*(R-6-v*60)]});
   cxy.forEach(([x,y],i)=>{ctx.globalAlpha=.4+.5*Math.abs(Math.sin(t*1.3+i));ctx.fillStyle=i%4?'#f5c76b':'#9cc8ff';ctx.fillRect(x,y,1.8,1.8)});ctx.globalAlpha=1;
   for(const[a,b,ph]of arcs){const p=cxy[a],q=cxy[b];if(!p||!q||a===b)continue;const mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-Math.abs(p[0]-q[0])*.35-20;ctx.strokeStyle='#f5c76b33';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo(mx,my,q[0],q[1]);ctx.stroke();const k=(t*.25+ph)%1,ix=(1-k)*(1-k)*p[0]+2*(1-k)*k*mx+k*k*q[0],iy=(1-k)*(1-k)*p[1]+2*(1-k)*k*my+k*k*q[1];glow(ix,iy,6,'rgba(245,199,107,.9)')}
@@ -761,15 +774,15 @@ M.hero=(host,opts={})=>{
   const g=geom();hover=null;
   if(g){const{pts,x0,x1,yBot,yTop}=g,fill=ctx.createLinearGradient(0,yTop,0,yBot+30);fill.addColorStop(0,'rgba(245,199,107,.32)');fill.addColorStop(1,'rgba(245,199,107,0)');
    ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(x1,yBot+30);ctx.lineTo(x0,yBot+30);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
-   ctx.save();ctx.shadowColor='#f5c76b';ctx.shadowBlur=14;ctx.strokeStyle='#f8d38a';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
+   ctx.save();if(M.perf.fancy()){ctx.shadowColor='#f5c76b';ctx.shadowBlur=14}ctx.strokeStyle='#f8d38a';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
    const k=M.reduced?1:Math.min(1,(t*.35)%1.4),ix=Math.floor(k*(pts.length-1));if(!M.reduced&&k<1)glow(pts[ix][0],pts[ix][1],14,'rgba(255,236,190,.95)');
    const L=pts.at(-1);glow(L[0],L[1],16+6*beat,'rgba(245,199,107,.9)');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(L[0],L[1],3.5,0,7);ctx.fill();
    if(ptr&&ptr.x>=x0-12&&ptr.x<=x1+12&&ptr.y>yTop-60&&ptr.y<yBot+50){const i=Math.max(0,Math.min(pts.length-1,Math.round((ptr.x-x0)/(x1-x0)*(pts.length-1)))),p=pts[i];ctx.strokeStyle='#ffffff66';ctx.beginPath();ctx.moveTo(p[0],yTop-20);ctx.lineTo(p[0],yBot+24);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p[0],p[1],4,0,7);ctx.fill();hover={x:p[0]-Z.x,y:p[1]-Z.y,label:A.rib.fmtPt(p[2])}}}
   if(hover&&tip){tip.style.left=hover.x+'px';tip.style.top=hover.y+'px';tip.replaceChildren(el('b',{text:hover.label[1]}),hover.label[0]);tip.style.opacity=1}else if(tip)tip.style.opacity=0;
  }
- const frame=now=>{raf=0;if(A.paused||!visible)return;t+=Math.min(50,last?now-last:16)/1000;last=now;draw();raf=requestAnimationFrame(frame)};
+ const frame=now=>{raf=0;if(A.paused||!visible)return;if(last&&!M.perf.due(now,last)){raf=requestAnimationFrame(frame);return}t+=Math.min(50,last?now-last:16)/1000;last=now;M.perf.time(draw);raf=requestAnimationFrame(frame)};
  const kick=()=>{if(!raf&&!A.paused&&visible){last=0;raf=requestAnimationFrame(frame)}else if(A.paused)draw()};
- new ResizeObserver(resize).observe(host);new IntersectionObserver(e=>{visible=e[0].isIntersecting;kick()}).observe(host);
+ let rw=0,rh=0;new ResizeObserver(()=>{const b=host.getBoundingClientRect();if(Math.abs(b.width-rw)<1&&Math.abs(b.height-rh)<1)return;rw=b.width;rh=b.height;resize()}).observe(host);M.perf.onChange(resize);new IntersectionObserver(e=>{visible=e[0].isIntersecting;kick()}).observe(host);
  host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top};FX.pointer(ptr);if(A.paused)draw()});host.addEventListener('pointerleave',()=>{ptr=null;FX.pointer(null);if(A.paused)draw()});
  if(mb){const sync=()=>{mb.textContent=A.paused?'Play motion':'Pause motion';mb.setAttribute('aria-pressed',String(A.paused))};mb.onclick=()=>{A.paused=!A.paused;sync();kick()};sync()}
  resize();kick();

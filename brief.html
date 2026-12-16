@@ -201,7 +201,7 @@ footer a{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:2800px){main .wrap:has(>section.block~section.block){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,3vw,110px);align-items:start}main .wrap>section.block[hidden]{display:none}}
 </style>
-<link rel="stylesheet" href="assets/hud.css?v=20261217a">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
 .deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
@@ -312,7 +312,7 @@ footer a{color:var(--dim)}
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js?v=20261217a"></script>
+<script src="assets/merlin.js?v=20261217perf"></script>
 <script>
 (()=>{
 'use strict';
@@ -429,7 +429,7 @@ function heroArt(){
  const stars=Array.from({length:200},(_,i)=>{const r=rng(i*977+13);return[r(),r(),r()*1.2+.2,r()*6]});
  const cities=Array.from({length:46},(_,i)=>{const r=rng(i*331+7);return[r()*2-1,r()*.5+.02,r()]});
  const arcs=Array.from({length:9},(_,i)=>{const r=rng(i*71+5);return[Math.floor(r()*46),Math.floor(r()*46),r()]});
- function resize(){const b=hero.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX?.resize(W,H,core());draw()}
+ function resize(){const b=hero.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=window.MERLIN?.perf?MERLIN.perf.dpr():Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX?.resize(W,H,core());draw()}
  const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
  function ribbonGeom(){
   const rb=Art.ribbon;if(!rb||rb.pts.length<2)return null;
@@ -446,7 +446,7 @@ function heroArt(){
   const R=Math.max(W*1.15,900),pcx=Z.x+Z.w*.5,pcy=H+R-H*.17;
   const pg=ctx.createRadialGradient(pcx,pcy-R,R*.2,pcx,pcy,R);pg.addColorStop(0,'#14306b');pg.addColorStop(.25,'#0b1a3f');pg.addColorStop(1,'#050913');
   ctx.fillStyle=pg;ctx.beginPath();ctx.arc(pcx,pcy,R,0,7);ctx.fill();
-  ctx.save();ctx.shadowColor='#5aa8ff';ctx.shadowBlur=24;ctx.strokeStyle='#6fb4ffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pcx,pcy,R,Math.PI*1.18,Math.PI*1.82);ctx.stroke();ctx.restore();
+  ctx.save();if(!window.MERLIN?.perf||MERLIN.perf.fancy()){ctx.shadowColor='#5aa8ff';ctx.shadowBlur=24}ctx.strokeStyle='#6fb4ffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pcx,pcy,R,Math.PI*1.18,Math.PI*1.82);ctx.stroke();ctx.restore();
   const cityXY=cities.map(([u,v])=>{const a=-Math.PI/2+u*.55;return[pcx+Math.cos(a)*(R-6-v*60),pcy+Math.sin(a)*(R-6-v*60)]});
   cityXY.forEach(([x,y],i)=>{ctx.globalAlpha=.4+.5*Math.abs(Math.sin(t*1.3+i));ctx.fillStyle=i%4?'#f5c76b':'#9cc8ff';ctx.fillRect(x,y,1.8,1.8)});ctx.globalAlpha=1;
   for(const[a,b,ph]of arcs){const p=cityXY[a],q=cityXY[b];if(!p||!q||a===b)continue;const mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-Math.abs(p[0]-q[0])*.35-20;ctx.strokeStyle='#f5c76b33';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo(mx,my,q[0],q[1]);ctx.stroke();const k=(t*.25+ph)%1,ix=(1-k)*(1-k)*p[0]+2*(1-k)*k*mx+k*k*q[0],iy=(1-k)*(1-k)*p[1]+2*(1-k)*k*my+k*k*q[1];glow(ix,iy,6,'rgba(245,199,107,.9)')}
@@ -477,17 +477,18 @@ function heroArt(){
   if(g){const{pts,x0,x1,yBot,yTop}=g;
    const fill=ctx.createLinearGradient(0,yTop,0,yBot+30);fill.addColorStop(0,'rgba(245,199,107,.32)');fill.addColorStop(1,'rgba(245,199,107,0)');
    ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(x1,yBot+30);ctx.lineTo(x0,yBot+30);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
-   ctx.save();ctx.shadowColor='#f5c76b';ctx.shadowBlur=14;ctx.strokeStyle='#f8d38a';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
+   ctx.save();if(!window.MERLIN?.perf||MERLIN.perf.fancy()){ctx.shadowColor='#f5c76b';ctx.shadowBlur=14}ctx.strokeStyle='#f8d38a';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
    const k=reduced?1:Math.min(1,(t*.35)%1.4),idx=Math.floor(k*(pts.length-1));if(!reduced&&k<1)glow(pts[idx][0],pts[idx][1],14,'rgba(255,236,190,.95)');
    const L=pts.at(-1);glow(L[0],L[1],16+6*beat,'rgba(245,199,107,.9)');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(L[0],L[1],3.5,0,7);ctx.fill();
    if(ptr&&ptr.x>=x0-12&&ptr.x<=x1+12&&ptr.y>yTop-60&&ptr.y<yBot+50){const i=Math.max(0,Math.min(pts.length-1,Math.round((ptr.x-x0)/(x1-x0)*(pts.length-1)))),p=pts[i];ctx.strokeStyle='#ffffff66';ctx.beginPath();ctx.moveTo(p[0],yTop-20);ctx.lineTo(p[0],yBot+24);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p[0],p[1],4,0,7);ctx.fill();Art.hover={x:p[0]-Z.x,y:p[1]-Z.y,label:Art.ribbon.fmtPt(p[2])}}else Art.hover=null;
   }else Art.hover=null;
   if(Art.hover){tip.style.left=Art.hover.x+'px';tip.style.top=Art.hover.y+'px';tip.replaceChildren(el('b',{text:Art.hover.label[1]}),Art.hover.label[0]);tip.style.opacity=1}else tip.style.opacity=0;
  }
- function frame(now){raf=0;if(Art.paused||!visible)return;t+=Math.min(50,last?now-last:16)/1000;last=now;draw();raf=requestAnimationFrame(frame)}
+ const P=window.MERLIN?.perf;
+ function frame(now){raf=0;if(Art.paused||!visible)return;if(P&&last&&!P.due(now,last)){raf=requestAnimationFrame(frame);return}t+=Math.min(50,last?now-last:16)/1000;last=now;P?P.time(draw):draw();raf=requestAnimationFrame(frame)}
  const kick=()=>{if(!raf&&!Art.paused&&visible){last=0;raf=requestAnimationFrame(frame)}else if(Art.paused)draw()};
  Art.redraw=kick;
- new ResizeObserver(resize).observe(hero);
+ let rw=0,rh=0;new ResizeObserver(()=>{const b=hero.getBoundingClientRect();if(Math.abs(b.width-rw)<1&&Math.abs(b.height-rh)<1)return;rw=b.width;rh=b.height;resize()}).observe(hero);P?.onChange(resize);
  new IntersectionObserver(e=>{visible=e[0].isIntersecting;kick()}).observe(hero);
  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top};FX?.pointer(ptr);if(Art.paused)draw()});
  hero.addEventListener('pointerleave',()=>{ptr=null;FX?.pointer(null);if(Art.paused)draw()});

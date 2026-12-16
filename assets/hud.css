@@ -114,3 +114,17 @@ body.visor section.block.hud-scan .sechead::after{content:'';position:absolute;l
 @media(prefers-reduced-motion:reduce){body.visor .hud-visor,body.visor .hud-lens,.hud-lock.locked .tag{animation:none}body.visor section.block.hud-scan .sechead::after{display:none}}
 @media print{.hud-visor,.hud-lens,.hud-lock{display:none!important}}
 @media(forced-colors:active){.hud-visor,.hud-lens{display:none!important}}
+
+/* ---- phones and tablets: keep the look, drop the effects that make scrolling stutter ---- */
+@media(pointer:coarse),(max-width:760px){
+ .hud-bar,.hud-band,.hud-cmd{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .hud-bar{background:rgba(4,8,20,.97)}.hud-band{background:rgba(4,9,22,.96)}.hud-cmd{background:rgba(2,5,14,.86)}
+ .hud-pre{filter:none}.hud-in{transition:opacity .6s ease,transform .7s cubic-bezier(.16,.84,.3,1)}
+ .hud-frame i{filter:none}
+ .hud-lens{box-shadow:none}
+}
+@media(pointer:coarse),(max-width:760px){
+ /* frosted glass over a moving canvas re-blurs every frame; a denser tint reads the same on a phone */
+ .glass,.dock a,.btn,.bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .glass{background:linear-gradient(160deg,#0c1630f0,#080f22e8)}.dock a{background:#0b1430f0}.glass .btn,.controls .btn{background:#0b1328e6}
+}

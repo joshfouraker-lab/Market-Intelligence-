@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | HQ</title>
 <meta name="description" content="MERLIN HQ: what happened since your last visit and where to put your attention first.">
-<link rel="stylesheet" href="assets/hud.css?v=20261217a">
+<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
 <style>
 *{box-sizing:border-box}
 :root{--accent:#5ee7ff;--gold:#f5c76b;--line:#5ee7ff2e;--ink:#e8edff;--mute:#a9b3d6;--hudbar:34px}
@@ -119,7 +119,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
  </section>
 </main>
 <div class="controls"><p id="foot"></p><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
-<script src="assets/merlin.js?v=20261217a"></script>
+<script src="assets/merlin.js?v=20261217perf"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -245,7 +245,7 @@ const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.add
 /* ---- environment depth: a prerendered planet (city lights, trade routes, atmosphere), a spinning orbital disk,
    shockwaves and a corona from the core, an energy arc to the busiest department, and foreground dust.
    Phones get fewer layers; reduced motion keeps everything still. ---- */
-const LITE=M.coarse||innerWidth<700,hexA=M.hexA;
+const LITE=M.perf.tier<2||innerWidth<700,hexA=M.hexA;
 let env=null,envH=0,DPR=1,routes=[];
 const sprite=(col,w=64,h=64)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.translate(w/2,h/2);g.scale(w/2,h/2);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,hexA(col,1));gr.addColorStop(.3,hexA(col,.35));gr.addColorStop(1,hexA(col,0));g.fillStyle=gr;g.fillRect(-1,-1,2,2);return c};
 const SPR={gold:sprite('#f5c76b'),violet:sprite('#a99bff'),cyan:sprite('#5ee7ff'),white:sprite('#ffffff'),spike:sprite('#d9ccff',128,8)};
@@ -310,7 +310,7 @@ function coreKey(){const k=$('coreKey');if(!k)return;k.replaceChildren(
  el('span',{},el('i',{style:'--k:linear-gradient(90deg,#a77bff,#2dd4bf)'}),'Orbs = departments, brighter = more to read'));k.hidden=false}
 coreKey();
 function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.42:.44),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
-function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();draw()}
+function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();draw()}
 function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const[x,y,r,ph]of stars){ctx.globalAlpha=.2+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
@@ -345,9 +345,9 @@ function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  if(!M.reduced){const a=t*.6;ctx.strokeStyle='rgba(94,231,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*rx*1.12,cy+Math.sin(a)*ry*1.12);ctx.stroke()}
  bokeh(t);
 }
-const frame=n=>{raf=0;if(paused||document.hidden)return;t+=Math.min(50,last?n-last:16)/1000*rate;last=n;draw();raf=requestAnimationFrame(frame)};
+const frame=n=>{raf=0;if(paused||document.hidden)return;if(last&&!M.perf.due(n,last)){raf=requestAnimationFrame(frame);return}t+=Math.min(50,last?n-last:16)/1000*rate;last=n;M.perf.time(draw);raf=requestAnimationFrame(frame)};
 const kick=()=>{if(!raf&&!paused&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}else if(paused)draw()};
-addEventListener('resize',resize);addEventListener('scroll',()=>{if(paused)draw()},{passive:true});document.addEventListener('visibilitychange',kick);
+let rsz=0,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<1)return;rw=innerWidth;rh=innerHeight;resize()},150)});M.perf.onChange(resize);addEventListener('scroll',()=>{if(paused)draw()},{passive:true});document.addEventListener('visibilitychange',kick);
 const over=e=>!e.target.closest('.glass,.dock,a,button,header,.controls,.hud-bar');
 const near=e=>hit.find(h=>Math.hypot(h.x-e.clientX,h.y-e.clientY)<h.r);
 addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};FX.pointer(ptr);if(!over(e)){document.body.style.cursor='';return}const h=near(e);document.body.style.cursor=h?'pointer':'';if((h?.k||null)!==focus&&!e.target.closest('.att'))setFocus(h?.k||null)},{passive:true});
