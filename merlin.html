@@ -158,10 +158,10 @@ const script=()=>{const parts=[`${greet}. This is MERLIN.`,mkt.text.toLowerCase(
  if(lead)parts.push('Lead story: '+lead.title+'. '+(lead.short||''));
  const talk=[].concat(M.brief?.talk||[])[0];if(talk)parts.push('Worth raising with a client: '+talk.q.replace(/[“”]/g,''));
  return parts.join(' ')};
-const speakBtn='speechSynthesis'in window?el('button',{type:'button',class:'btn',text:'▶ Read me the briefing',onclick:()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(script());u.rate=1.02;u.onstart=()=>{wave.classList.add('on');speakBtn.textContent='■ Stop'};u.onend=u.onerror=()=>{wave.classList.remove('on');speakBtn.textContent='▶ Read me the briefing'};speechSynthesis.speak(u)}}):null;
+const speakBtn=M.voice.ok?el('button',{type:'button',class:'btn',text:'▶ Read me the briefing',onclick:()=>{if(M.voice.speaking()){M.voice.stop();return}M.voice.speak(script(),{onstart:()=>{wave.classList.add('on');speakBtn.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');speakBtn.textContent='▶ Read me the briefing'}})}}):null;
 W.append(M.section('ask','Ask MERLIN','Talk to the station','Questions open ChatGPT in a new tab with today’s public market context attached. Nothing about your clients is sent.',
  el('div',{class:'panel ask'},el('div',{class:'askrow'},q,mic,el('button',{type:'button',class:'btn',text:'Ask ↗',onclick:ask})),
-  el('div',{class:'askrow',style:'align-items:center'},speakBtn,wave,el('span',{class:'note',text:speakBtn?'Reads the market regime, the three most unusual moves, the lead story and today’s talking point aloud.':'Your browser does not support reading aloud.'})),
+  el('div',{class:'askrow',style:'align-items:center'},speakBtn,wave,M.voice.ok?M.voice.picker():null,el('span',{class:'note',text:speakBtn?'Reads the market regime, the three most unusual moves, the lead story and today’s talking point aloud.':'Your browser does not support reading aloud.'})),
   el('p',{class:'note',text:'Press ⌘K, Ctrl+K or / anywhere to search pages, sections and every data series.'}))));
 
 /* data wall */

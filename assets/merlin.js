@@ -265,6 +265,39 @@ M.studyPanel=(topics,key)=>{const done=M.store.get('studied',{});
   el('p',{class:'note',text:'Course and video links are starting points, not vetted lessons. Check current tax and regulatory rules against primary sources.'}),...rows)};
 /* ---------- holographic workstation layer ---------- */
 const NYSE_HOLIDAYS=new Set(['2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
+/* ---------- voice: pick the most natural voice the device has, speak sentence by sentence ---------- */
+M.voice=(()=>{const ok='speechSynthesis'in window;let list=[],ready=null;
+ const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|kathy|fred\b/i,ROBOTIC=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak/i;
+ const NICE=/\b(ava|zoe|evan|nathan|allison|samantha|susan|tom|noelle|joelle|aria|jenny|guy|emma|andrew|brian|michelle|ana|christopher|eric|steffan|roger|libby|sonia|ryan|serena|karen|daniel|moira|tessa)\b/i;
+ const score=v=>{let n=0;const nm=v.name;if(!/^en/i.test(v.lang))return-999;if(NOVELTY.test(nm))return-500;if(ROBOTIC.test(nm))n-=120;
+  if(/en[-_]US/i.test(v.lang))n+=25;else if(/en[-_](GB|AU|IE|CA)/i.test(v.lang))n+=12;
+  if(/siri/i.test(nm))n+=130;if(/premium/i.test(nm))n+=120;if(/neural|natural/i.test(nm))n+=115;if(/enhanced/i.test(nm))n+=95;if(/google/i.test(nm))n+=70;if(/online/i.test(nm))n+=20;
+  if(NICE.test(nm))n+=30;if(/compact/i.test(nm))n-=40;if(v.default)n+=3;return n};
+ const load=()=>ready||(ready=new Promise(res=>{if(!ok)return res([]);const grab=()=>{list=speechSynthesis.getVoices().filter(v=>score(v)>-500).sort((a,b)=>score(b)-score(a));return list.length};if(grab())return res(list);
+  speechSynthesis.addEventListener?.('voiceschanged',()=>{if(grab())res(list)});setTimeout(()=>{grab();res(list)},1500)}));
+ const pick=()=>{const want=M.store.get('voice',null);return list.find(v=>v.voiceURI===want)||list[0]||null};
+ const clean=t=>String(t).replace(/[“”"]/g,'').replace(/\bbp\b/g,'basis points').replace(/\bpts\b/g,'points').replace(/\bS&P\b/g,'S and P').replace(/\bVIX\b/g,'the VIX').replace(/\bET\b/g,'Eastern').replace(/(\d)k\b/g,'$1 thousand').replace(/\$([\d.,]+)T\b/g,'$1 trillion dollars').replace(/\$([\d.,]+)B\b/g,'$1 billion dollars').replace(/\$([\d.,]+)M\b/g,'$1 million dollars').replace(/(\d+)h (\d+)m\b/g,'$1 hours $2 minutes').replace(/\b(\d+)h\b/g,'$1 hours').replace(/−/g,'minus ').replace(/(\d)×/g,'$1 times').replace(/ · /g,'. ').replace(/\s+/g,' ').trim();
+ const chunks=t=>clean(t).match(/[^.!?;]+[.!?;]*/g)?.map(x=>x.trim()).filter(Boolean)||[];
+ let token=0;
+ const api={ok,load,
+  get list(){return list},
+  get current(){return pick()},
+  natural(){const v=pick();return!!v&&score(v)>=95},
+  speaking:()=>ok&&(speechSynthesis.speaking||speechSynthesis.pending),
+  stop(){token++;if(ok)speechSynthesis.cancel()},
+  async speak(text,{onstart,onend}={}){if(!ok)return;await load();api.stop();const my=++token,v=pick(),parts=chunks(text);let i=0,started=false;
+   const next=()=>{if(my!==token)return;if(i>=parts.length){onend&&onend();return}const u=new SpeechSynthesisUtterance(parts[i++]);if(v){u.voice=v;u.lang=v.lang}
+    // natural voices sound best near normal speed; older voices a touch slower
+    u.rate=v&&score(v)>=95?1:.94;u.pitch=1;u.onstart=()=>{if(!started){started=true;onstart&&onstart()}};u.onend=()=>setTimeout(next,140);u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled'){onend&&onend();return}next()};speechSynthesis.speak(u)};
+   next()},
+  /* a <select> of the best voices, plus a hint when only robotic voices exist */
+  picker(sample='Good morning. This is MERLIN with today’s briefing.'){const sel=M.el('select',{'aria-label':'Reading voice',class:'voicepick'}),wrap=M.el('span',{class:'voicebox'},M.el('label',{},'Voice ',sel)),hint=M.el('small',{class:'voicehint'});wrap.append(hint);
+   load().then(()=>{const top=list.slice(0,14);if(!top.length){wrap.hidden=true;return}
+    sel.replaceChildren(...top.map((v,i)=>M.el('option',{value:v.voiceURI,text:v.name.replace(/^Microsoft /,'').replace(/\s*-\s*English.*$/,'').replace(/\s*\(English.*?\)/,'').replace(/ Online/,'')+(i===0?' · best':'')})));sel.value=pick()?.voiceURI||'';
+    const tip=()=>{hint.textContent=api.natural()?'':(/iP(hone|ad)|Mac/.test(navigator.userAgent)?'For a Siri-like voice: Settings › Accessibility › Spoken Content › Voices › English, download Ava or Zoe (Premium), then reload.':/Windows/.test(navigator.userAgent)?'For a natural voice, open the site in Microsoft Edge and choose Aria or Jenny (Natural).':'For a more natural voice, try Chrome (Google US English) or Edge (Natural voices).')};tip();
+    sel.onchange=()=>{M.store.set('voice',sel.value);tip();api.speak(sample)}});
+   return wrap}};
+ return api})();
 M.marketStatus=(now=new Date())=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
  const day=`${p.year}-${p.month}-${p.day}`,mins=+p.hour*60+ +p.minute,wk=!['Sat','Sun'].includes(p.weekday);
  if(!wk||NYSE_HOLIDAYS.has(day))return{open:false,text:'NYSE CLOSED · '+(wk?'HOLIDAY':'WEEKEND')};

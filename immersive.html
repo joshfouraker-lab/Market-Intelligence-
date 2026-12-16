@@ -66,6 +66,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
 .dock b{font-size:13px}.dock span{font:500 11px ui-monospace,Menlo,monospace;color:#9fb0dd}
 .dock .heat{height:4px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-top:4px}.dock .heat i{display:block;height:100%;background:var(--c)}
 .controls{position:relative;z-index:3;display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:0 28px 18px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+.voicebox{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.voicehint{color:var(--mute);max-width:46ch}
 .controls select,.controls button{background:#0b1328;color:var(--ink);border:1px solid #ffffff2e;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 .controls p{margin:0 auto 0 0;max-width:80ch}
 .voicewave{display:inline-flex;gap:2px;align-items:center;height:14px}.voicewave i{width:2px;height:4px;background:var(--accent);border-radius:2px}
@@ -221,9 +222,9 @@ $('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.par
 
 /* ---- voice ---- */
 const wave=$('wave'),sp=$('speak');
-if(!('speechSynthesis'in window))sp.hidden=true;
-sp.onclick=()=>{if(speechSynthesis.speaking){speechSynthesis.cancel();return}const txt=[$('headline').textContent,$('sit').textContent,...top.map((it,i)=>`Number ${i+1}. ${it.title}. ${it.why}`)].join(' ').replace(/[“”]/g,'').replace(/\bbp\b/g,'basis points').replace(/\bpts\b/g,'points');
- const u=new SpeechSynthesisUtterance(txt);u.rate=1.02;u.onstart=()=>{wave.classList.add('on');sp.textContent='■ Stop'};u.onend=u.onerror=()=>{wave.classList.remove('on');sp.textContent='▶ Brief me out loud'};speechSynthesis.speak(u)};
+if(!M.voice.ok)sp.hidden=true;else $('pause').before(M.voice.picker());
+sp.onclick=()=>{if(M.voice.speaking()){M.voice.stop();return}const txt=[$('headline').textContent,$('sit').textContent,...top.map((it,i)=>`Number ${i+1}. ${it.title}. ${it.why}`)].join(' ');
+ M.voice.speak(txt,{onstart:()=>{wave.classList.add('on');sp.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');sp.textContent='▶ Brief me out loud'}})};
 $('cmd').onclick=()=>M.command();
 $('app').setAttribute('aria-busy','false');
 

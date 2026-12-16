@@ -257,3 +257,6 @@ table.data td:not(:first-child),table.data th:not(:first-child){text-align:right
 @keyframes flowdash{to{stroke-dashoffset:-48}}
 @keyframes sigspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.card:hover .art svg,.story:hover .art svg{transform:none}.art svg .fl path,.art svg .sig2{animation:none!important}}
+.voicebox{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#c5cbe6}
+.voicebox select{background:#0b1328;color:#e8edff;border:1px solid #ffffff2e;border-radius:8px;padding:6px 10px;font:inherit;max-width:240px}
+.voicehint{color:#9aa3c7;font-size:12px;max-width:52ch}
