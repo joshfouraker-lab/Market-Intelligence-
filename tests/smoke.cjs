@@ -38,6 +38,15 @@ const {spawn}=require('node:child_process');
     assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
+  for(const vp of [{width:1440,height:900},{width:390,height:844}]){
+   const hq=await browser.newPage({viewport:vp});hq.on('pageerror',e=>errors.push('hq: '+e.message));
+   await hq.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await hq.goto('http://127.0.0.1:8765/immersive.html',{waitUntil:'domcontentloaded'});
+   await hq.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert(await hq.locator('#queue .att').count()>=3,'HQ ranks what needs attention');
+   assert.equal(await hq.locator('#dock a').count(),8,'HQ docks every department');
+   assert(!(await hq.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'HQ has no sideways scroll at '+vp.width+'px');
+   await hq.close()}
   assert.deepEqual(errors,[]);
   console.log('Local navigation and JavaScript smoke checks passed. External feeds intentionally blocked; live data not tested.');
  }finally{if(browser)await browser.close();server.kill()}
