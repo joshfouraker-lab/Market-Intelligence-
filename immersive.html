@@ -246,63 +246,94 @@ const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.add
    shockwaves and a corona from the core, an energy arc to the busiest department, and foreground dust.
    Phones get fewer layers; reduced motion keeps everything still. ---- */
 const LITE=M.perf.tier<2||innerWidth<700,hexA=M.hexA;
-let env=null,envH=0,DPR=1,routes=[];
 const sprite=(col,w=64,h=64)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.translate(w/2,h/2);g.scale(w/2,h/2);const gr=g.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,hexA(col,1));gr.addColorStop(.3,hexA(col,.35));gr.addColorStop(1,hexA(col,0));g.fillStyle=gr;g.fillRect(-1,-1,2,2);return c};
 const SPR={gold:sprite('#f5c76b'),violet:sprite('#a99bff'),cyan:sprite('#5ee7ff'),white:sprite('#ffffff'),spike:sprite('#d9ccff',128,8)};
 const fr=x=>x-Math.floor(x),hrand=(a,b=0)=>fr(Math.sin(a*12.9898+b*78.233)*43758.5453);
-const dust=Array.from({length:LITE?12:26},(_,i)=>({x:hrand(i,1),y:hrand(i,2),z:.35+hrand(i,3)*.65,r:8+hrand(i,4)*26,c:['gold','violet','cyan','white'][i%4]}));
+/* ---- night Earth along the bottom of the screen: real coastlines (Natural Earth land mask in assets/earth-land.png),
+   city lights, shipping lanes with ships under way, and flights between hubs. The globe itself is drawn once per
+   resize into the env canvas; only ships, flights and a few glints move each frame. Counts scale with M.perf.detail(). ---- */
+let env=null,envTop=0,DPR=1,E=null,landData=null,LW=0,LH=0,lanes=[],ships=[],flights=[],hubs=[],links=[],lastE=0;
+const D2R=Math.PI/180;
+{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');LW=c.width=img.width;LH=c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);landData=g.getImageData(0,0,LW,LH).data;if(W){buildEnv();draw()}};img.src='assets/earth-land.png?v=20261216'}
+const landF=(lat,lon)=>{if(!landData)return 0;const fx=(lon+180)/360*LW-.5,fy=(90-lat)/180*LH-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0,at=(x,y)=>landData[((Math.min(LH-1,Math.max(0,y)))*LW+(((x%LW)+LW)%LW))*4]>127?1:0;return(at(x0,y0)*(1-ax)+at(x0+1,y0)*ax)*(1-ay)+(at(x0,y0+1)*(1-ax)+at(x0+1,y0+1)*ax)*ay};
+const isLand=(lat,lon)=>{if(!landData)return false;const x=((Math.floor((lon+180)/360*LW)%LW)+LW)%LW,y=Math.min(LH-1,Math.max(0,Math.floor((90-lat)/180*LH)));return landData[(y*LW+x)*4]>127};
+// [lat, lon, weight 1..10]: the Atlantic world, which is what faces the camera
+const CITIES=[[40.7,-74,10],[42.4,-71.1,6],[39.95,-75.2,6],[38.9,-77,6],[39.3,-76.6,4],[35.2,-80.8,4],[33.75,-84.4,7],[25.8,-80.2,7],[28.5,-81.4,4],[27.95,-82.5,4],[30.3,-81.7,3],[32.8,-79.9,2],[36.85,-76.3,3],[35.8,-78.6,3],[36.2,-86.8,4],[38.25,-85.8,3],[39.1,-84.5,3],[39.96,-83,4],[41.5,-81.7,4],[40.4,-80,4],[42.9,-78.9,3],[43.05,-76.15,2],[42.3,-83,6],[41.9,-87.6,9],[43.05,-87.9,4],[44.98,-93.3,5],[38.6,-90.2,5],[39.1,-94.6,4],[39.77,-86.15,4],[35.15,-90.05,3],[29.95,-90.1,4],[29.76,-95.4,8],[32.8,-96.8,8],[30.3,-97.75,5],[29.4,-98.5,5],[35.5,-97.5,3],[36.15,-95.99,3],[33.5,-86.8,3],[30.7,-88.04,2],[39.74,-105,5],[33.45,-112.07,6],[45.5,-73.6,6],[43.65,-79.4,8],[45.4,-75.7,4],[46.8,-71.2,3],[44.65,-63.6,2],[47.56,-52.7,1],[49.9,-97.1,2],[23.1,-82.4,4],[18.5,-69.9,4],[18.45,-66.1,4],[18.0,-76.8,3],[19.4,-99.1,9],[20.7,-103.35,5],[25.7,-100.3,5],[21.0,-89.6,3],[19.2,-96.1,2],[14.6,-90.5,3],[13.7,-89.2,2],[12.1,-86.25,2],[9.9,-84.1,3],[8.98,-79.5,3],[10.5,-66.9,5],[10.65,-71.6,3],[4.7,-74.1,6],[6.25,-75.6,4],[10.4,-75.5,3],[-0.2,-78.5,3],[-2.2,-79.9,3],[-12.05,-77.05,6],[-3.7,-38.5,4],[-8.05,-34.9,4],[-12.97,-38.5,4],[-15.8,-47.9,4],[-19.9,-43.9,5],[-22.9,-43.2,8],[-23.55,-46.6,10],[-25.4,-49.3,4],[-30.0,-51.2,4],[-34.6,-58.4,8],[-34.9,-56.2,3],[-33.45,-70.65,6],[-1.45,-48.5,3],[51.5,-0.1,9],[53.5,-2.25,5],[52.5,-1.9,5],[53.4,-3.0,3],[55.95,-3.2,2],[55.85,-4.25,3],[53.35,-6.25,4],[51.45,-2.6,2],[48.85,2.35,9],[45.75,4.85,4],[43.3,5.4,4],[43.6,1.45,3],[44.85,-0.6,3],[47.2,-1.55,2],[50.6,3.05,3],[50.85,4.35,5],[51.2,4.4,4],[52.37,4.9,5],[51.9,4.5,5],[52.5,13.4,7],[53.55,10,5],[50.1,8.7,5],[48.15,11.6,5],[51.2,6.8,6],[51.45,7.0,6],[50.95,6.95,5],[48.8,9.2,4],[47.4,8.55,4],[46.2,6.15,3],[45.45,9.2,7],[45.05,7.7,4],[41.9,12.5,6],[40.85,14.25,5],[44.5,11.35,3],[43.8,11.25,3],[45.45,12.3,3],[38.1,13.35,3],[40.4,-3.7,7],[41.4,2.15,6],[39.45,-0.4,4],[37.4,-6.0,4],[36.7,-4.4,3],[43.3,-2.95,3],[38.7,-9.15,5],[41.15,-8.6,4],[48.2,16.4,5],[50.1,14.4,4],[47.5,19.05,4],[52.25,21,5],[50.05,19.95,3],[44.4,26.1,4],[42.7,23.3,3],[44.8,20.45,3],[37.95,23.7,5],[40.6,22.95,3],[41.0,28.95,9],[39.9,32.85,5],[38.4,27.15,4],[55.7,12.55,4],[59.9,10.75,3],[59.3,18.05,4],[60.15,24.95,3],[55.75,37.6,9],[59.95,30.3,6],[50.45,30.5,5],[46.5,30.7,3],[30.05,31.25,9],[31.2,29.9,6],[36.8,10.2,4],[36.75,3.05,5],[35.7,-0.6,3],[33.6,-7.6,5],[34.0,-6.85,3],[31.6,-8.0,3],[35.75,-5.8,3],[32.9,13.2,3],[14.7,-17.45,4],[5.6,-0.2,4],[6.45,3.4,8],[9.05,7.5,4],[12.0,8.5,4],[5.35,-4.0,5],[6.3,-10.8,2],[3.85,11.5,3],[4.05,9.7,3],[-4.3,15.3,6],[-8.85,13.25,5],[32.1,34.8,5],[33.9,35.5,4],[31.95,35.9,4],[33.5,36.3,4],[24.7,46.7,6],[21.5,39.2,5],[25.2,55.3,6],[29.4,47.95,4],[33.3,44.4,6],[15.6,32.5,5],[9.0,38.75,5],[-1.3,36.8,5],[-26.2,28.05,7],[-33.9,18.4,5],[-29.85,31.0,4],[64.15,-21.9,1],[21.3,-157.85,2],[37.77,-122.4,7],[34.05,-118.25,9],[47.6,-122.3,6],[45.5,-122.7,4],[32.7,-117.15,5],[36.17,-115.14,4],[40.76,-111.9,3]];
+// shipping lanes as ocean waypoints [lat, lon]
+const LANES=[[[40.4,-73.8],[40.6,-69],[42,-55],[46,-35],[48.6,-15],[49.6,-5],[50.6,0.5],[51.9,3.8]],[[36.0,-5.8],[36.3,-12],[38,-35],[39.8,-60],[40.3,-73]],[[9.4,-79.9],[13,-77.5],[17.5,-74.6],[20.1,-73.6],[24,-72],[33,-74],[40.2,-73.6]],[[29.3,-94.6],[27,-90],[24.2,-83],[24.6,-80],[27.5,-79.6],[33,-75],[45,-35],[49.5,-6],[51.5,2.5]],[[-23.9,-46.3],[-20,-38],[-5,-32],[10,-25],[25,-18],[35.9,-7],[36.0,-5.6]],[[36.0,-5.6],[36.8,0],[37.6,10],[36,15],[34,25],[31.5,32.3]],[[44.5,-63.3],[46,-50],[51,-25],[53.3,-6.5],[53.4,-3.3]],[[6.3,3.3],[4.5,-5],[8,-15],[15,-19],[27,-17],[36,-10],[43.5,-9.5],[48.5,-5.5],[50.5,0.5],[51.9,3.9]],[[-34,18.3],[-25,10],[-5,2],[4,-5]],[[18.3,-64.8],[20,-50],[30,-30],[38,-12],[36.1,-6]],[[25.8,-80],[26.5,-77],[22,-70],[18.6,-67],[15,-62],[10.7,-61.6]],[[37.8,-122.6],[33.7,-118.3]],[[10.5,-75.6],[12,-72],[11,-64],[10.7,-61.5]]];
+function proj(lat,lon,alt=0){const dl=lon-E.lon0,cl=Math.cos(lat),r=E.R*(1+alt),x=r*cl*Math.sin(dl),y=r*(E.cl0*Math.sin(lat)-E.sl0*cl*Math.cos(dl)),z=E.sl0*Math.sin(lat)+E.cl0*cl*Math.cos(dl);return[E.cx+x,E.cy-y,z]}
+function along(pts,u){const n=pts.length-1,f=Math.min(n-1e-6,Math.max(0,u*n)),i=Math.floor(f),k=f-i,a=pts[i],b=pts[i+1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+function densify(wp){const out=[];for(let i=0;i+1<wp.length;i++){const[a1,o1]=wp[i],[a2,o2]=wp[i+1],n=Math.max(2,Math.ceil(Math.hypot(a2-a1,o2-o1)/.6));for(let j=0;j<n;j++)out.push([(a1+(a2-a1)*j/n)*D2R,(o1+(o2-o1)*j/n)*D2R])}out.push(wp.at(-1).map(v=>v*D2R));return out}
+function gc(a,b,n=48){const[la1,lo1]=a,[la2,lo2]=b,v=(la,lo)=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],p=v(la1,lo1),q=v(la2,lo2),d=Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]))||1e-6,out=[];
+ for(let i=0;i<=n;i++){const k=i/n,s1=Math.sin((1-k)*d)/Math.sin(d),s2=Math.sin(k*d)/Math.sin(d),x=s1*p[0]+s2*q[0],y=s1*p[1]+s2*q[1],z=s1*p[2]+s2*q[2];out.push([Math.asin(z),Math.atan2(y,x),Math.sin(k*Math.PI)*Math.min(.035,d*.05)])}return out}
 function buildEnv(){
- envH=Math.round(H*.46);const R=Math.max(W*1.15,900),pcx=W/2,limb=envH-H*(W<960?.16:.2),pcy=limb+R;
- const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*DPR));c.height=Math.max(1,Math.round(envH*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);
- let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- // atmosphere haze over the limb
- const at=g.createRadialGradient(pcx,pcy,R*.995,pcx,pcy,R+H*.16);at.addColorStop(0,'rgba(110,180,255,.42)');at.addColorStop(.12,'rgba(90,150,255,.18)');at.addColorStop(.45,'rgba(124,92,255,.07)');at.addColorStop(1,'rgba(124,92,255,0)');g.fillStyle=at;g.fillRect(0,0,W,envH);
- // planet body
- const pg=g.createRadialGradient(pcx,pcy-R,R*.15,pcx,pcy,R);pg.addColorStop(0,'#173a7a');pg.addColorStop(.2,'#0b1a3f');pg.addColorStop(1,'#050913');g.fillStyle=pg;g.beginPath();g.arc(pcx,pcy,R,0,7);g.fill();
- g.save();g.beginPath();g.arc(pcx,pcy,R,0,7);g.clip();
- // foreshortened latitude and longitude lines
- g.lineWidth=1;for(let k=1;k<9;k++){g.strokeStyle=`rgba(94,231,255,${.11-k*.01})`;g.beginPath();g.arc(pcx,pcy,R-k*k*3.2,Math.PI*1.05,Math.PI*1.95);g.stroke()}
- for(let a=Math.PI*1.05;a<Math.PI*1.95;a+=Math.PI/90){g.strokeStyle='rgba(94,231,255,.05)';g.beginPath();g.moveTo(pcx+Math.cos(a)*R,pcy+Math.sin(a)*R);g.lineTo(pcx+Math.cos(a)*(R-H*.2),pcy+Math.sin(a)*(R-H*.2));g.stroke()}
- // city lights, flattened by perspective near the horizon
- g.globalCompositeOperation='lighter';const cities=[];
- for(let i=0;i<(LITE?16:28);i++){const a=Math.PI*(1.16+rnd()*.68),d=4+Math.pow(rnd(),1.5)*H*.12,x=pcx+Math.cos(a)*(R-d),y=pcy+Math.sin(a)*(R-d);if(y>envH+10)continue;const f=.22+Math.min(1,d/(H*.12))*.5,sz=10+rnd()*34;cities.push({x,y});
-  g.globalAlpha=.55;g.drawImage(SPR.gold,x-sz,y-sz*f,sz*2,sz*2*f);g.globalAlpha=1;
-  const n=LITE?30:60;for(let j=0;j<n;j++){const u=(rnd()-.5)*(rnd()-.5)*4,v=(rnd()-.5)*(rnd()-.5)*4;g.fillStyle=rnd()<.75?`rgba(255,214,140,${.35+rnd()*.6})`:`rgba(220,235,255,${.4+rnd()*.5})`;const s=rnd()<.1?1.6:1;g.fillRect(x+u*sz,y+v*sz*f,s,s*.8)}}
+ const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
+ const R=narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=H*(narrow?.76:.64),lat0=(narrow?-40:-22)*D2R,lon0=(narrow?-68:-22)*D2R;
+ E={R,cx:W/2,cy:limb+R,lat0,lon0,cl0:Math.cos(lat0),sl0:Math.sin(lat0),limb};
+ envTop=Math.max(0,Math.floor(limb-H*.12));const eh=Math.max(1,H-envTop);
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*DPR));c.height=Math.max(1,Math.round(eh*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);g.translate(0,-envTop);
+ // atmosphere glow above the limb
+ const at=g.createRadialGradient(E.cx,E.cy,R*.998,E.cx,E.cy,R+H*.12);at.addColorStop(0,'rgba(110,180,255,.5)');at.addColorStop(.1,'rgba(90,150,255,.2)');at.addColorStop(.5,'rgba(124,92,255,.06)');at.addColorStop(1,'rgba(124,92,255,0)');g.fillStyle=at;g.fillRect(0,envTop,W,eh);
+ // the globe, raster at reduced resolution: ocean, land, glowing coastlines
+ if(landData){const s=narrow?.75:1,gw=Math.ceil(W/s),gh=Math.ceil((H-limb)/s)+1,img=g.createImageData?null:null,oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const og=oc.getContext('2d'),id=og.createImageData(gw,gh),px=id.data,land=new Uint8Array(gw*gh),zz=new Float32Array(gw*gh);
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=(i*s-E.cx)/R,y=(E.cy-(limb+j*s))/R,rho=Math.hypot(x,y);if(rho>=1)continue;const cz=Math.sqrt(1-rho*rho),sc=rho,lat=Math.asin(cz*E.sl0+(rho?y*sc*E.cl0/rho:0)),lon=lon0+Math.atan2(x*sc,rho*cz*E.cl0-y*sc*E.sl0);const k=j*gw+i;zz[k]=cz;land[k]=1+Math.round(landF(lat/D2R,lon/D2R)*254)}
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const k=j*gw+i,L=land[k];if(!L)continue;const z=zz[k],rim=Math.pow(1-z,6),o=k*4,cov=(L-1)/254,coast=1-Math.min(1,Math.abs(cov-.5)*2.2);
+   px[o]=4+cov*12+rim*28+coast*40;px[o+1]=10+cov*20+rim*48+coast*110;px[o+2]=28+cov*34+rim*88+coast*170;px[o+3]=255}
+  og.putImageData(id,0,0);g.imageSmoothingEnabled=true;g.drawImage(oc,0,limb,gw*s,gh*s)}
+ else{const pg=g.createRadialGradient(E.cx,E.cy-R,R*.15,E.cx,E.cy,R);pg.addColorStop(0,'#173a7a');pg.addColorStop(.2,'#0b1a3f');pg.addColorStop(1,'#050913');g.fillStyle=pg;g.beginPath();g.arc(E.cx,E.cy,R,0,7);g.fill()}
+ g.save();g.beginPath();g.arc(E.cx,E.cy,R,0,7);g.clip();g.globalCompositeOperation='lighter';
+ // faint graticule
+ g.strokeStyle='rgba(94,231,255,.06)';g.lineWidth=1;for(let la=-30;la<=75;la+=15){g.beginPath();let m=0;for(let lo=-180;lo<=60;lo+=2){const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}
+ for(let lo=-180;lo<=60;lo+=15){g.beginPath();let m=0;for(let la=-60;la<=80;la+=2){const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}
+ // city lights: clustered around real cities, only on land
+ let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,gauss=()=>(rnd()+rnd()+rnd()-1.5)*1.15;hubs=[];
+ if(landData)for(const[la,lo,w]of CITIES){const[x0,y0,z0]=proj(la*D2R,lo*D2R);if(z0<.02||y0<limb-4||x0<-60||x0>W+60)continue;const n=Math.round((16+w*w*4.5)*det),spr=.25+w*.07;
+  for(let i=0;i<n;i++){const a=la+gauss()*spr,b=lo+gauss()*spr*1.3;if(!isLand(a,b))continue;const[x,y,z]=proj(a*D2R,b*D2R);if(z<0)continue;const hot=rnd();g.fillStyle=hot<.12?'rgba(255,244,220,.95)':`rgba(255,${190+rnd()*40|0},${100+rnd()*60|0},${.35+rnd()*.55})`;const sz=hot<.12?1.8:1.3;g.fillRect(x,y,sz,sz*Math.max(.5,z))}
+  const gs=(6+w*3.2)*(.6+z0*.6);g.globalAlpha=.3+w*.045;g.drawImage(SPR.gold,x0-gs,y0-gs*z0*.8,gs*2,gs*2*z0*.8);g.globalAlpha=1;hubs.push({x:x0,y:y0,z:z0,w,la:la*D2R,lo:lo*D2R})}
+ // rural scatter
+ if(landData)for(let i=0;i<2600*det;i++){const la=-35+rnd()*95,lo=-130+rnd()*175;if(!isLand(la,lo))continue;const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0||y<limb||x<0||x>W)continue;g.fillStyle=`rgba(255,205,140,${.12+rnd()*.3})`;g.fillRect(x,y,1,1)}
+ // shipping lanes
+ lanes=LANES.map(densify);g.setLineDash([3,5]);g.strokeStyle='rgba(120,200,255,.16)';for(const L of lanes){g.beginPath();let m=0;for(const[la,lo]of L){const[x,y,z]=proj(la,lo);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}g.setLineDash([]);
  g.restore();
- // trade routes between cities, arcing over the surface
- routes=[];cities.sort((a,b)=>a.x-b.x);
- for(let i=0;i+1<cities.length;i++){if(rnd()<.35)continue;const A=cities[i],B=cities[Math.min(cities.length-1,i+1+(rnd()*3|0))],d=Math.hypot(B.x-A.x,B.y-A.y);if(d<40)continue;const mx=(A.x+B.x)/2,my=Math.min(A.y,B.y)-d*.28;routes.push([A.x,A.y,mx,my,B.x,B.y,rnd()]);
-  g.strokeStyle=i%3?'rgba(94,231,255,.22)':'rgba(245,199,107,.25)';g.lineWidth=1;g.beginPath();g.moveTo(A.x,A.y);g.quadraticCurveTo(mx,my,B.x,B.y);g.stroke()}
- // bright atmospheric rim
- g.globalCompositeOperation='lighter';g.shadowColor='#5aa8ff';g.shadowBlur=22;g.strokeStyle='rgba(140,200,255,.8)';g.lineWidth=2;g.beginPath();g.arc(pcx,pcy,R,Math.PI*1.08,Math.PI*1.92);g.stroke();g.shadowBlur=0;
- g.strokeStyle='rgba(200,230,255,.55)';g.lineWidth=.8;g.beginPath();g.arc(pcx,pcy,R-1,Math.PI*1.08,Math.PI*1.92);g.stroke();
- env=c}
-function netPulses(t){if(!routes.length)return;const oy=H-envH;ctx.save();ctx.globalCompositeOperation='lighter';
- for(const[x0,y0,mx,my,x1,y1,ph]of routes){const k=fr(t*.12+ph),q=1-k,x=q*q*x0+2*q*k*mx+k*k*x1,y=oy+q*q*y0+2*q*k*my+k*k*y1;ctx.globalAlpha=Math.sin(k*Math.PI)*.9;ctx.drawImage(ph>.5?SPR.cyan:SPR.gold,x-7,y-7,14,14)}
+ // bright rim
+ g.globalCompositeOperation='lighter';g.strokeStyle='rgba(150,205,255,.75)';g.lineWidth=1.6;g.beginPath();g.arc(E.cx,E.cy,R,Math.PI*1.02,Math.PI*1.98);g.stroke();g.globalAlpha=.35;g.lineWidth=6;g.strokeStyle='rgba(90,160,255,.6)';g.stroke();g.globalAlpha=1;
+ env=c;
+ // moving traffic
+ const nS=Math.max(6,Math.round((narrow?14:26)*det));ships=Array.from({length:nS},(_,i)=>({l:i%lanes.length,u:hrand(i,5),v:(.006+hrand(i,6)*.006)*(hrand(i,7)<.5?1:-1)}));
+ const big=hubs.filter(h=>h.w>=5&&h.z>.05);flights=[];if(big.length>2){const nF=Math.max(3,Math.round((narrow?6:12)*det));for(let i=0;i<nF;i++)flights.push(newFlight(big,i))}
+ links=big.sort((a,b)=>b.w-a.w).slice(0,narrow?3:5)}
+function newFlight(big,i){const a=big[Math.floor(Math.random()*big.length)];let b=a;for(let k=0;k<6&&(b===a||Math.hypot(b.x-a.x,b.y-a.y)<60);k++)b=big[Math.floor(Math.random()*big.length)];return{p:gc([a.la,a.lo],[b.la,b.lo]),u:i===undefined?0:Math.random(),v:.05+Math.random()*.05,c:Math.random()<.5?SPR.cyan:SPR.white}}
+function earthLive(t,{cx,cy,cr}){if(!E)return;const dt=lastE?Math.min(.1,Math.max(0,t-lastE)):0;lastE=t;ctx.save();ctx.globalCompositeOperation='lighter';
+ // the core's reflection on the night side
+ if(cy<E.limb){ctx.globalAlpha=.3;ctx.drawImage(SPR.violet,cx-cr*1.6,E.limb-cr*.4,cr*3.2,H-E.limb+cr);ctx.globalAlpha=1}
+ // data uplinks from the core down to the biggest cities
+ links.forEach((h,i)=>{const mx=(cx+h.x)/2,my=Math.min(cy,h.y)+(h.y-cy)*.15;ctx.strokeStyle='rgba(245,199,107,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy+cr);ctx.quadraticCurveTo(mx,my,h.x,h.y);ctx.stroke();
+  const k=fr(t*.22+i*.37),q=1-k,x=q*q*cx+2*q*k*mx+k*k*h.x,y=q*q*(cy+cr)+2*q*k*my+k*k*h.y;ctx.globalAlpha=.8;ctx.drawImage(SPR.gold,x-5,y-5,10,10);ctx.globalAlpha=.35+.3*Math.sin(t*2+i);ctx.drawImage(SPR.gold,h.x-12,h.y-6,24,12);ctx.globalAlpha=1});
+ // ships with short wakes
+ for(const s of ships){s.u+=s.v*dt;if(s.u>1)s.u-=1;if(s.u<0)s.u+=1;const L=lanes[s.l];const[la,lo]=along(L,s.u),[x,y,z]=proj(la,lo);if(z<.01||y<E.limb||x<-10||x>W+10)continue;
+  const[lb,ob]=along(L,Math.min(1,Math.max(0,s.u-Math.sign(s.v)*.04))),[xb,yb]=proj(lb,ob);ctx.strokeStyle='rgba(170,220,255,.5)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(xb,yb);ctx.lineTo(x,y);ctx.stroke();
+  const sz=5+z*7,bl=.75+.25*Math.sin(t*5+s.l*3+s.u*40);ctx.globalAlpha=bl;ctx.drawImage(SPR.white,x-sz/2,y-sz/2,sz,sz);ctx.globalAlpha=.6;ctx.drawImage(SPR.gold,x-sz*1.4,y-sz*.6,sz*2.8,sz*1.2);ctx.fillStyle='#fff';ctx.globalAlpha=1;ctx.fillRect(x-.8,y-.8,1.6,1.6)}ctx.globalAlpha=1;
+ // flights: a bright head with a fading trail along a great-circle arc
+ const big=hubs.filter(h=>h.w>=5&&h.z>.05);flights.forEach((f,i)=>{f.u+=f.v*dt;if(f.u>1.15){flights[i]=newFlight(big);return}const n=f.p.length-1;let px=null,py=null;
+  for(let s=0;s<=8;s++){const u=Math.min(1,Math.max(0,f.u-s*.012));const j=Math.min(n,Math.floor(u*n)),[la,lo,al]=f.p[j],[x,y,z]=proj(la,lo,al);if(z<0){px=null;continue}if(px!==null){ctx.strokeStyle=`rgba(200,235,255,${.75*(1-s/8)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}else if(s===0&&f.u<=1){ctx.drawImage(f.c,x-6,y-6,12,12)}px=x;py=y}});
  ctx.restore()}
 function disk(t,{cx,cy,cr,rx},front){const n=LITE?5:8,a0=front?0:Math.PI,a1=front?Math.PI:Math.PI*2;ctx.save();ctx.globalCompositeOperation='lighter';
  if(!front){ctx.globalAlpha=.6;ctx.drawImage(SPR.violet,cx-rx*1.05,cy-rx*.38,rx*2.1,rx*.76);ctx.globalAlpha=1}
- for(let i=0;i<n;i++){const k=i/(n-1),r=cr*1.75+k*(rx*.98-cr*1.75),dir=i%2?1:-1;ctx.strokeStyle=hexA(i%3?'#8f7bff':'#f5c76b',(.42-k*.22)*(front?1:.6));ctx.lineWidth=.8+(1-k)*2.4;ctx.setLineDash([1.5+k*16,5+i*3.5]);ctx.lineDashOffset=-t*(46-k*30)*dir;ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,a0,a1);ctx.stroke()}
+ for(let i=0;i<n;i++){const k=i/(n-1),r=cr*1.75+k*(rx*.98-cr*1.75),dir=i%2?1:-1;ctx.strokeStyle=hexA(i%3?'#8f7bff':'#f5c76b',(.3-k*.16)*(front?1:.6));ctx.lineWidth=.8+(1-k)*2.4;ctx.setLineDash([1.5+k*16,5+i*3.5]);ctx.lineDashOffset=-t*(46-k*30)*dir;ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,a0,a1);ctx.stroke()}
  ctx.setLineDash([]);ctx.restore()}
-function shock(t,{cx,cy,cr,rx}){if(M.reduced)return;const P=Math.max(2.6,5-urgent*.45);ctx.save();ctx.globalCompositeOperation='lighter';
- for(const off of[0,.5]){const k=fr(t/P+off),r=cr*1.1+k*rx*1.25,a=Math.pow(1-k,2)*.55;ctx.strokeStyle=hexA('#f5c76b',a);ctx.lineWidth=.6+2.4*(1-k);ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,0,7);ctx.stroke();
+function shock(t,{cx,cy,cr,rx}){if(M.reduced)return;const P=Math.max(4,7-urgent*.5);ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const off of[0,.5]){const k=fr(t/P+off),r=cr*1.1+k*rx*1.25,a=Math.pow(1-k,2)*.3;ctx.strokeStyle=hexA('#f5c76b',a);ctx.lineWidth=.6+2.4*(1-k);ctx.beginPath();ctx.ellipse(cx,cy,r,r*.36,0,0,7);ctx.stroke();
   if(k<.35){ctx.strokeStyle=hexA('#c9b8ff',a*.7*(1-k/.35));ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,cr*(1.05+k*2.4),0,7);ctx.stroke()}}
  ctx.restore()}
-function corona(t,{cx,cy,cr},beat){ctx.save();ctx.globalCompositeOperation='lighter';const n=LITE?8:14;
- for(let i=0;i<n;i++){const a=i/n*Math.PI*2+t*.08*(i%2?1:-1)+i,L=cr*(1.4+1.5*Math.pow(Math.sin(t*.9+i*2.1)*.5+.5,2));ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.globalAlpha=.32+.25*beat;ctx.drawImage(SPR.spike,0,-cr*.09,L*1.4,cr*.18);ctx.restore()}
+function corona(t,{cx,cy,cr},beat){ctx.save();ctx.globalCompositeOperation='lighter';const n=LITE?5:8;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+t*.08*(i%2?1:-1)+i,L=cr*(1.4+1.5*Math.pow(Math.sin(t*.9+i*2.1)*.5+.5,2));ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.globalAlpha=.16+.12*beat;ctx.drawImage(SPR.spike,0,-cr*.09,L*1.4,cr*.18);ctx.restore()}
  // anamorphic lens streak
- ctx.globalAlpha=.35+.3*beat;ctx.drawImage(SPR.cyan,cx-cr*6,cy-cr*.16,cr*12,cr*.32);ctx.globalAlpha=.5;ctx.drawImage(SPR.white,cx-cr*2.2,cy-cr*.07,cr*4.4,cr*.14);
+ ctx.globalAlpha=.15+.12*beat;ctx.drawImage(SPR.cyan,cx-cr*6,cy-cr*.16,cr*12,cr*.32);ctx.globalAlpha=.25;ctx.drawImage(SPR.white,cx-cr*2.2,cy-cr*.07,cr*4.4,cr*.14);
  ctx.restore()}
-function bolt(t,{cx,cy,cr},st){if(M.reduced)return;const s=st.reduce((m,x)=>x.h>(m?.h??-1)?x:m,null);if(!s||s.h<.5)return;const q=Math.floor(t*9);if(hrand(q,9)<.18)return;
- const dx=s.x-cx,dy=s.y-cy,d=Math.hypot(dx,dy),nx=-dy/d,ny=dx/d,seg=14,pts=[];for(let i=0;i<=seg;i++){const k=i/seg,j=(i&&i<seg)?(hrand(q,i)-.5)*Math.min(46,d*.12)*Math.sin(k*Math.PI):0;pts.push([cx+dx*(cr/d)+(dx*(1-cr/d))*k+nx*j,cy+dy*(cr/d)+(dy*(1-cr/d))*k+ny*j])}
- ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';for(const[w,a,c]of[[5,.18,s.col],[1.3,.85,'#ffffff']]){ctx.strokeStyle=hexA(c,a);ctx.lineWidth=w;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}ctx.restore()}
 // the ring around the core: S&P 500 closes for about three months, one bar per trading day, newest (white) at 12 o'clock
 function dataRing(t,{cx,cy,cr}){if(!ring||ring.length<4)return;const v=ring.slice(-96),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,n=v.length,r0=cr*1.62,len=cr*.55,sweep=M.reduced?1:Math.min(1,t/1.8);
  ctx.save();ctx.lineWidth=Math.max(1.2,Math.min(3.4,r0*2*Math.PI/n*.5));
  for(let i=0;i<n;i++){if(i/n>sweep)break;const a=-Math.PI/2+i/n*Math.PI*2,k=(v[i]-lo)/sp,L=3+k*len,last=i===n-1,up=i&&v[i]>=v[i-1];ctx.strokeStyle=last?'#fff':hexA(up?'#9fd0ff':'#b39bff',.35+k*.5);ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*(r0+L),cy+Math.sin(a)*(r0+L));ctx.stroke()}
- ctx.restore()}
-function bokeh(t){ctx.save();ctx.globalCompositeOperation='lighter';const px=ptr?(ptr.x/W-.5):0,py=ptr?(ptr.y/H-.5):0,sy=scrollY;
- for(const d of dust){const x=fr(d.x+px*d.z*.04+t*.004*d.z)*(W+80)-40,y=fr(d.y-t*.006*d.z-sy*d.z*.0006+py*d.z*.03)*(H+80)-40,r=d.r*d.z;ctx.globalAlpha=.07+d.z*.12;ctx.drawImage(SPR[d.c],x-r,y-r,r*2,r*2)}
  ctx.restore()}
 function coreKey(){const k=$('coreKey');if(!k)return;k.replaceChildren(
  el('span',{},el('i',{class:'bars'}),ring?'Ring = S&P 500, last 3 months, 1 bar per day':'Ring = market data unavailable'),
@@ -315,8 +346,7 @@ function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const[x,y,r,ph]of stars){ctx.globalAlpha=.2+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
  FX.back(ctx,t,CI);
- env&&ctx.drawImage(env,0,H-env.height/DPR,W,env.height/DPR);netPulses(t);
- FX.step(t,CI);FX.trails(ctx);FX.halo(ctx,t,CI,null);disk(t,CI,0);
+ FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);earthLive(t,CI);FX.halo(ctx,t,CI,null);disk(t,CI,0);
  // stations
  const st=deps.map((k,i)=>{const a=-Math.PI/2+i/deps.length*Math.PI*2+t*.045,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,depth=(Math.sin(a)+1)/2,h=heat[k]/hMax;return{k,a,x,y,depth,h,col:DEPT[k][2]}});
  ctx.strokeStyle='rgba(245,199,107,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();
@@ -339,11 +369,10 @@ function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  ctx.fillStyle='#fffaf0';ctx.font=`600 ${Math.round(cr*.95)}px Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.92;ctx.fillText('M',cx,cy+cr*.05);ctx.globalAlpha=1;
  // urgency gauge around the core
  const u=Math.min(1,urgent/5);ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,Math.PI*1.5);ctx.stroke();ctx.strokeStyle='#f5c76b';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,-Math.PI/2+Math.PI*2*u*(M.reduced?1:Math.min(1,t/2)));ctx.stroke();
- dataRing(t,CI);disk(t,CI,1);bolt(t,CI,st);
+ dataRing(t,CI);disk(t,CI,1);
  st.filter(s=>s.depth>=.5).sort((a,b)=>a.depth-b.depth).forEach(station);
  // scan sweep across the orbit
  if(!M.reduced){const a=t*.6;ctx.strokeStyle='rgba(94,231,255,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*rx*1.12,cy+Math.sin(a)*ry*1.12);ctx.stroke()}
- bokeh(t);
 }
 const frame=n=>{raf=0;if(paused||document.hidden)return;if(last&&!M.perf.due(n,last)){raf=requestAnimationFrame(frame);return}t+=Math.min(50,last?n-last:16)/1000*rate;last=n;M.perf.time(draw);raf=requestAnimationFrame(frame)};
 const kick=()=>{if(!raf&&!paused&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}else if(paused)draw()};
