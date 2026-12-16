@@ -45,12 +45,12 @@ M.tiles(tbox,tiles,{onActive:showRib});
 
 /* ---------- desks ---------- */
 const DESKS=[
- ['jobs','Jobs & wages','Is hiring holding up, and are paychecks keeping pace with prices?',['PAYEMS_CH','UNRATE','ICSA','JTSJOL','CES0500000003','CIVPART']],
- ['inflation','Inflation','How fast prices are rising, and whether it is broad or concentrated.',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','T10YIE']],
+ ['jobs','Jobs & wages','Is hiring holding up, and are paychecks keeping pace with prices?',['PAYEMS_CH','UNRATE','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],
+ ['inflation','Inflation','How fast prices are rising, and whether it is broad or concentrated.',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],
  ['consumers','Consumers','Spending is two-thirds of the economy. Watch real income and savings for staying power.',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT']],
- ['construction','Housing & construction','Leading indicators for residential and commercial contractors.',['HOUST','PERMIT','TTLCONS','USCONS_CH','WPUSI012011','MORTGAGE30US','CSUSHPINSA']],
+ ['construction','Housing & construction','Leading indicators for residential and commercial contractors.',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS_CH','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','MORTGAGE30US','CSUSHPINSA']],
  ['growth','Growth & business','Total output, factories and business investment.',['GDPC1','INDPRO','DGORDER']],
- ['credit','Credit','Whether households and businesses can still borrow.',['DRCCLACBS','DRTSCILM','BAMLH0A0HYM2','BAMLC0A0CM']],
+ ['credit','Credit','Whether households and businesses can still borrow.',['BUSLOANS','DRTSCILM','DRCCLACBS','BAMLH0A0HYM2','BAMLC0A0CM']],
  ['fed','Fed & liquidity','Policy rates, the Fed’s balance sheet and the money supply.',['DFF','T10Y2Y','WALCL','M2SL','RRPONTSYD']],
  ['global','Global','The dollar, oil and trade.',['DTWEXBGS','DCOILWTICO','BOPGSTB']]];
 const tabs=el('div',{class:'tabs',role:'tablist','aria-label':'Economic desks'});

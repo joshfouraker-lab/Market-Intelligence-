@@ -23,7 +23,7 @@ M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portf
 M.nav=active=>{
  const nav=el('nav',{'aria-label':'MERLIN departments'},M.PAGES.map(([href,label,key])=>el('a',{href,class:key==='brief'?'brief':null,'aria-current':key===active?'page':null,text:label})));
  const prog=el('div',{class:'mprogress'});
- const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'mark',href:'immersive.html','aria-label':'MERLIN headquarters',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
+ const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'mark',href:'merlin.html','aria-label':'MERLIN command center',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
  document.body.prepend(bar);M.hud();
  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`},{passive:true});
  const cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-24;
@@ -62,7 +62,28 @@ UNRATE:'Share of the labor force without a job and looking.',PAYEMS:'Total jobs 
 CPIAUCSL:'Headline consumer inflation, year over year.',CPILFESL:'Inflation excluding food and energy, which shows the underlying trend.',PCEPILFE:'The Fed’s preferred inflation gauge. Its target is 2%.',CUSR0000SAH1:'Rent and owners’ housing costs: the largest piece of CPI.',CPIUFDSL:'Grocery and restaurant prices, year over year.',
 GDPC1:'Total output of the economy after inflation, versus a year earlier.',INDPRO:'Output of factories, mines and utilities versus a year earlier.',DGORDER:'Orders for long-lasting goods; a read on business investment plans.',
 HOUST:'New homes started, at an annual rate. Leading indicator for residential contractors.',PERMIT:'Permits issued for new homes: work that is coming soon.',USCONS:'People employed in construction. The monthly change shows whether crews are hiring.',TTLCONS:'Total spending on construction projects, at an annual rate.',WPUSI012011:'Producer prices for construction materials, versus a year earlier. Feeds bids and margins.',CSUSHPINSA:'S&P CoreLogic Case-Shiller national home price index, versus a year earlier. Reported with a lag.',
-BOPGSTB:'Exports minus imports of goods and services. Negative means a deficit.',PAYEMS_CH:'Jobs added or lost each month: the headline number in the monthly jobs report.',USCONS_CH:'Construction jobs added or lost each month.'};
+BOPGSTB:'Exports minus imports of goods and services. Negative means a deficit.',PAYEMS_CH:'Jobs added or lost each month: the headline number in the monthly jobs report.',TLRESCONS:'Spending on homes and remodeling, at an annual rate. The pipeline for residential builders and trades.',TLNRESCONS:'Spending on commercial, industrial, institutional and public projects, at an annual rate.',CES2000000003:'Average hourly pay for construction workers. Rising pay squeezes bids unless contractors can pass it on.',JTS2300JOL:'Open construction jobs employers are trying to fill. High openings mean crews are hard to find.',WPU081:'Producer prices for lumber and wood products versus a year earlier. A direct input to framing and finish work.',WPU1017:'Producer prices for steel mill products versus a year earlier. Feeds structural, rebar and mechanical costs.',CPIMEDSL:'Medical care prices versus a year earlier. Health plan renewals tend to follow this trend.',ECIALLCIV:'Total cost of employee pay and benefits versus a year earlier: what employers pay per worker.',BUSLOANS:'Commercial and industrial loans on bank books. Growth means businesses are borrowing to fund work.',USCONS_CH:'Construction jobs added or lost each month.'};
+
+/* ---------- market regime: transparent, rule-based readings ---------- */
+M.regime=()=>{const S=M.S,L=id=>M.latest(S(id)),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,rules=[];
+ const add=(key,label,sub,value,signal,rule,id)=>rules.push({key,label,sub,value,signal,rule,id});
+ (()=>{const s=S('SP500');if(!s)return;const v=s.obs.map(o=>o[1]),x=v.at(-1),ma=mean(v.slice(-50));const gap=(x/ma-1)*100;
+  add('trend','Stock trend','S&P 500 vs its 50-day average',M.signed(gap,1,'%'),gap>1?'supportive':gap<-1?'caution':'neutral','Above the average by more than 1% is supportive; below by more than 1% is caution.','SP500');
+  const hi=Math.max(...v),dd=(x/hi-1)*100;add('drawdown','Drawdown','S&P 500 below its 6-month high',M.signed(dd,1,'%'),dd>-5?'supportive':dd>-10?'neutral':'caution','Within 5% of the high is supportive; more than 10% below is caution.','SP500')})();
+ (()=>{const l=L('VIXCLS');if(!l)return;add('vix','Volatility','VIX',l.v.toFixed(1),l.v<16?'supportive':l.v<22?'neutral':'caution','Below 16 is calm; 16 to 22 is normal; above 22 is caution.','VIXCLS')})();
+ (()=>{const s=S('BAMLH0A0HYM2');if(!s)return;const x=s.obs.at(-1)[1],m=s.obs.at(-22)?.[1]??s.obs[0][1],ch=x-m;
+  add('credit','Credit stress','High-yield spread and its 1-month change',`${x.toFixed(2)}% (${M.signed(ch*100,0,' bp')})`,x>5||ch>.3?'caution':x<4&&ch<=.1?'supportive':'neutral','Below 4% and not widening is supportive; above 5% or 30 bp wider in a month is caution.','BAMLH0A0HYM2')})();
+ (()=>{const l=L('T10Y3M');if(!l)return;add('curve','Yield curve','10-year minus 3-month Treasury',M.signed(l.v,2,' pts'),l.v>.5?'supportive':l.v<0?'caution':'neutral','Inverted (below zero) is caution; above 0.5 points is a normal, supportive slope.','T10Y3M')})();
+ (()=>{const l=L('NFCI');if(!l)return;add('conditions','Financial conditions','Chicago Fed NFCI',l.v.toFixed(2),l.v<-.3?'supportive':l.v>0?'caution':'neutral','Below −0.3 is looser than average; above zero is tighter than average.','NFCI')})();
+ (()=>{const s=S('ICSA');if(!s||s.obs.length<20)return;const v=s.obs.map(o=>o[1]),now=mean(v.slice(-4)),then=mean(v.slice(-17,-13)),ch=(now/then-1)*100;
+  add('claims','Layoffs','Jobless claims, 4-week average vs 3 months ago',`${Math.round(now/1000)}k (${M.signed(ch,0,'%')})`,ch>15?'caution':ch>5?'neutral':'supportive','Up more than 15% is caution; up 5–15% is neutral; flat or lower is supportive.','ICSA')})();
+ (()=>{const l=L('PCEPILFE');if(!l)return;add('inflation','Inflation','Core PCE, year over year',l.v.toFixed(1)+'%',l.v<2.5?'supportive':l.v<3?'neutral':'caution','Below 2.5% is near the Fed’s goal; 3% or more is caution.','PCEPILFE')})();
+ (()=>{const l=L('DFII10');if(!l)return;add('real','Real yields','10-year yield after inflation',l.v.toFixed(2)+'%',l.v<1.5?'supportive':l.v<2.25?'neutral':'caution','Above 2.25% is restrictive for valuations; below 1.5% is supportive.','DFII10')})();
+ const tally={supportive:0,neutral:0,caution:0};rules.forEach(r=>tally[r.signal]++);
+ const lean=tally.caution>=tally.supportive+2?'cautious':tally.supportive>=tally.caution+2?'supportive':'mixed';
+ return{rules,tally,lean}};
+/* How unusual is the latest change? z-score against the series' own recent changes. */
+M.surprise=s=>{const o=s?.obs;if(!o||o.length<12)return null;const d=o.slice(1).map((p,i)=>p[1]-o[i][1]),last=d.at(-1),hist=d.slice(-Math.min(60,d.length),-1),mu=hist.reduce((a,b)=>a+b,0)/hist.length,sd=Math.sqrt(hist.reduce((a,b)=>a+(b-mu)**2,0)/hist.length)||1e-9;return{z:(last-mu)/sd,last}};
 /* Month-over-month change of a level series, as its own series. */
 M.derive=(id,newId,label)=>{const s=M.S(id);if(!s||M.S(newId))return M.S(newId);const o=s.obs.slice(1).map((p,i)=>[p[0],+(p[1]-s.obs[i][1]).toFixed(1)]);const d={id:newId,label,group:s.group,unit:'kchg',change:'k',freq:s.freq,obs:o,stale:s.stale};M.markets.series.push(d);return d};
 
@@ -295,13 +316,13 @@ M.hud=(opts={})=>{
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
 };
-M.command=async()=>{
- let ov=document.querySelector('.hud-cmd');if(ov&&!ov.hidden){ov.querySelector('input').focus();return}
+M.command=async(q='')=>{q=typeof q==='string'?q:'';
+ let ov=document.querySelector('.hud-cmd');if(ov&&!ov.hidden){const i=ov.querySelector('input');if(q){i.value=q;ov._draw()}i.focus();return}
  await M.load();const back=document.activeElement;
  if(!ov){const inp=el('input',{type:'text',role:'combobox','aria-expanded':'true','aria-controls':'hudList','aria-autocomplete':'list',placeholder:'Jump to a page or section, or pull up any data series…','aria-label':'Command'}),list=el('ul',{id:'hudList',role:'listbox'}),pv=el('div',{class:'pv','aria-live':'polite'});
   ov=el('div',{class:'hud-cmd',role:'dialog','aria-modal':'true','aria-label':'MERLIN command console'},el('div',{class:'box'},el('div',{class:'q'},el('span',{text:'MERLIN ▸'}),inp,el('kbd',{text:'esc'})),el('div',{class:'split'},list,pv)));
   document.body.append(ov);
-  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'}]);
+  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'}]);
   const secs=[...document.querySelectorAll('section[id] h2')].map(h=>({kind:'Section',label:h.textContent,go:'#'+h.closest('section').id}));
   const ser=(M.markets?.series||[]).filter(s=>!s.id.endsWith('_CH')).map(s=>({kind:'Data',label:s.label,s,go:PAGE_OF_GROUP[s.group]||'economy.html'}));
   const all=[...secs,...pages,...ser];let shown=[],sel=0;
@@ -319,7 +340,7 @@ M.command=async()=>{
   inp.addEventListener('input',()=>{sel=0;draw()});
   ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowDown'){sel=Math.min(shown.length-1,sel+1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);mark();e.preventDefault()}else if(e.key==='Enter'){go();e.preventDefault()}else if(e.key==='Tab')e.preventDefault()});
   ov.addEventListener('click',e=>{if(e.target===ov)close()});ov._draw=draw}
- ov.hidden=false;const inp=ov.querySelector('input');inp.value='';ov._draw();inp.focus()};
+ ov.hidden=false;const inp=ov.querySelector('input');inp.value=q;ov._draw();inp.focus()};
 /* ---------- generative effects engine (shared by every hero) ---------- */
 /* Layers: nebula, aurora, god rays, neural mesh, comets, a particle vortex around the core,
    and a halo of sacred geometry with a radial bar ring drawn from the active data series. */

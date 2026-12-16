@@ -5,6 +5,7 @@ on:
     paths:
       - index.html
       - brief.html
+      - merlin.html
       - markets.html
       - economy.html
       - politics.html

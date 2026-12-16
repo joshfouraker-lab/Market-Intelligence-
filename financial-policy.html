@@ -58,6 +58,8 @@ const tp=[].concat(M.brief?.talk||[]).find(x=>x&&/health|401|retire|plan|benefit
 if(tp)W.append(M.section('talk','Say it to a client','A plan-sponsor talking point from today’s brief','',el('div',{class:'panel'},el('p',{style:'font-size:19px;line-height:1.5',text:tp.q}),el('p',{class:'note',style:'margin-top:10px',text:'Why now: '+tp.why}))));
 
 /* rates */
+const hc=['CPIMEDSL','ECIALLCIV'].filter(M.S);
+if(hc.length){const g=el('div',{class:'cgrid'});W.append(M.section('costs','Benefits cost pressure','What employee benefits cost','Medical prices drive health plan renewals; the employment cost index tracks total pay and benefits per worker.',g));M.chartCards(g,hc)}
 const ids=['DGS3MO','DGS10','DFII10','MORTGAGE30US'].filter(M.S);
 if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('rates','Rates behind the plans','What cash, bonds and borrowing pay today','Stable-value and money-market options, bond income, real (after-inflation) yields and what employees pay to borrow.',g));M.chartCards(g,ids)}
 

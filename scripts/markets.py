@@ -62,6 +62,8 @@ SERIES = [
     ("PCEPILFE", "Core PCE (Fed's gauge)", "inflation", "yoy", "pp", "m"),
     ("CUSR0000SAH1", "Shelter inflation", "inflation", "yoy", "pp", "m"),
     ("CPIUFDSL", "Food inflation", "inflation", "yoy", "pp", "m"),
+    ("CPIMEDSL", "Medical care inflation", "inflation", "yoy", "pp", "m"),
+    ("ECIALLCIV", "Employment cost index", "labor", "yoy", "pp", "q"),
     # economy: growth and business
     ("GDPC1", "Real GDP growth", "growth", "yoy", "pp", "q"),
     ("INDPRO", "Industrial production", "growth", "yoy", "pp", "m"),
@@ -73,6 +75,13 @@ SERIES = [
     ("TTLCONS", "Construction spending", "trades", "usd_mil", "pct", "m"),
     ("WPUSI012011", "Construction materials prices", "trades", "yoy", "pp", "m"),
     ("CSUSHPINSA", "Home prices", "trades", "yoy", "pp", "m"),
+    ("TLRESCONS", "Residential construction spending", "trades", "usd_mil", "pct", "m"),
+    ("TLNRESCONS", "Nonresidential construction spending", "trades", "usd_mil", "pct", "m"),
+    ("CES2000000003", "Construction hourly earnings", "trades", "usd", "pct", "m"),
+    ("JTS2300JOL", "Construction job openings", "trades", "rate_k", "pct", "m"),
+    ("WPU081", "Lumber and wood prices", "trades", "yoy", "pp", "m"),
+    ("WPU1017", "Steel mill products prices", "trades", "yoy", "pp", "m"),
+    ("BUSLOANS", "Business loans at banks", "credit", "usd_bil", "pct", "m"),
     # global
     ("BOPGSTB", "Trade balance", "global", "usd_mil", "abs", "m"),
 ]
@@ -135,7 +144,9 @@ def main():
     except (OSError, ValueError, KeyError, TypeError):
         old, age = {}, None
     # The research workflow runs every 15 minutes; FRED updates daily.
-    same_list = set(old) == {row[0] for row in SERIES}
+    # Compare with what was requested last time, so a series FRED rejects does not force a refetch every run.
+    asked = set(previous.get("requested") or old) if old else set()
+    same_list = asked == {row[0] for row in SERIES}
     if same_list and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
         print(f"markets.json is {age} old; skipping")
         return 0
@@ -167,6 +178,7 @@ def main():
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "Federal Reserve Bank of St. Louis (FRED)",
         "errors": errors,
+        "requested": [row[0] for row in SERIES],
         "series": series,
     }, indent=1))
     print(f"{len(series)} series, {len(errors)} errors")

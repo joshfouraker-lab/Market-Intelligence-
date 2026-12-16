@@ -80,3 +80,4 @@ body.hud .sechead h2::before{content:'◢ ';color:var(--holo);font-size:.6em;ver
 @media(max-width:720px){.hud-cmd .split{grid-template-columns:1fr}.hud-cmd .pv{display:none}.hud-cmd ul{border:0}}
 @media(prefers-reduced-motion:reduce){.hud-pre{opacity:1;transform:none;filter:none}.hud-bar .tape div{animation:none}.hud-ret,.hud-boot{display:none!important}.hud-tilt{transform:none!important}}
 @media(pointer:coarse){.hud-ret{display:none}}
+@media print{.hud-pre{opacity:1!important;transform:none!important;filter:none!important}.hud-bar,.hud-frame,.hud-ret,.hud-boot{display:none!important}}

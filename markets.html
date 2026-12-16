@@ -22,23 +22,7 @@ if(!M.markets){app.append(el('div',{class:'wrap block'},el('p',{class:'notice',t
 const S=M.S,L=id=>M.latest(S(id));
 
 /* ---------- regime read: transparent rules ---------- */
-const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const rules=[];
-const add=(key,label,sub,value,signal,rule,id)=>rules.push({key,label,sub,value,signal,rule,id});
-(()=>{const s=S('SP500');if(!s)return;const v=s.obs.map(o=>o[1]),x=v.at(-1),ma=mean(v.slice(-50));const gap=(x/ma-1)*100;
- add('trend','Stock trend','S&P 500 vs its 50-day average',M.signed(gap,1,'%'),gap>1?'supportive':gap<-1?'caution':'neutral','Above the average by more than 1% is supportive; below by more than 1% is caution.','SP500');
- const hi=Math.max(...v),dd=(x/hi-1)*100;add('drawdown','Drawdown','S&P 500 below its 6-month high',M.signed(dd,1,'%'),dd>-5?'supportive':dd>-10?'neutral':'caution','Within 5% of the high is supportive; more than 10% below is caution.','SP500')})();
-(()=>{const l=L('VIXCLS');if(!l)return;add('vix','Volatility','VIX',l.v.toFixed(1),l.v<16?'supportive':l.v<22?'neutral':'caution','Below 16 is calm; 16 to 22 is normal; above 22 is caution.','VIXCLS')})();
-(()=>{const s=S('BAMLH0A0HYM2');if(!s)return;const x=s.obs.at(-1)[1],m=s.obs.at(-22)?.[1]??s.obs[0][1],ch=x-m;
- add('credit','Credit stress','High-yield spread and its 1-month change',`${x.toFixed(2)}% (${M.signed(ch*100,0,' bp')})`,x>5||ch>.3?'caution':x<4&&ch<=.1?'supportive':'neutral','Below 4% and not widening is supportive; above 5% or 30 bp wider in a month is caution.','BAMLH0A0HYM2')})();
-(()=>{const l=L('T10Y3M');if(!l)return;add('curve','Yield curve','10-year minus 3-month Treasury',M.signed(l.v,2,' pts'),l.v>.5?'supportive':l.v<0?'caution':'neutral','Inverted (below zero) is caution; above 0.5 points is a normal, supportive slope.','T10Y3M')})();
-(()=>{const l=L('NFCI');if(!l)return;add('conditions','Financial conditions','Chicago Fed NFCI',l.v.toFixed(2),l.v<-.3?'supportive':l.v>0?'caution':'neutral','Below −0.3 is looser than average; above zero is tighter than average.','NFCI')})();
-(()=>{const s=S('ICSA');if(!s||s.obs.length<20)return;const v=s.obs.map(o=>o[1]),now=mean(v.slice(-4)),then=mean(v.slice(-17,-13)),ch=(now/then-1)*100;
- add('claims','Layoffs','Jobless claims, 4-week average vs 3 months ago',`${Math.round(now/1000)}k (${M.signed(ch,0,'%')})`,ch>15?'caution':ch>5?'neutral':'supportive','Up more than 15% is caution; up 5–15% is neutral; flat or lower is supportive.','ICSA')})();
-(()=>{const l=L('PCEPILFE');if(!l)return;add('inflation','Inflation','Core PCE, year over year',l.v.toFixed(1)+'%',l.v<2.5?'supportive':l.v<3?'neutral':'caution','Below 2.5% is near the Fed’s goal; 3% or more is caution.','PCEPILFE')})();
-(()=>{const l=L('DFII10');if(!l)return;add('real','Real yields','10-year yield after inflation',l.v.toFixed(2)+'%',l.v<1.5?'supportive':l.v<2.25?'neutral':'caution','Above 2.25% is restrictive for valuations; below 1.5% is supportive.','DFII10')})();
-const tally={supportive:0,neutral:0,caution:0};rules.forEach(r=>tally[r.signal]++);
-const lean=tally.caution>=tally.supportive+2?'cautious':tally.supportive>=tally.caution+2?'supportive':'mixed';
+const{rules,tally,lean}=M.regime();
 
 /* ---------- hero ---------- */
 const sp=L('SP500'),vix=L('VIXCLS');
