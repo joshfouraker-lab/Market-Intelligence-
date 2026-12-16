@@ -153,7 +153,7 @@ const items=[];
 const byG={};moves.filter(m=>Math.abs(m.z)>=2).forEach(m=>(byG[m.s.group]=byG[m.s.group]||[]).push(m));
 Object.entries(byG).forEach(([g,ms])=>{const[dep,gl,href]=GROUP[g]||['economy',g,'economy.html'],top=ms[0],z=Math.abs(top.z),verb=top.L.ch.d>0?'rose':top.L.ch.d<0?'fell':'held';
  items.push({dep,href,score:Math.min(96,46+z*12+(ms.length-1)*4),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
-  why:`${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
+  why:`${(x=>x?x.label+': '+x.why+' ':'')(M.meaning(top.s))}${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
 // 2. client talking point and lead story
 if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Brief · Say it to a client',title:'A client conversation is ready',why:talk.why||talk.q});
 if(lead)items.push({dep:'brief',href:'brief.html#stories',score:briefCur?60:30,tag:'Brief · Lead story',title:lead.title,why:lead.why||lead.short||''});

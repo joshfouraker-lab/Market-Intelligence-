@@ -15,6 +15,11 @@
 .cotd{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .cotd .glyph{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f3e9ff,#b48cff 40%,#3a1f8f);font:700 28px Georgia,serif;color:#fffaf0}
 .cotd h3{font-size:20px}
+.cheat{display:grid;gap:8px}.cgroup{margin:16px 0 4px;font-size:16px;color:#f5c76b}.crow{display:grid;grid-template-columns:minmax(200px,1.1fr) 1fr 1fr;gap:10px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.cname{display:grid;gap:4px;align-content:start}.cname small{color:#a9b3d6;font-size:12.5px}.today{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc)}
+.cs{border-left:3px solid var(--tc);padding-left:10px}.cs .cv{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--tc);text-transform:uppercase}.cs p{margin:3px 0 0;font-size:13.5px;color:#d7dcf3}
+.t-g{--tc:#4f9bff}.t-b{--tc:#f0645a}.t-m{--tc:#f5c76b}.t-n{--tc:#8c97c2}
+@media(max-width:760px){.crow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -72,6 +77,15 @@ const list=el('dl',{class:'terms'}),none=el('p',{class:'note',hidden:true,text:'
 const filt=()=>{const v=q.value.trim().toLowerCase();let n=0;[...list.children].forEach(c=>{const on=!v||c.textContent.toLowerCase().includes(v);c.hidden=!on;n+=on});none.hidden=n>0};
 TERMS.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([t,d])=>list.append(el('div',{class:'term'},el('dt',{text:t}),el('dd',{text:d}))));
 q.addEventListener('input',filt);
+/* ---------- good or bad cheat sheet, from the same rules every chart uses ---------- */
+if(M.markets){const GR=[['Inflation',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000SAH1','CPIUFDSL','CPIMEDSL','T10YIE']],['Jobs and pay',['UNRATE','PAYEMS','ICSA','JTSJOL','CES0500000003','CIVPART','ECIALLCIV']],['Consumers and growth',['PCEC96','RRSFS','DSPIC96','PSAVERT','UMCSENT','GDPC1','INDPRO','DGORDER']],['Construction and the trades',['TTLCONS','TLRESCONS','TLNRESCONS','HOUST','PERMIT','USCONS','JTS2300JOL','CES2000000003','WPUSI012011','WPU081','WPU1017','CSUSHPINSA']],['Rates and borrowing',['DFF','DGS3MO','DGS2','DGS10','MORTGAGE30US','T10Y2Y']],['Markets and credit',['SP500','VIXCLS','DCOILWTICO','BAMLH0A0HYM2','DRTSCILM','DRCCLACBS']]];
+ const T=M.TONE,cell=(x,dir)=>el('div',{class:'cs t-'+x[0]},el('span',{class:'cv',text:dir+' '+T[x[0]][1]+' '+T[x[0]][0]}),el('p',{text:x[1]}));
+ const body=el('div',{class:'cheat'});
+ GR.forEach(([g,ids])=>{const rows=ids.map(id=>{const s=M.S(id),m=M.MEAN[id];if(!s||!m)return null;const now=M.meaning(s);
+   return el('div',{class:'crow'},el('div',{class:'cname'},el('b',{text:s.label}),now?el('span',{class:'today t-'+now.tone,text:'Today: '+now.icon+' '+now.label}):null,el('small',{text:m[2]})),cell(m[0],'Rising ▲'),cell(m[1],'Falling ▼'))}).filter(Boolean);
+  if(rows.length)body.append(el('h3',{class:'cgroup',text:g}),...rows)});
+ W.append(M.section('cheat','Good or bad?','How to read the numbers','When a number rises or falls, is that good news? The answer depends on who you ask. This sheet gives the usual reading and what it means for your clients. It uses the same rules as every chart on the site.',
+  el('p',{class:'note',style:'margin-bottom:12px',text:'Rule of thumb: the economy works best in the middle. Too hot (fast inflation) and the Fed raises rates; too cold (rising unemployment) and demand dries up. “Mixed” means it helps some people and hurts others: higher rates are good for savers and bad for borrowers.'}),body))}
 W.append(M.section('dictionary','Financial dictionary','Look it up in plain English','',el('label',{class:'search'},el('span',{'aria-hidden':'true',text:'⌕'}),q),list,none));
 
 /* academy */

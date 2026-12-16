@@ -260,3 +260,7 @@ table.data td:not(:first-child),table.data th:not(:first-child){text-align:right
 .voicebox{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#c5cbe6}
 .voicebox select{background:#0b1328;color:#e8edff;border:1px solid #ffffff2e;border-radius:8px;padding:6px 10px;font:inherit;max-width:240px}
 .voicehint{color:#9aa3c7;font-size:12px;max-width:52ch}
+.meaning{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#ffffff08;border-left:3px solid var(--tc,#8c97c2)}
+.meaning.t-g{--tc:#4f9bff}.meaning.t-b{--tc:#f0645a}.meaning.t-m{--tc:#f5c76b}.meaning.t-n{--tc:#8c97c2}
+.meaning .verdict{display:inline-block;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.meaning p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#d7dcf3}.meaning .who{color:#b8c0e0;font-size:13px}.meaning .who b{color:#e8edff;font-weight:650}

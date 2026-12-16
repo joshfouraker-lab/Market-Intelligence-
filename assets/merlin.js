@@ -64,6 +64,87 @@ GDPC1:'Total output of the economy after inflation, versus a year earlier.',INDP
 HOUST:'New homes started, at an annual rate. Leading indicator for residential contractors.',PERMIT:'Permits issued for new homes: work that is coming soon.',USCONS:'People employed in construction. The monthly change shows whether crews are hiring.',TTLCONS:'Total spending on construction projects, at an annual rate.',WPUSI012011:'Producer prices for construction materials, versus a year earlier. Feeds bids and margins.',CSUSHPINSA:'S&P CoreLogic Case-Shiller national home price index, versus a year earlier. Reported with a lag.',
 BOPGSTB:'Exports minus imports of goods and services. Negative means a deficit.',PAYEMS_CH:'Jobs added or lost each month: the headline number in the monthly jobs report.',TLRESCONS:'Spending on homes and remodeling, at an annual rate. The pipeline for residential builders and trades.',TLNRESCONS:'Spending on commercial, industrial, institutional and public projects, at an annual rate.',CES2000000003:'Average hourly pay for construction workers. Rising pay squeezes bids unless contractors can pass it on.',JTS2300JOL:'Open construction jobs employers are trying to fill. High openings mean crews are hard to find.',WPU081:'Producer prices for lumber and wood products versus a year earlier. A direct input to framing and finish work.',WPU1017:'Producer prices for steel mill products versus a year earlier. Feeds structural, rebar and mechanical costs.',CPIMEDSL:'Medical care prices versus a year earlier. Health plan renewals tend to follow this trend.',ECIALLCIV:'Total cost of employee pay and benefits versus a year earlier: what employers pay per worker.',BUSLOANS:'Commercial and industrial loans on bank books. Growth means businesses are borrowing to fund work.',USCONS_CH:'Construction jobs added or lost each month.'};
 
+/* ---------- good or bad? plain-English verdicts for every series ----------
+   Each entry: [when it rises, when it falls, what it means for clients]. Tone: g good, b warning, m mixed, n neutral. */
+const MEAN={
+ SP500:[['g','Higher stock prices lift 401(k) balances and owners’ confidence.'],['b','Lower stock prices shrink retirement balances and can rattle clients. Pullbacks of 5 to 10% happen most years.'],'Clients see this on their statements first. A drop is a chance to rebalance and to remind them of their time horizon.'],
+ VIXCLS:[['b','Investors expect bigger swings ahead, so expect nervous client calls.'],['g','Markets are calmer: investors expect smaller swings.'],'Fear spikes are when clients most need a steady voice, and historically when patient investors were rewarded.'],
+ DCOILWTICO:[['b','Higher oil raises fuel, freight and asphalt costs and adds to inflation.'],['g','Cheaper oil eases fuel and material costs and helps cool inflation.'],'Contractors running trucks and equipment feel this directly in job costs.'],
+ DTWEXBGS:[['m','A stronger dollar makes imports cheaper but hurts exporters and the overseas profits of big US companies.'],['m','A weaker dollar helps exporters and multinational profits but makes imported goods and materials pricier.'],'Matters mostly through material prices and international funds in a portfolio.'],
+ DGS3MO:[['m','Cash and T-bills pay more, which is good for savers, but it reflects tighter Fed policy.'],['m','Cash pays less. That usually means the Fed is easing, which helps borrowers.'],'Sets roughly what money-market funds and cash options in a plan earn.'],
+ DGS2:[['m','Markets expect the Fed to keep rates higher for longer.'],['m','Markets expect rate cuts ahead, which would make borrowing cheaper.'],'Feeds into business-loan and credit-line rates.'],
+ DGS10:[['m','Borrowing gets pricier (mortgages, equipment and business loans) and stocks can feel pressure, though new bonds pay more.'],['m','Borrowing gets cheaper and existing bonds gain value, though falling yields can signal slower growth ahead.'],'The rate behind most mortgages and many contractor loans.'],
+ DGS30:[['m','Long-term borrowing gets more expensive; new long bonds pay more.'],['m','Long-term borrowing gets cheaper; existing long bonds gain value.'],'Matters for long-term financing and bond funds in a plan.'],
+ DFII10:[['m','Borrowing costs after inflation are rising, which tightens conditions; bonds offer better real returns.'],['m','Borrowing costs after inflation are easing, which supports growth and stock valuations.'],'A rising real yield is a headwind for growth stocks and real estate.'],
+ T10YIE:[['b','Investors expect more inflation in the years ahead.'],['g','Investors expect inflation to cool.'],'If expectations climb, the Fed tends to keep rates higher.'],
+ DFF:[['m','The Fed is tightening: credit costs more, which slows inflation and growth.'],['m','The Fed is easing: credit gets cheaper, which supports growth.'],'Floating-rate loans and business credit lines reset with this rate.'],
+ SOFR:[['m','Short-term borrowing costs are rising, tracking the Fed.'],['m','Short-term borrowing costs are falling, tracking the Fed.'],'Many variable-rate business loans are priced off SOFR.'],
+ MORTGAGE30US:[['b','Homes get less affordable, which slows buying, building and remodeling.'],['g','Cheaper mortgages support home sales, new building and remodeling.'],'This directly drives demand for residential builders and the trades.'],
+ BAMLH0A0HYM2:[['b','Lenders want more pay to lend to riskier companies: a sign of stress.'],['g','Credit markets are calm and lenders are confident.'],'When these spreads widen, bank credit for small businesses usually tightens too.'],
+ BAMLC0A0CM:[['b','Even strong companies are paying more to borrow: caution is rising.'],['g','Strong companies borrow cheaply: credit conditions are healthy.'],'A calm reading supports bond funds in retirement plans.'],
+ BAMLH0A3HYC:[['b','The weakest borrowers are under pressure, often the first crack in credit.'],['g','Even the weakest borrowers can get money: credit is loose.'],'An early warning light for the business cycle.'],
+ NFCI:[['b','Financial conditions are tightening: money is harder to get.'],['g','Financial conditions are loosening: money is easier to get.'],'Above zero means tighter than average.'],
+ STLFSI4:[['b','Financial stress is rising.'],['g','Financial stress is easing.'],'Above zero means more stress than normal.'],
+ DRCCLACBS:[['b','More households are falling behind on credit-card payments.'],['g','Fewer households are falling behind on card payments.'],'Rising delinquencies can come before consumers cut back spending.'],
+ DRTSCILM:[['b','More banks are tightening lending standards for businesses.'],['g','Banks are easing up on business lending standards.'],'Contractors may find credit lines harder to get or renew when this rises.'],
+ BUSLOANS:[['g','Businesses are borrowing more, usually to grow or to fund work.'],['b','Business borrowing is shrinking, a sign of tighter credit or weaker demand.'],'A read on whether owners feel confident enough to invest.'],
+ WALCL:[['m','The Fed is adding money to the financial system.'],['m','The Fed is slowly draining money from the system (quantitative tightening).'],'A background force on interest rates and markets.'],
+ RRPONTSYD:[['n','Money funds parked more cash at the Fed overnight.'],['n','Money funds moved cash out of the Fed facility, often into Treasury bills.'],'A technical plumbing measure; rarely a client topic.'],
+ WRMFNS:[['m','More cash is sitting in money funds: investors are playing it safe.'],['m','Money is leaving money funds, often for stocks or bonds.'],'Large cash balances are money that could move back into markets.'],
+ M2SL:[['m','The money supply is growing; growth that is too fast can feed inflation.'],['m','The money supply is shrinking or growing slowly, a tighter backdrop.'],'A slow-moving background measure.'],
+ PCEC96:[['g','Households are spending more: the engine of about two-thirds of the economy.'],['b','Household spending is slipping, which slows the economy.'],'Consumer spending drives demand for remodels, service calls and new homes.'],
+ RRSFS:[['g','Shoppers are spending more after inflation.'],['b','Shoppers are pulling back after inflation.'],'A quick monthly read on consumer health.'],
+ PSAVERT:[['m','Households are saving more: a bigger cushion, but less spending today.'],['m','Households are saving less: more spending now, but a thinner cushion.'],'A low saving rate makes families more vulnerable to a job loss.'],
+ DSPIC96:[['g','Paychecks are beating inflation: real buying power is growing.'],['b','Real income is falling: inflation is outpacing paychecks.'],'Rising real income supports spending and saving.'],
+ UMCSENT:[['g','Consumers feel better, which tends to support spending.'],['b','Consumers feel worse; mood often sours before spending does.'],'Sentiment is soft data: it can move on headlines.'],
+ UNRATE:[['b','More people are out of work, a sign the economy is cooling.'],['g','More people are finding work.'],'Clients’ customers and employees feel this; rising unemployment slows demand.'],
+ PAYEMS:[['g','Employers are adding jobs.'],['b','The economy lost jobs.'],'More jobs mean more paychecks and more demand.'],
+ PAYEMS_CH:[['g','Hiring picked up from the month before.'],['b','Hiring slowed from the month before.'],'Around 100,000 to 150,000 a month is roughly what keeps unemployment steady.'],
+ ICSA:[['b','More people filed for unemployment: layoffs are picking up.'],['g','Fewer people filed for unemployment: layoffs remain low.'],'The fastest weekly warning sign for the job market.'],
+ JTSJOL:[['g','Employers want to hire, a strong job market, though it can push wages and inflation up.'],['m','Fewer openings: hiring is cooling, which eases wage pressure but signals slowing.'],'Fewer openings make it easier for owners to find workers.'],
+ CES0500000003:[['m','Paychecks are growing faster: good for workers, but labor costs rise and inflation can stay sticky.'],['m','Wage growth is cooling: easier on business owners, less fuel for inflation.'],'Directly affects payroll costs for clients with crews.'],
+ CIVPART:[['g','More people are working or looking for work.'],['b','Fewer people are in the labor force, which can make hiring harder.'],'A small labor force is one reason contractors struggle to find crews.'],
+ ECIALLCIV:[['m','Employers’ total pay-and-benefit costs are rising faster: good for workers, costly for owners.'],['m','Growth in pay-and-benefit costs is easing: relief for owners.'],'Includes health benefits, so it bears on group plan budgets.'],
+ CPIAUCSL:[['b','Prices are rising faster, which erodes buying power and keeps the Fed from cutting rates.'],['g','Inflation is cooling, which protects buying power and opens the door to lower rates.'],'Inflation erodes cash and fixed incomes; it is why long-term savers need growth investments.'],
+ CPILFESL:[['b','Underlying inflation is heating up, the trend the Fed watches.'],['g','Underlying inflation is cooling.'],'Core inflation is stickier and tells you where rates are heading.'],
+ PCEPILFE:[['b','The Fed’s favorite inflation gauge moved away from its 2% goal.'],['g','The Fed’s favorite inflation gauge moved toward its 2% goal.'],'This gauge shapes Fed decisions, and through them every loan rate.'],
+ CUSR0000SAH1:[['b','Housing costs are rising faster; they are the biggest piece of inflation.'],['g','Housing inflation is cooling, which should pull overall inflation down over time.'],'Shelter is slow to change, so it keeps inflation elevated for months.'],
+ CPIUFDSL:[['b','Groceries are getting pricier, the inflation people notice most.'],['g','Grocery inflation is easing.'],'Food prices shape how clients feel about the economy.'],
+ CPIMEDSL:[['b','Medical costs are rising faster.'],['g','Medical cost inflation is easing.'],'Feeds directly into group health premiums and renewals for your clients’ plans.'],
+ GDPC1:[['g','The economy is growing faster.'],['b','Economic growth is slowing.'],'Two negative quarters in a row is a common rule of thumb for recession.'],
+ INDPRO:[['g','Factories, mines and utilities are producing more.'],['b','Industrial output is slipping.'],'A read on the goods side of the economy.'],
+ DGORDER:[['g','Businesses ordered more long-lasting equipment: they are investing.'],['b','Businesses ordered less equipment: investment is cooling.'],'Equipment orders show whether owners are confident enough to spend.'],
+ HOUST:[['g','More new homes were started: more work for builders and trades.'],['b','Fewer homes were started: the residential pipeline is thinning.'],'This is your residential contractor clients’ pipeline.'],
+ PERMIT:[['g','More permits mean more building is on the way.'],['b','Fewer permits mean less building ahead.'],'Permits lead starts by a month or two: the earliest read on future work.'],
+ TTLCONS:[['g','More money is flowing into construction projects.'],['b','Construction spending is slipping.'],'Total demand for your contractor clients.'],
+ TLRESCONS:[['g','More spending on homes and remodeling.'],['b','Less spending on homes and remodeling.'],'The pipeline for residential builders and remodelers.'],
+ TLNRESCONS:[['g','More spending on commercial, industrial and public projects.'],['b','Less spending on commercial, industrial and public projects.'],'The pipeline for commercial contractors and specialty trades.'],
+ USCONS:[['g','Construction firms are adding workers: they have work to do.'],['b','Construction employment is slipping.'],'Hiring by builders is a sign of confidence in backlogs.'],
+ USCONS_CH:[['g','Construction hiring picked up.'],['b','Construction hiring slowed.'],'A monthly read on contractors’ confidence.'],
+ JTS2300JOL:[['m','Builders want to hire more: demand is strong, but finding crews gets harder.'],['m','Fewer construction openings: hiring is easier, but demand may be cooling.'],'Labor is the top constraint most contractors name.'],
+ CES2000000003:[['m','Construction pay is rising: good for workers, but it squeezes margins on fixed-price bids.'],['m','Construction pay growth is easing: relief on labor costs.'],'Bid with current wage rates, not last year’s.'],
+ WPUSI012011:[['b','Construction materials cost more, squeezing margins on fixed-price bids.'],['g','Materials are getting cheaper, easing pressure on bids.'],'Escalation clauses protect contractors when this rises.'],
+ WPU081:[['b','Lumber costs more, raising the price of framing and remodels.'],['g','Lumber is getting cheaper.'],'Lumber swings fast; quotes can go stale within weeks.'],
+ WPU1017:[['b','Steel mill products cost more, raising costs for structural and mechanical work.'],['g','Steel is getting cheaper.'],'Steel prices can move with tariffs and trade news.'],
+ CSUSHPINSA:[['m','Home values are rising: more owner equity and remodel budgets, but harder for first-time buyers.'],['m','Home price growth is cooling: more affordable, but owners feel less wealthy.'],'Home equity funds many remodeling projects.'],
+ BOPGSTB:[['m','The trade balance improved (a smaller deficit).'],['m','The trade deficit widened.'],'Matters mostly over long stretches; rarely a client topic.']};
+MEAN.DJIA=MEAN.SP500;MEAN.NASDAQCOM=MEAN.SP500;
+const TONE={g:['Good sign','✓'],b:['Warning sign','⚠'],m:['Mixed','◐'],n:['Neutral','•']};
+const INFL=new Set(['CPIAUCSL','CPILFESL','PCEPILFE']);
+/* verdict for the latest move, with a level check where a target exists */
+M.meaning=s=>{const m=MEAN[s?.id];if(!m)return null;const L=M.latest(s);if(!L)return null;const d=L.ch.d;let tone,why;
+ if(d>0)[tone,why]=m[0];else if(d<0)[tone,why]=m[1];else{tone='n';why='No change from the prior reading.'}
+ const v=L.v;
+ if(INFL.has(s.id)){const lv=v>=3?'b':v>2.3?'m':'g',lt=v>=3?`At ${v.toFixed(1)}%, inflation is running well above the Fed’s 2% goal.`:v>2.3?`At ${v.toFixed(1)}%, inflation is above the Fed’s 2% goal.`:`At ${v.toFixed(1)}%, inflation is close to the Fed’s 2% goal.`;
+  why=lt+' '+(d?why:'');tone=lv==='b'?'b':lv==='m'?(d>0?'b':'m'):(d>0?'m':'g')}
+ if(s.id==='UNRATE'&&d===0){tone=v<=4.5?'g':'m';why=`Unemployment held at ${v.toFixed(1)}%, ${v<=4.5?'a historically healthy level':'higher than in recent years'}.`}
+ if(/^T10Y(2Y|3M)$/.test(s.id)){if(v<0){tone='b';why='The curve is inverted (short rates above long rates), a pattern that has often come before recessions.'}else{tone=d>0?'g':'m';why=d>0?'The curve is steepening, the more normal shape.':'The curve is flattening toward inversion.'}}
+ if(s.id==='PAYEMS_CH'){const k=Math.round(v);if(k<0){tone='b';why=`The economy lost about ${-k}k jobs last month.`}else if(k<100){tone='m';why=`Employers added about ${k}k jobs: positive, but below the roughly 100k a month that keeps unemployment steady.`}else{tone='g';why=`Employers added about ${k}k jobs, a healthy pace.`}}
+ if(s.id==='USCONS_CH'){const k=Math.round(v);tone=k>0?'g':k<0?'b':'n';why=k>0?`Construction firms added about ${k}k jobs: crews are busy.`:k<0?`Construction lost about ${-k}k jobs last month.`:'Construction employment was flat.'}
+ if(s.id==='GDPC1'&&v<0){tone='b';why='The economy shrank compared with a year earlier.'}
+ const[label,icon]=TONE[tone];return{tone,label,icon,why:why.trim(),who:m[2]}};
+M.meaningBox=s=>{const x=M.meaning(s);if(!x)return null;return el('div',{class:'meaning t-'+x.tone},el('span',{class:'verdict',text:x.icon+' '+x.label}),el('p',{text:x.why}),x.who?el('p',{class:'who'},el('b',{text:'For your clients: '}),x.who):null)};
+M.MEAN=MEAN;M.TONE=TONE;
 /* ---------- market regime: transparent, rule-based readings ---------- */
 M.regime=()=>{const S=M.S,L=id=>M.latest(S(id)),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,rules=[];
  const add=(key,label,sub,value,signal,rule,id)=>rules.push({key,label,sub,value,signal,rule,id});
@@ -140,8 +221,8 @@ M.chartCards=(box,ids,{height=130}={})=>{
   const card=el('article',{class:'ccard'},
    el('div',{class:'top'},el('h3',{text:s.label+(s.stale?' (not updated)':'')}),tbtn),
    el('div',{class:'top'},el('span',{class:'v num',text:M.fmtVal(s,L.v)}),el('span',{class:'c num flat',text:(L.ch.t?L.ch.t+' · ':'')+M.dateLabel(s)})),
-   chart,el('p',{class:'read',text:M.read(s)}),
-   M.INFO[id]?el('details',{},el('summary',{text:'Why it matters'}),el('p',{text:M.INFO[id],style:'margin-top:6px'})):null,
+   chart,el('p',{class:'read',text:M.read(s)}),M.meaningBox(s),
+   M.INFO[id]?el('details',{},el('summary',{text:'What is this?'}),el('p',{text:M.INFO[id],style:'margin-top:6px'})):null,
    tw,el('div',{class:'src'},el('span',{text:M.span(s).replace(/^./,c=>c.toUpperCase())+' window'}),el('a',{href:fredLink(id),target:'_blank',rel:'noopener noreferrer',text:'FRED · '+id.replace(/_CH$/,'')+' ↗'})));
   box.append(card);
   M.lineChart(chart,[{obs:w,label:s.label,color:'#f5c76b'}],{fmt:v=>M.fmtVal(s,v),height,zero:/T10Y|BOPGSTB|NFCI|STLFSI|_CH$/.test(id),xfmt:s.freq==='d'||s.freq==='w'?(d=>fmtDay(d,{month:'short',day:'numeric'})):(d=>fmtDay(d,{month:'short',year:'2-digit'}))});
@@ -157,7 +238,7 @@ M.tiles=(box,items,{onActive}={})=>{
  const open=t=>{if(!t.obs?.length)return;box.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.key===t.key)));detail.hidden=false;detail.dataset.key=t.key;onActive?.(t.key);
   const s=t.series,o=t.obs,ch=s?M.fmtChange(s,o[0][1],o.at(-1)[1]):null,chart=el('div'),tw=el('div',{hidden:true});
   const tb=el('button',{class:'ghost',type:'button',text:'Show table'});tb.onclick=()=>{const on=tw.hidden;tw.hidden=!on;tb.textContent=on?'Hide table':'Show table';if(on&&!tw.children.length)tw.append(M.table([...o].reverse().map(p=>[fmtDay(p[0]),s?M.fmtVal(s,p[1]):p[1].toFixed(2)]),['Date',t.label]))};
-  detail.replaceChildren(el('header',{},el('div',{},el('h3',{text:`${t.label}: ${s?M.span(s)+' window':'recent'}`}),el('p',{class:'sum',text:(ch?.t?`${ch.t} since ${fmtDay(o[0][0])}. `:'')+(s?M.position(s)+'.':'')}),s&&M.INFO[s.id]?el('p',{class:'why',text:M.INFO[s.id]}):null),el('div',{class:'tools'},tb,el('button',{class:'ghost',type:'button',text:'Close',onclick:close}))),chart,tw);
+  detail.replaceChildren(el('header',{},el('div',{},el('h3',{text:`${t.label}: ${s?M.span(s)+' window':'recent'}`}),el('p',{class:'sum',text:(ch?.t?`${ch.t} since ${fmtDay(o[0][0])}. `:'')+(s?M.position(s)+'.':'')}),s&&M.INFO[s.id]?el('p',{class:'why',text:M.INFO[s.id]}):null,s?M.meaningBox(s):null),el('div',{class:'tools'},tb,el('button',{class:'ghost',type:'button',text:'Close',onclick:close}))),chart,tw);
   M.lineChart(chart,[{obs:o,label:t.label,color:'#f5c76b'}],{fmt:v=>s?M.fmtVal(s,v):v.toFixed(2),height:240});
   detail.scrollIntoView({block:'nearest',behavior:M.reduced?'auto':'smooth'})};
  for(const t of items){
