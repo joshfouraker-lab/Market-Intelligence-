@@ -23,15 +23,26 @@ for source,url in feeds.items():
         req=urllib.request.Request(url,headers={"User-Agent":"Market Intelligence research reader contact joshfouraker-lab GitHub"})
         with urllib.request.urlopen(req,timeout=25) as response:
             root=ET.fromstring(response.read(4000000))
-        for item in root.findall(".//item"):
-            title=item.findtext("title","").strip()
-            link=item.findtext("link","").strip()
+        A="{http://www.w3.org/2005/Atom}"
+        entries=root.findall(".//item") or root.findall(".//"+A+"entry")
+        found=0
+        for item in entries:
+            title=(item.findtext("title","") or item.findtext(A+"title","")).strip()
+            link=(item.findtext("link","") or "").strip()
+            if not link:
+                el=item.find(A+"link")
+                link=(el.get("href","") if el is not None else "").strip()
+            if link.startswith("http://"): link="https://"+link[7:]
             if not title or urlparse(link).scheme!="https": continue
-            date=item.findtext("pubDate","")
+            date=item.findtext("pubDate","") or item.findtext(A+"updated","") or item.findtext(A+"published","")
             try: date=parsedate_to_datetime(date).isoformat()
-            except (ValueError,TypeError): date=""
-            summary=excerpt(item.findtext("description",""))
+            except (ValueError,TypeError):
+                try: date=datetime.fromisoformat(date.replace("Z","+00:00")).isoformat()
+                except ValueError: date=""
+            summary=excerpt(item.findtext("description","") or item.findtext(A+"summary",""))
             rows[link]={"summary":summary or rows.get(link,{}).get("summary",""),"title":title,"url":link,"source":source,"published":date,"collected":rows.get(link,{}).get("collected",now)}
+            found+=1
+        if not found: errors.append(source+": feed returned no usable items")
     except Exception as e: errors.append(source+": collection failed ("+type(e).__name__+")")
 p.parent.mkdir(exist_ok=True)
 p.write_text(json.dumps({"generated":now,"errors":errors,"items":sorted(rows.values(),key=lambda x:x.get("published") or x.get("collected",""),reverse=True)[:1000]},indent=2))
