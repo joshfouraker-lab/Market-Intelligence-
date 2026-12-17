@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERLIN | Human Behavior</title>
+<meta name="description" content="Investor psychology for financial advisors: a live fear and greed reading, the biases it stirs up, and what to say to clients.">
+<link rel="stylesheet" href="assets/merlin.css?v=20261217behavior2">
+<link rel="stylesheet" href="assets/hud.css?v=20261217behavior2">
+<style>:root{--accent:#fb7185}
+.mood{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:22px;align-items:center}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .score{font:700 44px/1 system-ui;fill:#fff}
+.gauge .lab{font:600 15px system-ui}
+.gauge .ends{font:500 11.5px ui-monospace,Menlo,monospace;fill:#8b93b5}
+.mood .read h3{font-size:21px;margin-bottom:6px}
+.mood .read p{color:var(--dim);margin:0 0 10px}
+.mood .then{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.mood .then span{font:500 12.5px ui-monospace,Menlo,monospace;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:var(--dim)}
+.mood .then b{color:var(--ink)}
+.say{border-left:3px solid var(--accent);padding:10px 14px;background:#fb71850f;border-radius:0 10px 10px 0;color:var(--ink);margin:10px 0 0}
+.say b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.cbar{height:8px;border-radius:99px;background:linear-gradient(90deg,#f0645a,#f5c76b 50%,#4ade80);position:relative;margin-top:4px}
+.cbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #0b1430;transform:translateX(-2px)}
+.erow.comp{grid-template-columns:minmax(0,1.2fr) 6.5em minmax(120px,1fr) minmax(0,1.5fr)}
+.erow.comp .sc{font:600 12.5px ui-monospace,Menlo,monospace;color:var(--dim);display:flex;justify-content:space-between;margin-bottom:2px}
+.coach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.coach>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.coach h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.coach p{margin:0;color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.calc .ctl{display:grid;gap:14px}
+.calc label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.calc input[type=range]{accent-color:var(--accent);width:100%}
+.calc output{font-weight:650;color:var(--ink)}
+.calc .big{font-size:28px;font-weight:700;color:var(--gold);margin:0}
+@media(max-width:900px){.mood,.calc{grid-template-columns:1fr}.coach{grid-template-columns:1fr}
+ .erow.comp{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.erow.comp>div:nth-child(3),.erow.comp .rule{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/merlin.js?v=20261217behavior2"></script>
+<script>
+(async()=>{
+const M=MERLIN,{el,$}=M;
+M.nav('behavior');
+await M.load();
+const app=$('app'),AC='#fb7185',S=M.S;
+const clamp=v=>Math.max(0,Math.min(100,v)),lin=(v,a,b)=>clamp((v-a)/(b-a)*100);
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+/* value of a series on or before a date (weekly and monthly data carry forward) */
+const at=(s,d)=>{if(!s?.obs)return null;let v=null;for(const o of s.obs){if(o[0]>d)break;v=o[1]}return v};
+
+/* ---- crowd mood: six public readings, each scored 0 (fear) to 100 (greed) on a fixed, stated scale ---- */
+const sp=S('SP500'),vix=S('VIXCLS'),hy=S('BAMLH0A0HYM2'),fsi=S('STLFSI4'),um=S('UMCSENT');
+const COMP=[
+ {key:'vix',label:'Volatility',sub:'VIX, the market’s fear gauge',src:vix,rule:'VIX 12 or lower scores full greed; 32 or higher scores full fear.',
+  val:d=>at(vix,d),score:v=>100-lin(v,12,32),fmt:v=>v.toFixed(1)},
+ {key:'mom',label:'Momentum',sub:'S&P 500 vs its 50-day average',src:sp,rule:'5% above the average scores full greed; 5% below scores full fear.',
+  val:d=>{if(!sp)return null;const i=sp.obs.findLastIndex(o=>o[0]<=d);if(i<49)return null;const v=sp.obs.slice(i-49,i+1).map(o=>o[1]);return(v.at(-1)/mean(v)-1)*100},score:v=>lin(v,-5,5),fmt:v=>M.signed(v,1,'%')},
+ {key:'dd',label:'Distance from the high',sub:'S&P 500 below its recent high',src:sp,rule:'At the high scores full greed; 15% or more below scores full fear.',
+  val:d=>{if(!sp)return null;const o=sp.obs.filter(x=>x[0]<=d);if(o.length<20)return null;const v=o.map(x=>x[1]);return(v.at(-1)/Math.max(...v)-1)*100},score:v=>lin(v,-15,0),fmt:v=>M.signed(v,1,'%')},
+ {key:'junk',label:'Appetite for junk bonds',sub:'High-yield credit spread',src:hy,rule:'A 2.75% spread (lenders relaxed) scores full greed; 6% or wider scores full fear.',
+  val:d=>at(hy,d),score:v=>100-lin(v,2.75,6),fmt:v=>v.toFixed(2)+'%'},
+ {key:'stress',label:'Financial stress',sub:'St. Louis Fed stress index',src:fsi,rule:'−1 (very calm) scores full greed; +1.5 (stressed) scores full fear.',
+  val:d=>at(fsi,d),score:v=>100-lin(v,-1,1.5),fmt:v=>v.toFixed(2)},
+ {key:'cons',label:'Household mood',sub:'University of Michigan consumer sentiment',src:um,rule:'100 or higher scores full greed; 50 or lower scores full fear.',
+  val:d=>at(um,d),score:v=>lin(v,50,100),fmt:v=>v.toFixed(1)}].filter(c=>c.src?.obs?.length);
+const ZONES=[[25,'Extreme fear','#f0645a'],[45,'Fear','#fb923c'],[55,'Neutral','#f5c76b'],[75,'Greed','#a3e635'],[101,'Extreme greed','#4ade80']];
+const zone=v=>ZONES.find(z=>v<z[0]);
+const scoreOn=d=>{const p=COMP.map(c=>{const v=c.val(d);return v==null?null:{c,v,s:c.score(v)}}).filter(Boolean);return p.length>=4?{parts:p,score:mean(p.map(x=>x.s))}:null};
+const days=(sp?.obs||[]).map(o=>o[0]);
+const hist=days.map(d=>{const r=scoreOn(d);return r?[d,+r.score.toFixed(1)]:null}).filter(Boolean);
+const today=days.length?scoreOn(days.at(-1)):null;
+const score=today?Math.round(today.score):null,Z=score!=null?zone(score):null;
+const back=n=>hist.length>n?hist.at(-1-n)[1]:null,wk=back(5),mo=back(21);
+const mode=score==null?'any':score<45?'fear':score>55?'greed':'any';
+
+/* ---- hero ---- */
+const hero=M.heroMarkup({eyebrow:'Human behavior desk · Investor psychology',
+ title:score==null?'How the crowd feels, and what it makes clients do':`The crowd reads ${Z[1].toLowerCase()} today`,
+ lede:'Markets move on numbers, but clients act on feelings. This desk measures the crowd’s mood from public data, flags the biases that mood tends to trigger, and gives you words for the client conversation that follows.',
+ chips:[score!=null&&M.chip(`Mood ${score} of 100 · ${Z[1]}`,Z[2]),mo!=null&&M.chip(`A month ago: ${Math.round(mo)}`),M.chip('Built from 6 official readings')].filter(Boolean),cta:['#mood','See the mood ↓']});
+app.append(hero);
+M.hero(hero,{accent:AC,motif:'constellation',nodes:(today?.parts||[]).map(p=>({key:p.c.key,label:p.c.label,change:Math.round(p.s)+'/100',d:p.s>55?1:p.s<45?-1:0})),mood:score==null?1:.5+(100-score)/80,dir:score==null?0:score>55?1:score<45?-1:0});
+
+const W=el('div',{class:'wrap'});app.append(W);
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#mood','Crowd mood'],['#inputs','What feeds it'],['#biases','Biases to watch'],['#coach','Client coach'],['#math','Loss math']].map(([h,t])=>el('a',{href:h,text:t}))));
+
+/* ---- mood gauge ---- */
+const gauge=v=>{const s=M.sv('svg',{viewBox:'0 0 300 180',role:'img','aria-label':`Crowd mood ${v} of 100, ${zone(v)[1]}`});
+ const cx=150,cy=150,r=118,pt=(p,rr=r)=>{const a=Math.PI*(1-p/100);return[cx+Math.cos(a)*rr,cy-Math.sin(a)*rr]};
+ let from=0;ZONES.forEach(([to,,c])=>{to=Math.min(100,to);const[a,b]=pt(from),[x,y]=pt(to);s.append(M.sv('path',{d:`M${a.toFixed(1)} ${b.toFixed(1)}A${r} ${r} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`,fill:'none',stroke:c,'stroke-width':18,opacity:.85}));from=to});
+ const[nx,ny]=pt(v),[tx,ty]=pt(v,r-22);s.append(M.sv('line',{x1:tx.toFixed(1),y1:ty.toFixed(1),x2:nx.toFixed(1),y2:ny.toFixed(1),stroke:'#fff','stroke-width':3,'stroke-linecap':'round'}),M.sv('circle',{cx:nx.toFixed(1),cy:ny.toFixed(1),r:11,fill:'none',stroke:'#fff','stroke-width':3}));
+ const t=(x,y,c,txt,anchor='middle')=>{const n=M.sv('text',{x,y,class:c,'text-anchor':anchor});n.textContent=txt;s.append(n)};
+ t(cx,cy-30,'score',String(v));const z=zone(v),l=M.sv('text',{x:cx,y:cy-6,class:'lab','text-anchor':'middle',fill:z[2]});l.textContent=z[1];s.append(l);
+ t(14,cy+22,'ends','FEAR 0','start');t(286,cy+22,'ends','100 GREED','end');return s};
+const TELL={
+ 'Extreme fear':['Clients are likely nervous, and some will want out.','Fear this deep has often shown up near the worst point of a decline, which is exactly when selling locks in the loss. Expect calls about moving to cash. Your job this week is to slow decisions down, not to predict the bottom.','“Feeling this way right now is normal. The plan was built for weeks like this one. Let’s look at what you need cash for in the next few years, and leave the rest working.”'],
+ 'Fear':['Worry is ahead of the data.','Clients may be watching the news more and checking balances more often. This is when recency bias and loss aversion do the most damage.','“Markets get bumpy, and that’s the price of long-term growth. Nothing in your plan has changed. Let’s check that your emergency cash is where it should be.”'],
+ 'Neutral':['The crowd is calm, a good time for planning.','With no strong emotion in the air, clients can think clearly. Use the quiet to rebalance, review risk tolerance and agree on what you will both do in the next downturn.','“Things are steady, so let’s use the calm to set the rules we’ll follow when it isn’t.”'],
+ 'Greed':['Confidence is high, and so is the temptation to chase.','Clients may ask about hot stocks, crypto or adding risk after a good run. Overconfidence and fear of missing out peak here.','“It’s been a good stretch. This is a smart moment to take some gains back to target, so the plan stays in balance.”'],
+ 'Extreme greed':['Euphoria. Risk feels small exactly when it is largest.','Crowds feel safest near tops. Expect requests to concentrate in winners or borrow to invest. Rebalancing now is the disciplined move, though it can feel wrong.','“When everyone feels great, it’s worth trimming what has run up. We’re not predicting a drop, just keeping your risk where you chose it.”']};
+if(today){const T=TELL[Z[1]],chg=(a,lbl)=>a==null?null:el('span',{},lbl+': ',el('b',{text:String(Math.round(a))}),` (${M.signed(score-a,0)})`);
+ const chart=el('div');
+ W.append(M.section('mood','Crowd mood','Fear and greed, measured',`A Merlin reading from ${COMP.length} public data series, as of ${M.fmtDay(days.at(-1),{month:'short',day:'numeric'})}. It is our own composite, not the CNN Fear & Greed Index.`,
+  el('div',{class:'panel'},el('div',{class:'mood'},el('div',{class:'gauge'},gauge(score)),
+   el('div',{class:'read'},el('h3',{text:T[0]}),el('p',{text:T[1]}),el('div',{class:'then'},chg(wk,'1 week ago'),chg(mo,'1 month ago')),el('p',{class:'say'},el('b',{text:'Say it to a client'}),T[2]))),
+   hist.length>10?el('div',{style:'margin-top:18px'},el('p',{class:'note',text:'Mood over the last few months (0 = extreme fear, 100 = extreme greed)'}),chart):null)));
+ if(hist.length>10)M.lineChart(chart,[{obs:hist,label:'Crowd mood',color:AC}],{fmt:v=>Math.round(v)+'',height:180});
+
+ /* ---- inputs ---- */
+ const board=el('div',{class:'board'},today.parts.map(p=>{const z=zone(p.s),sig=p.s>55?'supportive':p.s<45?'caution':'neutral';
+  return el('div',{class:'erow comp'},el('div',{class:'k'},p.c.label,el('small',{text:p.c.sub})),el('div',{class:'val num',text:p.c.fmt(p.v)}),
+   el('div',{},el('div',{class:'sc'},el('span',{text:z[1]}),el('span',{text:Math.round(p.s)+'/100'})),el('div',{class:'cbar',role:'img','aria-label':`${Math.round(p.s)} of 100`},el('i',{style:`left:${p.s.toFixed(0)}%`}))),
+   el('div',{class:'rule',text:p.c.rule}))}));
+ W.append(M.section('inputs','What feeds the reading','Six signals of how people feel about risk','Each reading is scored on a fixed scale you can explain in a sentence, then averaged. Weekly and monthly data carry forward between releases.',board));
+}
+
+/* ---- biases ---- */
+/* [name, mode it flares in, what it is, how it shows up, what to say] */
+const BIAS=[
+ ['Loss aversion','fear','Losses hurt about twice as much as equal gains feel good, a finding from Kahneman and Tversky’s prospect theory.','A client who calmly rode a 20% gain now wants to sell after a 10% drop.','“Let’s measure this against your plan, not against last month’s high.”'],
+ ['Recency bias','any','Treating what just happened as what will keep happening.','After a bad month, the client expects more bad months; after a great year, more great years.','“The last few weeks are one chapter. Your plan is built on decades of data.”'],
+ ['Herding','any','Following what everyone else seems to be doing.','“My neighbor moved everything to cash,” or “everyone at work owns this stock.”','“What fits your neighbor may not fit your goals or timeline. Let’s look at yours.”'],
+ ['Overconfidence','greed','Overrating one’s own skill at picking winners or timing the market.','More trading, bigger single-stock bets, dismissing diversification after a run of wins.','“You’ve made good calls. Let’s cap any one idea so a miss can’t derail the plan.”'],
+ ['Fear of missing out','greed','The pull to jump in because others are making money.','Sudden interest in whatever is up the most: a theme, a coin, a hot IPO.','“If you want to explore it, let’s size it so that losing it all wouldn’t hurt your plan.”'],
+ ['Anchoring','fear','Fixating on a reference number, such as a purchase price or an old account high.','“I’ll sell once it gets back to what I paid.”','“The market doesn’t know what you paid. Would you buy it today at this price?”'],
+ ['Disposition effect','any','Selling winners too early and holding losers too long.','Trimming the strong positions to “lock in gains” while keeping the laggards.','“Let’s judge each holding on where it’s going, and see if a loss can save you taxes.”'],
+ ['Mental accounting','any','Treating money differently depending on which “bucket” it came from.','Spending a bonus freely while carrying credit card debt, or keeping too much in checking.','“A dollar is a dollar. Let’s point each one at the job that helps you most.”'],
+ ['Status quo bias','fear','Preferring to do nothing, even when a change clearly helps.','An old 401(k) never rolled over, a beneficiary form from 2009, cash that never got invested.','“Let’s pick one small step today and put the next one on the calendar.”'],
+ ['Confirmation bias','greed','Seeking out only the news that agrees with what you already believe.','A client forwards articles that all support the trade they already want to make.','“Let’s look at the best case against this idea before we act.”']];
+const bx=el('div',{class:'cards'}),order=mode==='any'?BIAS:[...BIAS].sort((a,b)=>(b[1]===mode)-(a[1]===mode));
+M.infoCards(bx,order.map(([n,m,w,how,say])=>({tag:m==='any'?'Any market':m==='fear'?'Flares in fearful markets':'Flares in greedy markets',title:n,text:w,color:AC,motif:m==='fear'?'shield':m==='greed'?'markets':'constellation',
+ status:m===mode?{label:'Watch for it now',kind:'caution'}:null,
+ extra:el('div',{},el('p',{class:'note',style:'margin:6px 0 0'},el('b',{text:'Shows up as: '}),how),el('p',{class:'say'},el('b',{text:'Try saying'}),say))})),{art:innerWidth>=760});
+W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost investors money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost investors money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged.`,bx));
+
+/* ---- client coach ---- */
+const COACH=[
+ ['sell','“Get me out. I want to sell everything.”','Loss aversion and recency bias','Acknowledge the feeling first. Show how much cash they actually need in the next 2 to 3 years, and that it is already set aside. Offer a smaller step, like pausing new contributions to stocks for a month, instead of a full exit.','“I hear you, and you’re not wrong to feel this. Let’s separate the money you need soon from the money that has years to recover.”'],
+ ['cash','“I’ll wait in cash until things settle down.”','Status quo bias and anchoring','Cash feels safe, but “settled” rarely comes with a signal. If they won’t invest a lump sum, propose a schedule: equal amounts every month for 6 to 12 months.','“Nobody rings a bell at the bottom. Let’s put it to work on a schedule, so you don’t have to guess the day.”'],
+ ['chase','“Why don’t we own what’s up the most?”','Fear of missing out and herding','Ask what draws them to it. If interest is real, carve out a small, capped “explore” amount, sized so a total loss would not change the plan.','“Let’s give it a small slice we can afford to be wrong about, and keep the core plan where it is.”'],
+ ['loser','“I won’t sell it until it gets back to what I paid.”','Anchoring and the disposition effect','Reframe around today: would they buy it now at this price? If not, selling may harvest a tax loss and free the money for a better use.','“The price you paid is history. Let’s decide based on where this money does the most good from here.”'],
+ ['news','“Did you see the headline this morning?”','Availability and recency bias','Scary stories are memorable, which makes them feel more likely. Bring it back to the few things that actually drive their plan.','“It’s a big story. Here’s what it means for your plan, and here’s what it doesn’t change.”'],
+ ['genius','“I’ve been right on my last three picks.”','Overconfidence and confirmation bias','Celebrate the wins, then set guardrails: a maximum position size and a rule for when to trim. Ask what would prove the idea wrong.','“Nice work. Let’s set a size limit and a trim rule now, while the decision is easy.”']];
+let cpick='sell';const cpills=el('div',{class:'pillrow',role:'group','aria-label':'What the client is saying'}),cout=el('div');
+const crender=()=>{[...cpills.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cpick)));const c=COACH.find(x=>x[0]===cpick);
+ cout.replaceChildren(el('div',{class:'coach'},el('div',{},el('h4',{text:'What is driving it'}),el('p',{text:c[2]})),el('div',{},el('h4',{text:'How to respond'}),el('p',{text:c[3]})),el('div',{},el('h4',{text:'Words to use'}),el('p',{text:c[4]}))))};
+COACH.forEach(([k,t])=>cpills.append(el('button',{type:'button',class:'pill','data-k':k,text:t,onclick:()=>{cpick=k;crender()}})));
+W.append(M.section('coach','Client conversation coach','What is your client saying?','Pick the line closest to what you are hearing.',el('div',{class:'panel'},cpills,cout)));crender();
+
+/* ---- loss math ---- */
+const drop=el('input',{type:'range',min:5,max:60,step:5,value:20,id:'drop'}),dOut=el('output'),need=el('p',{class:'big'}),needNote=el('p',{class:'note'}),lchart=el('div');
+const lcalc=()=>{const d=+drop.value,g=(1/(1-d/100)-1)*100;dOut.textContent=d+'% decline';need.textContent='+'+g.toFixed(0)+'%';
+ needNote.textContent=`to get back to even after a ${d}% drop. Selling after the drop turns that temporary loss into a permanent one, and the gain needed grows faster than the loss.`;
+ M.lineChart(lchart,[{obs:Array.from({length:12},(_,i)=>[(i+1)*5,+((1/(1-(i+1)*.05)-1)*100).toFixed(1)]),label:'Gain needed to recover',color:AC},{obs:Array.from({length:12},(_,i)=>[(i+1)*5,(i+1)*5]),label:'Size of the loss',color:'#9cc8ff',dash:true}],{fmt:v=>Math.round(v)+'%',xfmt:x=>'−'+x+'%',height:220})};
+drop.addEventListener('input',lcalc);
+W.append(M.section('math','Why losses feel bigger','The math behind loss aversion','Part of the fear is rational: a loss takes a bigger gain to undo.',
+ el('div',{class:'panel'},el('div',{class:'calc'},el('div',{},el('div',{class:'legend',style:'margin-bottom:8px'},el('span',{},el('i',{style:'--c:'+AC}),'Gain needed to recover'),el('span',{},el('i',{class:'dash',style:'--c:#9cc8ff'}),'Size of the loss')),lchart),
+  el('div',{class:'ctl'},el('label',{for:'drop'},el('span',{},'Portfolio decline: ',dOut),drop),el('div',{},need,needNote))),
+  el('p',{class:'note',style:'margin-top:12px',text:'Arithmetic only, before fees, taxes, withdrawals or new contributions. Not a projection of any investment.'}))));
+lcalc();
+
+W.append(M.studyPanel([['Prospect theory and loss aversion','https://www.investor.gov/'],['Behavioral finance biases','https://www.investor.gov/'],['Market volatility and investor behavior','https://www.finra.org/investors'],['Dollar-cost averaging','https://www.investor.gov/']],'behavior'));
+M.footer(['Crowd mood is a Merlin composite of public FRED data on fixed scales. It is a description of sentiment, not a timing signal or a forecast.','Client scripts are starting points; adapt them to the client and to firm communication policies.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

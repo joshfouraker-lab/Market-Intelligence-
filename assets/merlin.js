@@ -32,7 +32,7 @@ M.arrow=v=>v>0?'▲ ':v<0?'▼ ':'';
 M.DEPTS={markets:['Markets','#a77bff'],trades:['The trades','#f5a35b'],economy:['Economy','#2dd4bf'],benefits:['Benefits','#f472b6'],policy:['Policy','#60a5fa']};
 
 /* ---------- navigation ---------- */
-M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portfolio','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','financialPolicy'],['innovation.html','Advisor Innovation','innovation'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
+M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portfolio','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','financialPolicy'],['innovation.html','Advisor Innovation','innovation'],['behavior.html','Human Behavior','behavior'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
 M.nav=active=>{
  const nav=el('nav',{'aria-label':'MERLIN departments'},M.PAGES.map(([href,label,key])=>el('a',{href,class:key==='brief'?'brief':null,'aria-current':key===active?'page':null,text:label})));
  const prog=el('div',{class:'mprogress'});

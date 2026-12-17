@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | HQ</title>
 <meta name="description" content="MERLIN HQ: what happened since your last visit and where to put your attention first.">
-<link rel="stylesheet" href="assets/hud.css?v=20261217perf">
+<link rel="stylesheet" href="assets/hud.css?v=20261217behavior2">
 <style>
 *{box-sizing:border-box}
 :root{--accent:#5ee7ff;--gold:#f5c76b;--line:#5ee7ff2e;--ink:#e8edff;--mute:#a9b3d6;--hudbar:34px}
@@ -59,7 +59,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
 .clock .d{font:700 11px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.06em;padding-top:2px}.clock .d.today{color:#fff}
 .clock small{display:block;color:var(--mute)}
 /* department dock */
-.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:14px;text-align:left}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:14px;text-align:left}
 .dock a{position:relative;display:grid;gap:2px;padding:8px 10px 9px;border-radius:12px;background:#0b1430d0;border:1px solid #ffffff17;text-decoration:none;backdrop-filter:blur(8px);overflow:hidden}
 .dock a::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);opacity:calc(.25 + var(--h,0)*.75);box-shadow:0 0 calc(var(--h,0)*18px) var(--c)}
 .dock a:hover,.dock a.on{border-color:var(--c);background:#111d40e0}
@@ -80,7 +80,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
 .corekey i.bars{height:9px;background:repeating-linear-gradient(90deg,#a99bff 0 2px,transparent 2px 4px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .loading{color:var(--mute)}
-@media(max-width:1180px){.stage{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(300px,340px)}.dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(300px,340px)}.dock{grid-template-columns:repeat(2,minmax(0,1fr))}.dock a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:960px){
  header.hq{padding:14px 16px 4px}
  .stage{display:flex;flex-direction:column;padding:4px 16px 18px;gap:14px}
@@ -88,7 +88,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
  .corekey{font-size:10px;letter-spacing:0;gap:5px}
  .center .ctas{order:1}.attn{order:2}.since{order:3}.center .dock{order:4;margin-top:0}
  .feed{max-height:none}
- .dock{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dock{grid-template-columns:repeat(2,minmax(0,1fr))}.dock a:last-child:nth-child(odd){grid-column:1/-1}
  .controls{padding:0 16px 16px}
 }
 @media(prefers-reduced-motion:reduce){.att,.att:hover{transition:none;transform:none}.voicewave.on i{animation:none}}
@@ -119,7 +119,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
  </section>
 </main>
 <div class="controls"><p id="foot"></p><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
-<script src="assets/merlin.js?v=20261217core2"></script>
+<script src="assets/merlin.js?v=20261217behavior2"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -134,6 +134,7 @@ const DEPT={
  politics:['Politics','politics.html','#e879f9'],
  fp:['Financial Policy','financial-policy.html','#60a5fa'],
  innovation:['Innovation','innovation.html','#a3e635'],
+ behavior:['Human Behavior','behavior.html','#fb7185','Behavior'],
  learn:['Learn','learn.html','#cbd5e1']};
 const GROUP={labor:['economy','Jobs','economy.html#jobs'],inflation:['economy','Inflation','economy.html#inflation'],consumer:['economy','Consumers','economy.html#consumers'],trades:['industry','Construction','industry.html#construction'],growth:['economy','Growth','economy.html#growth'],credit:['economy','Credit','economy.html#credit'],liquidity:['economy','Fed & liquidity','economy.html#fed'],global:['economy','Global','economy.html#global'],markets:['markets','Markets','markets.html#pulse'],rates:['markets','Rates','markets.html#rates']};
 const FREQ={d:'daily',w:'weekly',m:'monthly',q:'quarterly'};
@@ -222,7 +223,7 @@ $('queue').replaceChildren(...top.map((it,i)=>{const a=el('a',{class:'att',href:
  a.addEventListener('pointerenter',()=>setFocus(it.dep));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(it.dep));a.addEventListener('blur',()=>setFocus(null));return el('li',{},a)}));
 
 /* ---- department dock ---- */
-const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',innovation:'9 situations',learn:acad+' of 12 weeks'};
+const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',innovation:'9 situations',behavior:'Crowd mood',learn:acad+' of 12 weeks'};
 $('dock').replaceChildren(...Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length,hv=heat[k]/hMax;const a=el('a',{href:h,'data-dep':k,style:`--c:${c};--h:${hv.toFixed(2)}`},el('b',{text:l}),el('span',{text:live[k]||''}),el('span',{text:n?`${n} signal${n>1?'s':''}`:'calm'}),el('span',{class:'heat'},el('i',{style:`width:${Math.round(hv*100)}%`})));
  a.addEventListener('pointerenter',()=>setFocus(k));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(k));a.addEventListener('blur',()=>setFocus(null));return a}));
 $('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Fed, SEC and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser. For your own research; not investment advice.`;
@@ -398,7 +399,7 @@ function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
   glow(s.x,s.y,r*4.5,M.hexA(s.col,.55+s.h*.35),dim*(.75+.25*Math.sin(t*2+s.a*3)));
   ctx.globalAlpha=dim;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,r*.55,0,7);ctx.fill();ctx.strokeStyle=M.hexA(s.col,.9);ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(s.x,s.y,r+3,0,7);ctx.stroke();
   if(s.h>.4){ctx.strokeStyle=M.hexA(s.col,.5);ctx.beginPath();ctx.arc(s.x,s.y,r+7+3*Math.sin(t*3),0,7);ctx.stroke()}
-  const label=DEPT[s.k][0];ctx.font=`600 ${W<500?10.5:12}px system-ui`;const tw=ctx.measureText(label).width,lx=Math.max(4,Math.min(W-tw-16,s.x-tw/2-6)),ly=s.y+r+9;ctx.fillStyle='rgba(6,11,26,.8)';ctx.fillRect(lx,ly,tw+12,18);ctx.fillStyle=on?'#fff':'#dfe5ff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,lx+6,ly+9.5);ctx.globalAlpha=1;
+  const label=DEPT[s.k][3]||DEPT[s.k][0];ctx.font=`600 ${W<500?10.5:12}px system-ui`;const tw=ctx.measureText(label).width,lx=Math.max(4,Math.min(W-tw-16,s.x-tw/2-6)),ly=s.y+r+9;ctx.fillStyle='rgba(6,11,26,.8)';ctx.fillRect(lx,ly,tw+12,18);ctx.fillStyle=on?'#fff':'#dfe5ff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,lx+6,ly+9.5);ctx.globalAlpha=1;
   hit.push({k:s.k,x:s.x,y:s.y,r:Math.max(16,r+8)})};
  hit=[];st.filter(s=>s.depth<.5).sort((a,b)=>a.depth-b.depth).forEach(station);
  // core
