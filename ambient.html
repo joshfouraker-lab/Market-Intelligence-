@@ -42,6 +42,7 @@ body:not(.idle) .hint{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:700px){.clock{left:5vw;top:2.5vh;bottom:auto}.mark{display:none}.hint{display:none}}
 </style>
+<script src="assets/warp.js?v=20261217warp"></script>
 </head>
 <body>
 <iframe id="scene" src="immersive.html" title="MERLIN HQ scene" tabindex="-1" aria-hidden="true"></iframe>
@@ -50,7 +51,7 @@ body:not(.idle) .hint{opacity:1}
 <div id="drift" aria-hidden="true"></div>
 <nav class="ctl" aria-label="Ambient controls"><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
 <p class="hint">F full screen · Esc leave full screen · H back to HQ</p>
-<script src="assets/merlin.js?v=20261217tm1"></script>
+<script src="assets/merlin.js?v=20261217warp"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | HQ</title>
 <meta name="description" content="MERLIN HQ: what happened since your last visit and where to put your attention first.">
-<link rel="stylesheet" href="assets/hud.css?v=20261217tm1">
+<link rel="stylesheet" href="assets/hud.css?v=20261217warp">
 <style>
 *{box-sizing:border-box}
 :root{--accent:#5ee7ff;--gold:#f5c76b;--line:#5ee7ff2e;--ink:#e8edff;--mute:#a9b3d6;--hudbar:34px}
@@ -117,6 +117,7 @@ body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-ev
 }
 @media(prefers-reduced-motion:reduce){.att,.att:hover{transition:none;transform:none}.voicewave.on i{animation:none}}
 </style>
+<script src="assets/warp.js?v=20261217warp"></script>
 </head>
 <body>
 <a class="skip" href="#attnH">Skip to what needs attention</a>
@@ -146,7 +147,7 @@ body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-ev
 <div class="controls"><p id="foot"></p><button type="button" id="replayFly">Replay flyover</button><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
 <nav class="globebar" id="globeBar" aria-label="Globe" hidden><button type="button" data-g="am">Americas</button><button type="button" data-g="eu">Europe &amp; Africa</button><button type="button" data-g="as">Asia</button><button type="button" class="back" data-g="">← Back to HQ</button><span>Hover or tap a glowing ring</span></nav>
 <button type="button" class="flybrief" id="flyBrief" hidden>▶ Hear today's top five</button>
-<script src="assets/merlin.js?v=20261217tm1"></script>
+<script src="assets/merlin.js?v=20261217warp"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -497,7 +498,7 @@ const near=e=>hit.find(h=>Math.hypot(h.x-e.clientX,h.y-e.clientY)<h.r);
 addEventListener('pointermove',e=>{if(!over(e)||near(e)){if(hoverR&&!pinned){hoverR=null;tipEl.hidden=true}return}const h=nearR(e);if(h){document.body.style.cursor='pointer';if(hoverR!==h.r){hoverR=h.r;if(!pinned)regionTip(h.r,h.x,h.y)}}else if(hoverR){hoverR=null;if(!pinned)tipEl.hidden=true}},{passive:true});
 addEventListener('click',e=>{if(!over(e)||near(e))return;const h=nearR(e);if(h){pinned=h.r;regionTip(h.r,h.x,h.y)}else if(pinned&&!e.target.closest('.regtip')){pinned=null;tipEl.hidden=true}});
 addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};FX.pointer(ptr);if(!over(e)){document.body.style.cursor='';return}const h=near(e);document.body.style.cursor=h?'pointer':'';if((h?.k||null)!==focus&&!e.target.closest('.att'))setFocus(h?.k||null)},{passive:true});
-addEventListener('click',e=>{if(!over(e))return;const h=near(e);if(h)location.href=DEPT[h.k][1]});
+addEventListener('click',e=>{if(!over(e))return;const h=near(e);if(!h)return;const[,href,col]=DEPT[h.k];if(window.MerlinWarp)MerlinWarp.go(href,{x:e.clientX,y:e.clientY,color:col});else location.href=href});
 const pb=$('pause'),sync=()=>{pb.textContent=paused?'Play motion':'Pause motion';pb.setAttribute('aria-pressed',String(paused))};pb.onclick=()=>{paused=!paused;sync();kick()};sync();
 $('speed').onchange=e=>{rate=+e.target.value};
 resize();kick();if(wantFly)startFly();

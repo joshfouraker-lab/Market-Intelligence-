@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Human Behavior</title>
 <meta name="description" content="Investor psychology: a live fear and greed reading, the biases it stirs up, and why people act or don’t.">
-<link rel="stylesheet" href="assets/merlin.css?v=20261217tm1">
-<link rel="stylesheet" href="assets/hud.css?v=20261217tm1">
+<link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
+<link rel="stylesheet" href="assets/hud.css?v=20261217warp">
 <style>:root{--accent:#fb7185}
 .mood{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:22px;align-items:center}
 .gauge svg{width:100%;height:auto;display:block}
@@ -77,10 +77,11 @@
 @media(max-width:900px){.mood,.calc,.actgrid{grid-template-columns:1fr}.coach{grid-template-columns:1fr}
  .erow.comp{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.erow.comp>div:nth-child(3),.erow.comp .rule{grid-column:1/-1}}
 </style>
+<script src="assets/warp.js?v=20261217warp"></script>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217tm1"></script>
+<script src="assets/merlin.js?v=20261217warp"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;

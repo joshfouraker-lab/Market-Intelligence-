@@ -55,7 +55,7 @@ M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portf
 M.nav=active=>{
  const nav=el('nav',{'aria-label':'MERLIN departments'},M.PAGES.map(([href,label,key])=>el('a',{href,class:key==='brief'?'brief':null,'aria-current':key===active?'page':null,text:label})));
  const prog=el('div',{class:'mprogress'});
- const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'mark',href:'merlin.html','aria-label':'MERLIN command center',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
+ const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'hq',href:'immersive.html','aria-label':'Fly back to MERLIN HQ',title:'Back to HQ',text:'◂ HQ'}),el('a',{class:'mark',href:'merlin.html','aria-label':'MERLIN command center',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
  document.body.prepend(bar);M.hud();
  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`},{passive:true});
  const cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-24;
@@ -810,7 +810,7 @@ M.command=async(q='',opts={})=>{q=typeof q==='string'?q:'';
 /* go to a page or a section; a section on another page is found once that page finishes drawing */
 M.goto=href=>{const[path,hash]=String(href).split('#'),here=location.pathname.split('/').pop()||'index.html';
  if(!path||path===here){const t=hash&&document.getElementById(hash);if(t){history.replaceState(null,'','#'+hash);M.land(hash)}else if(hash)location.hash=hash;return}
- location.href=href};
+ if(window.MerlinWarp)MerlinWarp.go(href);else location.href=href};
 M.land=(id=location.hash.slice(1))=>{if(!id||!/^[\w-]+$/.test(id))return;let tries=0;
  const find=()=>{const t=document.getElementById(id),busy=document.getElementById('app')?.getAttribute('aria-busy')==='true';
   if(!t||busy){if(++tries<60)setTimeout(find,150);return}
