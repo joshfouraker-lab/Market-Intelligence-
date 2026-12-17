@@ -336,7 +336,7 @@ function sunrise(t){if(!CLOCK||!E||globe)return;const f=new URLSearchParams(loca
  ctx.globalAlpha=.8*edge;ctx.drawImage(SPR.white,x-s*.5,y-5,s,10);ctx.drawImage(SPR.white,x-4,y-s*.12,8,s*.24);ctx.globalAlpha=edge;ctx.drawImage(SPR.white,x-22,y-22,44,44);ctx.restore()}
 function buildEnv(){
  const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
- const G=globe?Math.min(W*.46,H*.4):0,R=globe?G:narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=globe?H*.54-G:H*(narrow?.76:.64),lat0=(globe?24:narrow?-40:-22)*D2R,lon0=(globe?GLON[globe]:narrow?-68:-22)*D2R;
+ const G=globe?Math.min(W*.46,H*.4):0,R=globe?G:narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=globe?H*.54-G:H*(narrow?.76:.64),lat0=(globe?24:narrow?-40:-30)*D2R,lon0=(globe?GLON[globe]:narrow?-68:-92)*D2R;
  E={R,cx:W/2,cy:limb+R,lat0,lon0,cl0:Math.cos(lat0),sl0:Math.sin(lat0),limb};
  envTop=Math.max(0,Math.floor(limb-H*.12));const eh=Math.max(1,H-envTop);
  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*DPR));c.height=Math.max(1,Math.round(eh*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);g.translate(0,-envTop);
