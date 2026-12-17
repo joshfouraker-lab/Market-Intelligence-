@@ -47,6 +47,13 @@ const {spawn}=require('node:child_process');
    assert.equal(await hq.locator('#dock a').count(),9,'HQ docks every department');
    assert(!(await hq.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'HQ has no sideways scroll at '+vp.width+'px');
    await hq.close()}
+  {const amb=await browser.newPage({viewport:{width:1920,height:1080}});amb.on('pageerror',e=>errors.push('ambient: '+e.message));
+   await amb.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await amb.goto('http://127.0.0.1:8765/ambient.html',{waitUntil:'domcontentloaded'});
+   await amb.locator('#drift .card').first().waitFor({state:'attached',timeout:15000});
+   await amb.waitForFunction(()=>document.getElementById('scene').contentDocument?.getElementById('app')?.getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert(!(await amb.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'ambient has no sideways scroll');
+   await amb.close()}
   assert.deepEqual(errors,[]);
   console.log('Local navigation and JavaScript smoke checks passed. External feeds intentionally blocked; live data not tested.');
  }finally{if(browser)await browser.close();server.kill()}

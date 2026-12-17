@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERLIN | Ambient</title>
+<meta name="description" content="MERLIN ambient mode: the HQ scene full screen, with the day's key numbers drifting by. Made for a second monitor or a TV.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#050913;color:#e8edff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none;opacity:0;transition:opacity 2.4s ease}
+#scene.on{opacity:1}
+body.idle{cursor:none}
+/* corner readouts: they creep a few pixels every minute so nothing sits still on a TV */
+.corner{position:fixed;z-index:3;pointer-events:none;text-shadow:0 1px 14px #050913,0 0 2px #050913;transition:transform 6s ease}
+.clock{left:3vw;bottom:3.4vh}
+.clock b{display:block;font:300 clamp(34px,4.2vw,74px)/1 Georgia,serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock span{display:block;margin-top:8px;font:600 clamp(10px,.8vw,14px) ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#a9b3d6;text-transform:uppercase}
+.clock span.open{color:#5ee7ff}
+.mark{right:3vw;bottom:3vh;text-align:right;font:600 clamp(10px,.75vw,13px) ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#8c97c2}
+.mark small{display:block;margin-top:4px;letter-spacing:.06em;font-weight:500;color:#6f7aa6}
+/* controls appear when the mouse moves, then fade away */
+.ctl{position:fixed;z-index:5;right:2.4vw;top:2.4vh;display:flex;gap:8px;opacity:0;transition:opacity .6s}
+body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
+.ctl a,.ctl button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid #ffffff2e;background:#0b1328d9;color:#e8edff;text-decoration:none;font:600 13px system-ui;cursor:pointer}
+.ctl a:hover,.ctl button:hover{border-color:#5ee7ff}
+.ctl :focus-visible{outline:2px solid #5ee7ff;outline-offset:2px}
+.hint{position:fixed;z-index:4;left:50%;bottom:4vh;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:#070d22cc;border:1px solid #ffffff17;color:#b9c3e8;font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+body:not(.idle) .hint{opacity:1}
+/* drifting cards */
+#drift{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.card{position:absolute;left:0;top:0;will-change:transform,opacity;display:grid;gap:4px;min-width:clamp(200px,15vw,330px);max-width:clamp(260px,24vw,520px);padding:clamp(12px,1vw,20px) clamp(14px,1.2vw,24px);border-radius:16px;background:linear-gradient(160deg,#0c1630b8,#080f22a6);border:1px solid #5ee7ff24;box-shadow:0 24px 60px -30px #000;opacity:0}
+.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c,#5ee7ff);box-shadow:0 0 14px var(--c,#5ee7ff)}
+.card em{font:600 clamp(10px,.72vw,13px) ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--c,#5ee7ff)}
+.card .v{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card .v b{font:500 clamp(26px,2.5vw,48px)/1.05 ui-monospace,Menlo,monospace;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.card .v span{font:600 clamp(13px,1vw,19px) ui-monospace,Menlo,monospace}
+.card p{margin:0;color:#c3cbea;font-size:clamp(12px,.85vw,16px);line-height:1.4}
+.card h3{margin:0;font:500 clamp(18px,1.45vw,28px)/1.2 Georgia,serif}
+.card svg{display:block;width:100%;height:clamp(26px,2.4vw,44px);margin-top:4px;overflow:visible}
+.up{color:#7fb6ff}.down{color:#ff8a80}.flat{color:#a9b3d6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:700px){.clock{left:5vw;top:2.5vh;bottom:auto}.mark{display:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<iframe id="scene" src="immersive.html" title="MERLIN HQ scene" tabindex="-1" aria-hidden="true"></iframe>
+<div class="corner clock" id="clock" aria-hidden="true"><b id="time">--:--</b><span id="status"></span></div>
+<div class="corner mark" id="mark" aria-hidden="true">M.E.R.L.I.N. · AMBIENT<small id="asof"></small></div>
+<div id="drift" aria-hidden="true"></div>
+<nav class="ctl" aria-label="Ambient controls"><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<p class="hint">F full screen · Esc leave full screen · H back to HQ</p>
+<script src="assets/merlin.js?v=20261217behavior2"></script>
+<script>
+(async()=>{
+const M=MERLIN,{el,$}=M;
+/* The HQ scene is reused as is: load immersive.html in a frame, hide everything but its sky canvas,
+   and give its core zone the whole screen. The HQ remembers "since you were last here"; ambient mode
+   must not count as a visit, so that memory is put back once the scene has started. */
+const keep=localStorage.getItem('merlin.hq');
+const frame=$('scene');
+const STYLE=`html,body{overflow:hidden!important;padding:0!important;scroll-behavior:auto!important}
+body *{visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}
+#sky{visibility:visible!important}
+main,.stage,.center{transform:none!important;filter:none!important;contain:none!important}
+#coreZone{position:fixed!important;left:14vw!important;right:14vw!important;width:auto!important;top:10vh!important;height:64vh!important;min-height:0!important;margin:0!important}
+@media(max-width:960px){#coreZone{left:0!important;right:0!important;top:14vh!important;height:60vh!important}}`;
+const restore=()=>{try{keep==null?localStorage.removeItem('merlin.hq'):localStorage.setItem('merlin.hq',keep)}catch{}};
+frame.addEventListener('load',()=>{
+ try{const d=frame.contentDocument;d.head.append(Object.assign(d.createElement('style'),{textContent:STYLE}));
+  // nudge the scene to measure again with the new layout
+  frame.style.width='calc(100% + 1px)';setTimeout(()=>{frame.style.width='';frame.classList.add('on')},400);
+  let n=0;const wait=setInterval(()=>{const a=d.getElementById('app');if(a?.getAttribute('aria-busy')==='false'||++n>60){clearInterval(wait);restore()}},250);
+ }catch{frame.classList.add('on')}
+});
+
+await M.load();
+const S=M.S,mk=M.markets,brief=M.brief;
+
+/* ---- clock and market status, New York time ---- */
+const tick=()=>{const now=new Date();$('time').textContent=now.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+ const st=M.marketStatus(now);$('status').textContent=now.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})+' · '+st.text;$('status').className=st.open?'open':''};
+tick();setInterval(tick,15e3);
+$('asof').textContent=brief?.marketsAsOf||(mk?.generated?'Data from '+new Date(mk.generated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'');
+let shift=0;setInterval(()=>{shift++;const dx=(shift%5)*3-6,dy=(shift%3)*3-3;$('clock').style.transform=`translate(${dx}px,${dy}px)`;$('mark').style.transform=`translate(${-dx}px,${-dy}px)`},60e3);
+
+/* ---- the day's key numbers ---- */
+const spark=s=>{const o=(s.obs||[]).slice(-(s.freq==='d'?66:24));if(o.length<3)return null;const vs=o.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;
+ const pts=o.map((p,i)=>`${(i/(o.length-1)*100).toFixed(2)},${(30-(p[1]-lo)/r*28-1).toFixed(2)}`).join(' ');
+ const svg=M.sv('svg',{viewBox:'0 0 100 30',preserveAspectRatio:'none'});svg.append(M.sv('polyline',{points:pts,fill:'none',stroke:'currentColor','stroke-width':'1.6','vector-effect':'non-scaling-stroke','stroke-linejoin':'round',opacity:'.85'}));return svg};
+const NUM=[['SP500','#a77bff'],['DJIA','#a77bff'],['NASDAQCOM','#a77bff'],['VIXCLS','#fb7185'],['DGS10','#60a5fa'],['DGS2','#60a5fa'],['MORTGAGE30US','#f5a35b'],['DCOILWTICO','#f5a35b'],['DTWEXBGS','#2dd4bf'],['BAMLH0A0HYM2','#2dd4bf'],['DFF','#60a5fa'],['UNRATE','#2dd4bf'],['ICSA','#2dd4bf']];
+const cards=[];
+NUM.forEach(([id,c])=>{const s=S(id);if(!s)return;const L=M.latest(s);if(!L)return;const cls=L.ch.d>0?'up':L.ch.d<0?'down':'flat';
+ cards.push({say:`${s.label} ${M.fmtVal(s,L.v)} ${L.ch.t}`,make:()=>el('div',{class:'card',style:'--c:'+c},el('em',{text:s.label}),el('div',{class:'v'},el('b',{text:M.fmtVal(s,L.v)}),L.ch.t?el('span',{class:cls,text:M.arrow(L.ch.d)+L.ch.t}):null),el('p',{text:M.dateLabel(s)}),el('div',{class:cls},spark(s)))})});
+// the brief: lead story, sector leader and laggard, today's calendar, concept of the day
+const lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0];
+if(lead)cards.push({wide:1,say:lead.title,make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:'Lead story'}),el('h3',{text:lead.title}),lead.short?el('p',{text:lead.short}):null)});
+(brief?.stories||[]).filter(x=>x!==lead).slice(0,3).forEach(x=>cards.push({wide:1,say:x.title,make:()=>el('div',{class:'card',style:'--c:'+((M.DEPTS[x.dept]||[])[1]||'#5ee7ff')},el('em',{text:(M.DEPTS[x.dept]||['Story'])[0]}),el('h3',{text:x.title}))}));
+const sec=(brief?.sectors||[]).filter(x=>typeof x.v==='number').sort((a,b)=>b.v-a.v);
+if(sec.length>1)cards.push({say:'Sectors',make:()=>el('div',{class:'card',style:'--c:#a77bff'},el('em',{text:'Sectors · best and worst'}),
+ ...[sec[0],sec.at(-1)].map(x=>el('div',{class:'v'},el('span',{text:x.n,style:'color:#e8edff;min-width:9ch'}),el('span',{class:x.v>0?'up':x.v<0?'down':'flat',text:M.signed(x.v,2,'%')}))))});
+const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
+(brief?.calendar||[]).filter(c=>{const k=dayDiff(c.date);return k>=0&&k<=3}).slice(0,2).forEach(c=>{const k=dayDiff(c.date);
+ cards.push({wide:1,say:c.what,make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:k===0?'Today':k===1?'Tomorrow':M.fmtDay(c.date,{weekday:'long'})}),el('h3',{text:c.what}),c.note?el('p',{text:c.note}):null)})});
+if(brief?.learn?.t)cards.push({wide:1,say:brief.learn.t,make:()=>el('div',{class:'card',style:'--c:#cbd5e1'},el('em',{text:'Learn'}),el('h3',{text:brief.learn.t.replace(/^Concept of the day:\s*/i,'')}),el('p',{text:'Concept of the day'}))});
+const reg=mk?M.regime():null;
+if(reg)cards.push({say:'Markets read '+reg.lean,make:()=>el('div',{class:'card',style:'--c:#5ee7ff'},el('em',{text:'Market posture'}),el('h3',{text:'Reads '+reg.lean}),el('p',{text:`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution signals`}))});
+
+/* ---- drift: cards cross the screen slowly in two lanes, above and below the core ---- */
+const box=$('drift');let order=[],lane=0,dir=1,live=0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const next=()=>{if(!order.length)order=shuffle(cards.slice());return order.pop()};
+const lanes=()=>innerWidth<700?[.16,.70]:[.13,.69];
+function spawn(){if(!cards.length||document.hidden||live>=4)return;const c=next(),n=c.make();box.append(n);live++;
+ const W=innerWidth,H=innerHeight,w=n.offsetWidth,h=n.offsetHeight,ln=lanes()[lane],y=Math.max(8,Math.min(H-h-8,H*ln-h/2+(Math.random()*.06-.03)*H));
+ lane=1-lane;if(lane===0)dir=-dir;
+ if(M.reduced){const x=W*(.12+Math.random()*.76)-w/2;n.style.transform=`translate(${Math.max(8,Math.min(W-w-8,x))}px,${y}px)`;
+  n.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.88},{opacity:0}],{duration:16e3,fill:'forwards'}).onfinish=()=>{n.remove();live--};return}
+ const a=dir>0?-w-40:W+40,b=dir>0?W+40:-w-40,speed=Math.max(28,W/38),dur=(W+w+80)/speed*1000;
+ n.animate([{transform:`translate(${a}px,${y}px)`,opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{transform:`translate(${b}px,${y}px)`,opacity:0}],{duration:dur,easing:'linear',fill:'forwards'}).onfinish=()=>{n.remove();live--};}
+spawn();setTimeout(spawn,5e3);setInterval(spawn,M.reduced?9e3:11e3);
+
+/* ---- controls: full screen, keep the screen awake, hide the cursor when idle ---- */
+let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),3e3)};
+addEventListener('pointermove',wake,{passive:true});addEventListener('keydown',wake);wake();
+let lock=null;const keepAwake=async()=>{try{if('wakeLock'in navigator&&!lock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch{}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});keepAwake();
+const fsBtn=$('fs'),canFs=!!document.documentElement.requestFullscreen;
+const toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});keepAwake()};
+if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;
+document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen'});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html'});
+// fresh data every hour: the daily jobs update the JSON files during the day
+setTimeout(()=>location.reload(),60*60e3);
+})();
+</script>
+</body>
+</html>

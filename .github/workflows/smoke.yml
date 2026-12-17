@@ -17,6 +17,7 @@ on:
       - learn.html
       - assets/**
       - immersive.html
+      - ambient.html
       - data/brief.json
       - tests/**
       - .github/workflows/smoke.yml
