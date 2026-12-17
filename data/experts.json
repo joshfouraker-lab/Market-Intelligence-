@@ -1,11 +1,8 @@
 {
- "generated": "2026-12-17T20:17:11.448240+00:00",
+ "generated": "2026-12-17T20:40:05.516970+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
-  "San Francisco Fed Economic Letter: collection failed (HTTPError)",
-  "Richmond Fed Research: collection failed (HTTPError)",
-  "IMF Blog: collection failed (HTTPError)",
-  "BIS Central bank speech: no usable items"
+  "NBER Working paper: no usable items"
  ],
  "items": [
   {
@@ -21,6 +18,107 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Welcoming remarks - Establishment Ceremony of the International Chamber of Commerce",
+   "summary": "Welcoming by Mr Eddie Yue, Chief Executive of the Hong Kong Monetary Authority, at the Establishment Ceremony of the International Chamber of Commerce (ICC) Global Trade Finance Hub, Hong Kong, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-welcoming-remarks-establishment-ceremony-international-chamber-commerce",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Address - 12th meeting of the National Payment System Committee",
+   "summary": "Address by Ms Holta Za\u00e7aj, Deputy Governor of the Bank of Albania, to the 12th meeting of the National Payment System Committee, Tirana, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-address-12th-meeting-national-payment-system-committee",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Introductory remarks - Financial Stability Board outreach event on the Consultation Report for Regulatory and Supervisory Modernisation",
+   "summary": "Introductory remarks (via pre-recorded video) by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Financial Stability Board virtual outreach event on the Consultation Report for Regulatory and Supervisory Modernisation, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-introductory-remarks-financial-stability-board-outreach-event-consultation-report-regulatory-and-supervisory",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Cross currents in the US economy and outlook for monetary policy",
+   "summary": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at Yale CEO Summit \"Balancing innovation with ideals and integrity: evolution and revolution with lessons from legacies\", hosted by the Chief Executive Leadership Institute, Yale School of Management, New York City, 16 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-cross-currents-us-economy-and-outlook-monetary-policy",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "60 years of the IEOM",
+   "summary": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at Cit\u00e9co, Paris, 14 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-60-years-ieom",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Financial stability in the age of AI",
+   "summary": "Remarks by Mr Tiff Macklem, Governor of the Bank of Canada, to the Greater Vancouver Board of Trade, Vancouver, British Columbia, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-financial-stability-age-ai",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Undiscovered country",
+   "summary": "Remarks by Mr John C Williams, President and Chief Executive Officer of the Federal Reserve Bank of New York, at the GIC College of Central Bankers Symposium, New York City, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261217-undiscovered-country",
+   "published": "2026-12-17T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "New York Fed",
@@ -53,6 +151,79 @@
    "collected": "2026-12-17T20:17:11.448240+00:00"
   },
   {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Strengthening investor confidence - foreign exchange reform and Papua New Guinea\u2019s Response to FATF grey-listing",
+   "summary": "Speech by Ms Elizabeth Genia, Governor of the Bank of Papua New Guinea, at the Papua New Guinea Investment Week, Port Moresby, 3 December 2026.",
+   "url": "https://www.bis.org/speeches/20261216-strengthening-investor-confidence-foreign-exchange-reform-and-papua-new-guineas-response-fatf-grey-listing",
+   "published": "2026-12-16T00:00:00+00:00",
+   "topics": [
+    "behavior",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "2026 Financial Stability Review Launch",
+   "summary": "Speaking notes by Mr Phil Mnisi, Governor of the Central Bank of Eswatini, for the 2026 Financial Stability Review Launch, virtually, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261216-2026-financial-stability-review-launch",
+   "published": "2026-12-16T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Managing Australia\u2019s Official Reserve Assets",
+   "summary": "Speech by Mr Christopher Kent, Assistant Governor (Financial Markets) of the Reserve Bank of Australia, at the Reserve Bank of Australia, Sydney, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261216-managing-australias-official-reserve-assets",
+   "published": "2026-12-16T00:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Supervision and regulation",
+   "summary": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, before the Committee on Banking, Housing, and Urban Affairs, US Senate, Washington DC, 15 December 2026.",
+   "url": "https://www.bis.org/speeches/20261216-supervision-and-regulation",
+   "published": "2026-12-16T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: The evolution of short-term wholesale funding used by U.S. GSIBs",
+   "summary": "Akos Horvath and Jay Im We investigate the evolution of the short-term wholesale funding (STWF) of U.S. Global Systemically Important Banks (GSIBs) over the past decade. GSIBs rely on various STWF sources, including secured funding transactions, such as repurchase agreements and securities lending, and unsecured wholesale funding, such as wholesale certificates of deposit and commercial paper (CP), with remaining maturities\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-evolution-of-short-term-wholesale-funding-use-by-u-s-gsibs-20261215.html",
+   "published": "2026-12-15T15:35:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
    "source": "Federal Reserve",
    "kind": "Speech",
    "who": "Bowman",
@@ -80,6 +251,206 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The future of money and finance in Europe",
+   "summary": "Opening remarks by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, for a panel discussion at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-future-money-and-finance-europe",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Remarks at the Annual Financial Markets Cocktail Function",
+   "summary": "Opening remarks by Mr Rashad Cassim, Deputy Governor of the South African Reserve Bank, at the Annual Financial Markets Cocktail Function, Johannesburg, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-remarks-annual-financial-markets-cocktail-function",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Monetary Policy Decision",
+   "summary": "Opening statement by Mr Tiff Macklem, Governor of the Bank of Canada and Ms Carolyn Rogers, Senior Deputy Governor of the Bank of Canada, at the press conference following the monetary policy decision, Ottawa, Ontario, 9 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-monetary-policy-decision",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Opening remarks - 16th workshop on exchange rates",
+   "summary": "Opening remarks by Mr Darryl Chan, Deputy Chief Executive of the Hong Kong Monetary Authority, at the16th workshop on exchange rates, Hong Kong, 10 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-opening-remarks-16th-workshop-exchange-rates",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Keynote address - Standard Chartered Bank\u2019s Annual Global Research Briefing",
+   "summary": "Keynote address by Mr Jameel Ahmad, Governor of the State Bank of Pakistan, at Standard Chartered Bank\u2019s Annual Global Research Briefing, Karachi, 18 November 2026.",
+   "url": "https://www.bis.org/speeches/20261215-keynote-address-standard-chartered-banks-annual-global-research-briefing",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Introductory remarks by the Governing Board, Swiss National Bank news conference",
+   "summary": "Introductory remarks by Mr Martin Schlegel, Chairman of the Governing Board of the SNB, Mr Antoine Martin, Vice Chairman of the Governing Board of the SNB, and Ms Petra Tschudin, Member of the Governing Board of the SNB, at the Media News Conference of the Swiss National Bank, Berne, 10 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-introductory-remarks-governing-board-swiss-national-bank-news-conference",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Continuous improvement in financial stability analysis",
+   "summary": "Speech by Ms Lisa D Cook, Member of the Board of Governors of the Federal Reserve System, at the New York Association for Business Economics, New York City, 11 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-continuous-improvement-financial-stability-analysis",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "From knowledge to innovation - the role of finance",
+   "summary": "Welcome address by Mr Sergio Nicoletti Altimari, Deputy Governor of the Bank of Italy, at the Bank of Italy - Centre for Economic Policy Research (CEPR) - Einaudi Institute for Economics and Finance (EIEF) conference on \"Innovation and finance\", Rome, 10 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-knowledge-innovation-role-finance",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Bank resilience in the age of AI and emerging risks to cryptography",
+   "summary": "Opening remarks by Mr Frank Elderson, Member of the Executive Board of the European Central Bank and Vice-Chair of the Supervisory Board of the European Central Bank, at the Grand Continent Summit, Aosta, 9 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-bank-resilience-age-ai-and-emerging-risks-cryptography",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Modernising UK financial markets - from experimentation to adoption",
+   "summary": "Speech by Mr Andrew Bailey, Governor of the Bank of England, at the UK Policy Series \"The roadmap to rokenised markets\", London, 7 December 2026.",
+   "url": "https://www.bis.org/speeches/20261215-modernising-uk-financial-markets-experimentation-adoption",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Address - AfricaNenda Foundation SIIPS 2026 Report launch",
+   "summary": "Address by Dr Priscilla Muthoora Thakoor, Governor of the Bank of Mauritius, at the AfricaNenda Foundation SIIPS 2026 Report launch, Balaclava, 19 November 2026.",
+   "url": "https://www.bis.org/speeches/20261215-address-africanenda-foundation-siips-2026-report-launch",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "A supervisory perspective on innovation, resilience and public trust",
+   "summary": "Keynote Address by Mr Shri Swaminathan J, Deputy Governor of the Reserve Bank of India, at the Microsoft Asia Financial Services AI Innovation and Regulatory Summit, Singapore, 20 November 2026.",
+   "url": "https://www.bis.org/speeches/20261215-supervisory-perspective-innovation-resilience-and-public-trust",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Banking sector resilience and risks to financial stability",
+   "summary": "Speech by Ms Soledad N\u00fa\u00f1ez, Deputy Governor of the Bank of Spain, at the 9th Banking Forum, organised by elEconomista.es, Madrid, 20 November 2026.",
+   "url": "https://www.bis.org/speeches/20261215-banking-sector-resilience-and-risks-financial-stability",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes",
+   "summary": "Remarks by Mr Phil Mnisi, Governor of the Central Bank of Eswatini, at the launch of the Central Bank of Eswatini Foreign Exchange Support and Retail Bond Programmes, Ezulwini, 27 November 2026.",
+   "url": "https://www.bis.org/speeches/20261215-central-bank-eswatini-foreign-exchange-support-and-retail-bond-programmes",
+   "published": "2026-12-15T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "Federal Reserve",
@@ -125,6 +496,50 @@
    "collected": "2026-12-17T20:17:11.448240+00:00"
   },
   {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Consumer Sentiment Still Matters: How Consumers Responded to the 2025 Tariffs",
+   "summary": "Sinem Hac\u0131o\u011flu-Hoke and Leo Feler The announcement and implementation of tariffs in 2025 raise several important questions: (1) did tariffs lead to higher prices for consumers, and (2) how did consumers respond to tariffs and how did responses differ depending on the consumer?",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/consumer-sentiment-still-matters-how-consumers-responded-to-the-2025-tariffs-20261211.html",
+   "published": "2026-12-11T18:00:00+00:00",
+   "topics": [
+    "inflation",
+    "behavior",
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
+   "summary": "Ekaterina Peneva , Nadia Sad\u00e9e , and Daniel Vine The presence of a predictable seasonal pattern in time series data after seasonal adjustment has been performed is often referred to as \"residual seasonality.\" The monthly index for core PCE prices, which is only available on a seasonally-adjusted basis, is one macroeconomic time series suspected of showing residual seasonality.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
+   "published": "2026-12-11T18:00:00+00:00",
+   "topics": [
+    "inflation"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
+   "summary": "Yannick Timmer Prices of refined petroleum products have risen sharply since the beginning of 2026, and by considerably more than the price of crude oil, leading to an increase in crack spreads. Since the beginning of this year, diesel and jet fuel prices have more than doubled.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
+   "published": "2026-12-11T18:00:00+00:00",
+   "topics": [
+    "inflation"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
    "source": "New York Fed",
    "kind": "Research blog",
    "who": "",
@@ -139,6 +554,228 @@
    ],
    "tone": "cautious",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Innovation in payments and finance",
+   "summary": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France at ENSICAEN (\u00c9cole nationale sup\u00e9rieure d'ing\u00e9nieurs de Caen), Caen, 27 November 2026.",
+   "url": "https://www.bis.org/speeches/20261211-innovation-payments-and-finance",
+   "published": "2026-12-11T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "Launch of IPSA",
+   "title": "Albania\u2019s instant payments system",
+   "summary": "Address by Mr Gent Sejko, Governor of the Bank of Albania, at the launch ceremony of the IPSA Instant Payments System, Tirana, 3 December 2026.",
+   "url": "https://www.bis.org/speeches/20261211-launch-ipsa-albanias-instant-payments-system",
+   "published": "2026-12-11T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The AI opportunity for the euro area and the European Central Bank",
+   "summary": "Speech by Mr Boris Vuj\u010di\u0107, Vice-President of the European Central Bank, at the Adopt AI International Summit, Paris, 4 December 2026.",
+   "url": "https://www.bis.org/speeches/20261211-ai-opportunity-euro-area-and-european-central-bank",
+   "published": "2026-12-11T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Closing remarks - \u201cThe quantum transition\u201d",
+   "summary": "Closing remarks by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the \u201cThe quantum transition\u201d, Paris, 27 November 2026.",
+   "url": "https://www.bis.org/speeches/20261211-closing-remarks-quantum-transition",
+   "published": "2026-12-11T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "Artificial Intelligence - opportunity",
+   "title": "trust and digital sovereignty",
+   "summary": "Keynote address by Mr Denis Beau, First Deputy Governor of the Bank of France, at the Central Bank Data Collaboration Group Annual Conference, Paris, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-artificial-intelligence-opportunity-trust-and-digital-sovereignty",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "jobs",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Credit (and equity) where it\u2019s due? The evolving financing landscape for Irish businesses",
+   "summary": "Speech by Mr Vasileios Madouros, Deputy Governor of the Central Bank of Ireland, at a Dublin Chamber event, Dublin, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-credit-and-equity-where-its-due-evolving-financing-landscape-irish-businesses",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Can central banks say too much?",
+   "summary": "Speech by Mr Erik Thed\u00e9en, Governor of the Sveriges Riksbank, at the Sveriges Riksbank, Stockholm, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-can-central-banks-say-too-much",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Statement - European Central Bank General Council Seminar",
+   "summary": "Statement by Mr Gent Sejko, Governor of the Bank of Albania, at the European Central Bank General Council Seminar, Frankfurt am Main, 26 November 2026.",
+   "url": "https://www.bis.org/speeches/20261210-statement-european-central-bank-general-council-seminar",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Hearing of the Committee on Economic and Monetary Affairs of the European Parliament",
+   "summary": "Introductory statement by Prof Claudia Buch, Chair of the Supervisory Board of the European Central Bank, at the Hearing of the Committee on Economic and Monetary Affairs of the European Parliament, Brussels, 1 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-hearing-committee-economic-and-monetary-affairs-european-parliament",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Why financial literacy matters for Europe\u2019s future",
+   "summary": "Keynote speech by Ms Christine Lagarde, President of the European Central Bank, at EMERGE Europe 2026, hosted by the Financial Health Network, Amsterdam, 2 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-why-financial-literacy-matters-europes-future",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Japan's economy and monetary policy",
+   "summary": "Speech by Mr Kazuo Ueda, Governor of the Bank of Japan, at a meeting with business leaders, Nagoya, 30 November 2026.",
+   "url": "https://www.bis.org/speeches/20261210-japans-economy-and-monetary-policy",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Third-party risk in the digital age - lessons learned from DORA and future challenges",
+   "summary": "Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the European Supervisory Authorities Joint Conference \u201cThe first two years of DORA oversight\u201d, Paris, 2 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The euro yield curve - 2026 versus 2019",
+   "summary": "Guest lecture by Philip R Lane, Member of the Executive Board of the European Central Bank, at the Frankfurt School of Finance & Management, Frankfurt am Main, 2 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-euro-yield-curve-2026-versus-2019",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Effective macroprudential policy in an uncertain world",
+   "summary": "Speech by Mr Boris Vuj\u010di\u0107, Vice-President of the European Central Bank, at the ECB Conference on Financial Stability and Macroprudential Policy 2026, Frankfurt am Main, 2 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-effective-macroprudential-policy-uncertain-world",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Presentation of the Financial Stability Report Second Half 2026",
+   "summary": "Presentation by Ms Rosanna Costa, Governor of the Central Bank of Chile, of Central Bank of Chile's Financial Stability Report Second Half 2026 before the Finance Commission of the Honorable Senate of the Republic, Santiago de Chile, 17 November 2026.",
+   "url": "https://www.bis.org/speeches/20261210-presentation-financial-stability-report-second-half-2026",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "ECB",
@@ -200,6 +837,21 @@
   },
   {
    "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: The Surprising Stability of Hedge Fund Repo Haircuts",
+   "summary": "Samuel J. Hempel , R. Jay Kahn , Mia R. Kurta, and Ioana Neamtu Haircuts are a primary way cash lenders in the $12 trillion U.S. repo market protect themselves against losses if a borrower defaults. Haircuts in the Treasury repo market have drawn growing attention from policymakers and researchers since March 2020, particularly in the dealer-to-customer segment, such as\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-surprising-stability-of-hedge-fund-repo-haircuts-20261125.html",
+   "published": "2026-11-25T20:45:00+00:00",
+   "topics": [
+    "rates",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
    "kind": "Speech",
    "who": "Bowman",
    "title": "Modernizing Banking Supervision: A Shared Agenda for the Americas",
@@ -211,6 +863,21 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Why Has Global Trade Remained Resilient Despite High Trade Policy Uncertainty?",
+   "summary": "Juan M. Londono , Sai Ma , and Sophia Qin Trade policy uncertainty reached historic highs in 2025 and remained elevated through the first half of 2026, with media coverage increasingly focused on tariffs, shipping disruptions, and changing trade rules. Yet global trade continued to expand during this period, with little evidence of a widespread deterioration in trade flows.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/why-has-global-trade-remained-resilient-despite-high-trade-policy-uncertainty-20261124.html",
+   "published": "2026-11-24T21:31:00+00:00",
+   "topics": [
+    "behavior",
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "New York Fed",
@@ -254,6 +921,53 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Europe\u2019s Natural Gas Outlook for the Upcoming Winter 2026/2027",
+   "summary": "Johannes Fleck Europe is entering the 2026\u201327 winter with unusually low natural gas inventories. At the end of September 2026, gas storage in the EU was about 72 percent full, the lowest fill rate for that month since EU-wide data are available (from 2011) and about 11 percentage points below last September.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/europes-natural-gas-outlook-for-the-upcoming-winter-2026-2027-20261120.html",
+   "published": "2026-11-20T19:30:00+00:00",
+   "topics": [
+    "global",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Increasing International Interdependence: Global Supply Chains and Cross-Border Macroeconomic Spillovers",
+   "summary": "Francois de Soyres International production is increasingly organized through networks of firms that source inputs, assemble products, and supply customers across borders. As these networks deepen, conditions in one country matter more for output and prices in another, so domestic outcomes depend less on domestic conditions alone and more on the economies and sectors on which domestic production relies.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/increasing-international-interdependence-global-supply-chains-and-cross-border-macroeconomic-spillovers-20261120.html",
+   "published": "2026-11-20T19:30:00+00:00",
+   "topics": [
+    "inflation",
+    "global",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: When productivity booms, do interest rates rise?",
+   "summary": "Antoine Lepetit , and David Miller Long-term interest rates have risen sharply since the COVID period. Concurrently, advances in artificial intelligence (AI) have raised the prospect of a sustained increase in productivity growth. As many observers have noted, standard macroeconomic theory predicts that expectations of faster productivity growth should push interest rates higher.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/when-productivity-booms-do-interest-rates-rise-20261120.html",
+   "published": "2026-11-20T19:30:00+00:00",
+   "topics": [
+    "rates",
+    "behavior",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "Federal Reserve",
@@ -502,6 +1216,65 @@
    "collected": "2026-12-17T20:17:11.448240+00:00"
   },
   {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: A Common Pattern behind Diverging Fortunes: U.S. Tariffs and Exports from Canada and Mexico",
+   "summary": "Chris Avalos, Musa Orak , and Avani Pradhan The 2025 U.S. tariff increases were followed by sharply different export outcomes in Canada and Mexico. Comparing the 12 months ending in April 2026 with calendar year 2024, Canadian goods exports to the United States fell about 10 percent, while Mexican exports rose about 16 percent, even though Mexico faced a higher\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/a-common-pattern-behind-diverging-fortunes-u-s-tariffs-and-exports-from-canada-and-mexico-20261109.html",
+   "published": "2026-11-09T17:30:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: U.S. Private Credit Vehicles: Institutional Structure and Aggregate Balance Sheets",
+   "summary": "Katie Brinkman, Christine Dobridge , Tim Dore , Simon Glossner , Elizabeth Holmquist , Nam Nguyen, Maria Perozek , and Irina Stefanescu The expansion of private credit has become one of the most significant developments in financial markets over the past decade. Yet, estimates of the size of the market vary considerably, in part because the term private credit is\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/u-s-private-credit-vehicles-institutional-structure-and-aggregate-balance-sheets-20261109.html",
+   "published": "2026-11-09T17:30:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Gold Reserve Relocations: Are They Always Bad News for U.S. Dollar Reserves?",
+   "summary": "Colin Weiss This note reviews several publicized gold reserve relocations by central banks in the Netherlands, France, and Germany since 2013 and any concurrent changes in their U.S. dollar reserve allocations. Generally, the choice of where to custody gold reserves may in part reflect the perceived risk of sanctions or expropriation in the jurisdiction of custody alongside other considerations like\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/gold-reserve-relocations-are-they-always-bad-news-for-u-s-dollar-reserves-20261109.html",
+   "published": "2026-11-09T17:30:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: The Effect of Oil Prices on Core Inflation: Recent Evidence from the Advanced Economies",
+   "summary": "Andrea De Michelis , Musa Orak , Avani Pradhan, and Albert Queralto Elevated oil prices and heightened geopolitical uncertainty have renewed interest in a longstanding policy question: do supply shocks like oil-price increases pose a transitory or a persistent threat to price stability? This note sheds light on this question by providing new evidence on whether the inflation process has\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-effect-of-oil-prices-on-core-inflation-recent-evidence-from-the-advanced-economies-20261109.html",
+   "published": "2026-11-09T14:00:00+00:00",
+   "topics": [
+    "inflation",
+    "behavior"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
    "source": "New York Fed",
    "kind": "Research blog",
    "who": "",
@@ -603,6 +1376,21 @@
    "collected": "2026-12-17T20:17:11.448240+00:00"
   },
   {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Treasury Issuance and Dealer Balance Sheets",
+   "summary": "Jonathan Glicoes, Lubomir Petrasek , Zack Saravay , and Mary Tian Primary dealers play an important role as intermediaries in Treasury securities and repo markets, and demand for their intermediation rises on issuance dates. Recent increases in Treasury issuance have raised questions about dealers' capacity to meet this increased demand.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/treasury-issuance-and-dealer-balance-sheets-20261030.html",
+   "published": "2026-10-30T17:20:00+00:00",
+   "topics": [
+    "rates",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
    "source": "New York Fed",
    "kind": "Research blog",
    "who": "",
@@ -657,6 +1445,22 @@
    "topics": [],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Government Bonds\u2019 Safe-Haven Property and Inflationary Pressures",
+   "summary": "Canlin Li and Emre Yoldas Earlier this year, escalation of the conflict in the Middle East resulted in sharp declines in major stock indexes as energy prices rose and the global economic outlook deteriorated, but prices of long-term government bonds in major advanced economies also declined (Figure 1). This prompted some commentators to question the premise that government bonds in\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/government-bonds-safe-haven-property-and-inflationary-pressures-20261016.html",
+   "published": "2026-10-16T18:15:00+00:00",
+   "topics": [
+    "inflation",
+    "markets",
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:40:05.516970+00:00"
   },
   {
    "source": "New York Fed",
