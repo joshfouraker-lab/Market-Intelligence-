@@ -289,7 +289,7 @@ function buildSky(){const s=1.1,w=Math.round(W*s),h=Math.round(H*s),k=Math.min(D
   g2.lineWidth=1;for(let i=0;i<160*det;i++){let a=rnd()*7,x=nx+(rnd()-.5)*h*.5,y=ny+(rnd()-.5)*h*.3;g2.strokeStyle=M.hexA(i%2?c1:'#ffffff',.04+rnd()*.05);g2.beginPath();g2.moveTo(x,y);for(let j=0;j<18;j++){a+=(rnd()-.5)*.6;x+=Math.cos(a)*6;y+=Math.sin(a)*4;g2.lineTo(x,y)}g2.stroke()}
   for(let i=0;i<10;i++){const x=nx+(rnd()-.5)*h*.5,y=ny+(rnd()-.5)*h*.3,r=4+rnd()*8;g2.drawImage(SPR.white,x-r,y-r,r*2,r*2)}}
  // near: the moon
- const[near,g3]=mk();if(DEEP){const mx=w*(W<700?.82:.86),my=h*(W<700?.08:.16),mr=Math.max(16,Math.min(w,h)*.045),halo=g3.createRadialGradient(mx,my,mr,mx,my,mr*4);halo.addColorStop(0,'rgba(200,215,255,.16)');halo.addColorStop(1,'rgba(200,215,255,0)');g3.fillStyle=halo;g3.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);
+ const[near,g3]=mk();if(DEEP){const wide=W>=960,mx=(w-W)/2+W*(W<700?.82:wide?.7:.86),my=(h-H)/2+H*(W<700?.08:wide?.3:.16),mr=Math.max(14,Math.min(W,H)*(wide?.028:.045)),halo=g3.createRadialGradient(mx,my,mr,mx,my,mr*4);halo.addColorStop(0,'rgba(200,215,255,.16)');halo.addColorStop(1,'rgba(200,215,255,0)');g3.fillStyle=halo;g3.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);
   g3.save();g3.beginPath();g3.arc(mx,my,mr,0,7);g3.clip();const mg=g3.createRadialGradient(mx-mr*.4,my-mr*.3,mr*.1,mx,my,mr);mg.addColorStop(0,'#e9ecf5');mg.addColorStop(.7,'#9aa3b8');mg.addColorStop(1,'#5d6479');g3.fillStyle=mg;g3.fillRect(mx-mr,my-mr,mr*2,mr*2);
   for(let i=0;i<14;i++){const a=rnd()*7,d=rnd()*mr*.8,r=mr*(.06+rnd()*.16),x=mx+Math.cos(a)*d,y=my+Math.sin(a)*d;g3.fillStyle=`rgba(70,78,98,${.25+rnd()*.25})`;g3.beginPath();g3.arc(x,y,r,0,7);g3.fill()}
   g3.fillStyle='rgba(4,7,18,.86)';g3.beginPath();g3.arc(mx+mr*.55,my+mr*.12,mr*1.02,0,7);g3.fill();g3.restore()}
@@ -301,7 +301,7 @@ function drawSky(t){if(!sky)return;const px=ptr?(ptr.x/W-.5):0,py=ptr?(ptr.y/H-.
 // the market clock: where the sun sits on Earth's edge (0 = open, 1 = close), or null at night
 function sunPos(){const et=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),m=et.getHours()*60+et.getMinutes(),wd=et.getDay(),f=(m-570)/390;if(wd===0||wd===6)return null;return f<-.25||f>1.25?null:f}
 function sunrise(t){if(!CLOCK||!E)return;const f=new URLSearchParams(location.search).has('sun')?+new URLSearchParams(location.search).get('sun'):sunPos();if(f==null)return;
- const a=Math.PI*(1.08+.84*Math.min(1.05,Math.max(-.05,f))),x=E.cx+Math.cos(a)*E.R,y=E.cy+Math.sin(a)*E.R,edge=f<0||f>1?.5:1,s=Math.min(W,H);ctx.save();ctx.globalCompositeOperation='lighter';
+ const ff=Math.min(1.05,Math.max(-.05,f)),span=W>=960?Math.min(.84,2*Math.asin(Math.min(1,W*.23/E.R))/Math.PI):.84,a=Math.PI*(1.5-span/2+span*ff),x=E.cx+Math.cos(a)*E.R,y=E.cy+Math.sin(a)*E.R,edge=f<0||f>1?.5:1,s=Math.min(W,H);ctx.save();ctx.globalCompositeOperation='lighter';
  const g=ctx.createRadialGradient(x,y,0,x,y,s*.55);g.addColorStop(0,`rgba(255,236,200,${.55*edge})`);g.addColorStop(.08,`rgba(255,190,110,${.32*edge})`);g.addColorStop(.35,`rgba(255,120,80,${.08*edge})`);g.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=g;ctx.fillRect(x-s*.55,y-s*.55,s*1.1,s*1.1);
  // limb lit by the sun, and a starburst
  ctx.strokeStyle=`rgba(255,220,170,${.7*edge})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(E.cx,E.cy,E.R+.5,a-.14,a+.14);ctx.stroke();
