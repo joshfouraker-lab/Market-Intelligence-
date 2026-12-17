@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Markets &amp; Portfolio</title>
-<meta name="description" content="Markets, risk, rates and portfolio evidence for financial advisors, from official data.">
+<meta name="description" content="Markets, risk, rates and portfolio evidence, from official data.">
 <link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
 <link rel="stylesheet" href="assets/hud.css?v=20261217warp">
 <style>:root{--accent:#38bdf8}</style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217nowarp"></script>
+<script src="assets/merlin.js?v=20261217personal"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -29,14 +29,14 @@ const{rules,tally,lean}=M.regime();
 const sp=L('SP500'),vix=L('VIXCLS');
 const tiles=M.seriesTiles(['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DCOILWTICO','DTWEXBGS']);
 const title=lean==='cautious'?'The evidence leans cautious':lean==='supportive'?'The evidence leans supportive':'The evidence is mixed';
-const hero=M.heroMarkup({eyebrow:'Financial Advisor desk · Markets & Portfolio',title,lede:`${tally.caution} of ${rules.length} market signals flag caution, ${tally.supportive} are supportive. Every reading below shows its rule, so you can explain it to a client in one sentence.`,
+const hero=M.heroMarkup({eyebrow:'Markets & Portfolio',title,lede:`${tally.caution} of ${rules.length} market signals flag caution, ${tally.supportive} are supportive. Every reading below shows its rule, so you can see why in one sentence.`,
  chips:[sp&&M.chip(`S&P 500 ${sp.ch.t}`,sp.ch.d>0?'#4f9bff':sp.ch.d<0?'#f0645a':null),vix&&M.chip(`VIX ${vix.v.toFixed(1)}`,vix.v<16?'#4f9bff':vix.v<22?'#f5c76b':'#f0645a'),M.chip(`${tally.supportive} supportive · ${tally.neutral} neutral · ${tally.caution} caution`)],cta:['#regime','See the evidence ↓']});
 app.append(hero);
 const art=M.hero(hero,{scene:M.SCENES?.markets(['SP500','NASDAQCOM','DJIA','DGS10','DCOILWTICO'].map(id=>M.S(id)?.obs.slice(-90))),accent:'#38bdf8',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:t.d})),mood:vix?Math.max(.2,Math.min(2,(vix.v-12)/12)):1,dir:sp?.ch.d||0});
 const showRib=key=>{const t=tiles.find(x=>x.key===key)||tiles[0];art.ribbon(t,key&&t.key===key?key:null,key?'':M.hint())};showRib(null);
 
 const W=el('div',{class:'wrap'});app.append(W);
-W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#pulse','Market pulse'],['#regime','Regime read'],['#curve','Yield curve'],['#risk','Risk radar'],['#rates','Rates & cash'],['#posture','Portfolio evidence'],['#sectors','Sectors'],['#tools','Advisor tools']].map(([h,t])=>el('a',{href:h,text:t}))));
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#pulse','Market pulse'],['#regime','Regime read'],['#curve','Yield curve'],['#risk','Risk radar'],['#rates','Rates & cash'],['#posture','Portfolio evidence'],['#sectors','Sectors'],['#tools','Research tools']].map(([h,t])=>el('a',{href:h,text:t}))));
 
 /* pulse */
 const tbox=el('div',{class:'tiles'});
@@ -87,7 +87,7 @@ const post=[
  ['Cash','Short-term yield after inflation',r3&&cpi?`3-month Treasury ${r3.v.toFixed(2)}% vs CPI inflation ${cpi.v.toFixed(1)}%: cash earns about ${M.signed(r3.v-cpi.v,1,' points')} after inflation.`:'Data unavailable.'],
  ['International','The dollar’s 3-month move',usdCh!=null?`The broad dollar is ${M.signed(usdCh,1,'%')} over about three months. A weaker dollar lifts returns on overseas holdings for US investors; a stronger one weighs on them.`:'Data unavailable.'],
  ['Sector positioning','Last session’s sector moves',M.brief?.sectors?.length?`Best: ${M.brief.sectors[0].n} (${M.signed(+M.brief.sectors[0].v,2,'%')}). Worst: ${M.brief.sectors.at(-1).n} (${M.signed(+M.brief.sectors.at(-1).v,2,'%')}). Price moves are not fund flows.`:'See the Morning Brief for sector moves.'],
- ['Risk budget','Concentration and drawdowns',has('drawdown')?`The S&P 500 is ${has('drawdown').value} from its 6-month high. Compare each client’s drawdown tolerance with this move before rebalancing conversations.`:'Data unavailable.']];
+ ['Risk budget','Concentration and drawdowns',has('drawdown')?`The S&P 500 is ${has('drawdown').value} from its 6-month high. Compare that with how big a drop your own plan can tolerate.`:'Data unavailable.']];
 W.append(M.section('posture','Portfolio evidence','What the data says for each sleeve','Observations to frame a review. This page does not produce an allocation.',el('div',{class:'cards'},post.map(([h,sub,txt],i)=>el('article',{class:'card'},el('div',{class:'body'},el('p',{class:'tag',text:sub}),el('h3',{text:h}),el('p',{text:txt})))))));
 
 /* sectors and rotation baskets */
@@ -101,7 +101,7 @@ W.append(M.section('sectors','Sector rotation','Who led, who lagged, and what co
 
 /* tools in the classic terminal */
 const tools=[['watch','Watchlist','Track your research names and theses.'],['opportunity','Stock screener','Screen US equities with market context.'],['portfolio','My portfolio','Private allocation snapshot, stored in your browser.'],['gov','Government trading','Congressional disclosures and an anomaly scanner.'],['stockTracker','Sector stock tracker','Build a research universe by sector.'],['lab','Investment lab','Company discovery gallery and theme research.'],['dislocations','Market dislocations','Drawdowns, breadth and unusual moves.'],['institution','Institutional intelligence','13F and insider filing sources.'],['technical','Technical analysis','Interactive charting and indicators.'],['leaders','Market leaders','Institutional outlooks and research sources.'],['money','Capital radar','Cross-asset capital movement.']];
-W.append(M.section('tools','Advisor tools','Interactive tools','These open in the Classic terminal.',el('div',{class:'cards'},tools.map(([h,t,d],i)=>el('a',{class:'card',href:'index.html#'+h,style:'text-decoration:none'},el('span',{class:'art'},M.cardArt(t,'idea','#38bdf8',i)),el('div',{class:'body'},el('p',{class:'tag',text:'Classic terminal'}),el('h3',{text:t+' ↗'}),el('p',{text:d})))))));
+W.append(M.section('tools','Research tools','Interactive tools','These open in the Classic terminal.',el('div',{class:'cards'},tools.map(([h,t,d],i)=>el('a',{class:'card',href:'index.html#'+h,style:'text-decoration:none'},el('span',{class:'art'},M.cardArt(t,'idea','#38bdf8',i)),el('div',{class:'body'},el('p',{class:'tag',text:'Classic terminal'}),el('h3',{text:t+' ↗'}),el('p',{text:d})))))));
 
 /* official releases */
 const rel=el('div',{class:'releases'});W.append(M.section('releases','From the regulators','Latest Federal Reserve and SEC releases','Collected automatically from official feeds.',rel));
