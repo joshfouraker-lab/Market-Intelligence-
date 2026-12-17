@@ -41,6 +41,39 @@
 .act b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
 .act p{margin:0;color:var(--dim);font-size:14px}
 .act .ex{color:var(--ink);font-size:13.5px;margin-top:5px}.act .ex i{font-style:normal;color:var(--c);font-weight:600}
+.stage{position:relative;height:460px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#111a3a,#060a18 70%);border:1px solid var(--line);touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .ov{position:absolute;left:20px;top:16px;display:grid;gap:2px;pointer-events:none;text-shadow:0 2px 12px #000}
+.stage .ov b{font:800 64px/1 system-ui;color:#fff;letter-spacing:-.02em}
+.stage .ov span{font:700 18px system-ui;color:var(--zc,#f5c76b);text-transform:uppercase;letter-spacing:.08em}
+.stage .ov small{font:500 12.5px ui-monospace,Menlo,monospace;color:#a9b3d9}
+.stage .hint{position:absolute;right:16px;top:16px;margin:0;font:500 12px ui-monospace,Menlo,monospace;color:#8b93b5;pointer-events:none}
+.stage .legend2{position:absolute;right:16px;bottom:14px;margin:0;display:flex;gap:14px;font:500 11.5px ui-monospace,Menlo,monospace;color:#8b93b5;pointer-events:none}
+.stage .legend2 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:14px 0 4px}
+.scrub .track{position:relative;height:44px}
+.scrub .track svg{position:absolute;inset:0 0 10px 0;width:100%;height:34px;opacity:.9}
+.scrub input{position:absolute;left:0;right:0;bottom:0;width:100%;margin:0;accent-color:var(--accent)}
+.scrub .when{font:600 13px ui-monospace,Menlo,monospace;color:var(--ink);min-width:9.5em;text-align:right}
+.btn.play{white-space:nowrap}
+.cbar i{transition:left 1.3s cubic-bezier(.2,.8,.2,1)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;perspective:1400px}
+@media(min-width:1200px){.flips{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.flip{position:relative;cursor:pointer;border-radius:var(--r);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;outline:none}
+.flip:focus-visible .face{outline:2px solid var(--accent);outline-offset:2px}
+.flip .in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip.flipped .in{transform:rotateY(180deg)}
+.flip .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;height:100%}
+.flip .face.card:hover{transform:none}
+.flip .front::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),#ffffff1f,transparent 45%);opacity:var(--glare,0);transition:opacity .3s}
+.flip .back{transform:rotateY(180deg);background:linear-gradient(160deg,#2b1226,#0f1730 70%);border:1px solid #fb718566;border-radius:var(--r);padding:18px;display:grid;gap:8px;align-content:start}
+.flip .back h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:6px 0 0}
+.flip .back h3{font-size:18px}.flip .back p{margin:0;font-size:14.5px;color:#dfe3f5}
+.flip .back .try{font-size:16px;color:#fff;font-weight:600;line-height:1.4}
+.flip.hot .front{border-color:#fb718599;box-shadow:0 0 28px #fb718530}
+.flipcue{font:600 12px ui-monospace,Menlo,monospace;color:var(--accent);margin-top:auto;padding-top:6px}
+@media(prefers-reduced-motion:reduce){.flip,.flip .in,.cbar i{transition:none}}
+@media(max-width:900px){.stage{height:340px}.stage .ov b{font-size:46px}.stage .hint{display:none}.scrub{grid-template-columns:1fr auto}.scrub .track{grid-column:1/-1;order:-1}}
 @media(max-width:900px){.mood,.calc,.actgrid{grid-template-columns:1fr}.coach{grid-template-columns:1fr}
  .erow.comp{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.erow.comp>div:nth-child(3),.erow.comp .rule{grid-column:1/-1}}
 </style>
@@ -109,19 +142,72 @@ const TELL={
  'Neutral':['The crowd is calm, a good time for planning.','With no strong emotion in the air, people think more clearly. The quiet is a good time to rebalance and decide in advance what you will do in the next downturn.','Write down the rules you will follow when markets are not calm, while it is easy to think straight.'],
  'Greed':['Confidence is high, and so is the temptation to chase.','After a good run, people pile into hot stocks, crypto and whatever is up the most. Overconfidence and fear of missing out peak here.','A good stretch is a smart moment to take some gains back to target, so the mix stays where you chose it.'],
  'Extreme greed':['Euphoria. Risk feels small exactly when it is largest.','Crowds feel safest near tops, and people concentrate in winners or borrow to invest. Rebalancing is the disciplined move, though it can feel wrong.','When everyone feels great, trim what has run up. It is not a prediction of a drop, just keeping risk where you chose it.']};
+/* ---- living crowd: each dot is a person; fear scatters them, greed herds them ---- */
+const ZC=v=>{const st=[[0,[240,100,90]],[35,[251,146,60]],[50,[245,199,107]],[65,[163,230,53]],[100,[74,222,128]]];let i=0;while(i<st.length-2&&v>st[i+1][0])i++;const[a,ca]=st[i],[b,cb]=st[i+1],k=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,j)=>Math.round(c+(cb[j]-c)*k))};
+const crowd=(host,cv,start)=>{const ctx=cv.getContext('2d');if(!ctx)return{set(){}};
+ let W=0,H=0,N=0,sW=0,sH=0,X,Y,VX,VY,PH,m=start,mT=start,t=0,last=0,vis=true,ptr=null,raf=0;
+ const make=()=>{const n=Math.round((W<700?700:1400)*M.perf.detail());if(n===N){if(sW<20||sH<20){for(let i=0;i<N;i++){X[i]=Math.random()*W;Y[i]=Math.random()*H}}else if(sW!==W||sH!==H){for(let i=0;i<N;i++){X[i]*=W/sW;Y[i]*=H/sH}}sW=W;sH=H;return}sW=W;sH=H;N=n;X=new Float32Array(N);Y=new Float32Array(N);VX=new Float32Array(N);VY=new Float32Array(N);PH=new Float32Array(N);
+  for(let i=0;i<N;i++){X[i]=Math.random()*W;Y[i]=Math.random()*H;PH[i]=Math.random()*6.28}};
+ const size=()=>{const b=host.getBoundingClientRect(),d=M.perf.dpr();W=b.width;H=b.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);make();ctx.fillStyle='#070b1a';ctx.fillRect(0,0,W,H)};
+ const step=dt=>{m+=(mT-m)*Math.min(1,.04*dt);t+=.016*dt;
+  const g=Math.max(0,Math.min(1,(m-50)/40)),f=Math.max(0,Math.min(1,(50-m)/40)),calm=1-Math.max(g,f);
+  const tx=W*(.5+.3*Math.sin(t*.33)),ty=H*(.5+.26*Math.sin(t*.51)),hx=W*(.5+.18*Math.sin(t*.21+1)),hy=H*(.5+.18*Math.cos(t*.27)),R=Math.min(W,H)*.42,E=Math.min(40,W*.06);
+  const vmax=.9+2.8*Math.max(f,g),damp=Math.pow(.955,dt);
+  for(let i=0;i<N;i++){let x=X[i],y=Y[i],ax=0,ay=0;
+   const a=Math.sin(x*.005+t*.4+PH[i]*.3)*2.2+Math.cos(y*.006-t*.3)*2.2;ax+=Math.cos(a)*.035*(calm+.25);ay+=Math.sin(a)*.035*(calm+.25);
+   if(g){let dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)+1;const pull=.11*g*(d>40?1:-.6);ax+=dx/d*pull;ay+=dy/d*pull;ax+=VX[i]*.01*g}
+   if(f){let dx=x-hx,dy=y-hy,d=Math.hypot(dx,dy)+1;const push=.13*f*Math.max(0,1-d/R);ax+=dx/d*push;ay+=dy/d*push;ax+=(Math.random()-.5)*.55*f;ay+=(Math.random()-.5)*.55*f}
+   if(ptr){const dx=x-ptr.x,dy=y-ptr.y,d2=dx*dx+dy*dy;if(d2<10000){const d=Math.sqrt(d2)+1,k=(1-d/100)*1.4;ax+=dx/d*k;ay+=dy/d*k}}
+   if(x<E)ax+=(E-x)/E*.12;else if(x>W-E)ax-=(x-W+E)/E*.12;if(y<E)ay+=(E-y)/E*.12;else if(y>H-E)ay-=(y-H+E)/E*.12;
+   let vx=(VX[i]+ax*dt)*damp,vy=(VY[i]+ay*dt)*damp;const sp=Math.hypot(vx,vy);if(sp>vmax){vx*=vmax/sp;vy*=vmax/sp}
+   x+=vx*dt;y+=vy*dt;if(x<2){x=2;vx=Math.abs(vx)}else if(x>W-2){x=W-2;vx=-Math.abs(vx)}if(y<2){y=2;vy=Math.abs(vy)}else if(y>H-2){y=H-2;vy=-Math.abs(vy)}
+   X[i]=x;Y[i]=y;VX[i]=vx;VY[i]=vy}
+  return{g,f,tx,ty,hx,hy}};
+ const draw=st=>{const[r,gg,b]=ZC(m);ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgba(7,11,26,${.22+.18*(1-Math.max(st.g,st.f))})`;ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';
+  if(M.perf.fancy()){if(st.g>.05){const gr=ctx.createRadialGradient(st.tx,st.ty,0,st.tx,st.ty,140);gr.addColorStop(0,`rgba(${r},${gg},${b},${.10*st.g})`);gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(st.tx-140,st.ty-140,280,280)}
+   if(st.f>.05){const gr=ctx.createRadialGradient(st.hx,st.hy,0,st.hx,st.hy,160);gr.addColorStop(0,`rgba(240,80,80,${.06*st.f*(1+Math.sin(t*3))})`);gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.fillRect(st.hx-160,st.hy-160,320,320)}}
+  ctx.fillStyle=`rgba(${r},${gg},${b},.85)`;ctx.beginPath();for(let i=0;i<N;i++)if(i%9)ctx.rect(X[i]-1.3,Y[i]-1.3,2.6,2.6);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();for(let i=0;i<N;i+=9)ctx.rect(X[i]-1.6,Y[i]-1.6,3.2,3.2);ctx.fill();ctx.globalCompositeOperation='source-over'};
+ const loop=now=>{raf=requestAnimationFrame(loop);if(!vis||document.hidden||!M.perf.due(now,last))return;const dt=last?Math.min(3,(now-last)/16.7):1;last=now;M.perf.time(()=>draw(step(dt)))};
+ size();new ResizeObserver(()=>{const w=W;size();if(Math.abs(w-W)>2&&M.reduced){for(let i=0;i<160;i++)step(1);draw(step(1))}}).observe(host);M.perf.onChange(()=>{N=0;size()});
+ const at=e=>{const b=host.getBoundingClientRect();ptr={x:e.clientX-b.left,y:e.clientY-b.top}};
+ host.addEventListener('pointermove',at);host.addEventListener('pointerdown',at);host.addEventListener('pointerleave',()=>ptr=null);host.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr=null});
+ if(M.reduced){for(let i=0;i<220;i++)step(1);ctx.fillStyle='#070b1a';ctx.fillRect(0,0,W,H);draw(step(1))}
+ else{new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)last=0}).observe(host);raf=requestAnimationFrame(loop)}
+ return{set(v){mT=v;if(M.reduced){m=v;for(let i=0;i<160;i++)step(1);draw(step(1))}}}};
+/* tween helper for numbers and needles */
+const tween=(from,to,ms,fn)=>{if(M.reduced||from===to){fn(to);return}const t0=performance.now();const tick=n=>{const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);fn(from+(to-from)*e);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const onView=(node,fn)=>{if(!('IntersectionObserver'in window)){fn();return}const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();fn()}},{threshold:.25});io.observe(node)};
+
 if(today){const T=TELL[Z[1]],chg=(a,lbl)=>a==null?null:el('span',{},lbl+': ',el('b',{text:String(Math.round(a))}),` (${M.signed(score-a,0)})`);
- const chart=el('div');
- W.append(M.section('mood','Crowd mood','Fear and greed, measured',`A Merlin reading from ${COMP.length} public data series, as of ${M.fmtDay(days.at(-1),{month:'short',day:'numeric'})}. It is our own composite, not the CNN Fear & Greed Index.`,
-  el('div',{class:'panel'},el('div',{class:'mood'},el('div',{class:'gauge'},gauge(score)),
-   el('div',{class:'read'},el('h3',{text:T[0]}),el('p',{text:T[1]}),el('div',{class:'then'},chg(wk,'1 week ago'),chg(mo,'1 month ago')),el('p',{class:'say'},el('b',{text:'Worth remembering'}),T[2]))),
-   hist.length>10?el('div',{style:'margin-top:18px'},el('p',{class:'note',text:'Mood over the last few months (0 = extreme fear, 100 = extreme greed)'}),chart):null)));
- if(hist.length>10)M.lineChart(chart,[{obs:hist,label:'Crowd mood',color:AC}],{fmt:v=>Math.round(v)+'',height:180});
+ const stage=el('div',{class:'stage'}),cv=el('canvas',{'aria-hidden':'true'}),ovN=el('b'),ovZ=el('span'),ovD=el('small');
+ stage.append(cv,el('div',{class:'ov','aria-live':'polite'},ovN,ovZ,ovD),el('p',{class:'hint',text:'Move through the crowd to scatter it'}),
+  el('p',{class:'legend2'},el('span',{style:'--c:#f0645a'},el('i'),'Fear scatters'),el('span',{style:'--c:#f5c76b'},el('i'),'Calm drifts'),el('span',{style:'--c:#4ade80'},el('i'),'Greed herds')));
+ const gbox=el('div',{class:'gauge'}),rH=el('h3'),rP=el('p'),rThen=el('div',{class:'then'}),rSay=el('p',{class:'say'});
+ const rng=el('input',{type:'range',min:0,max:hist.length-1,step:1,value:hist.length-1,'aria-label':'Scrub through six months of crowd mood'}),when=el('span',{class:'when'});
+ const play=el('button',{type:'button',class:'btn small play',text:'▶ Replay 6 months'});
+ let shown=0;const C=crowd(stage,cv,score);
+ const show=(i,anim)=>{const[d,v]=hist[i],z=zone(Math.round(v)),T=TELL[z[1]],r=Math.round(v),[cr,cg,cb]=ZC(v);
+  ovN.textContent=r;ovZ.textContent=z[1];ovZ.style.setProperty('--zc',`rgb(${cr},${cg},${cb})`);ovD.textContent=(i===hist.length-1?'Latest · ':'')+M.fmtDay(d,{weekday:'short',month:'short',day:'numeric',year:'numeric'});when.textContent=M.fmtDay(d,{month:'short',day:'numeric'});
+  rH.textContent=T[0];rP.textContent=T[1];rSay.replaceChildren(el('b',{text:'Worth remembering'}),T[2]);
+  const b5=hist[i-5]?.[1],b21=hist[i-21]?.[1];rThen.replaceChildren(...[[b5,'1 week before'],[b21,'1 month before']].filter(x=>x[0]!=null).map(([a,l])=>el('span',{},l+': ',el('b',{text:String(Math.round(a))}),` (${M.signed(r-Math.round(a),0)})`)));
+  C.set(v);const from=shown;shown=v;if(anim)tween(from,v,1400,x=>gbox.replaceChildren(gauge(Math.round(x))));else gbox.replaceChildren(gauge(r))};
+ rng.addEventListener('input',()=>{stop();show(+rng.value)});
+ let timer=0;const stop=()=>{if(timer){clearInterval(timer);timer=0;play.textContent='▶ Replay 6 months'}};
+ play.onclick=()=>{if(timer)return stop();let i=Math.max(0,hist.length-126);play.textContent='■ Stop';timer=setInterval(()=>{rng.value=i;show(i);if(++i>=hist.length)stop()},M.reduced?40:90)};
+ const spark=M.spark(hist,{w:600,h:34,stroke:AC});
+ W.append(M.section('mood','Crowd mood','Fear and greed, measured',`A Merlin reading from ${COMP.length} public data series. Each dot is a person in the market: fear scatters the crowd, greed herds it into a stampede. It is our own composite, not the CNN Fear & Greed Index.`,
+  el('div',{class:'panel'},stage,el('div',{class:'scrub'},play,el('div',{class:'track'},spark,rng),when),
+   el('div',{class:'mood',style:'margin-top:18px'},gbox,el('div',{class:'read'},rH,rP,rThen,rSay)))));
+ show(hist.length-1);gbox.replaceChildren(gauge(0));shown=0;onView(gbox,()=>{const v=hist[+rng.value][1];tween(0,v,1600,x=>gbox.replaceChildren(gauge(Math.round(x))));shown=v});
 
  /* ---- inputs ---- */
  const board=el('div',{class:'board'},today.parts.map(p=>{const z=zone(p.s),sig=p.s>55?'supportive':p.s<45?'caution':'neutral';
   return el('div',{class:'erow comp'},el('div',{class:'k'},p.c.label,el('small',{text:p.c.sub})),el('div',{class:'val num',text:p.c.fmt(p.v)}),
-   el('div',{},el('div',{class:'sc'},el('span',{text:z[1]}),el('span',{text:Math.round(p.s)+'/100'})),el('div',{class:'cbar',role:'img','aria-label':`${Math.round(p.s)} of 100`},el('i',{style:`left:${p.s.toFixed(0)}%`}))),
+   el('div',{},el('div',{class:'sc'},el('span',{text:z[1]}),el('span',{text:Math.round(p.s)+'/100'})),el('div',{class:'cbar',role:'img','aria-label':`${Math.round(p.s)} of 100`},el('i',{style:'left:0%','data-v':p.s.toFixed(0)}))),
    el('div',{class:'rule',text:p.c.rule}))}));
+ onView(board,()=>board.querySelectorAll('.cbar i').forEach((n,k)=>setTimeout(()=>n.style.left=n.dataset.v+'%',k*140)));
  W.append(M.section('inputs','What feeds the reading','Six signals of how people feel about risk','Each reading is scored on a fixed scale you can explain in a sentence, then averaged. Weekly and monthly data carry forward between releases.',board));
 }
 
@@ -138,11 +224,18 @@ const BIAS=[
  ['Mental accounting','any','Treating money differently depending on which “bucket” it came from.','Spending a bonus freely while carrying credit card debt, or keeping too much in checking.','A dollar is a dollar. Point each one at the job that helps most.'],
  ['Status quo bias','fear','Preferring to do nothing, even when a change clearly helps.','An old 401(k) never rolled over, a beneficiary form from 2009, cash that never got invested.','Pick one small step today and put the next one on the calendar.'],
  ['Confirmation bias','greed','Seeking out only the news that agrees with what you already believe.','Reading only the articles that support the trade you already want to make.','Look for the best case against an idea before acting on it.']];
-const bx=el('div',{class:'cards'}),order=mode==='any'?BIAS:[...BIAS].sort((a,b)=>(b[1]===mode)-(a[1]===mode));
-M.infoCards(bx,order.map(([n,m,w,how,say])=>({tag:m==='any'?'Any market':m==='fear'?'Flares in fearful markets':'Flares in greedy markets',title:n,text:w,color:AC,motif:m==='fear'?'shield':m==='greed'?'markets':'constellation',
- status:m===mode?{label:'Watch for it now',kind:'caution'}:null,
- extra:el('div',{},el('p',{class:'note',style:'margin:6px 0 0'},el('b',{text:'Shows up as: '}),how),el('p',{class:'say'},el('b',{text:'Try instead'}),say))})),{art:innerWidth>=760});
-W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost people money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost people money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged.`,bx));
+const order=mode==='any'?BIAS:[...BIAS].sort((a,b)=>(b[1]===mode)-(a[1]===mode)),bx=el('div',{class:'flips'}),art=true;
+order.forEach(([n,m,w,how,say],i)=>{const tag=m==='any'?'Any market':m==='fear'?'Flares in fearful markets':'Flares in greedy markets',motif=m==='fear'?'shield':m==='greed'?'markets':'constellation',hot=m===mode;
+ const card=el('article',{class:'flip'+(hot?' hot':''),tabindex:'0',role:'button','aria-pressed':'false','aria-label':`${n}. Flip to see how it shows up and what to try instead.`,style:`--dc:${AC}`},
+  el('div',{class:'in'},
+   el('div',{class:'face front card'},art?el('span',{class:'art'},M.cardArt(n,motif,AC,i)):null,el('div',{class:'body'},el('p',{class:'tag',text:tag}),hot?el('span',{class:'sig caution',style:'justify-self:start',text:'Watch for it now'}):null,el('h3',{text:n}),el('p',{text:w}),el('span',{class:'flipcue',text:'Flip it ↻'}))),
+   el('div',{class:'face back','aria-hidden':'true'},el('h3',{text:n}),el('h4',{text:'Shows up as'}),el('p',{text:how}),el('h4',{text:'Try instead'}),el('p',{class:'try',text:say}),el('span',{class:'flipcue',text:'↺ Flip back'}))));
+ const flip=()=>{const on=card.classList.toggle('flipped');card.setAttribute('aria-pressed',String(on));card.querySelector('.back').setAttribute('aria-hidden',String(!on))};
+ card.addEventListener('click',flip);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+ if(!M.coarse&&!M.reduced){card.addEventListener('pointermove',e=>{const b=card.getBoundingClientRect(),px=(e.clientX-b.left)/b.width,py=(e.clientY-b.top)/b.height;card.style.setProperty('--rx',((.5-py)*12).toFixed(1)+'deg');card.style.setProperty('--ry',((px-.5)*14).toFixed(1)+'deg');card.style.setProperty('--gx',(px*100).toFixed(0)+'%');card.style.setProperty('--gy',(py*100).toFixed(0)+'%');card.style.setProperty('--glare',1)});
+  card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--glare',0)})}
+ bx.append(card)});
+W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost people money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost people money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged. ${M.coarse?'Tap':'Click'} a card to flip it.`,bx));
 
 /* ---- why people act, or don't ---- */
 const STALL=[
@@ -164,7 +257,7 @@ const dAmt=el('input',{type:'range',min:100,max:3000,step:100,value:500,id:'damt
 const dO={a:el('output'),y:el('output'),w:el('output')},dBig=el('p',{class:'big'}),dNote=el('p',{class:'note'});
 const fv=(m,yrs)=>{const r=.06/12;let v=0;for(let i=0;i<yrs*12;i++)v=v*(1+r)+m;return v},usd=v=>'$'+Math.round(v).toLocaleString('en-US');
 const dcalc=()=>{const m=+dAmt.value,y=+dYrs.value,w=Math.min(+dWait.value,y-1);dO.a.textContent=usd(m)+' a month';dO.y.textContent=y+' years';dO.w.textContent=w+(w>1?' years':' year');
- const now=fv(m,y),later=fv(m,y-w);dBig.textContent=usd(now-later);dNote.textContent=`less at the finish line for waiting ${w} year${w>1?'s':''}: ${usd(later)} instead of ${usd(now)}. The money not saved during the wait is only ${usd(m*12*w)}; the rest is growth that never happened.`};
+ const now=fv(m,y),later=fv(m,y-w);{const to=now-later,fr=dBig._v??to;dBig._v=to;tween(fr,to,450,x=>dBig.textContent=usd(x))}dNote.textContent=`less at the finish line for waiting ${w} year${w>1?'s':''}: ${usd(later)} instead of ${usd(now)}. The money not saved during the wait is only ${usd(m*12*w)}; the rest is growth that never happened.`};
 [dAmt,dYrs,dWait].forEach(x=>x.addEventListener('input',dcalc));
 const dlab=(t,inp,out)=>el('label',{for:inp.id},el('span',{},t+': ',out),inp);
 W.append(M.section('act','Action and inaction','Why people act, or don’t','Most financial mistakes are things people meant to do and never did. Here is what stalls them, and what gets them moving.',
@@ -190,7 +283,7 @@ W.append(M.section('coach','Check yourself','What is your gut telling you?','Pic
 
 /* ---- loss math ---- */
 const drop=el('input',{type:'range',min:5,max:60,step:5,value:20,id:'drop'}),dOut=el('output'),need=el('p',{class:'big'}),needNote=el('p',{class:'note'}),lchart=el('div');
-const lcalc=()=>{const d=+drop.value,g=(1/(1-d/100)-1)*100;dOut.textContent=d+'% decline';need.textContent='+'+g.toFixed(0)+'%';
+const lcalc=()=>{const d=+drop.value,g=(1/(1-d/100)-1)*100;dOut.textContent=d+'% decline';{const fr=need._v??g;need._v=g;tween(fr,g,400,x=>need.textContent='+'+x.toFixed(0)+'%')}
  needNote.textContent=`to get back to even after a ${d}% drop. Selling after the drop turns that temporary loss into a permanent one, and the gain needed grows faster than the loss.`;
  M.lineChart(lchart,[{obs:Array.from({length:12},(_,i)=>[(i+1)*5,+((1/(1-(i+1)*.05)-1)*100).toFixed(1)]),label:'Gain needed to recover',color:AC},{obs:Array.from({length:12},(_,i)=>[(i+1)*5,(i+1)*5]),label:'Size of the loss',color:'#9cc8ff',dash:true}],{fmt:v=>Math.round(v)+'%',xfmt:x=>'−'+x+'%',height:220})};
 drop.addEventListener('input',lcalc);
