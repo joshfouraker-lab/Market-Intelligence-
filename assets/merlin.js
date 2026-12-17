@@ -810,7 +810,7 @@ M.command=async(q='',opts={})=>{q=typeof q==='string'?q:'';
 /* go to a page or a section; a section on another page is found once that page finishes drawing */
 M.goto=href=>{const[path,hash]=String(href).split('#'),here=location.pathname.split('/').pop()||'index.html';
  if(!path||path===here){const t=hash&&document.getElementById(hash);if(t){history.replaceState(null,'','#'+hash);M.land(hash)}else if(hash)location.hash=hash;return}
- if(window.MerlinWarp)MerlinWarp.go(href);else location.href=href};
+ location.href=href};
 M.land=(id=location.hash.slice(1))=>{if(!id||!/^[\w-]+$/.test(id))return;let tries=0;
  const find=()=>{const t=document.getElementById(id),busy=document.getElementById('app')?.getAttribute('aria-busy')==='true';
   if(!t||busy){if(++tries<60)setTimeout(find,150);return}
