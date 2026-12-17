@@ -34,7 +34,14 @@
 .calc input[type=range]{accent-color:var(--accent);width:100%}
 .calc output{font-weight:650;color:var(--ink)}
 .calc .big{font-size:28px;font-weight:700;color:var(--gold);margin:0}
-@media(max-width:900px){.mood,.calc{grid-template-columns:1fr}.coach{grid-template-columns:1fr}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.actgrid>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;border-top:3px solid var(--c)}
+.actgrid h3{font-size:18px;margin:0 0 4px}.actgrid>div>p{color:var(--dim);margin:0 0 10px;font-size:14px}
+.act{padding:12px 0;border-top:1px solid var(--line)}
+.act b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.act p{margin:0;color:var(--dim);font-size:14px}
+.act .ex{color:var(--ink);font-size:13.5px;margin-top:5px}.act .ex i{font-style:normal;color:var(--c);font-weight:600}
+@media(max-width:900px){.mood,.calc,.actgrid{grid-template-columns:1fr}.coach{grid-template-columns:1fr}
  .erow.comp{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.erow.comp>div:nth-child(3),.erow.comp .rule{grid-column:1/-1}}
 </style>
 </head>
@@ -86,7 +93,7 @@ app.append(hero);
 M.hero(hero,{accent:AC,motif:'constellation',nodes:(today?.parts||[]).map(p=>({key:p.c.key,label:p.c.label,change:Math.round(p.s)+'/100',d:p.s>55?1:p.s<45?-1:0})),mood:score==null?1:.5+(100-score)/80,dir:score==null?0:score>55?1:score<45?-1:0});
 
 const W=el('div',{class:'wrap'});app.append(W);
-W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#mood','Crowd mood'],['#inputs','What feeds it'],['#biases','Biases to watch'],['#coach','Client coach'],['#math','Loss math']].map(([h,t])=>el('a',{href:h,text:t}))));
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#mood','Crowd mood'],['#inputs','What feeds it'],['#biases','Biases to watch'],['#act','Why people act, or don’t'],['#coach','Client coach'],['#math','Loss math']].map(([h,t])=>el('a',{href:h,text:t}))));
 
 /* ---- mood gauge ---- */
 const gauge=v=>{const s=M.sv('svg',{viewBox:'0 0 300 180',role:'img','aria-label':`Crowd mood ${v} of 100, ${zone(v)[1]}`});
@@ -136,6 +143,36 @@ M.infoCards(bx,order.map(([n,m,w,how,say])=>({tag:m==='any'?'Any market':m==='fe
  status:m===mode?{label:'Watch for it now',kind:'caution'}:null,
  extra:el('div',{},el('p',{class:'note',style:'margin:6px 0 0'},el('b',{text:'Shows up as: '}),how),el('p',{class:'say'},el('b',{text:'Try saying'}),say))})),{art:innerWidth>=760});
 W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost investors money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost investors money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged.`,bx));
+
+/* ---- why people act, or don't ---- */
+const STALL=[
+ ['Present bias','A reward today feels bigger than a larger one later, so the future keeps getting postponed.','“I’ll start maxing out the 401(k) next year.” Every year.'],
+ ['Too many choices','When the menu is long, the easiest choice is to choose nothing.','A 30-fund plan menu, and the money sits in cash.'],
+ ['Fear of regret','Harm from acting feels worse than the same harm from not acting, so waiting feels safer.','“If I rebalance and stocks keep rising, I’ll kick myself.”'],
+ ['Friction','Small hassles like forms, logins and signatures stall big decisions.','The rollover paperwork has been on the kitchen counter since spring.'],
+ ['Waiting for certainty','People hold off for a clearer moment that never comes.','“Let’s revisit after the election,” then after the Fed meeting, then after earnings.'],
+ ['Looking away','When news might be bad, people stop checking at all.','Statements go unopened during a downturn, so no decision gets made.']];
+const MOVE=[
+ ['Make the good choice the default','People tend to stick with whatever happens automatically. Plans that enroll people automatically see far higher participation.','Set up automatic contributions, yearly increases and rebalancing, so doing nothing is doing the right thing.'],
+ ['Name the when, where and how','A specific plan turns an intention into an action.','“Let’s sign the transfer form now, and I’ll call you Tuesday at 10 to confirm it went through.”'],
+ ['Use fresh starts','Birthdays, new jobs, a new year and a new house make people more open to change.','A client turning 50 is a natural moment to start catch-up contributions.'],
+ ['Shrink the first step','One small, easy action beats a big plan that never starts.','Pre-fill the forms and mark the two lines that need a signature.'],
+ ['Commit future money','Committing raises not yet received avoids the sting of a smaller paycheck today.','Agree now that half of every future raise goes to savings.'],
+ ['Make the future concrete','A vivid goal beats an abstract number.','Turn “retirement” into the lake house in 2041 and the monthly income it takes to pay for it.']];
+const mk=(head,sub,c,rows,lab)=>el('div',{style:'--c:'+c},el('h3',{text:head}),el('p',{text:sub}),rows.map(([t,w,x])=>el('div',{class:'act'},el('b',{text:t}),el('p',{text:w}),el('p',{class:'ex'},el('i',{text:lab+' '}),x))));
+const dAmt=el('input',{type:'range',min:100,max:3000,step:100,value:500,id:'damt'}),dYrs=el('input',{type:'range',min:10,max:40,step:1,value:30,id:'dyrs'}),dWait=el('input',{type:'range',min:1,max:10,step:1,value:3,id:'dwait'});
+const dO={a:el('output'),y:el('output'),w:el('output')},dBig=el('p',{class:'big'}),dNote=el('p',{class:'note'});
+const fv=(m,yrs)=>{const r=.06/12;let v=0;for(let i=0;i<yrs*12;i++)v=v*(1+r)+m;return v},usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const dcalc=()=>{const m=+dAmt.value,y=+dYrs.value,w=Math.min(+dWait.value,y-1);dO.a.textContent=usd(m)+' a month';dO.y.textContent=y+' years';dO.w.textContent=w+(w>1?' years':' year');
+ const now=fv(m,y),later=fv(m,y-w);dBig.textContent=usd(now-later);dNote.textContent=`less at the finish line for waiting ${w} year${w>1?'s':''}: ${usd(later)} instead of ${usd(now)}. The money not saved during the wait is only ${usd(m*12*w)}; the rest is growth that never happened.`};
+[dAmt,dYrs,dWait].forEach(x=>x.addEventListener('input',dcalc));
+const dlab=(t,inp,out)=>el('label',{for:inp.id},el('span',{},t+': ',out),inp);
+W.append(M.section('act','Action and inaction','Why people act, or don’t','Most financial mistakes are things people meant to do and never did. Here is what stalls them, and what gets them moving.',
+ el('div',{class:'actgrid'},mk('What stalls people','Doing nothing is the most common decision clients make.','#f0645a',STALL,'Sounds like:'),mk('What gets people moving','Small changes in how a choice is set up can matter more than the advice itself.','#4ade80',MOVE,'Try:')),
+ el('div',{class:'panel',style:'margin-top:16px'},el('h3',{text:'The cost of waiting'}),el('p',{class:'note',text:'Show a client what “I’ll start next year” costs. Assumes a steady 6% yearly return.'}),
+  el('div',{class:'calc'},el('div',{class:'ctl'},dlab('Monthly savings',dAmt,dO.a),dlab('Years until the goal',dYrs,dO.y),dlab('Years spent waiting',dWait,dO.w)),el('div',{},dBig,dNote)),
+  el('p',{class:'note',style:'margin-top:12px',text:'Hypothetical illustration with a constant return, before fees and taxes. Not a projection of any investment.'}))));
+dcalc();
 
 /* ---- client coach ---- */
 const COACH=[
