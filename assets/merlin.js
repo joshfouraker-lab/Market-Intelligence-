@@ -719,10 +719,52 @@ M.fx=(opts={})=>{
    ctx.strokeStyle=hexA('#f5c76b',.2);ctx.beginPath();for(let i=0;i<=12;i++){const a=i/12*Math.PI*2;const x=Math.cos(a)*cr*2.45,y=Math.sin(a)*cr*2.45;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
    ctx.setLineDash([2,6]);ctx.beginPath();ctx.arc(0,0,cr*2.9,0,7);ctx.stroke();ctx.setLineDash([]);ctx.restore();
    // radial data ring: one bar per observation, newest at 12 o'clock going clockwise
-   if(data&&data.length>3){const v=data.slice(-96),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,n=v.length,r0=cr*1.16,len=cr*.95,sweep=M.reduced?1:Math.min(1,((t*.5)%6)/1.6);
+   if(data&&data.length>3){const v=data.slice(-96),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,n=v.length,r0=cr*1.16,len=cr*.95,sweep=M.reduced?1:Math.min(1,t/1.8);
     for(let i=0;i<n;i++){if(i/n>sweep)break;const a=-Math.PI/2+i/n*Math.PI*2,k=(v[i]-lo)/sp,L=3+k*len,last=i===n-1;ctx.strokeStyle=last?'rgba(255,255,255,.95)':hexA(k>.5?'#f5c76b':acc,.35+k*.5);ctx.lineWidth=Math.max(1.2,Math.min(4,r0*2*Math.PI/n*.55));ctx.beginPath();ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);ctx.lineTo(Math.cos(a)*(r0+L),Math.sin(a)*(r0+L));ctx.stroke()}}
    ctx.restore()}};
  return api};
+/* ---------- the MERLIN nucleus: one shared design for every page ----------
+   A dark glass sphere holding a slowly turning plasma core, a tilted 3D lattice that rotates about once a minute,
+   three gold orbital rings with an electron each, a fresnel rim and the M monogram. Phones draw fewer lines. */
+M.nucleus=(()=>{const cache={};const TAU=Math.PI*2;
+ const plasma=(r,acc)=>{const k=acc+'|'+r;if(cache[k])return cache[k];const s=Math.ceil(r*2*Math.min(2,devicePixelRatio||1)),c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');g.translate(s/2,s/2);g.scale(s/2,s/2);g.globalCompositeOperation='lighter';
+  let sd=r*7+3;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const core=g.createRadialGradient(0,0,0,0,0,.62);core.addColorStop(0,'rgba(255,245,255,.95)');core.addColorStop(.25,M.hexA(acc,.55));core.addColorStop(1,M.hexA(acc,0));g.fillStyle=core;g.fillRect(-1,-1,2,2);
+  for(let i=0;i<26;i++){let a=rnd()*TAU,d=.05,x=0,y=0,w=.004+rnd()*.012;const curl=(rnd()-.5)*2.6,col=i%5===0?'#7fe8ff':i%3?acc:'#f3e9ff';g.strokeStyle=M.hexA(col,.08+rnd()*.14);g.lineWidth=w;g.beginPath();g.moveTo(0,0);
+   for(let j=0;j<22;j++){a+=curl*.09+(rnd()-.5)*.25;d+=.028+rnd()*.02;x=Math.cos(a)*d;y=Math.sin(a)*d;if(d>.92)break;g.lineTo(x,y)}g.stroke()}
+  return cache[k]=c};
+ const rot=(p,ry,rx)=>{const[x,y,z]=p,cy=Math.cos(ry),sy=Math.sin(ry),x1=x*cy+z*sy,z1=-x*sy+z*cy,cx=Math.cos(rx),sx=Math.sin(rx);return[x1,y*cx-z1*sx,y*sx+z1*cx]};
+ // a great circle of radius k*r, tilted by (tilt, yaw), drawn as the half nearer (front) or farther from the viewer
+ const ring=(ctx,cx,cy,r,k,tilt,yaw,front,col,w,eA)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();let on=false,e=null;
+  for(let i=0;i<=72;i++){const a=i/72*TAU,p=rot(rot([Math.cos(a)*k,0,Math.sin(a)*k],0,tilt),yaw,0),vis=front?p[2]>=0:p[2]<0;if(!vis){on=false;continue}const x=cx+p[0]*r,y=cy+p[1]*r;on?ctx.lineTo(x,y):ctx.moveTo(x,y);on=true}ctx.stroke();
+  const p=rot(rot([Math.cos(eA)*k,0,Math.sin(eA)*k],0,tilt),yaw,0);if((p[2]>=0)===front)e=[cx+p[0]*r,cy+p[1]*r,p[2]];return e};
+ return(ctx,t,cx,cy,cr,o={})=>{const acc=o.accent||'#a77bff',lite=(M.perf?.tier??2)<2,beat=o.beat??.5,spin=t*.1,ORB=[[1.42,.95,.2,.32],[1.55,-.75,1.25,-.26],[1.7,.12,2.4,.2]];
+  const orbits=(front)=>{ctx.save();ctx.globalCompositeOperation='lighter';ORB.forEach(([k,tilt,yaw0,sp],i)=>{const yaw=yaw0+t*.04*(i%2?-1:1),e=ring(ctx,cx,cy,cr,k,tilt,yaw,front,M.hexA('#f5c76b',front?.55:.22),front?1.4:1,t*sp+i*2);
+   if(e){const s=cr*(.07+e[2]*.03);ctx.globalAlpha=front?1:.45;ctx.drawImage(dot(),e[0]-s*2,e[1]-s*2,s*4,s*4);ctx.globalAlpha=1}});ctx.restore()};
+  orbits(false);
+  // glass body: dark at the rim, violet in depth
+  const body=ctx.createRadialGradient(cx-cr*.25,cy-cr*.3,cr*.05,cx,cy,cr);body.addColorStop(0,M.hexA(acc,.9));body.addColorStop(.55,'#2a1470');body.addColorStop(1,'#0b0626');ctx.fillStyle=body;ctx.beginPath();ctx.arc(cx,cy,cr,0,TAU);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,TAU);ctx.clip();ctx.globalCompositeOperation='lighter';
+  // plasma core, two layers turning slowly against each other
+  const P=plasma(Math.round(cr),acc),ps=cr*(1.05+.05*beat);[[spin*.35,.8],[-spin*.22+1.7,.4]].forEach(([a,al])=>{ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.globalAlpha=al;ctx.drawImage(P,-ps,-ps,ps*2,ps*2);ctx.restore()});ctx.globalAlpha=1;
+  // 3D lattice: meridians and parallels on a tilted, slowly spinning sphere
+  const tilt=-.38,nM=lite?6:9,nP=lite?3:5,seg=lite?28:44;ctx.lineWidth=.9;
+  const line=pts=>{let prev=null;for(const p of pts){const q=rot(p,spin,tilt),x=cx+q[0]*cr*.985,y=cy+q[1]*cr*.985;if(prev){ctx.strokeStyle=`rgba(190,225,255,${q[2]>0?.14+.4*q[2]:.04})`;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(x,y);ctx.stroke()}prev=[x,y]}};
+  for(let m=0;m<nM;m++){const lo=m/nM*Math.PI,pts=[];for(let i=0;i<=seg;i++){const la=i/seg*TAU;pts.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)])}line(pts)}
+  for(let p=1;p<=nP;p++){const la=-Math.PI/2+p/(nP+1)*Math.PI,pts=[];for(let i=0;i<=seg;i++){const lo=i/seg*TAU;pts.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)])}line(pts)}
+  // lattice nodes that glint as they turn toward the viewer
+  if(!lite)for(let m=0;m<nM;m+=2)for(let p=1;p<=nP;p+=2){const lo=m/nM*TAU,la=-Math.PI/2+p/(nP+1)*Math.PI,q=rot([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)],spin,tilt);if(q[2]<.25)continue;const s=cr*.09*q[2];ctx.globalAlpha=q[2];ctx.drawImage(dot(),cx+q[0]*cr-s,cy+q[1]*cr-s,s*2,s*2)}ctx.globalAlpha=1;
+  // fresnel rim and specular highlight
+  const rim=ctx.createRadialGradient(cx,cy,cr*.72,cx,cy,cr);rim.addColorStop(0,'rgba(120,200,255,0)');rim.addColorStop(.82,'rgba(120,200,255,.06)');rim.addColorStop(1,'rgba(170,225,255,.55)');ctx.fillStyle=rim;ctx.fillRect(cx-cr,cy-cr,cr*2,cr*2);
+  const sp=ctx.createRadialGradient(cx-cr*.38,cy-cr*.46,0,cx-cr*.38,cy-cr*.46,cr*.42);sp.addColorStop(0,'rgba(255,255,255,.35)');sp.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sp;ctx.fillRect(cx-cr,cy-cr,cr*2,cr*2);
+  ctx.restore();
+  ctx.strokeStyle='rgba(190,230,255,.7)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,cr,0,TAU);ctx.stroke();
+  // monogram, lit from inside
+  const fs=Math.round(cr*.92);ctx.save();ctx.font=`600 ${fs}px Georgia,'Times New Roman',serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  if(M.perf?.fancy?.()!==false){ctx.shadowColor=M.hexA(acc,.95);ctx.shadowBlur=cr*.35}
+  const mg=ctx.createLinearGradient(0,cy-fs/2,0,cy+fs/2);mg.addColorStop(0,'#ffffff');mg.addColorStop(.55,'#f6ecff');mg.addColorStop(1,'#ffd98c');ctx.fillStyle=mg;ctx.fillText('M',cx,cy+cr*.05);ctx.restore();
+  orbits(true)}})();
+const dot=(()=>{let c;return()=>{if(c)return c;c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,'rgba(255,236,190,.9)');gr.addColorStop(.45,'rgba(245,199,107,.3)');gr.addColorStop(1,'rgba(245,199,107,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return c}})();
 /* ---------- hero artwork engine ---------- */
 /* opts: {accent, motif:'none'|'skyline'|'capitol'|'shield'|'circuit'|'constellation', nodes:[{key,label,change,d}], mood:0..2, dir:-1|0|1} */
 M.hero=(host,opts={})=>{
@@ -760,9 +802,7 @@ M.hero=(host,opts={})=>{
   if(A.motif==='constellation'){A.nodes.forEach((n,i)=>{const a=i*2.39+t*.05,rr=cr*(2.2+(i%3)*.55);const x=cx+Math.cos(a)*rr*1.3,y=cy+Math.sin(a)*rr*.55;const j=(i+3)%A.nodes.length,a2=j*2.39+t*.05,r2=cr*(2.2+(j%3)*.55);ctx.strokeStyle=hex2(A.accent,.25);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(cx+Math.cos(a2)*r2*1.3,cy+Math.sin(a2)*r2*.55);ctx.stroke()})}
   glow(cx,cy,cr*4.2,hex2(A.accent,.36),.7+.3*beat);
   if(A.dir)glow(cx,cy,cr*2.6,A.dir>0?'rgba(79,155,255,.35)':'rgba(240,100,90,.32)');
-  const cg=ctx.createRadialGradient(cx-cr*.3,cy-cr*.35,cr*.1,cx,cy,cr);cg.addColorStop(0,'#f3e9ff');cg.addColorStop(.35,'#b48cff');cg.addColorStop(1,'#3a1f8f');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.clip();ctx.strokeStyle='#ffffff40';ctx.lineWidth=1;for(let i=0;i<5;i++){const ph=(t*.25+i/5)%1;ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(Math.cos(ph*Math.PI))*cr,cr,0,0,7);ctx.stroke()}for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy+i*cr*.36,cr*Math.sqrt(1-(i*.36)**2),cr*.12,0,0,7);ctx.stroke()}ctx.restore();
-  ctx.fillStyle='#fffaf0';ctx.font=`600 ${Math.round(cr*.95)}px Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.92;ctx.fillText('M',cx,cy+cr*.05);ctx.globalAlpha=1;
+  M.nucleus(ctx,t,cx,cy,cr,{accent:A.accent,beat});
   if(A.motif==='shield'){ctx.strokeStyle=hex2(A.accent,.55);ctx.lineWidth=2;const s=cr*1.9;ctx.beginPath();ctx.moveTo(cx,cy-s);ctx.lineTo(cx+s*.85,cy-s*.62);ctx.lineTo(cx+s*.85,cy+s*.05);ctx.quadraticCurveTo(cx+s*.85,cy+s*.75,cx,cy+s*1.08);ctx.quadraticCurveTo(cx-s*.85,cy+s*.75,cx-s*.85,cy+s*.05);ctx.lineTo(cx-s*.85,cy-s*.62);ctx.closePath();ctx.stroke();ctx.globalAlpha=.3+.3*beat;ctx.stroke();ctx.globalAlpha=1}
   // orbits with one node per item
   const orbits=[[2.1,.3,-.22],[2.7,.26,.16],[3.3,.22,-.06]];ctx.lineWidth=1;orbits.forEach(([k,f,rot])=>{ctx.strokeStyle='#f5c76b40';ctx.beginPath();ctx.ellipse(cx,cy,cr*k,cr*k*f,rot,0,7);ctx.stroke()});

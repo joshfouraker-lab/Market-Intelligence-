@@ -119,7 +119,7 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
  </section>
 </main>
 <div class="controls"><p id="foot"></p><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
-<script src="assets/merlin.js?v=20261217perf"></script>
+<script src="assets/merlin.js?v=20261217core"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -364,9 +364,7 @@ function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  // core
  const beat=.5+.5*Math.sin(t*(1.2+CI.mood*1.4));shock(t,CI);corona(t,CI,beat);glow(cx,cy,cr*4,'rgba(143,123,255,.38)',.7+.3*beat);
  if(CI.dir)glow(cx,cy,cr*2.4,CI.dir>0?'rgba(79,155,255,.32)':'rgba(240,100,90,.3)');
- const cg=ctx.createRadialGradient(cx-cr*.3,cy-cr*.35,cr*.1,cx,cy,cr);cg.addColorStop(0,'#f3e9ff');cg.addColorStop(.35,'#b48cff');cg.addColorStop(1,'#3a1f8f');ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.fill();
- ctx.save();ctx.beginPath();ctx.arc(cx,cy,cr,0,7);ctx.clip();ctx.strokeStyle='#ffffff40';ctx.lineWidth=1;for(let i=0;i<5;i++){const ph=(t*.25+i/5)%1;ctx.beginPath();ctx.ellipse(cx,cy,Math.abs(Math.cos(ph*Math.PI))*cr,cr,0,0,7);ctx.stroke()}ctx.restore();
- ctx.fillStyle='#fffaf0';ctx.font=`600 ${Math.round(cr*.95)}px Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=.92;ctx.fillText('M',cx,cy+cr*.05);ctx.globalAlpha=1;
+ M.nucleus(ctx,t,cx,cy,cr,{accent:'#8f7bff',beat});
  // urgency gauge around the core
  const u=Math.min(1,urgent/5);ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,Math.PI*1.5);ctx.stroke();ctx.strokeStyle='#f5c76b';ctx.beginPath();ctx.arc(cx,cy,cr*1.32,-Math.PI/2,-Math.PI/2+Math.PI*2*u*(M.reduced?1:Math.min(1,t/2)));ctx.stroke();
  dataRing(t,CI);disk(t,CI,1);
