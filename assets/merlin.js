@@ -498,10 +498,11 @@ M.hud=(opts={})=>{
    ()=>line('Market status',M.marketStatus().text,M.marketStatus().open?'ok':'warn'),()=>line('Station','READY')];
   (async()=>{for(let i=0;i<steps.length&&!done;i++){await steps[i]();bar.style.width=((i+1)/steps.length*100)+'%';await new Promise(r=>setTimeout(r,260))}setTimeout(end,450)})()}
  /* telemetry bar */
- if(opts.bar!==false){const tape=el('div',{}),clock=el('span',{class:'clock'}),mkt=el('span',{class:'mkt'}),cmdBtn=el('button',{type:'button','aria-label':'Open the command console',text:'⌘K  COMMAND'});
+ if(opts.bar!==false){const tape=el('div',{}),clock=el('span',{class:'clock'}),mkt=el('span',{class:'mkt'}),cmdBtn=el('button',{type:'button',class:'askbtn','aria-label':'Ask MERLIN (Ctrl or ⌘ K)',title:'Ask MERLIN · ⌘K or /'},el('span',{class:'k',text:(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl ')+'K  '}),'ASK MERLIN');
   document.body.append(el('div',{class:'hud-bar',role:'region','aria-label':'Live telemetry'},el('span',{class:'live'},el('b'),el('span',{text:'MERLIN OS · LIVE'})),el('div',{class:'tape','aria-hidden':'true'},tape),mkt,clock,cmdBtn));
   const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'})+' ET';mkt.textContent=M.marketStatus().text};tick();setInterval(tick,1000);
   cmdBtn.onclick=()=>M.command();
+  if(window.SpeechRecognition||window.webkitSpeechRecognition){const micBtn=el('button',{type:'button',class:'askmic','aria-label':'Ask MERLIN out loud',title:'Ask out loud',text:'🎙'});micBtn.onclick=()=>M.command('',{listen:true});cmdBtn.after(micBtn)}
   M.load().then(()=>{const ids=['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DGS2','DCOILWTICO','DTWEXBGS','BAMLH0A0HYM2','UNRATE','CPIAUCSL','MORTGAGE30US','HOUST','TTLCONS'];
    const items=ids.map(M.S).filter(Boolean).map(s=>{const L=M.latest(s);return el('span',{},el('em',{text:s.label.toUpperCase()}),M.fmtVal(s,L.v)+' ',el('b',{class:L.ch.d>0?'u':L.ch.d<0?'d':'',text:(L.ch.d>0?'▲ ':L.ch.d<0?'▼ ':'')+L.ch.t}))});
    if(items.length){tape.append(...items,...items.map(n=>n.cloneNode(true)))}})}
@@ -521,6 +522,7 @@ M.hud=(opts={})=>{
   const arm=()=>document.querySelectorAll('section.block:not(.hud-in):not(.hud-pre)').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight*.92){s.classList.add('hud-pre');io.observe(s)}});
   requestAnimationFrame(arm);let armQ=0;new MutationObserver(()=>{if(!armQ)armQ=requestAnimationFrame(()=>{armQ=0;arm()})}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true})}
  if(opts.visor!==false)M.visor();
+ if(location.hash)M.land();
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
 };
@@ -611,34 +613,142 @@ M.visor=()=>{
  setInterval(()=>{if(!document.hidden)req()},1000);let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(()=>{if(on){measure();req()}},300)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});M.perf.onChange(()=>{if(on){measure();req()}});
  M.load().then(()=>{if(on){measure();req()}});
  set(on)};
-M.command=async(q='')=>{q=typeof q==='string'?q:'';
- let ov=document.querySelector('.hud-cmd');if(ov&&!ov.hidden){const i=ov.querySelector('input');if(q){i.value=q;ov._draw()}i.focus();return}
+/* ---------- Ask MERLIN: plain-English answers from the site's own data files ----------
+   M.ask(question) -> {title,text,facts,s,go,goLabel} or null. Rule-based and offline: no keys, no paid APIs.
+   Every number comes from data/markets.json or data/brief.json; nothing is predicted. */
+M.mood=(d)=>{const S=M.S,sp=S('SP500');if(!sp?.obs?.length)return null;d=d||sp.obs.at(-1)[0];
+ const clamp=v=>Math.max(0,Math.min(100,v)),lin=(v,a,b)=>clamp((v-a)/(b-a)*100),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const at=(s,day)=>{if(!s?.obs)return null;let v=null;for(const o of s.obs){if(o[0]>day)break;v=o[1]}return v};
+ const upTo=sp.obs.filter(o=>o[0]<=d).map(o=>o[1]);
+ const parts=[[at(S('VIXCLS'),d),v=>100-lin(v,12,32)],[upTo.length>=50?(upTo.at(-1)/mean(upTo.slice(-50))-1)*100:null,v=>lin(v,-5,5)],
+  [upTo.length>=20?(upTo.at(-1)/Math.max(...upTo)-1)*100:null,v=>lin(v,-15,0)],[at(S('BAMLH0A0HYM2'),d),v=>100-lin(v,2.75,6)],
+  [at(S('STLFSI4'),d),v=>100-lin(v,-1,1.5)],[at(S('UMCSENT'),d),v=>lin(v,50,100)]].filter(p=>p[0]!=null).map(([v,f])=>f(v));
+ if(parts.length<4)return null;const score=Math.round(mean(parts));
+ const zone=score<25?'extreme fear':score<45?'fear':score<=55?'neutral':score<=75?'greed':'extreme greed';
+ return{score,zone,date:d,dd:upTo.length?(upTo.at(-1)/Math.max(...upTo)-1)*100:null}};
+M.ask=(()=>{
+ const day=d=>M.fmtDay(d,{month:'short',day:'numeric'}),S=id=>M.S(id),L=id=>M.latest(S(id));
+ const fact=id=>{const s=S(id),l=s&&M.latest(s);return l?[s.label,M.fmtVal(s,l.v)+(l.ch.t?'  ('+l.ch.t+')':'')]:null};
+ const moveWord=l=>l.ch.d>0?'up':l.ch.d<0?'down':'flat';
+ const pctMove=id=>{const l=L(id);return l&&l.prev?(l.v/l.prev-1)*100:null};
+ const seriesLine=id=>{const s=S(id),l=s&&M.latest(s);if(!l)return'';const r=M.read(s).replace(/\b(Up|Down|Unchanged) 0(?:\.0+)?(?: ?(?:pts|bp|%|k))? from/,'Unchanged from');return`${s.label} ${s.unit==='yoy'?'ran '+M.fmtVal(s,l.v)+' year over year in':s.freq==='d'?'is '+M.fmtVal(s,l.v)+' as of':'came in at '+M.fmtVal(s,l.v)+' for'} ${M.dateLabel(s)}${r?'. '+r:''}.`};
+ const out=(title,text,{facts=[],s=null,go,goLabel})=>({title,text:text.replace(/\s+/g,' ').trim(),facts:facts.filter(Boolean),s:s?S(s):null,go,goLabel});
+ const PAGES=[[/\b(morning )?brief(ing)?\b/,'brief.html','Morning Brief'],[/\bhuman behavio|\bbehavio(u)?r\b|\bpsychology\b|\bbias(es)?\b/,'behavior.html','Human Behavior'],
+  [/\bfinancial policy\b|\bregulat/,'financial-policy.html','Financial Policy'],[/\bpolitic|\belection|\bcongress|\btariff/,'politics.html','Politics'],
+  [/\binnovation\b/,'innovation.html','Innovation'],[/\bindustr(y|ies)\b/,'industry.html','Industry'],[/\blearn|\bdictionary\b|\blesson/,'learn.html','Learn'],
+  [/\bwatch ?list\b/,'index.html#watch','Watchlist'],[/\bmy portfolio\b|\bportfolio\b/,'index.html#portfolio','Portfolio'],[/\bscreener\b|\bclassic\b|\bterminal\b/,'index.html#home','Classic terminal'],
+  [/\b(hq|headquarters|home|entrance)\b/,'immersive.html','HQ'],[/\bcommand center\b|\bstation\b/,'merlin.html','Command center'],
+  [/\batlas\b|\bresources?\b/,'resource-atlas.html','Resource atlas'],[/\beconomy\b/,'economy.html','Economy'],[/\bmarkets?\b/,'markets.html','Markets']];
+ const nav=q=>{if(/\b(is|are|was|when)\b.*\b(open|closed?)\b/.test(q))return null;if(!/\b(go|open|take me|show me|jump|navigate|bring up|pull up)\b/.test(q))return null;const p=PAGES.find(([re])=>re.test(q));return p?out('Opening '+p[2],`Taking you to ${p[2]}.`,{go:p[1],goLabel:p[2]}):null};
+ const I=[];const on=(re,fn)=>I.push([re,fn]);
+ on(/\b(scared|fear|afraid|panic|nervous|greed|greedy|mood|sentiment|euphori|worried|anxious)/,()=>{const m=M.mood();if(!m)return null;const sp=M.S('SP500'),wk=sp.obs.length>6?M.mood(sp.obs.at(-6)[0]):null,v=L('VIXCLS');
+  const was=wk?` A week earlier it read ${wk.score}${wk.score===m.score?', unchanged':m.score<wk.score?', so the crowd has grown more fearful':', so nerves have eased'}.`:'';
+  return out(`The crowd reads ${m.zone}`,`The market reads ${m.zone}. Merlin's mood score is ${m.score} out of 100, where 0 is extreme fear and 100 is extreme greed.${v?` The VIX fear gauge is at ${v.v.toFixed(1)}.`:''}${m.dd!=null&&m.dd<-.5?` The S&P 500 is ${Math.abs(m.dd).toFixed(1)}% below its recent high.`:''}${was} Data as of ${day(m.date)}.`,
+   {facts:[['Mood score',m.score+' / 100 · '+m.zone],fact('VIXCLS'),fact('BAMLH0A0HYM2'),wk&&['A week earlier',wk.score+' · '+wk.zone]],s:'VIXCLS',go:'behavior.html#mood',goLabel:'Crowd mood'})});
+ on(/\b(open|closed|close|hours|trading today|is the market open)\b/,q=>{if(!/\b(market|nyse|stock|trading)\b/.test(q)&&!/^(is it )?(open|closed)\??$/.test(q))return null;const ms=M.marketStatus();
+  const t=ms.text.toLowerCase().replace('nyse','The New York Stock Exchange is').replace(' · ',', ').replace(/(\d+)h (\d+)m/,(_,h,m)=>[+h?h+(+h===1?' hour':' hours'):'',+m?+m+(+m===1?' minute':' minutes'):''].filter(Boolean).join(' '));return out(ms.open?'The market is open':'The market is closed',t.charAt(0).toUpperCase()+t.slice(1)+'.',{go:'markets.html#pulse',goLabel:'Market pulse'})});
+ on(/\b(this week|next week|coming up|upcoming|calendar|schedule|ahead|earnings|what'?s next|on deck)\b/,()=>{const c=(M.brief?.calendar||[]).filter(x=>x.date>=M.todayNY).slice(0,4);if(!c.length)return null;
+  return out('Coming up',`Next on the calendar: ${c.map(x=>`${M.fmtDay(x.date,{weekday:'long',month:'short',day:'numeric'})}, ${x.what.replace(/\.$/,'')}`).join('. ')}.`,{facts:c.map(x=>[M.fmtDay(x.date,{weekday:'short',month:'short',day:'numeric'}),x.what]),go:'brief.html#weekSec',goLabel:'The week ahead'})});
+ on(/\b(news|headlines?|stor(y|ies)|what happened|lead|top story|brief me|catch me up)\b/,()=>{const st=M.brief?.stories||[],lead=st.find(x=>x.lead)||st[0];if(!lead)return null;
+  return out(lead.title,`From the ${day(M.brief.date)} brief. ${lead.title}. ${lead.short||''}`,{facts:st.filter(x=>x!==lead).slice(0,3).map(x=>[M.DEPTS[x.dept]?.[0]||'Story',x.title]),go:'brief.html#storiesSec',goLabel:'Today’s stories'})});
+ on(/\bsectors?\b/,()=>{const sc=(M.brief?.sectors||[]).slice().sort((a,b)=>b.v-a.v);if(!sc.length)return null;const b=sc[0],w=sc.at(-1);
+  const up=sc.filter(x=>x.v>0).length;return out('Sectors, last session',up?`${b.n} did best at ${M.signed(b.v,2,'%')}, and ${w.n} did worst at ${M.signed(w.v,2,'%')}. ${up} of ${sc.length} sectors rose.`:`Every sector fell. ${b.n} held up best at ${M.signed(b.v,2,'%')}, and ${w.n} fell most at ${M.signed(w.v,2,'%')}.`,{facts:sc.map(x=>[x.n,M.signed(x.v,2,'%')]),go:'markets.html#sectors',goLabel:'Sectors'})});
+ on(/\b(housing|home prices?|housing starts|permits|construction|builders?|contractors?|lumber|steel)\b/,q=>{const h=L('HOUST');if(!h)return null;const id=/lumber/.test(q)?'WPU081':/steel/.test(q)?'WPU1017':/price/.test(q)?'CSUSHPINSA':'HOUST';
+ on(/\b(inflation|cpi|pce|prices|cost of living|deflation)\b/,q=>{const id=/\bpce\b/.test(q)?'PCEPILFE':/\bcore\b/.test(q)?'CPILFESL':'CPIAUCSL',l=L(id),c=L('PCEPILFE');if(!l)return null;
+  return out('Inflation',`${seriesLine(id)}${id!=='PCEPILFE'&&c?` The Fed's preferred gauge, core PCE, is ${c.v.toFixed(1)}%, against a 2% goal.`:' The Fed aims for 2%.'}`,{facts:[fact('CPIAUCSL'),fact('CPILFESL'),fact('PCEPILFE'),fact('CUSR0000SAH1')],s:id,go:'economy.html#inflation',goLabel:'Inflation desk'})});
+ on(/\b(jobs?|unemploy|labor|labour|hiring|layoffs?|payrolls?|jobless|wages?)\b/,()=>{const u=L('UNRATE'),p=S('PAYEMS'),c=L('ICSA');if(!u)return null;const added=p?.obs?.length>1?p.obs.at(-1)[1]-p.obs.at(-2)[1]:null;
+  return out('The job market',`Unemployment is ${u.v.toFixed(1)}% as of ${M.dateLabel(S('UNRATE'))}${u.ch.d?`, ${moveWord(u)} from ${u.prev.toFixed(1)}%`:', unchanged'}.${added!=null?` Employers ${added>=0?'added':'cut'} ${Math.abs(Math.round(added))} thousand jobs that month.`:''}${c?` Weekly jobless claims were ${Math.round(c.v/1000)} thousand.`:''}`,
+   {facts:[fact('UNRATE'),fact('PAYEMS'),fact('ICSA'),fact('JTSJOL'),fact('CES0500000003')],s:'UNRATE',go:'economy.html#jobs',goLabel:'Jobs desk'})});
+ on(/\b(recession|economy|economic|big picture|gdp|growth|outlook|regime|risk|worry|overall)\b/,q=>{const r=M.regime(),b=M.bigPicture();if(!r.rules.length&&!b)return null;const g=L('GDPC1');
+  return out(b?b.title:'The big picture',`${b?b.title+'. ':''}Merlin's market regime reads ${r.lean}: ${r.tally.supportive} supportive signals, ${r.tally.neutral} neutral and ${r.tally.caution} cautious.${g?` Real GDP grew ${g.v.toFixed(1)}% over the past year as of ${M.dateLabel(S('GDPC1'))}.`:''} These are readings of current data, not a forecast.`,
+   {facts:r.rules.map(x=>[x.label,x.value+' · '+x.signal]),go:/\b(gdp|recession|economy|economic|growth)\b/.test(q)?'economy.html#glance':'markets.html#regime',goLabel:/\b(gdp|recession|economy|economic|growth)\b/.test(q)?'Economy at a glance':'Market regime'})});
+ on(/\bmortgage|\bhome loan/,()=>{const l=L('MORTGAGE30US');if(!l)return null;return out('Mortgage rates',seriesLine('MORTGAGE30US')+' That is the weekly Freddie Mac average for a 30-year fixed loan.',{facts:[fact('MORTGAGE30US'),fact('DGS10'),fact('CSUSHPINSA')],s:'MORTGAGE30US',go:'markets.html#rates',goLabel:'Rates'})});
+ on(/\b(fed|fomc|powell|interest rates?|rate cut|rate hike|fed funds|sofr)\b/,()=>{const l=L('DFF');if(!l)return null;
+  return out('The Fed',`The effective fed funds rate is ${l.v.toFixed(2)}% as of ${M.dateLabel(S('DFF'))}.${L('DGS2')?` The 2-year Treasury, which tracks where traders expect the Fed to go, is ${L('DGS2').v.toFixed(2)}%.`:''}`,{facts:[fact('DFF'),fact('SOFR'),fact('DGS3MO'),fact('DGS2'),fact('WALCL')],s:'DFF',go:'markets.html#rates',goLabel:'Rates'})});
+ on(/\b(treasur(y|ies)|yields?|bonds?|10[- ]?y(ea)?r|ten[- ]year|2[- ]?y(ea)?r|curve|invert)/,q=>{const t=L('DGS10'),c=L('T10Y2Y'),c3=L('T10Y3M');if(!t)return null;const inv=c3&&c3.v<0;
+  return out('Treasury yields',`The 10-year Treasury yield is ${t.v.toFixed(2)}% as of ${M.dateLabel(S('DGS10'))}${t.ch.t?`, ${moveWord(t)} ${t.ch.t.replace(/^[+−]/,'').replace('bp','basis points')} on the day`:''}.${c3?` The yield curve is ${inv?'inverted':'positively sloped'}: the 10-year sits ${Math.abs(c3.v).toFixed(2)} points ${inv?'below':'above'} the 3-month bill.`:''}`,
+   {facts:[fact('DGS3MO'),fact('DGS2'),fact('DGS10'),fact('DGS30'),fact('T10Y2Y'),fact('DFII10')],s:/curve|invert/.test(q)?'T10Y3M':'DGS10',go:/curve|invert/.test(q)?'markets.html#curve':'markets.html#rates',goLabel:/curve|invert/.test(q)?'Yield curve':'Rates'})});
+ on(/\b(credit|spreads?|junk|high[- ]yield|default|stress)\b/,()=>{const h=L('BAMLH0A0HYM2');if(!h)return null;
+  return out('Credit',`${seriesLine('BAMLH0A0HYM2')} That is the extra yield lenders demand on riskier company debt; wider means more worry.`,{facts:[fact('BAMLH0A0HYM2'),fact('BAMLC0A0CM'),fact('BAMLH0A3HYC'),fact('STLFSI4'),fact('NFCI')],s:'BAMLH0A0HYM2',go:'markets.html#risk',goLabel:'Risk and credit'})});
+  return out('Housing and construction',`${seriesLine(id)}`,{facts:[fact('HOUST'),fact('PERMIT'),fact('CSUSHPINSA'),fact('TTLCONS'),fact('USCONS')],s:id,go:/construction|builder|contractor|lumber|steel/.test(q)?'industry.html#construction':'economy.html#construction',goLabel:'Construction'})});
+ on(/\b(vix|volatil)/,()=>{const v=L('VIXCLS');if(!v)return null;const z=v.v<15?'calm':v.v<20?'normal':v.v<30?'elevated':'stressed';
+  return out('Volatility',`The VIX is ${v.v.toFixed(1)} as of ${M.dateLabel(S('VIXCLS'))}, which reads ${z}. Under 15 is calm, 20 to 30 is elevated, and above 30 is stress.`,{facts:[fact('VIXCLS'),fact('SP500')],s:'VIXCLS',go:'markets.html#risk',goLabel:'Risk'})});
+ on(/\b(oil|crude|gas prices|wti|energy)\b/,()=>L('DCOILWTICO')&&out('Oil',seriesLine('DCOILWTICO'),{facts:[fact('DCOILWTICO'),fact('DTWEXBGS')],s:'DCOILWTICO',go:'markets.html#pulse',goLabel:'Market pulse'}));
+ on(/\b(dollar|currency|usd|fx)\b/,()=>L('DTWEXBGS')&&out('The dollar',seriesLine('DTWEXBGS')+' This is the Fed’s broad trade-weighted index.',{facts:[fact('DTWEXBGS'),fact('DCOILWTICO')],s:'DTWEXBGS',go:'markets.html#pulse',goLabel:'Market pulse'}));
+ on(/\b(consumer|spending|retail|saving|shoppers?|households?)\b/,()=>L('UMCSENT')&&out('Consumers',`${seriesLine('RRSFS')} ${seriesLine('UMCSENT')}`,{facts:[fact('RRSFS'),fact('PCEC96'),fact('PSAVERT'),fact('UMCSENT')],s:'RRSFS',go:'economy.html#consumers',goLabel:'Consumers'}));
+ const market=q=>{const ids=[['SP500',/s ?& ?p|s and p|500|spx/],['DJIA',/\bdow\b/],['NASDAQCOM',/nasdaq|tech/]],lead=(ids.find(([,re])=>re.test(q))||ids[0])[0],l=L(lead);if(!l)return null;
+  const mv=id=>{const p=pctMove(id);return p==null?null:`${S(id).label} ${p>0?'rose':p<0?'fell':'was flat'}${p?' '+Math.abs(p).toFixed(2)+'%':''}`};
+  const others=ids.map(x=>x[0]).filter(x=>x!==lead).map(mv).filter(Boolean);const wk=S(lead).obs.at(-6)?.[1],w=wk?(l.v/wk-1)*100:null;
+  return out(`${S(lead).label} ${M.fmtVal(S(lead),l.v)}`,`On ${day(l.date)}, the ${mv(lead)} to close at ${M.fmtVal(S(lead),l.v)}.${others.length?' The '+others.join(' and the ')+'.':''}${w!=null?` Over the past week it is ${w>=0?'up':'down'} ${Math.abs(w).toFixed(1)}%.`:''}`,
+   {facts:[fact('SP500'),fact('DJIA'),fact('NASDAQCOM'),fact('VIXCLS')],s:lead,go:'markets.html#pulse',goLabel:'Market pulse'})};
+ const series=q=>{let best=null;for(const s of M.markets?.series||[]){if(s.id.endsWith('_CH'))continue;const lab=s.label.toLowerCase().replace(/\s*\(.*?\)/g,'').trim();
+  const hit=(lab.length>3&&q.includes(lab))||new RegExp('\\b'+s.id.toLowerCase()+'\\b').test(q);if(hit&&(!best||lab.length>best[1]))best=[s,lab.length]}
+  if(!best)return null;const s=best[0];return out(s.label,seriesLine(s.id)+(M.INFO[s.id]?' '+M.INFO[s.id]:''),{facts:[fact(s.id)],s:s.id,go:PAGE_OF_GROUP[s.group]||'economy.html',goLabel:'Its desk'})};
+ return raw=>{if(!M.markets&&!M.brief)return null;const q=' '+String(raw||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^\w&'%\- ]+/g,' ').replace(/\s+/g,' ').trim()+' ';if(q.trim().length<3)return null;
+  try{const n=nav(q);if(n)return n;const sr=series(q);if(sr&&/ /.test(sr.s.label.replace(/\s*\(.*?\)/g,'').trim()))return sr;
+   for(const[re,fn]of I)if(re.test(q)){const a=fn(q);if(a)return a}
+   if(sr)return sr;if(/\b(market|stocks?|dow|nasdaq|s ?& ?p|s and p|index|indexes|equities|rally|sell ?off|crash)\b/.test(q))return market(q);
+   const p=PAGES.find(([re])=>re.test(q));return p?out('Open '+p[2],`Taking you to ${p[2]}.`,{go:p[1],goLabel:p[2]}):null}catch(e){console.warn('ask',e);return null}}})();
+M.ASK_EXAMPLES=['How scared is the market?','How did stocks do?','Is inflation cooling?','What is the Fed rate?','What’s coming up this week?','How’s the job market?','Is the yield curve inverted?','What’s the big picture?'];
+M.command=async(q='',opts={})=>{q=typeof q==='string'?q:'';
+ let ov=document.querySelector('.hud-cmd');if(ov&&!ov.hidden){const i=ov.querySelector('input');if(q){i.value=q;ov._draw()}i.focus();if(opts.listen)ov._listen?.();return}
  await M.load();const back=document.activeElement;
- if(!ov){const inp=el('input',{type:'text',role:'combobox','aria-expanded':'true','aria-controls':'hudList','aria-autocomplete':'list',placeholder:'Jump to a page or section, or pull up any data series…','aria-label':'Command'}),list=el('ul',{id:'hudList',role:'listbox'}),pv=el('div',{class:'pv','aria-live':'polite'});
-  ov=el('div',{class:'hud-cmd',role:'dialog','aria-modal':'true','aria-label':'MERLIN command console'},el('div',{class:'box'},el('div',{class:'q'},el('span',{text:'MERLIN ▸'}),inp,el('kbd',{text:'esc'})),el('div',{class:'split'},list,pv)));
+ if(!ov){const inp=el('input',{type:'text',role:'combobox','aria-expanded':'true','aria-controls':'hudList','aria-autocomplete':'list',placeholder:'Ask anything, like “how scared is the market?”, or jump to a page',autocomplete:'off',spellcheck:'false','aria-label':'Ask MERLIN or jump to a page'}),list=el('ul',{id:'hudList',role:'listbox'}),pv=el('div',{class:'pv','aria-live':'polite'}),status=el('p',{class:'cmdstatus','aria-live':'polite'});
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,pendingGo=0,spokenQ=false;
+  const mic=SR?el('button',{type:'button',class:'cmdmic','aria-pressed':'false','aria-label':'Ask by voice',title:'Ask by voice',text:'🎙'}):null;
+  const voiceOn=()=>M.store.get('askVoice',true);
+  const spk=M.voice.ok?el('button',{type:'button',class:'cmdspk','aria-pressed':String(voiceOn()),title:'Read answers aloud when you ask by voice',text:voiceOn()?'🔊':'🔈'}):null;
+  if(spk)spk.onclick=()=>{const v=!voiceOn();M.store.set('askVoice',v);spk.setAttribute('aria-pressed',String(v));spk.textContent=v?'🔊':'🔈';if(!v)M.voice.stop()};
+  ov=el('div',{class:'hud-cmd',role:'dialog','aria-modal':'true','aria-label':'Ask MERLIN'},el('div',{class:'box'},el('div',{class:'q'},el('span',{text:'MERLIN ▸'}),inp,mic,spk,el('kbd',{text:'esc'})),status,el('div',{class:'split'},list,pv)));
   document.body.append(ov);
   const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'}]);
   const secs=[...document.querySelectorAll('section[id] h2')].map(h=>({kind:'Section',label:h.textContent,go:'#'+h.closest('section').id}));
   const ser=(M.markets?.series||[]).filter(s=>!s.id.endsWith('_CH')).map(s=>({kind:'Data',label:s.label,s,go:PAGE_OF_GROUP[s.group]||'economy.html'}));
-  const all=[...secs,...pages,...ser];let shown=[],sel=0;
+  const asks=(M.ASK_EXAMPLES||[]).map(t=>({kind:'Ask',label:t,ask:true}));
+  const all=[...secs,...pages,...ser];let shown=[],sel=0,lastA=null;
+  const say=a=>{if(!a||!M.voice.ok)return;M.voice.speak(a.text,{onstart:()=>ov.classList.add('talking'),onend:()=>{ov.classList.remove('talking');if(spokenQ&&a.go&&!ov.hidden&&lastA===a){status.textContent='Taking you to '+a.goLabel+'…';pendingGo=setTimeout(()=>{if(!ov.hidden&&lastA===a){sel=0;go()}},1100)}}})};
   const preview=it=>{pv.replaceChildren();if(!it)return;
-   if(it.s){const s=it.s,L=M.latest(s);pv.append(el('small',{style:'color:#7fa6c9;font:11px ui-monospace,monospace',text:'DATA · '+s.id+' · '+M.dateLabel(s)}),el('h3',{text:s.label}),el('div',{class:'big',text:M.fmtVal(s,L.v)}),el('p',{text:M.read(s)}));const c=el('div',{class:'chart'});pv.append(c);
+   if(it.a){const a=it.a;pv.append(el('small',{class:'tag',text:'ANSWER · FROM MERLIN’S DATA FILES'}),el('h3',{text:a.title}),el('p',{class:'say',text:a.text}));
+    if(a.facts.length)pv.append(el('dl',{class:'facts'},a.facts.slice(0,8).map(([k,v])=>[el('dt',{text:k}),el('dd',{text:v})])));
+    if(a.s){const s=a.s,c=el('div',{class:'chart'});pv.append(c);M.lineChart(c,[{obs:M.win(s),label:s.label,color:'#5ee7ff'}],{fmt:v=>M.fmtVal(s,v),height:150,xfmt:s.freq==='d'||s.freq==='w'?(d=>M.fmtDay(d,{month:'short',day:'numeric'})):(d=>M.fmtDay(d,{month:'short',year:'2-digit'}))})}
+    pv.append(el('div',{class:'acts'},a.go?el('button',{type:'button',class:'go',text:'Take me to '+a.goLabel+' →',onclick:()=>{sel=0;go()}}):null,M.voice.ok?el('button',{type:'button',text:'▶ Read it to me',onclick:()=>{if(M.voice.speaking()){M.voice.stop();ov.classList.remove('talking')}else say(a)}}):null));
+    pv.append(el('p',{class:'note',text:'Enter to go · public data, not advice'}));return}
+   if(it.ask){pv.append(el('small',{class:'tag',text:'TRY ASKING'}),el('h3',{text:it.label}),el('p',{text:'MERLIN answers from the site’s own data files, then takes you to the spot.'+(SR?' Press 🎙 to ask out loud.':'')}),el('p',{class:'note',text:'Enter to ask · ↑↓ to move'}));return}
+   if(it.s){const s=it.s,L=M.latest(s);pv.append(el('small',{class:'tag',text:'DATA · '+s.id+' · '+M.dateLabel(s)}),el('h3',{text:s.label}),el('div',{class:'big',text:M.fmtVal(s,L.v)}),el('p',{text:M.read(s)}));const c=el('div',{class:'chart'});pv.append(c);
     M.lineChart(c,[{obs:M.win(s),label:s.label,color:'#5ee7ff'}],{fmt:v=>M.fmtVal(s,v),height:170,xfmt:s.freq==='d'||s.freq==='w'?(d=>M.fmtDay(d,{month:'short',day:'numeric'})):(d=>M.fmtDay(d,{month:'short',year:'2-digit'}))});
     if(M.INFO[s.id])pv.append(el('p',{text:M.INFO[s.id]}));pv.append(el('p',{},el('a',{href:it.go,text:'Open its desk →'}),'  ·  ',M.ext('FRED','https://fred.stlouisfed.org/series/'+s.id)))}
-   else pv.append(el('small',{style:'color:#7fa6c9;font:11px ui-monospace,monospace',text:it.kind.toUpperCase()}),el('h3',{text:it.label}),el('p',{text:it.kind==='Section'?'Jump to this section on the current page.':'Open this page.'}),el('p',{class:'note',text:'Enter to go · ↑↓ to move'}))};
-  const draw=()=>{const q=inp.value.trim().toLowerCase();shown=(q?all.filter(x=>x.label.toLowerCase().includes(q)||x.s?.id.toLowerCase().includes(q)):all).slice(0,60);sel=Math.min(sel,Math.max(0,shown.length-1));
-   list.replaceChildren(...shown.map((x,i)=>el('li',{role:'option',id:'ho'+i,'aria-selected':String(i===sel),onclick:()=>{sel=i;go()},onpointerenter:()=>{sel=i;mark()}},el('span',{text:x.label}),el('small',{text:x.kind}))));
-   if(!shown.length)list.append(el('li',{'aria-disabled':'true'},el('span',{text:'No match'})));mark()};
+   else pv.append(el('small',{class:'tag',text:it.kind.toUpperCase()}),el('h3',{text:it.label}),el('p',{text:it.kind==='Section'?'Jump to this section on the current page.':'Open this page.'}),el('p',{class:'note',text:'Enter to go · ↑↓ to move'}))};
+  const draw=()=>{const raw=inp.value.trim(),q=raw.toLowerCase();clearTimeout(pendingGo);if(!spokenQ)status.textContent='';
+   const a=q?M.ask(raw):null;lastA=a;const ans=a?[{kind:'Answer',label:a.title,a,go:a.go}]:[];
+   const match=q?all.filter(x=>x.label.toLowerCase().includes(q)||x.s?.id.toLowerCase().includes(q)):[...asks,...all];
+   shown=[...ans,...match].slice(0,60);sel=Math.min(sel,Math.max(0,shown.length-1));
+   list.replaceChildren(...shown.map((x,i)=>el('li',{role:'option',id:'ho'+i,class:x.a?'ans':x.ask?'askx':null,'aria-selected':String(i===sel),onclick:()=>{sel=i;go()},onpointerenter:()=>{sel=i;mark()}},
+    x.a?el('div',{},el('b',{text:x.a.title}),el('p',{text:x.a.text}),x.a.go?el('em',{text:(M.coarse?'Tap':'Enter')+' · take me to '+x.a.goLabel+' →'}):null,M.voice.ok?el('button',{type:'button',class:'lis','aria-label':'Read the answer aloud',text:'▶ Listen',onclick:e=>{e.stopPropagation();if(M.voice.speaking()){M.voice.stop();ov.classList.remove('talking')}else say(x.a)}}):null):el('span',{text:x.label}),x.a?null:el('small',{text:x.kind}))));
+   if(!shown.length)list.append(el('li',{'aria-disabled':'true'},el('span',{text:'No match. Try “inflation”, “the Fed” or “how did stocks do?”'})));mark()};
   const mark=()=>{[...list.children].forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel)));inp.setAttribute('aria-activedescendant',shown.length?'ho'+sel:'');list.children[sel]?.scrollIntoView({block:'nearest'});preview(shown[sel])};
-  const close=()=>{ov.hidden=true;back?.focus?.()};
-  const go=()=>{const it=shown[sel];if(!it)return;close();if(it.go.startsWith('#')){document.querySelector(it.go)?.scrollIntoView({behavior:M.reduced?'auto':'smooth'})}else location.href=it.go};
-  inp.addEventListener('input',()=>{sel=0;draw()});
-  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowDown'){sel=Math.min(shown.length-1,sel+1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);mark();e.preventDefault()}else if(e.key==='Enter'){go();e.preventDefault()}else if(e.key==='Tab')e.preventDefault()});
-  ov.addEventListener('click',e=>{if(e.target===ov)close()});ov._draw=draw}
- ov.hidden=false;const inp=ov.querySelector('input');inp.value=q;ov._draw();inp.focus()};
-/* ---------- generative effects engine (shared by every hero) ---------- */
-/* Layers: nebula, aurora, god rays, neural mesh, comets, a particle vortex around the core,
-   and a halo of sacred geometry with a radial bar ring drawn from the active data series. */
+  const close=()=>{clearTimeout(pendingGo);rec?.abort?.();M.voice.stop();ov.classList.remove('talking');ov.hidden=true;back?.focus?.()};
+  const go=()=>{const it=shown[sel];if(!it)return;if(it.ask){inp.value=it.label;sel=0;spokenQ=false;draw();inp.focus();return}if(!it.go)return;close();M.goto(it.go)};
+  const listen=()=>{if(!SR)return;if(rec){rec.stop();return}M.voice.stop();
+   if(M.voice.ok&&voiceOn()){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{}} // unlocks speech on iPhone while we still have the tap
+   rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=1;let final='';mic.setAttribute('aria-pressed','true');ov.classList.add('listening');status.textContent='Listening… ask something like “how scared is the market?”';inp.value='';
+   rec.onresult=e=>{const t=[...e.results].map(r=>r[0].transcript).join('');inp.value=t;if([...e.results].every(r=>r.isFinal))final=t;spokenQ=true;sel=0;draw()};
+   rec.onerror=e=>{status.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone is blocked for this site. Allow it in your browser’s site settings, or type instead.':e.error==='no-speech'?'I didn’t catch that. Tap 🎙 and try again.':'Voice input stopped ('+e.error+'). You can type instead.'};
+   rec.onend=()=>{rec=null;mic.setAttribute('aria-pressed','false');ov.classList.remove('listening');const t=(final||inp.value).trim();if(!t){if(/^Listening/.test(status.textContent))status.textContent='';return}
+    sel=0;spokenQ=true;draw();const a=lastA;if(a){status.textContent=voiceOn()&&M.voice.ok?'Answering…':(a.go?'Taking you to '+a.goLabel+'…':'');if(voiceOn()&&M.voice.ok)say(a);else if(a.go)pendingGo=setTimeout(()=>{if(!ov.hidden&&lastA===a)go()},1600)}else status.textContent='I heard “'+t+'” but don’t have an answer for that yet. Pick a match below or try another question.'};
+   try{rec.start()}catch{rec=null;mic.setAttribute('aria-pressed','false');ov.classList.remove('listening')}};
+  if(mic)mic.onclick=listen;
+  inp.addEventListener('input',()=>{sel=0;spokenQ=false;M.voice.stop();draw()});
+  ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowDown'){sel=Math.min(shown.length-1,sel+1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);mark();e.preventDefault()}else if(e.key==='Enter'){go();e.preventDefault()}else if(e.key==='Tab'&&e.target===inp)e.preventDefault()});
+  ov.addEventListener('click',e=>{if(e.target===ov)close()});ov._draw=draw;ov._listen=listen}
+ ov.hidden=false;const inp=ov.querySelector('input');inp.value=q;ov.querySelector('.cmdstatus').textContent='';ov._draw();inp.focus();if(opts.listen)ov._listen()};
+/* go to a page or a section; a section on another page is found once that page finishes drawing */
+M.goto=href=>{const[path,hash]=String(href).split('#'),here=location.pathname.split('/').pop()||'index.html';
+ if(!path||path===here){const t=hash&&document.getElementById(hash);if(t){history.replaceState(null,'','#'+hash);M.land(hash)}else if(hash)location.hash=hash;return}
+ location.href=href};
+M.land=(id=location.hash.slice(1))=>{if(!id||!/^[\w-]+$/.test(id))return;let tries=0;
+ const find=()=>{const t=document.getElementById(id),busy=document.getElementById('app')?.getAttribute('aria-busy')==='true';
+  if(!t||busy){if(++tries<60)setTimeout(find,150);return}
+  t.scrollIntoView({behavior:M.reduced?'auto':'smooth',block:'start'});t.classList.remove('hud-found');void t.offsetWidth;t.classList.add('hud-found');setTimeout(()=>t.classList.remove('hud-found'),2600)};find()};
 const hexA=M.hexA=(h,a)=>{const n=parseInt(String(h).slice(1,7),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 M.fx=(opts={})=>{
  const acc=opts.accent||'#a77bff',PAL=[acc,'#7c5cff','#2dd4bf','#f5c76b','#4f9bff',acc],seed=opts.seed||hash(acc);

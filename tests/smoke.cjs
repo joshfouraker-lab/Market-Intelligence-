@@ -38,6 +38,14 @@ const {spawn}=require('node:child_process');
     assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
+  const ask=await browser.newPage({viewport:{width:1440,height:900}});ask.on('pageerror',e=>errors.push('ask: '+e.message));
+  await ask.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+  await ask.goto('http://127.0.0.1:8765/markets.html',{waitUntil:'domcontentloaded'});
+  await ask.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+  await ask.keyboard.press('Control+k');await ask.locator('.hud-cmd input').fill('how scared is the market?');
+  assert.match(await ask.locator('.hud-cmd li.ans').innerText(),/mood score is \d+ out of 100/,'Ask MERLIN answers the fear question from data');
+  await ask.keyboard.press('Enter');await ask.waitForURL(u=>u.pathname.endsWith('/behavior.html')&&u.hash==='#mood',{timeout:10000});
+  await ask.close();
   for(const vp of [{width:1440,height:900},{width:390,height:844}]){
    const hq=await browser.newPage({viewport:vp});hq.on('pageerror',e=>errors.push('hq: '+e.message));
    await hq.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});

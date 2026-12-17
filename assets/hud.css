@@ -128,3 +128,35 @@ body.visor section.block.hud-scan .sechead::after{content:'';position:absolute;l
  .glass,.dock a,.btn,.bar{backdrop-filter:none;-webkit-backdrop-filter:none}
  .glass{background:linear-gradient(160deg,#0c1630f0,#080f22e8)}.dock a{background:#0b1430f0}.glass .btn,.controls .btn{background:#0b1328e6}
 }
+
+/* ---- Ask MERLIN: answers, voice in and out ---- */
+.hud-bar button.askbtn .k{opacity:.7}
+.hud-bar button.askmic{background:transparent;color:var(--holo);border:1px solid rgba(94,231,255,.5);box-shadow:none;padding:3px 8px}
+@media(max-width:700px){.hud-bar button.askbtn .k{display:none}}
+.hud-cmd .q button{font:16px/1 system-ui,sans-serif;background:rgba(94,231,255,.08);color:#e8f8ff;border:1px solid rgba(94,231,255,.35);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none}
+.hud-cmd .q button:hover,.hud-cmd .q button:focus-visible{border-color:var(--holo);outline:none;box-shadow:0 0 12px rgba(94,231,255,.5)}
+.hud-cmd .q .cmdspk[aria-pressed=false]{opacity:.55}
+.hud-cmd.listening .cmdmic{background:#f0645a;border-color:#ffb4ad;color:#fff;animation:askpulse 1.1s ease-in-out infinite}
+@keyframes askpulse{0%,100%{box-shadow:0 0 0 0 rgba(240,100,90,.6)}50%{box-shadow:0 0 0 9px rgba(240,100,90,0)}}
+.hud-cmd .cmdstatus{margin:0;padding:0 16px;font:12.5px ui-monospace,Menlo,monospace;color:#f5c76b;min-height:0}
+.hud-cmd .cmdstatus:not(:empty){padding:8px 16px;border-bottom:1px solid rgba(94,231,255,.15)}
+.hud-cmd .box{grid-template-rows:auto auto 1fr}
+.hud-cmd li.ans{display:block;background:linear-gradient(90deg,rgba(245,199,107,.12),rgba(94,231,255,.06));border:1px solid rgba(245,199,107,.35);margin-bottom:6px;padding:10px 12px}
+.hud-cmd li.ans b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.hud-cmd li.ans p{margin:0;color:#c3d6ef;font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hud-cmd li.ans em{display:block;margin-top:6px;font:normal 11px ui-monospace,monospace;color:#f5c76b;letter-spacing:.04em}
+.hud-cmd li.ans .lis{display:none;margin-top:8px;font:600 12.5px system-ui,sans-serif;border:1px solid rgba(94,231,255,.45);background:rgba(94,231,255,.1);color:#e8f8ff;border-radius:8px;padding:6px 10px}
+.hud-cmd li.askx span::before{content:'“';color:#f5c76b}.hud-cmd li.askx span::after{content:'”';color:#f5c76b}
+.hud-cmd .pv .tag{color:#7fa6c9;font:11px ui-monospace,monospace;letter-spacing:.06em}
+.hud-cmd .pv .say{font-size:15px;line-height:1.55;color:#e8f8ff}
+.hud-cmd.talking .pv .say{text-shadow:0 0 14px rgba(94,231,255,.45)}
+.hud-cmd .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:2px 0;font-size:13px}
+.hud-cmd .facts dt{color:#8ea3c7}.hud-cmd .facts dd{margin:0;color:#fff;font-variant-numeric:tabular-nums;text-align:right}
+.hud-cmd .acts{display:flex;gap:8px;flex-wrap:wrap}
+.hud-cmd .acts button{font:600 13px system-ui,sans-serif;border-radius:8px;padding:8px 12px;cursor:pointer;border:1px solid rgba(94,231,255,.45);background:rgba(94,231,255,.08);color:#e8f8ff}
+.hud-cmd .acts button.go{background:var(--holo);color:#06101f;border-color:transparent}
+.hud-cmd .pv .note{font-size:12px;color:#7fa6c9}
+@media(max-width:720px){.hud-cmd .q>span,.hud-cmd .q kbd{display:none}.hud-cmd li.ans .lis{display:inline-block}.hud-cmd{padding:5vh 10px 10px}.hud-cmd li.ans p{-webkit-line-clamp:7}.hud-cmd .q{padding:10px 12px}.hud-cmd input{font-size:16px}}
+.hud-found{animation:hudfound 2.4s ease-out}
+@keyframes hudfound{0%{box-shadow:0 0 0 2px rgba(245,199,107,.9),0 0 40px rgba(245,199,107,.5)}100%{box-shadow:0 0 0 2px rgba(245,199,107,0),0 0 40px rgba(245,199,107,0)}}
+@media(prefers-reduced-motion:reduce){.hud-found{animation:none;outline:2px solid #f5c76b}.hud-cmd.listening .cmdmic{animation:none}}
