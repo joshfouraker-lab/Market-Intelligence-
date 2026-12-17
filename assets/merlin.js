@@ -539,7 +539,7 @@ M.visor=()=>{
  let W=0,H=0,dpr=1,top=0,secs=[],ptr={x:.5,y:.5},px=0,py=0,raf=0,maxS=1;
  const hasSecs=()=>secs.length>1;
  const measure=()=>{dpr=M.perf.dpr();W=innerWidth;H=innerHeight-(parseFloat(getComputedStyle(document.body).getPropertyValue('--hudbar'))||0);
-  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}top=(document.querySelector('header.mbar')?.getBoundingClientRect().bottom||0);top=Math.max(0,top);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}top=(document.querySelector('header.mbar,header.bar')?.getBoundingClientRect().bottom||0);top=Math.max(0,top);
   maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   secs=[...document.querySelectorAll('main section.block:not([hidden])')].map(s=>{const h=s.querySelector('h2');if(!h||!s.offsetHeight)return null;
    return{p:Math.min(1,Math.max(0,(s.getBoundingClientRect().top+scrollY-top-BH-20)/maxS)),name:h.textContent.trim().replace(/\s+/g,' ')}}).filter(Boolean).sort((a,b)=>a.p-b.p);
