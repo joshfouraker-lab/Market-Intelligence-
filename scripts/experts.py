@@ -21,9 +21,7 @@ FEEDS=[
  ["Federal Reserve","Testimony","https://www.federalreserve.gov/feeds/testimony.xml",None],
  ["New York Fed","Research blog","https://libertystreeteconomics.newyorkfed.org/feed/",None],
  ["St. Louis Fed","Research blog","https://fredblog.stlouisfed.org/feed/",None],
- ["San Francisco Fed","Economic Letter","https://www.frbsf.org/research-and-insights/publications/economic-letter/feed/",None],
- ["Richmond Fed","Research","https://www.richmondfed.org/rss/research",None],
- ["IMF","Blog","https://www.imf.org/en/Blogs/rss",None],
+ ["Federal Reserve","FEDS Notes","https://www.federalreserve.gov/feeds/feds_notes.xml",None],
  ["BIS","Central bank speech","https://www.bis.org/doclist/cbspeeches.rss",None],
  ["ECB","Blog","https://www.ecb.europa.eu/rss/blog.html",None],
  ["NBER","Working paper","https://www.nber.org/rss/new.xml",r"behavio|investor|sentiment|belief|expectation|attention|household|retire|saving|bias|financial literacy|stock market|inflation"],
@@ -57,23 +55,28 @@ except (OSError,ValueError): old=[]
 rows={x["url"]:x for x in old}
 errors=[]; now=datetime.now(timezone.utc)
 A="{http://www.w3.org/2005/Atom}"
+local=lambda tag:tag.rsplit("}",1)[-1] if isinstance(tag,str) else ""
+def txt(it,name):
+    for c in it:
+        if local(c.tag)==name: return (c.text or "").strip()
+    return ""
 for source,kind,url,filt in FEEDS:
     try:
         req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (personal research reader)"})
-        with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read(6000000))
-        entries=root.findall(".//item") or root.findall(".//"+A+"entry")
+        with urllib.request.urlopen(req,timeout=45) as r: root=ET.fromstring(r.read(6000000))
+        entries=[e for e in root.iter() if local(e.tag) in ("item","entry")]
         found=0
         for it in entries[:40]:
-            title=plain(it.findtext("title","") or it.findtext(A+"title",""))
-            link=(it.findtext("link","") or "").strip()
+            title=plain(txt(it,"title"))
+            link=txt(it,"link").strip()
             if not link:
-                e=it.find(A+"link"); link=(e.get("href","") if e is not None else "").strip()
+                e=next((c for c in it if local(c.tag)=="link"),None); link=(e.get("href","") if e is not None else "").strip()
             if link.startswith("http://"): link="https://"+link[7:]
             if not title or urlparse(link).scheme!="https": continue
-            raw=it.findtext("description","") or it.findtext(A+"summary","") or it.findtext(A+"content","") or ""
+            raw=txt(it,"description") or txt(it,"summary") or txt(it,"content") or ""
             summ=clip(plain(raw))
             if filt and not re.search(filt,(title+" "+summ),re.I): continue
-            d=it.findtext("pubDate","") or it.findtext(A+"published","") or it.findtext(A+"updated","") or it.findtext("{http://purl.org/dc/elements/1.1/}date","")
+            d=txt(it,"pubDate") or txt(it,"published") or txt(it,"updated") or txt(it,"date")
             try: date=parsedate_to_datetime(d).astimezone(timezone.utc).isoformat()
             except (ValueError,TypeError):
                 try: date=datetime.fromisoformat(d.strip().replace("Z","+00:00")).isoformat()
