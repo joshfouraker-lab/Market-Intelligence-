@@ -18,6 +18,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/research.py
+      - name: Collect public expert commentary
+        run: python scripts/experts.py
+        continue-on-error: true
       - name: Collect market and economic series
         run: python scripts/markets.py
         continue-on-error: true
