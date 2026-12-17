@@ -11,7 +11,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -52,7 +52,7 @@ const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');show((IND.f
 
 /* construction spotlight */
 const ids=['TTLCONS','TLNRESCONS','TLRESCONS','HOUST','USCONS_CH','JTS2300JOL'].filter(M.S),cost=['CES2000000003','WPUSI012011','WPU081','WPU1017','BUSLOANS','MORTGAGE30US'].filter(M.S);
-if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('construction','Spotlight: your clients’ industry','Construction demand','Spending by type, new home starts, hiring and open jobs: how much work is out there for your contractor clients.',g));M.chartCards(g,ids)}
+if(ids.length){const g=el('div',{class:'cgrid'});W.append(M.section('construction','Spotlight: construction','Construction demand','Spending by type, new home starts, hiring and open jobs: how much work is out there for builders and the trades.',g));M.chartCards(g,ids)}
 if(cost.length){const g=el('div',{class:'cgrid'});W.append(M.section('costs','Spotlight: margins','Construction costs and credit','Wages, materials and borrowing: what squeezes a contractor’s margin on work already bid.',g));M.chartCards(g,cost)}
 const tr=(M.brief?.stories||[]).filter(s=>s.dept==='trades');
 if(tr.length){const b=el('div',{class:'cards'});W.append(M.section('trades','The trades in today’s brief','Contractor stories','Tap a story for why it matters.',b));M.storyCards(b,tr)}

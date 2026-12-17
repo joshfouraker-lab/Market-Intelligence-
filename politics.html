@@ -11,7 +11,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -46,7 +46,7 @@ W.append(M.section('method','Start here','Read any policy headline in three step
  el('div',{class:'steps'},steps.map(([h,p],i)=>el('div',{class:'step'},el('span',{class:'n',text:i+1}),el('h3',{text:h}),el('p',{text:p}))))));
 
 /* stories */
-if(brief.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In today’s brief','Policy stories worth knowing','Tap a story for why it matters to your clients.',box));M.storyCards(box,brief)}
+if(brief.length){const box=el('div',{class:'cards'});W.append(M.section('stories','In today’s brief','Policy stories worth knowing','Tap a story for why it matters.',box));M.storyCards(box,brief)}
 
 /* data */
 const ids=['BOPGSTB','DTWEXBGS','WPUSI012011','DGS10'].filter(M.S);

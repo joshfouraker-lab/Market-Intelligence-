@@ -140,13 +140,13 @@ body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-ev
   <div class="glass"><div class="ph"><h2 id="clockH">On the clock</h2><small>From the brief’s calendar</small></div><ul class="clock" id="clock" aria-labelledby="clockH"></ul></div>
  </section>
  <section class="col attn" aria-labelledby="attnH">
-  <div class="glass"><div class="ph"><h2 id="attnH">Direct your attention</h2><small>Ranked by MERLIN</small></div><ol class="queue" id="queue"></ol><p class="note">Points come from unusual data moves (against each series’ own history), the calendar, the brief’s talking point, new advisor rules and your tracked bills.</p></div>
+  <div class="glass"><div class="ph"><h2 id="attnH">Direct your attention</h2><small>Ranked by MERLIN</small></div><ol class="queue" id="queue"></ol><p class="note">Points come from unusual data moves (against each series’ own history), the calendar, the brief’s takeaway, new retirement and investor rules and your tracked bills.</p></div>
  </section>
 </main>
 <div class="controls"><p id="foot"></p><button type="button" id="replayFly">Replay flyover</button><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
 <nav class="globebar" id="globeBar" aria-label="Globe" hidden><button type="button" data-g="am">Americas</button><button type="button" data-g="eu">Europe &amp; Africa</button><button type="button" data-g="as">Asia</button><button type="button" class="back" data-g="">← Back to HQ</button><span>Hover or tap a glowing ring</span></nav>
 <button type="button" class="flybrief" id="flyBrief" hidden>▶ Hear today's top five</button>
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -160,7 +160,6 @@ const DEPT={
  industry:['Industry','industry.html','#f5a35b'],
  politics:['Politics','politics.html','#e879f9'],
  fp:['Financial Policy','financial-policy.html','#60a5fa'],
- innovation:['Innovation','innovation.html','#a3e635'],
  behavior:['Human Behavior','behavior.html','#fb7185','Behavior'],
  learn:['Learn','learn.html','#cbd5e1']};
 const GROUP={labor:['economy','Jobs','economy.html#jobs'],inflation:['economy','Inflation','economy.html#inflation'],consumer:['economy','Consumers','economy.html#consumers'],trades:['industry','Construction','industry.html#construction'],growth:['economy','Growth','economy.html#growth'],credit:['economy','Credit','economy.html#credit'],liquidity:['economy','Fed & liquidity','economy.html#fed'],global:['economy','Global','economy.html#global'],markets:['markets','Markets','markets.html#pulse'],rates:['markets','Rates','markets.html#rates']};
@@ -182,15 +181,15 @@ const reg=M.markets?M.regime():null,mkt=M.marketStatus();
 const moves=series.map(s=>{const z=M.surprise(s);if(!z)return null;return{s,z:z.z,L:M.latest(s)}}).filter(Boolean).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
 const brief=M.brief,briefCur=brief?.date===M.todayNY,lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0],talk=[].concat(brief?.talk||[])[0];
 const rel=(M.research?.items||[]).map(r=>({...r,t:Date.parse(r.published||r.collected)})).filter(r=>r.t).sort((a,b)=>b.t-a.t);
-const ADV=/advis|retire|401|fiduciar|erisa|broker|custod|marketing rule|investor|annuit|health|benefit|small business/i;
+const ADV=/retire|401|erisa|investor|annuit|health|benefit|small business/i;
 const items=[];
 // 1. unusual moves, one item per data group
 const byG={};moves.filter(m=>Math.abs(m.z)>=2).forEach(m=>(byG[m.s.group]=byG[m.s.group]||[]).push(m));
 Object.entries(byG).forEach(([g,ms])=>{const[dep,gl,href]=GROUP[g]||['economy',g,'economy.html'],top=ms[0],z=Math.abs(top.z),verb=top.L.ch.d>0?'rose':top.L.ch.d<0?'fell':'held';
  items.push({dep,href,score:Math.min(96,46+z*12+(ms.length-1)*4),tag:`${DEPT[dep][0]} · ${gl}`,title:`${top.s.label} ${verb} ${top.L.ch.t.replace(/^\+/,'')}${ms.length>1?` (+${ms.length-1} more)`:''}`,
   why:`${(x=>x?x.label+': '+x.why+' ':'')(M.meaning(top.s))}${z.toFixed(1)}× its typical ${FREQ[top.s.freq]||''} move, ${M.dateLabel(top.s)}.${ms.length>1?' Also unusual: '+ms.slice(1,3).map(m=>m.s.label).join(', ')+'.':''}`})});
-// 2. client talking point and lead story
-if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Brief · Say it to a client',title:'A client conversation is ready',why:talk.why||talk.q});
+// 2. brief takeaway and lead story
+if(talk)items.push({dep:'brief',href:'brief.html#talk',score:briefCur?74:38,tag:'Brief · Takeaway',title:'Today’s takeaway is ready',why:talk.why||talk.q});
 if(lead)items.push({dep:'brief',href:'brief.html#stories',score:briefCur?60:30,tag:'Brief · Lead story',title:lead.title,why:lead.why||lead.short||''});
 // 3. calendar: today and tomorrow
 const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
@@ -198,11 +197,11 @@ const calDept=w=>/hous|build|homebuild|construct|lennar/i.test(w)?'industry':/gd
 (brief?.calendar||[]).forEach(c=>{const k=dayDiff(c.date);if(k<0||k>1)return;const dep=calDept(c.what);items.push({dep,href:DEPT[dep][1],score:k===0?64:48,tag:`${k===0?'Today':'Tomorrow'} · Calendar`,title:c.what,why:c.note||'On the calendar.'})});
 // 4. market posture
 const vix=S('VIXCLS'),vx=vix?M.latest(vix).v:null;
-if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Expect volatility questions from clients':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
+if(reg&&(reg.lean==='cautious'||vx>=20))items.push({dep:'markets',href:'markets.html#regime',score:Math.min(80,48+(vx>20?(vx-20)*3:0)+(reg.lean==='cautious'?8:0)),tag:'Markets · Regime',title:vx>=20?'Volatility is elevated':'Markets read cautious',why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals${vx?`, with the VIX at ${vx.toFixed(1)}`:''}. ${mkt.open?'The market is open.':'The market is closed.'}`});
 else if(reg)items.push({dep:'markets',href:'markets.html#regime',score:22,tag:'Markets · Regime',title:`Markets read ${reg.lean}`,why:`${reg.tally.supportive} supportive, ${reg.tally.neutral} neutral, ${reg.tally.caution} caution signals.`});
-// 5. advisor-related official releases
+// 5. retirement and investor official releases
 const newRel=rel.filter(r=>r.t>since),advRel=(newRel.length?newRel:rel.filter(r=>r.t>now-3*864e5)).filter(r=>(r.source==='SEC'||r.source==='DOL')&&ADV.test(r.title+' '+(r.summary||'')));
-if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial Policy · SEC & DOL',title:`${advRel.length} SEC/DOL release${advRel.length>1?'s':''} touch advisors, plans or investors`,why:'Latest: '+advRel[0].title});
+if(advRel.length)items.push({dep:'fp',href:'financial-policy.html#releases',score:Math.min(70,36+advRel.length*7),tag:'Financial Policy · SEC & DOL',title:`${advRel.length} SEC/DOL release${advRel.length>1?'s':''} touch retirement plans or investors`,why:'Latest: '+advRel[0].title});
 const fedRel=rel.filter(r=>r.t>Math.min(since,now-2*864e5)&&r.source==='Federal Reserve');
 if(fedRel.length)items.push({dep:'markets',href:'markets.html#releases',score:24+fedRel.length*3,tag:'Markets · Federal Reserve',title:`${fedRel.length} Federal Reserve release${fedRel.length>1?'s':''}`,why:'Latest: '+fedRel[0].title});
 // 6. trades stories, your tracked bills, learning
@@ -214,7 +213,6 @@ const bills=M.store.get('bills',[]);
 if(bills.length)items.push({dep:'politics',href:'politics.html',score:26,tag:'Politics · Your tracker',title:`${bills.length} bill${bills.length>1?'s':''} on your watch list`,why:'Check for status changes: '+bills.slice(0,2).map(b=>b.name).join(', ')});
 const acad=Object.keys(M.store.get('academy',{})).length;
 items.push({dep:'learn',href:'learn.html#academy',score:12,tag:'Learn · Academy',title:acad>=12?'Academy complete':`Week ${acad+1} of 12 is next`,why:brief?.learn?.t?'Today’s concept: '+brief.learn.t:'A few minutes keeps the streak.'});
-items.push({dep:'innovation',href:'innovation.html',score:10,tag:'Innovation · Strategy finder',title:'Match a strategy to a client situation',why:'Nine owner situations, with a tax-drag calculator.'});
 items.sort((a,b)=>b.score-a.score);
 const heat={};Object.keys(DEPT).forEach(k=>heat[k]=0);items.forEach(i=>heat[i.dep]+=i.score);
 const hMax=Math.max(1,...Object.values(heat));
@@ -250,7 +248,7 @@ $('queue').replaceChildren(...top.map((it,i)=>{const a=el('a',{class:'att',href:
  a.addEventListener('pointerenter',()=>setFocus(it.dep));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(it.dep));a.addEventListener('blur',()=>setFocus(null));return el('li',{},a)}));
 
 /* ---- department dock ---- */
-const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',innovation:'9 situations',behavior:'Crowd mood',learn:acad+' of 12 weeks'};
+const live={brief:brief?(briefCur?'Ready · 3 min':'From '+M.fmtDay(brief.date,{month:'short',day:'numeric'})):'',markets:S('SP500')?'S&P '+M.fmtVal(S('SP500'),M.latest(S('SP500')).v):'',economy:S('UNRATE')?'Jobless '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',industry:S('TTLCONS')?'Constr. '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'',politics:pol.length+' policy stories',fp:advRel.length+' SEC/DOL items',behavior:'Crowd mood',learn:acad+' of 12 weeks'};
 $('dock').replaceChildren(...Object.entries(DEPT).map(([k,[l,h,c]])=>{const n=items.filter(i=>i.dep===k&&i.score>=30).length,hv=heat[k]/hMax;const a=el('a',{href:h,'data-dep':k,style:`--c:${c};--h:${hv.toFixed(2)}`},el('b',{text:l}),el('span',{text:live[k]||''}),el('span',{text:n?`${n} signal${n>1?'s':''}`:'calm'}),el('span',{class:'heat'},el('i',{style:`width:${Math.round(hv*100)}%`})));
  a.addEventListener('pointerenter',()=>setFocus(k));a.addEventListener('pointerleave',()=>setFocus(null));a.addEventListener('focus',()=>setFocus(k));a.addEventListener('blur',()=>setFocus(null));return a}));
 $('foot').textContent=`Data: FRED (collected ${M.markets?.generated?ago(Date.parse(M.markets.generated)):'n/a'}), Fed, SEC and BEA feeds, and the Morning Brief. “Since your last visit” is remembered only in this browser. For your own research; not investment advice.`;

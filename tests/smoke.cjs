@@ -28,7 +28,7 @@ const {spawn}=require('node:child_process');
   assert(await brief.locator('#stories .story').count()>0,'brief shows stories');
   const charted=brief.locator('#tiles .tile:has(svg)');
   if(await charted.count()){await charted.first().click();await brief.locator('#detail').waitFor({state:'visible'})}
-  for(const pg of ['merlin.html','markets.html','economy.html','politics.html','financial-policy.html','innovation.html','behavior.html','industry.html','resource-atlas.html','learn.html']){
+  for(const pg of ['merlin.html','markets.html','economy.html','politics.html','financial-policy.html','behavior.html','industry.html','resource-atlas.html','learn.html']){
    for(const vp of [{width:1440,height:900},{width:390,height:844}]){
     const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+': '+e.message));
     await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
@@ -52,7 +52,7 @@ const {spawn}=require('node:child_process');
    await hq.goto('http://127.0.0.1:8765/immersive.html',{waitUntil:'domcontentloaded'});
    await hq.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert(await hq.locator('#queue .att').count()>=3,'HQ ranks what needs attention');
-   assert.equal(await hq.locator('#dock a').count(),9,'HQ docks every department');
+   assert.equal(await hq.locator('#dock a').count(),8,'HQ docks every department');
    assert(!(await hq.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'HQ has no sideways scroll at '+vp.width+'px');
    await hq.close()}
   {const amb=await browser.newPage({viewport:{width:1920,height:1080}});amb.on('pageerror',e=>errors.push('ambient: '+e.message));

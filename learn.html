@@ -24,7 +24,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -50,7 +50,7 @@ const WEEKS=['Market mechanics','Macroeconomics','The Federal Reserve','Fixed in
 
 /* hero: compound growth ribbon */
 const hero=M.heroMarkup({eyebrow:'Financial intelligence academy',title:'Build confidence one concept at a time',
- lede:'Short lessons tied to today’s numbers, a searchable dictionary and a 12-week plan that remembers your progress. Built for explaining ideas clearly to clients.',
+ lede:'Short lessons tied to today’s numbers, a searchable dictionary and a 12-week plan that remembers your progress. Built for understanding ideas clearly.',
  chips:[M.chip(`${LESSONS.length} quick lessons`,AC),M.chip(`${TERMS.length} terms`),M.chip('12-week plan')],cta:['#lessons','Start learning ↓']});
 app.append(hero);
 const art=M.hero(hero,{scene:M.SCENES?.learn(),accent:AC,motif:'constellation',nodes:LESSONS.slice(0,8).map(l=>({key:l[0],label:l[0],d:0})),mood:.3});
@@ -70,7 +70,7 @@ LESSONS.forEach(([t,d,ex,id],i)=>{const s=id&&M.S(id),L=s&&M.latest(s);const exB
  lbox.append(el('article',{class:'card lesson'},el('span',{class:'art'},M.cardArt(t,['markets','economy','idea','shield','policy'][i%5],AC,Math.floor(i/5))),
   el('div',{class:'body'},el('p',{class:'tag',text:'Lesson '+(i+1)}),el('h3',{text:t}),el('p',{text:d}),
    L?el('div',{class:'live'},M.spark(M.win(s),{w:72,h:30}),el('div',{},el('small',{text:s.label+' · '+M.dateLabel(s)}),el('b',{text:M.fmtVal(s,L.v)}),el('small',{text:M.read(s)}))):null,b,exBox)))});
-W.append(M.section('lessons','Quick lessons','Ten ideas clients ask about','Where a lesson has a live number, it shows today’s reading.',lbox));
+W.append(M.section('lessons','Quick lessons','Ten ideas worth knowing','Where a lesson has a live number, it shows today’s reading.',lbox));
 
 /* dictionary */
 const q=el('input',{type:'search',placeholder:`Search ${TERMS.length} terms`,'aria-label':'Search the dictionary'});
@@ -85,7 +85,7 @@ if(M.markets){const GR=[['Inflation',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000
  GR.forEach(([g,ids])=>{const rows=ids.map(id=>{const s=M.S(id),m=M.MEAN[id];if(!s||!m)return null;const now=M.meaning(s);
    return el('div',{class:'crow'},el('div',{class:'cname'},el('b',{text:s.label}),now?el('span',{class:'today t-'+now.tone,text:'Today: '+now.icon+' '+now.label}):null,el('small',{text:m[2]})),cell(m[0],'Rising ▲'),cell(m[1],'Falling ▼'))}).filter(Boolean);
   if(rows.length)body.append(el('h3',{class:'cgroup',text:g}),...rows)});
- W.append(M.section('cheat','Good or bad?','How to read the numbers','When a number rises or falls, is that good news? The answer depends on who you ask. This sheet gives the usual reading and what it means for your clients. It uses the same rules as every chart on the site.',
+ W.append(M.section('cheat','Good or bad?','How to read the numbers','When a number rises or falls, is that good news? The answer depends on who you ask. This sheet gives the usual reading and why it matters. It uses the same rules as every chart on the site.',
   el('p',{class:'note',style:'margin-bottom:12px',text:'Rule of thumb: the economy works best in the middle. Too hot (fast inflation) and the Fed raises rates; too cold (rising unemployment) and demand dries up. “Mixed” means it helps some people and hurts others: higher rates are good for savers and bad for borrowers.'}),body))}
 W.append(M.section('dictionary','Financial dictionary','Look it up in plain English','',el('label',{class:'search'},el('span',{'aria-hidden':'true',text:'⌕'}),q),list,none));
 
@@ -93,7 +93,7 @@ W.append(M.section('dictionary','Financial dictionary','Look it up in plain Engl
 const meter=el('i'),mtext=el('p',{class:'note',role:'status'}),wk=el('div',{class:'weeks'});
 const draw=()=>{const done=M.store.get('academy',{});const n=WEEKS.filter((_,i)=>done[i]).length;meter.style.width=(n/WEEKS.length*100)+'%';mtext.textContent=`${n} of ${WEEKS.length} weeks complete`;
  wk.replaceChildren(...WEEKS.map((t,i)=>{const cb=el('input',{type:'checkbox',class:'chk',checked:!!done[i],'aria-label':'Mark week '+(i+1)+' complete',onchange:e=>{const d=M.store.get('academy',{});if(e.target.checked)d[i]=1;else delete d[i];M.store.set('academy',d);draw()}});
-  return el('div',{class:'week'+(done[i]?' done':'')},el('div',{class:'row'},el('span',{class:'wk',text:'Week '+(i+1)}),cb),el('h3',{text:t}),M.ext('Practice with AI','https://chatgpt.com/?q='+encodeURIComponent(`Teach me ${t} as a financial advisor, with examples, a quiz and a client explanation.`),'linkpill'))}))};
+  return el('div',{class:'week'+(done[i]?' done':'')},el('div',{class:'row'},el('span',{class:'wk',text:'Week '+(i+1)}),cb),el('h3',{text:t}),M.ext('Practice with AI','https://chatgpt.com/?q='+encodeURIComponent(`Teach me ${t} for my own understanding, with examples and a quiz.`),'linkpill'))}))};
 W.append(M.section('academy','12-week plan','A structured learning roadmap','Tick off each week as you finish. Progress stays in this browser.',el('div',{class:'meter','aria-hidden':'true'},meter),mtext,wk));draw();
 
 W.append(M.studyPanel([['Compound interest','https://www.khanacademy.org/economics-finance-domain/core-finance/interest-tutorial'],['Stocks and bonds','https://www.khanacademy.org/economics-finance-domain/core-finance/current-economics/credit-crisis/v/bonds-vs-stocks',true],['Retirement planning','https://www.khanacademy.org/economics-finance-domain/core-finance'],['Macroeconomics','https://www.khanacademy.org/economics-finance-domain/macroeconomics'],['Valuation','https://www.khanacademy.org/economics-finance-domain/core-finance/stock-and-bonds']],'learn'));

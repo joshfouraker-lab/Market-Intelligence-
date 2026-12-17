@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Morning Brief</title>
-<meta name="description" content="A three-minute morning brief: markets, the trades, the economy, benefits and policy, with talking points for client conversations.">
+<meta name="description" content="A three-minute morning brief: markets, the trades, the economy, benefits and policy, with the day’s key takeaways.">
 <style>
 :root{color-scheme:dark;--bg:#050913;--bg2:#0a1022;--panel:#0f1730;--panel2:#141e3c;--line:#24304f;--ink:#eef1ff;--dim:#a9b0cf;--faint:#6f7799;--gold:#f5c76b;--violet:#a77bff;--up:#4f9bff;--down:#f0645a;--g:max(4.5vw,16px);--r:14px}
 *{box-sizing:border-box;min-width:0}
@@ -247,7 +247,7 @@ footer a{color:var(--dim)}
   </section>
 
   <section class="block" id="sowhat" aria-labelledby="sowhatH" hidden>
-   <div class="sechead"><div><p class="eyebrow">So what?</p><h2 id="sowhatH">Good or bad today?</h2></div><p>The day’s numbers in plain English, and how to say it to a client.</p></div>
+   <div class="sechead"><div><p class="eyebrow">So what?</p><h2 id="sowhatH">Good or bad today?</h2></div><p>The day’s numbers in plain English, and what they mean.</p></div>
    <div id="sowhatBody"></div>
   </section>
 
@@ -263,7 +263,7 @@ footer a{color:var(--dim)}
   </section>
 
   <section class="block" id="talk" aria-labelledby="talkH">
-   <div class="sechead"><div><p class="eyebrow">For client conversations</p><h2 id="talkH">Talking points for today</h2></div><p>Copy any point to your notes before a meeting.</p></div>
+   <div class="sechead"><div><p class="eyebrow">Key takeaways</p><h2 id="talkH">What to remember today</h2></div><p>Copy any point to your notes.</p></div>
    <div class="talk"><div class="feature" id="feature"></div><div class="points" id="points"></div></div>
   </section>
 
@@ -306,7 +306,7 @@ footer a{color:var(--dim)}
   </section>
   <section class="block" id="departments" aria-labelledby="deptH">
    <div class="sechead"><div><p class="eyebrow">Go deeper</p><h2 id="deptH">Departments</h2></div><p>Each department opens in the same style as this brief.</p></div>
-   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, benefits and advisor rules watchlist</span></a><a class="deptlink" href="innovation.html" style="--c:#22d3ee"><strong>Advisor Innovation →</strong><span>Strategy finder and a tax-drag calculator</span></a><a class="deptlink" href="behavior.html" style="--c:#fb7185"><strong>Human Behavior →</strong><span>Crowd mood, investor biases and why people act</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
+   <div class="depts"><a class="deptlink" href="markets.html" style="--c:#38bdf8"><strong>Markets &amp; Portfolio →</strong><span>Regime board, yield curve, risk radar and sectors</span></a><a class="deptlink" href="economy.html" style="--c:#2dd4bf"><strong>Economy →</strong><span>Jobs, inflation, housing and credit in eight desks</span></a><a class="deptlink" href="politics.html" style="--c:#8b7bff"><strong>Politics →</strong><span>Policy stories, official sources and a bill tracker</span></a><a class="deptlink" href="financial-policy.html" style="--c:#f472b6"><strong>Financial Policy →</strong><span>Retirement, tax and benefits rules watchlist</span></a><a class="deptlink" href="behavior.html" style="--c:#fb7185"><strong>Human Behavior →</strong><span>Crowd mood, investor biases and why people act</span></a><a class="deptlink" href="industry.html" style="--c:#f59e0b"><strong>Industry →</strong><span>Twenty supply chains and a construction spotlight</span></a><a class="deptlink" href="learn.html" style="--c:#c084fc"><strong>Learn →</strong><span>Lessons tied to live data and a 12-week plan</span></a></div>
   </section>
  </div>
 </main>
@@ -314,10 +314,10 @@ footer a{color:var(--dim)}
 <footer><div class="wrap">
  <p id="foot"></p>
  <p id="sources"></p>
- <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
+ <p>Personal research only. Check figures at the source. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script src="assets/experts.js?v=20261218fast"></script>
 <script>
 (()=>{
@@ -543,7 +543,7 @@ function render(B){
  // so what? good or bad today
  {const X=window.MERLIN,body=$('sowhatBody');body.replaceChildren();
   if(X?.meaning&&M){const bp=X.bigPicture(series),cards=[];
-   if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title+'. What does that mean?'}),el('p',{text:bp.text}),el('p',{class:'say'},el('b',{text:'How to say it to a client: '}),bp.say),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
+   if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title+'. What does that mean?'}),el('p',{text:bp.text}),el('p',{class:'say'},el('b',{text:'Bottom line: '}),bp.say),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
    const card=(label,value,box)=>box?el('div',{class:'panel mcard'},el('span',{class:'k',text:label}),el('b',{class:'num',text:value}),box):null;
    if(sp){const box=tickMeaning(sp);cards.push(card(sp.label,`${sp.value} ${sp.change||''}`.trim(),box))}
    const pce=series('PCEPILFE');if(pce)cards.push(card(pce.label,fmtVal(pce,pce.obs.at(-1)[1]),X.meaningBox(pce)));
@@ -571,9 +571,9 @@ function render(B){
 
  // talking points
  const feat=$('feature');feat.replaceChildren();
- if(B?.talk?.q){feat.append(el('p',{class:'eyebrow',text:'Worth raising today'}),el('blockquote',{text:B.talk.q}),el('p',{class:'why',text:B.talk.why||''}),el('div',{class:'row'},copyBtn(`${B.talk.q}\n\nWhy: ${B.talk.why||''}`)))}else feat.hidden=true;
+ if(B?.talk?.q){feat.append(el('p',{class:'eyebrow',text:'Today’s takeaway'}),el('blockquote',{text:B.talk.q}),el('p',{class:'why',text:B.talk.why||''}),el('div',{class:'row'},copyBtn(`${B.talk.q}\n\nWhy: ${B.talk.why||''}`)))}else feat.hidden=true;
  const pts=$('points');pts.replaceChildren();
- (leads.length?leads:stories).filter(s=>s.why).slice(0,3).forEach(s=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;pts.append(el('article',{class:'point',style:`--dc:${dc}`},el('p',{class:'lbl',text:'If a client asks · '+dn}),el('h3',{text:s.title}),el('p',{text:s.why}),el('div',{class:'row'},copyBtn(`${s.title}: ${s.why} (Source: ${s.source||''}, ${s.date||''})`),el('span',{class:'src',text:`${s.source||''} · ${s.date?fmtDay(s.date,{month:'short',day:'numeric'}):''}`}))))});
+ (leads.length?leads:stories).filter(s=>s.why).slice(0,3).forEach(s=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;pts.append(el('article',{class:'point',style:`--dc:${dc}`},el('p',{class:'lbl',text:'Why it matters · '+dn}),el('h3',{text:s.title}),el('p',{text:s.why}),el('div',{class:'row'},copyBtn(`${s.title}: ${s.why} (Source: ${s.source||''}, ${s.date||''})`),el('span',{class:'src',text:`${s.source||''} · ${s.date?fmtDay(s.date,{month:'short',day:'numeric'}):''}`}))))});
  if(!feat.children.length&&!pts.children.length)$('talk').hidden=true;
 
  // stories + filters
@@ -640,7 +640,7 @@ const TICK_ID=[[/s&p|500/i,'SP500'],[/dow/i,'DJIA'],[/nasdaq/i,'NASDAQCOM'],[/vi
 function tickMeaning(t){const X=window.MERLIN;if(!X?.MEAN)return null;const id=t.series?.id||(TICK_ID.find(([re])=>re.test(t.label))||[])[1];const m=id&&X.MEAN[id];if(!m)return null;
  let d=Number(t.d)||0;if(!d){const c=String(t.change||'').trim();d=/^[+▲]/.test(c)?1:/^[−\-▼]/.test(c)?-1:0}
  const[tone,why]=d>0?m[0]:d<0?m[1]:['n','Little changed from the prior session.'],[label,icon]=X.TONE[tone];
- return el('div',{class:'meaning t-'+tone},el('span',{class:'verdict',text:icon+' '+label}),el('p',{text:why}),m[2]?el('p',{class:'who'},el('b',{text:'For your clients: '}),m[2]):null)}
+ return el('div',{class:'meaning t-'+tone},el('span',{class:'verdict',text:icon+' '+label}),el('p',{text:why}),m[2]?el('p',{class:'who'},el('b',{text:'Why it matters: '}),m[2]):null)}
 function copyBtn(text){const b=el('button',{class:'copy',type:'button',text:'Copy'});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1800)};return b}
 
 /* ---------- detail chart with crosshair ---------- */

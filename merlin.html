@@ -65,7 +65,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261221fresh"></script>
+<script src="assets/merlin.js?v=20261221personal"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -90,7 +90,7 @@ const hero=M.heroMarkup({eyebrow:'MERLIN command center · '+M.fmtDay(M.todayNY,
  lede:[msTxt,M.markets&&`${series.length} official series on watch`,M.brief&&(briefCur?'today’s brief is ready':'the latest brief is from '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'}))].filter(Boolean).join(' · ')+'. Everything below is live from official data.',
  chips:[M.chip(mkt.text,mkt.open?'#4f9bff':'#f5c76b'),reg&&M.chip(`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution`)].filter(Boolean),cta:['#radar','Open the radar ↓']});
 app.append(hero);
-const DEPS=[['brief.html','Morning Brief','brief'],['markets.html','Markets','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','fp'],['innovation.html','Innovation','innovation'],['behavior.html','Human Behavior','behavior'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
+const DEPS=[['brief.html','Morning Brief','brief'],['markets.html','Markets','markets'],['economy.html','Economy','economy'],['politics.html','Politics','politics'],['financial-policy.html','Financial Policy','fp'],['behavior.html','Human Behavior','behavior'],['industry.html','Industry','industry'],['learn.html','Learn','learn']];
 const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:moves.slice(0,8).map(m=>({key:m.s.id,label:m.s.label,change:m.L.ch.t,d:m.L.ch.d})),mood:(S('VIXCLS')?.obs.at(-1)[1]||18)/18,dir:sp?Math.sign(M.latest(sp).ch.d):0});
 if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},null,'top unusual moves orbit the core');
 
@@ -143,12 +143,12 @@ if(moves.length){
 if(M.brief&&lead){const talk=[].concat(M.brief.talk||[])[0];
  W.append(M.section('brief','From the Morning Brief',briefCur?'Today in three minutes':'Latest brief',el('a',{class:'linkpill',href:'brief.html',text:'Open the full brief →'}),
   el('div',{class:'leadrow'},el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--accent);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Lead story'}),el('h3',{style:'font-size:22px;margin:6px 0 8px',text:lead.title}),el('p',{style:'color:#cfd4ec',text:lead.body||''}),lead.why?el('p',{class:'note',style:'margin-top:10px',text:'Why it matters: '+lead.why}):null),
-   talk?el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--gold);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Say it to a client'}),el('p',{class:'quote',style:'margin-top:8px',text:talk.q}),el('p',{class:'note',style:'margin-top:10px',text:talk.why})):null)))}
+   talk?el('div',{class:'panel'},el('p',{class:'tag',style:'color:var(--gold);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650',text:'Today’s takeaway'}),el('p',{class:'quote',style:'margin-top:8px',text:talk.q}),el('p',{class:'note',style:'margin-top:10px',text:talk.why})):null)))}
 
 /* ask MERLIN + voice */
-const q=el('input',{type:'text',placeholder:'Ask anything, e.g. “How do rising construction wages affect a contractor’s 401(k) budget?”','aria-label':'Question for MERLIN'});
+const q=el('input',{type:'text',placeholder:'Ask anything, e.g. “How do rising rates affect bond funds?”','aria-label':'Question for MERLIN'});
 const ctxLine=()=>[reg&&`Market regime reads ${reg.lean} (${reg.tally.supportive} supportive, ${reg.tally.caution} caution).`,moves[0]&&`Most unusual move: ${moves.slice(0,3).map(m=>m.s.label+' '+m.L.ch.t).join('; ')}.`].filter(Boolean).join(' ');
-const ask=()=>{const v=q.value.trim();if(!v){q.focus();return}open('https://chatgpt.com/?q='+encodeURIComponent(`I am a financial advisor who serves contractors and trades business owners. ${v}\n\nContext from my research dashboard (public data): ${ctxLine()} Please distinguish facts from opinion, and do not give individual investment advice.`),'_blank','noopener')};
+const ask=()=>{const v=q.value.trim();if(!v){q.focus();return}open('https://chatgpt.com/?q='+encodeURIComponent(`I follow markets and the economy for my own personal research. ${v}\n\nContext from my research dashboard (public data): ${ctxLine()} Please distinguish facts from opinion, and do not give individual investment advice.`),'_blank','noopener')};
 q.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
 const wave=el('span',{class:'voicewave','aria-hidden':'true'},Array.from({length:7},()=>el('i')));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
@@ -157,10 +157,10 @@ const script=()=>{const parts=[`${greet}. This is MERLIN.`,mkt.text.toLowerCase(
  if(reg)parts.push(`Markets read ${reg.lean}: ${reg.tally.supportive} supportive signals, ${reg.tally.neutral} neutral and ${reg.tally.caution} cautious.`);
  if(moves.length)parts.push('The most unusual moves were '+moves.slice(0,3).map(m=>`${m.s.label} ${m.L.ch.d>0?'up':m.L.ch.d<0?'down':'unchanged'} ${m.L.ch.t.replace(/^[+−]/,'').replace('bp',' basis points').replace('pts','points')}`).reduce((t,x,i,a)=>t+(i?(i===a.length-1?' and ':', '):'')+x,'')+'.');
  if(lead)parts.push('Lead story: '+lead.title+'. '+(lead.short||''));
- const talk=[].concat(M.brief?.talk||[])[0];if(talk)parts.push('Worth raising with a client: '+talk.q.replace(/[“”]/g,''));
+ const talk=[].concat(M.brief?.talk||[])[0];if(talk)parts.push('Today’s takeaway: '+talk.q.replace(/[“”]/g,''));
  return parts.join(' ')};
 const speakBtn=M.voice.ok?el('button',{type:'button',class:'btn',text:'▶ Read me the briefing',onclick:()=>{if(M.voice.speaking()){M.voice.stop();return}M.voice.speak(script(),{onstart:()=>{wave.classList.add('on');speakBtn.textContent='■ Stop'},onend:()=>{wave.classList.remove('on');speakBtn.textContent='▶ Read me the briefing'}})}}):null;
-W.append(M.section('ask','Ask MERLIN','Talk to the station','Questions open ChatGPT in a new tab with today’s public market context attached. Nothing about your clients is sent.',
+W.append(M.section('ask','Ask MERLIN','Talk to the station','Questions open ChatGPT in a new tab with today’s public market context attached. Nothing personal is sent.',
  el('div',{class:'panel ask'},el('div',{class:'askrow'},q,mic,el('button',{type:'button',class:'btn',text:'Ask ↗',onclick:ask})),
   el('div',{class:'askrow',style:'align-items:center'},speakBtn,wave,M.voice.ok?M.voice.picker():null,el('span',{class:'note',text:speakBtn?'Reads the market regime, the three most unusual moves, the lead story and today’s talking point aloud.':'Your browser does not support reading aloud.'})),
   el('p',{class:'note',text:'Press ⌘K, Ctrl+K or / anywhere to search pages, sections and every data series.'}))));
@@ -176,10 +176,10 @@ if(series.length){const ORDER=[['markets','Markets'],['rates','Rates'],['credit'
 
 /* departments with a live reading */
 const live={brief:M.brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'})):'',markets:sp?'S&P 500 '+M.fmtVal(sp,M.latest(sp).v):'',economy:S('UNRATE')?'Unemployment '+M.fmtVal(S('UNRATE'),M.latest(S('UNRATE')).v):'',
- politics:M.brief?(M.brief.stories||[]).filter(s=>s.dept==='policy').length+' policy stories today':'',fp:S('CPIMEDSL')?'Medical inflation '+M.fmtVal(S('CPIMEDSL'),M.latest(S('CPIMEDSL')).v):'7 watchlist items',innovation:'8 strategies · tax-drag lab',behavior:'Fear & greed · 10 biases',
+ politics:M.brief?(M.brief.stories||[]).filter(s=>s.dept==='policy').length+' policy stories today':'',fp:S('CPIMEDSL')?'Medical inflation '+M.fmtVal(S('CPIMEDSL'),M.latest(S('CPIMEDSL')).v):'7 watchlist items',behavior:'Fear & greed · 10 biases',
  industry:S('TTLCONS')?'Construction '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'20 supply chains',learn:(()=>{const d=M.store.get('academy',{});return Object.keys(d).length+' of 12 weeks complete'})()};
-const DESC={brief:'Three-minute read with talking points.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, benefits and advisor rules.',innovation:'Strategy finder for each client.',behavior:'Crowd mood, biases, why people act.',industry:'Supply chains and construction spotlight.',learn:'Lessons, dictionary, 12-week plan.'};
-const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',innovation:'idea',behavior:'constellation',industry:'trades',learn:'constellation'};
+const DESC={brief:'Three-minute read with key takeaways.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, tax and benefits rules.',behavior:'Crowd mood, biases, why people act.',industry:'Supply chains and construction spotlight.',learn:'Lessons, dictionary, 12-week plan.'};
+const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',behavior:'constellation',industry:'trades',learn:'constellation'};
 W.append(M.section('departments','Departments','Every station, live',el('a',{class:'linkpill',href:'immersive.html',text:'HQ entrance →'}),el('div',{class:'depgrid'},DEPS.map(([h,l,k])=>el('a',{class:'dep card',href:h},el('span',{class:'art'},M.cardArt(l+'dep',MOT[k],AC,0)),el('div',{class:'body'},el('span',{class:'live',text:live[k]||''}),el('h3',{text:l+' →'}),el('p',{text:DESC[k]})))))));
 
 /* releases */
