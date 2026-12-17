@@ -1,0 +1,1067 @@
+{
+ "generated": "2026-12-17T20:17:11.448240+00:00",
+ "errors": [
+  "St. Louis Fed Research blog: collection failed (TimeoutError)",
+  "San Francisco Fed Economic Letter: collection failed (HTTPError)",
+  "Richmond Fed Research: collection failed (HTTPError)",
+  "IMF Blog: collection failed (HTTPError)",
+  "BIS Central bank speech: no usable items"
+ ],
+ "items": [
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Beyond Beliefs: Experimental Evidence on Follow-Through Frictions at School Transitions -- by Carla Coccia, Eric V. Edmonds, Martina Jakob, Mauricio Romero",
+   "summary": "Why do households underinvest in education despite high returns? We study barriers to acting on schooling plans in a randomized trial across 231 schools in rural Guatemala. We contrast an information-only intervention with a mentoring intervention that combines the same information with individualized counseling and socioemotional training. In the control group, 65 percent of students planned to enter lower secondary\u2026",
+   "url": "https://www.nber.org/papers/w36121#fromrss",
+   "published": "",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Gender Views: A Mission Impossible for Women and a Restricted Path for Men -- by Joshua T. Dean, Christine L. Exley, David Klinowski, Muriel Niederle, Heather Sarsons",
+   "summary": "We introduce a framework for measuring beliefs about how society views women and men who engage in several career-advancing behaviors, such as being confident, competitive, or a leader, negotiating, and self-promoting. For each behavior, we elicit whether people expect a woman and a man to be praised and to be criticized. Women face two mission impossible results: compared with men,\u2026",
+   "url": "https://www.nber.org/papers/w36124#fromrss",
+   "published": "",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "The Shape of Beliefs: Forecast Skewness and Treasury Bonds -- by Adem Atmaz, Michael D. Bauer, Andrea M. Buffa, Mikhail Chernov",
+   "summary": "We study how asymmetry in the cross-section of investor beliefs affects Treasury prices and risk premia. Survey forecasts reveal substantial variation in skewness, largely independent of consensus and disagreement. We develop a dynamic equilibrium model in which the mean, variance, and skewness of expected consumption growth are distinct state variables. In equilibrium, belief skewness translates into skewness of interest-rate forecasts\u2026",
+   "url": "https://www.nber.org/papers/w36127#fromrss",
+   "published": "",
+   "topics": [
+    "inflation",
+    "rates",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Do Recreational Marijuana Laws Ignite Youth Vaping? -- by Joaquin Arellanes, Anthony Chuo, Dhaval M. Dave, Joseph J. Sabia",
+   "summary": "Recreational marijuana laws (RMLs) legalize marijuana access for adults while adolescents remain prohibited from purchasing the product, raising an important question about how adult-use legalization affects underage consumers and related substance markets. Using 2015\u20132023 State Youth Risk Behavior Surveillance System data and a generalized difference-in-differences framework, we find no evidence that RMLs increase youth use of electronic nicotine delivery systems\u2026",
+   "url": "https://www.nber.org/papers/w36134#fromrss",
+   "published": "",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Him Too? Analyzing the Effects of Epstein Connections -- by Marina Gertsberg, Michaela Pagel, Ekaterina Volkova",
+   "summary": "Who benefits from elite connections? We use the Epstein Files to reconstruct contacts between Jeffrey Epstein and directors of U.S. public companies. Firms with connected directors experience more misconduct incidents. Misconduct rises after a director's first contact, within firms and within directors, especially when emails indicate closer ties. When the connections became public in January 2026, investors penalized firms covered\u2026",
+   "url": "https://www.nber.org/papers/w36135#fromrss",
+   "published": "",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Unconditional Transfers, Food Security, and Newborn Health -- by Pablo Blanchard, Noem\u00ed Katzkowicz, Victor Lavy",
+   "summary": "This paper assesses the impact of an unconditional, restricted-use transfer program implemented in Uruguay on newborn health outcomes. We estimate the effect on birth weight and the incidence of low birth weight among women whose household was enrolled in the program at conception or at birth. For identification, we exploit program assignment based on a discontinuous function of a poverty\u2026",
+   "url": "https://www.nber.org/papers/w36138#fromrss",
+   "published": "",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "The H-1B Wage Gap and the Bonus Bias -- by George J. Borjas",
+   "summary": "The salaries of newly hired H-1B workers are about 17 percent lower than the earnings of comparable natives. The estimate compares administrative data on base pay of H-1B workers with survey data on native earnings that typically include bonuses. It has been argued that much of the wage gap may reflect this difference in earnings concepts. This paper quantifies the\u2026",
+   "url": "https://www.nber.org/papers/w36141#fromrss",
+   "published": "",
+   "topics": [
+    "jobs"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Finance and the Politics of Corporate Externalities -- by Nadya Malenko",
+   "summary": "Can financial markets help address corporate externalities when the rules under which firms operate are themselves shaped by politics? Much of the finance literature studies how investors influence corporate externalities through capital allocation and corporate governance, taking these rules as given. However, regulation itself can respond to investors\u2019 actions and citizens\u2019 financial holdings. Differences in whose preferences are represented in\u2026",
+   "url": "https://www.nber.org/papers/w36143#fromrss",
+   "published": "",
+   "topics": [
+    "markets",
+    "behavior",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "",
+   "title": "Homeownership and the Cost of Living -- by Gabriel Chodorow-Reich, Edward L. Glaeser, Xavier Jaravel, Avi Lipton",
+   "summary": "How should price indices treat durable goods like housing, which are debt-financed, held for years, and resold? The U.S. Consumer Price Index equates owner costs with rental costs, which is correct if households are always indifferent between owning and renting. The substantial divergence of rents and one-period user cost of owner-occupied housing challenges that assumption. In this paper, we derive\u2026",
+   "url": "https://www.nber.org/papers/w36145#fromrss",
+   "published": "",
+   "topics": [
+    "inflation",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Creating Tokenized Money",
+   "summary": "Discussions of stablecoins and other forms of tokenized money often focus on the novel uses they enable, including fast settlement, 24/7 operation, and programmable payments. But these new instruments must also pass traditional tests if they are to serve effectively as money. In a two-part series, I compare stablecoins and tokenized bank deposits from a monetary design perspective. This first\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/creating-tokenized-money/",
+   "published": "2026-12-17T12:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "AI Exposure and the Rise of Labor Market Pessimism",
+   "summary": "There is growing evidence that artificial intelligence (AI) is changing the labor market. AI is reshaping the tasks workers perform, and recent studies point to weaker hiring of early-career workers in more AI-exposed occupations as an example of this transformation. But what do workers themselves expect for the future of their own jobs and the broader labor market? These beliefs\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism/",
+   "published": "2026-12-16T15:00:00+00:00",
+   "topics": [
+    "jobs",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Bowman",
+   "title": "Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+   "summary": "Speech At \"Balancing Innovation with Ideals and Integrity: Evolution and Revolution with Lessons from Legacies\" Yale CEO Summit hosted by the Chief Executive Leadership Institute, Yale School of Management, New York, New York",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+   "published": "2026-12-16T14:00:00+00:00",
+   "topics": [
+    "rates",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Bowman",
+   "title": "Introductory Remarks",
+   "summary": "Speech At the Financial Stability Board Virtual Outreach Event on the Consultation Report for Regulatory and Supervisory Modernisation (via pre-recorded video)",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+   "published": "2026-12-15T12:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "A Novel Way to Recover the Equity Term Structure",
+   "summary": "What is the connection between maturity and risk compensation in equity markets? It is a central question in asset pricing, shedding light on investor preferences, expectations, and risks in the economy. However, the direct measurement of maturity-specific expected returns is a great challenge. It requires assumptions on firm cash flows, the economy, and the behavior of realized returns as most\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/a-novel-way-to-recover-the-equity-term-structure/",
+   "published": "2026-12-15T12:00:00+00:00",
+   "topics": [
+    "markets",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Testimony",
+   "who": "Bowman",
+   "title": "Supervision and Regulation",
+   "summary": "Testimony Before the Committee on Banking, Housing, and Urban Affairs, U.S. Senate, Washington, D.C.",
+   "url": "https://www.federalreserve.gov/newsevents/testimony/bowman20261215a.htm",
+   "published": "2026-12-14T21:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "When Flood Insurance Prices Reflect Risk, Who Stays Covered?",
+   "summary": "Policymakers face a difficult challenge: aligning insurance premiums more closely with risk without reducing coverage, particularly for lower-income households. In late 2021 and early 2022, the Federal Emergency Management Agency (FEMA), which administers the National Flood Insurance Program (NFIP), began implementing a reform designed to align premiums more closely with flood risk. It lowered premiums for some policyholders and raised\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/when-flood-insurance-prices-reflect-risk-who-stays-covered/",
+   "published": "2026-12-14T12:00:00+00:00",
+   "topics": [
+    "inflation",
+    "behavior"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Cook",
+   "title": "Continuous Improvement in Financial Stability Analysis",
+   "summary": "Speech At the New York Association for Business Economics, New York, New York",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+   "published": "2026-12-11T19:15:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "The New York Fed DSGE Model Forecast\u2014 December 2026",
+   "summary": "This post presents an update of the economic forecasts generated by the Federal Reserve Bank of New York\u2019s dynamic stochastic general equilibrium (DSGE) model, which has undergone a few changes. Compared to the September 2026 forecast , the model now projects considerably higher growth and a slower decline in inflation\u2014differences that mostly reflect the adjustments made to the model. Forecasts\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/the-new-york-fed-dsge-model-forecast-december-2026/",
+   "published": "2026-12-11T14:00:00+00:00",
+   "topics": [
+    "inflation",
+    "banks",
+    "growth"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Europe\u2019s quiet tech champions",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261204~7d92320b0c.en.html",
+   "published": "2026-12-04T10:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Itchy feet, tighter budget? How households are adapting their summer holiday plans",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261201~7701d71c22.en.html",
+   "published": "2026-12-01T10:00:00+00:00",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Testimony",
+   "who": "Bowman",
+   "title": "Supervision and Regulation",
+   "summary": "Testimony Before the Committee on Financial Services, U.S. House of Representatives, Washington, D.C.",
+   "url": "https://www.federalreserve.gov/newsevents/testimony/bowman20261201a.htm",
+   "published": "2026-11-30T05:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "AI, jobs and prices: what euro area consumers expect",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261127~81118f8ec0.en.html",
+   "published": "2026-11-27T10:00:00+00:00",
+   "topics": [
+    "inflation",
+    "jobs",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Bowman",
+   "title": "Modernizing Banking Supervision: A Shared Agenda for the Americas",
+   "summary": "Speech At the ASBA\u2013BCBS\u2013FSI High-Level Meeting for the Americas on Banking Supervision, Bras\u00edlia, Brazil (via pre-recorded video)",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261125a.htm",
+   "published": "2026-11-25T12:25:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "As Corporate Bond Markets Grow, Is Bank Lending Shrinking?",
+   "summary": "The size of global corporate bond markets has increased dramatically over the past three decades. As of the end of 2024, nonfinancial corporate bonds issued by U.S. firms accounted for 29 percent of U.S. GDP. In other advanced economies, though bond markets remain smaller than in the U.S., corporate bonds were on average 11 percent of GDP in the same\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/as-corporate-bond-markets-grow-is-bank-lending-shrinking/",
+   "published": "2026-11-24T14:00:00+00:00",
+   "topics": [
+    "markets",
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Looking beyond the baseline: how scenario synthesis helps assess risks",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261124~6486644873.en.html",
+   "published": "2026-11-24T10:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "What Do Foreign Trends Tell Us About Future U.S. Labor Force Dynamics?",
+   "summary": "Growth in the U.S. working-age population has fallen to near zero with the recent sharp drop in net immigration. Given the ongoing decline in the native-born working-age population, the available labor supply could soon begin to shrink. The demographic path the U.S. may soon navigate has already been trod by several other advanced economies that have experienced more rapid population\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/what-do-foreign-trends-tell-us-about-future-u-s-labor-force-dynamics/",
+   "published": "2026-11-23T12:00:00+00:00",
+   "topics": [
+    "jobs",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Cook",
+   "title": "The U.S. Economy in Global Context",
+   "summary": "Speech At the XXIX Annual Conference of the Central Bank of Chile, Santiago, Chile",
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm",
+   "published": "2026-11-20T17:15:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Waller",
+   "title": "Opening Remarks",
+   "summary": "Speech At the 2026 College Fed Challenge Finals, Board of Governors of the Federal Reserve System, Washington, D.C.",
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20261120a.htm",
+   "published": "2026-11-20T13:25:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Jefferson",
+   "title": "Monetary Policy amid Frequent and Complex Shocks",
+   "summary": "Speech At the International Monetary Fund and Central Bank of Brazil Conference \u201cA Quarter Century of Inflation Targeting in Latin America: Progress, Challenges, and the Road Ahead,\u201d Bras\u00edlia, Brazil",
+   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
+   "published": "2026-11-19T14:25:00+00:00",
+   "topics": [
+    "inflation",
+    "rates",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Barr",
+   "title": "Investing in America\u2019s Underserved Communities",
+   "summary": "Speech At Making Missing Markets: Catalyzing Capital and Igniting Innovation, Federal Reserve Bank of New York, New York, New York",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
+   "published": "2026-11-18T18:35:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Waller",
+   "title": "Considerations at the Intersection of Payments and Tokenized Markets",
+   "summary": "Speech At \u201cNavigating the Future of Banking and Payments,\u201d The Clearing House Annual Conference 2026, New York, New York",
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20261117a.htm",
+   "published": "2026-11-17T14:10:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Does the Stock Market Stigmatize Banks that Borrow from the Fed?",
+   "summary": "Banks may resist borrowing from the Federal Reserve during a panic if such borrowing is stigmatized (that is, viewed by the market as a sign of financial weakness), thus hampering the Fed\u2019s ability to resolve the crisis. The problem may be particularly acute for publicly traded banks since their stock prices immediately reflect the market's opinion of them. In this\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/does-the-stock-market-stigmatize-banks-that-borrow-from-the-fed/",
+   "published": "2026-11-17T12:00:00+00:00",
+   "topics": [
+    "inflation",
+    "markets",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Warsh",
+   "title": "Opening Remarks",
+   "summary": "Speech At the Productivity and Jobs Task Force Conference, hosted by the Federal Reserve Board and the Federal Reserve Bank of San Francisco, San Francisco, California",
+   "url": "https://www.federalreserve.gov/newsevents/speech/warsh20261116a.htm",
+   "published": "2026-11-16T17:00:00+00:00",
+   "topics": [
+    "jobs",
+    "banks",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Can Workers Predict Job Finding and Job Loss?",
+   "summary": "Workers\u2019 perceptions of the labor market may differ from aggregate labor market statistics. Individuals might be overly optimistic about their chance of finding a job, or too pessimistic about the odds of losing their current position. In this post, we compare subjective beliefs of future job-finding and job-loss from the New York Fed\u2019s Survey of Consumer Expectations (SCE) with their\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/can-workers-predict-job-finding-and-job-loss/",
+   "published": "2026-11-16T12:00:00+00:00",
+   "topics": [
+    "jobs",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Barr",
+   "title": "Some Potential Financial Stability Implications of Artificial Intelligence",
+   "summary": "Speech At the Seventh Annual Association for Computing Machinery International Conference on Artificial Intelligence in Finance, Milan, Italy",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+   "published": "2026-11-16T10:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Jefferson",
+   "title": "New Technology, Old Questions: Productivity Puzzles and the Macroeconomy",
+   "summary": "Speech At the University of California, San Diego Economic Roundtable, San Diego, California",
+   "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm",
+   "published": "2026-11-14T00:00:00+00:00",
+   "topics": [
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Barr",
+   "title": "American Inequality and the Future of AI",
+   "summary": "Speech At Yale University, New Haven, Connecticut",
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
+   "published": "2026-11-12T15:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Banking System Vulnerability: 2026 Update",
+   "summary": "As in previous years, we provide in this post an update on the vulnerability of the U.S. banking system based on four analytical models that capture different aspects of this vulnerability. We use data through 2026:Q2 to update our analysis and discuss how the vulnerability measures have changed since our last update one year ago .",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/banking-system-vulnerability-2026-update/",
+   "published": "2026-11-12T13:25:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Reading the room: what Reddit tells us about retail investor sentiment",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261112~a4c8b903d9.en.html",
+   "published": "2026-11-12T10:00:00+00:00",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "How the sovereign debt crisis shaped wealth inequality in the euro area",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261111~ee77dcd0d0.en.html",
+   "published": "2026-11-11T10:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Bowman",
+   "title": "The U.S. Economy and Considerations for Monetary Policy",
+   "summary": "Speech At the C. Peter McColough Series on International Economics Council on Foreign Relations, Washington, D.C.",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
+   "published": "2026-11-10T20:30:00+00:00",
+   "topics": [
+    "rates",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "A Look at the Wider Divide in Credit Card Delinquency by Income",
+   "summary": "Credit card delinquency rose sharply between 2022 and 2024, and the increase was steepest among borrowers in lower-income neighborhoods. Here, we check in on credit card performance by neighborhood income and trace when the borrowers who are now struggling with their payments were issued cards. We find that during the pandemic, an increasing share of new credit cards went to\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/",
+   "published": "2026-11-10T16:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Waller",
+   "title": "The Economic Outlook and Some Thoughts on Labor Market Dynamism",
+   "summary": "Speech At the Bank of England Watchers Conference King\u2019s Business School and Money, Macro and Finance Society, London, United Kingdom",
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20261110a.htm",
+   "published": "2026-11-10T09:00:00+00:00",
+   "topics": [
+    "jobs",
+    "banks",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Has U.S. Monetary Policy Really Improved? A 150\u2011Year Perspective",
+   "summary": "Has U.S. monetary policy actually improved over time? Or was the apparent success of the modern Federal Reserve mostly the result of more favorable economic conditions and better luck? In this post, we summarize our paper , * which develops a framework for comparing monetary policy across different economic environments. Our approach asks how close policy came to the best\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/has-u-s-monetary-policy-really-improved-a-150-year-perspective/",
+   "published": "2026-11-09T12:00:00+00:00",
+   "topics": [
+    "rates"
+   ],
+   "tone": "constructive",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "The U.S. Oil Sector\u2019s Role in Restraining Prices",
+   "summary": "The start of the Middle East conflict in early 2026 caused an unprecedented drop in global petroleum supply. In response, oil prices jumped\u2014but not to unprecedentedly high levels. The U.S. oil sector was a key factor in moderating the shock. For one, its steady increases in drilling helped create a large oversupply in the global market before the conflict, making\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/the-u-s-oil-sectors-role-in-restraining-prices/",
+   "published": "2026-11-05T12:00:00+00:00",
+   "topics": [
+    "inflation",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "How Market Position Shapes Credit Card Interest Rates",
+   "summary": "Why is it that two borrowers who look much alike can be offered very different rates when applying for a credit card? In a recent paper , we address this question by examining how the rate offered changes when the lender\u2019s funding cost falls. Data on 14 million newly issued cards show that when a lender's funding costs decline, the\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/how-market-position-shapes-credit-card-interest-rates/",
+   "published": "2026-11-04T12:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Christine Lagarde: A warning from Europe's hot summer",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261104~78299c3eaf.en.html",
+   "published": "2026-11-04T11:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "SEPA: Europe\u2019s unsung hero",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261103~b8d18d23bf.en.html",
+   "published": "2026-11-03T10:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "How Do Banking Supervisors Deal with Failing Banks?",
+   "summary": "In this post, we discuss insights from a recent staff report on the role of banking supervision in identifying and disciplining failing banks. We show that bank failures typically result from supervisory closure decisions based on hard information about book equity. Yet hard information is itself partly produced by supervision, as our evidence suggests that supervisors require troubled banks to\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/11/how-do-banking-supervisors-deal-with-failing-banks/",
+   "published": "2026-11-02T12:00:00+00:00",
+   "topics": [
+    "markets",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Catching the repricing wave: insights from daily online supermarket prices",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261102~871cc494e2.en.html",
+   "published": "2026-11-02T10:00:00+00:00",
+   "topics": [
+    "inflation"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Evaluating New LinkedIn Labor Market Tightness Indicators",
+   "summary": "Measures of labor market tightness (LMT) describe how difficult it is for firms to find workers. The labor market is considered tight if there are few job seekers available relative to job openings, implying stronger wage pressures as employers compete for scarce job seekers. Thus, good measures of LMT are important for predicting wage inflation and calibrating monetary policy. Recently,\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/evaluating-new-linkedin-labor-market-tightness-indicators/",
+   "published": "2026-10-30T14:00:00+00:00",
+   "topics": [
+    "inflation",
+    "jobs",
+    "rates"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Resilience of the euro area economy \u2013 weathering one shock, preparing for the next",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261021~1c5ec8f223.en.html",
+   "published": "2026-10-21T09:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Has food inflation lost its bite?",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261020~b21516b402.en.html",
+   "published": "2026-10-20T09:00:00+00:00",
+   "topics": [
+    "inflation"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "A Nobel Prize for microeconomic foundations of macroeconomic stabilisation",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261019~b833d15fce.en.html",
+   "published": "2026-10-19T09:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Revenue per Worker Is Up. Are Firms Getting a Larger Share?",
+   "summary": "From the Great Recession until 2019, U.S. labor productivity growth disappointed. Nonfarm-business output per hour grew about 1 percent a year from 2010 to 2019, down from 3 percent in the late 1990s. This slowdown was especially pronounced in manufacturing, and it coincided with a slowdown in the growth of revenue per worker among public firms. However, since 2019, growth\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/revenue-per-worker-is-up-are-firms-getting-a-larger-share/",
+   "published": "2026-10-15T11:00:00+00:00",
+   "topics": [
+    "jobs",
+    "growth"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Has the AI Boom Impacted the U.S. Current Account?",
+   "summary": "The AI boom is showing up in different corners of the U.S. economy, including international trade. Imports of semiconductors, servers, and computing equipment have climbed sharply yet the U.S. current account deficit has been largely unchanged. To better understand how the AI boom has not substantially affected the trade balance, consider that the current account is dictated by the gap\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/has-the-ai-boom-impacted-the-u-s-current-account/",
+   "published": "2026-10-14T11:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Prices, Prices, Prices: Overall Inflation and the Costs You Care About",
+   "summary": "As fall starts to show itself in cooler weather, I want to discuss a topic that usually raises temperatures: inflation. Like a budget-conscious consumer, the Federal Reserve is highly attuned to changes in the price of goods and services; minimizing such swings is one of the Fed\u2019s primary duties, after all. But how does the Fed\u2019s view of prices differ\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/prices-prices-prices-overall-inflation-and-the-costs-you-care-about/",
+   "published": "2026-10-09T11:00:00+00:00",
+   "topics": [
+    "inflation"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "AI Adoption and Employment Expectations: Evidence from a Survey of Small Business Owners",
+   "summary": "There is little consensus on the effect of AI adoption on employment. Economy-wide measures of pay and headcount have moved little even as AI adoption has spread rapidly, yet narrower measures document declining hiring for workers at the start of their careers or in AI-exposed occupations . In this post, we revisit this topic for U.S. small businesses. We use\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/ai-adoption-and-employment-expectations-evidence-from-a-survey-of-small-business-owners/",
+   "published": "2026-10-08T11:00:00+00:00",
+   "topics": [
+    "jobs",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Why should the ECB care about the unequal effects of climate change?",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261008~dbf4f59782.en.html",
+   "published": "2026-10-08T09:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Firm Heterogeneity and the Response of Investment to Monetary Policy",
+   "summary": "It is well known that monetary policy affects firms\u2019 investment decisions. But which firms are the most responsive to changes in interest rates? And does this responsiveness vary over time? The literature has given diverse answers to this question, focusing on characteristics such as firm size, age, and financial position, and mostly studying these traits in isolation. In this post\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/firm-heterogeneity-and-the-response-of-investment-to-monetary-policy/",
+   "published": "2026-10-07T13:00:00+00:00",
+   "topics": [
+    "rates"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "How Fast Do Tariffs Pass Through into Consumer Prices?",
+   "summary": "There has been a lot of interest in how tariffs affect consumer prices (for example, Cavallo et al. 2021 , 2025 ). In this post, we present results from our new research paper that estimates the effects of the 2025-26 tariffs on retail consumer prices. We find that for every percentage point increase in average tariffs, consumer goods prices increase\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/how-fast-do-tariffs-pass-through-into-consumer-prices/",
+   "published": "2026-10-06T11:00:00+00:00",
+   "topics": [
+    "inflation",
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "Funding the AI revolution: evidence from euro area sectors",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261006~35bf3c24cb.en.html",
+   "published": "2026-10-06T09:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Insured, but Still on the Hook: Who Bears the Most Risk in Homeowner\u2019s Insurance?",
+   "summary": "In an April post , using millions of homeowner's insurance contracts matched with property-level exposure and disaster risk, we showed that although households are insured, they are still \"on the hook\u201d because deductibles and coverage limits leave homeowners responsible for part of a loss. Because insurers cannot perfectly observe how well homeowners maintain or protect their properties (a problem known\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/insured-but-still-on-the-hook-who-bears-the-most-risk-in-homeowners-insurance/",
+   "published": "2026-10-05T11:00:00+00:00",
+   "topics": [
+    "behavior"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "ECB",
+   "kind": "Blog",
+   "who": "",
+   "title": "How firms are planning to finance AI adoption",
+   "summary": "",
+   "url": "https://www.ecb.europa.eu//press/blog/date/2026/html/ecb.blog20261002~7e82912ad5.en.html",
+   "published": "2026-10-02T09:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Navigating Geoeconomic Risk in the U.S. Stock Market",
+   "summary": "Geoeconomic risk\u2014the risk that firms incur valuation losses when countries deploy economic, trade, or financial leverage for geopolitical aims\u2014has become a first-order concern for investors. In this post, based on our recent Staff Report , we document that domestic U.S. stocks expose investors to substantial geoeconomic risk through firms' global supply-chain relationships, affecting investors' returns and portfolio allocation. We also\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/10/navigating-geoeconomic-risk-in-the-u-s-stock-market/",
+   "published": "2026-10-01T11:00:00+00:00",
+   "topics": [
+    "markets",
+    "behavior",
+    "global"
+   ],
+   "tone": "cautious",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "The Role of Repos in Monetary Policy Implementation",
+   "summary": "In the first two posts of this three-part series, we discussed private market participants that are active in repo markets for profit-making motives. Central banks are also active repo market participants, but their reasons often differ from those of private participants. In today\u2019s post, we discuss how central banks use repos to manage liquidity in the financial system and implement\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/the-role-of-repos-in-monetary-policy-implementation/",
+   "published": "2026-09-30T11:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Follow the Cash! Microstructure of Repo Markets",
+   "summary": "The repo market in the U.S. is a mosaic of segments with distinct participants and various settlement and clearing practices. Why do large cash lenders typically settle their trades through a third-party agent? Why does the interdealer market clear through a central counterparty? Why do levered investors favor bilateral trades? In the second post of this series, we follow the\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/follow-the-cash-microstructure-of-repo-markets/",
+   "published": "2026-09-29T11:00:00+00:00",
+   "topics": [
+    "behavior",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Who\u2019s Borrowing and Lending in Repo Markets?",
+   "summary": "Repo markets play a vital role in the U.S. financial system. In this three-part series, we examine who participates in these markets, what trade-offs influence how different repo segments are structured, and why repos matter for monetary policy. Today's post introduces repo transactions, focusing on the major private-sector participants and why they engage in these markets.",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/whos-borrowing-and-lending-in-repo-markets/",
+   "published": "2026-09-28T11:00:00+00:00",
+   "topics": [
+    "rates",
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Treasury Trading at the Close",
+   "summary": "In past work , we showed that trading in U.S. Treasury securities is becoming increasingly concentrated on the last trading day of each month. In this post, we show that trading is also becoming more concentrated around the designated pricing, or \u201cstrike,\u201d times for fixed-income indexes. The concentration is especially pronounced on month-end trading days. We also document a marked\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/",
+   "published": "2026-09-22T11:00:00+00:00",
+   "topics": [
+    "rates"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "The New York Fed DSGE Model Forecast\u2014September 2026",
+   "summary": "This post presents an update of the economic forecasts generated by the Federal Reserve Bank of New York\u2019s dynamic stochastic general equilibrium (DSGE) model. We describe very briefly our forecast and its change since June 2026 . The New York Fed DSGE model expects similar growth, and slightly more persistent inflation, compared to its forecasts in June. r* forecasts are\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/the-new-york-fed-dsge-model-forecast-september-2026/",
+   "published": "2026-09-18T13:00:00+00:00",
+   "topics": [
+    "inflation",
+    "banks",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Jackson Hole: Exploring the Financial Frontier",
+   "summary": "After two days of heady discussions with academics and policymakers from around the world in high-altitude Jackson Hole, Wyoming, I\u2019m now decompressing back at Street Level . The main theme of this year\u2019s Kansas City Fed symposium was financial innovation in the payments space\u2014a fast-evolving topic with major implications for consumers and central bankers alike. In this post, I\u2019ll share\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/jackson-hole-exploring-the-financial-frontier/",
+   "published": "2026-09-03T11:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Are Central Banks Moving Out of Dollar Assets?",
+   "summary": "The dollar\u2019s share of global official foreign exchange reserves fell from 64 percent in 2015 to 56 percent in 2025. This downward trajectory is sometimes read as evidence that the dollar\u2019s role in international financial markets is eroding. However, aggregate statistics obscure the composition of changes occurring at the country level. In this post, we show that the aggregate decline\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/",
+   "published": "2026-09-02T14:00:00+00:00",
+   "topics": [
+    "markets",
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  },
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Businesses Are Using AI to Transform Work, Not Cut Jobs",
+   "summary": "The ongoing advancement and adoption of artificial intelligence continues to raise concerns about widespread job losses. Over the past three years, our regional business surveys have asked firms about their AI adoption and its effects on their workforces. This year, we found that AI use among regional businesses has continued to rise sharply, with more than 60 percent of service\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/",
+   "published": "2026-09-01T11:00:00+00:00",
+   "topics": [
+    "jobs"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-17T20:17:11.448240+00:00"
+  }
+ ]
+}
