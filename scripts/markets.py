@@ -84,6 +84,16 @@ SERIES = [
     ("BUSLOANS", "Business loans at banks", "credit", "usd_bil", "pct", "m"),
     # global
     ("BOPGSTB", "Trade balance", "global", "usd_mil", "abs", "m"),
+    # world: the regions on the HQ globe
+    ("NIKKEI225", "Nikkei 225", "global", "index", "pct", "d"),
+    ("DCOILBRENTEU", "Oil (Brent)", "global", "usd", "pct", "d"),
+    ("DEXUSEU", "Euro (US$ per euro)", "global", "level", "pct", "d"),
+    ("DEXUSUK", "Pound (US$ per pound)", "global", "level", "pct", "d"),
+    ("DEXJPUS", "Yen per US$", "global", "level", "pct", "d"),
+    ("DEXCAUS", "Canadian $ per US$", "global", "level", "pct", "d"),
+    ("DEXMXUS", "Peso per US$", "global", "level", "pct", "d"),
+    ("DEXBZUS", "Real per US$", "global", "level", "pct", "d"),
+    ("DEXCHUS", "Yuan per US$", "global", "level", "pct", "d"),
 ]
 
 # Enough history for a 3-month chart, and 13 months for year-over-year.
