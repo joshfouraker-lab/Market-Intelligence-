@@ -24,7 +24,7 @@ FEEDS=[
  ["Federal Reserve","FEDS Notes","https://www.federalreserve.gov/feeds/feds_notes.xml",None],
  ["BIS","Central bank speech","https://www.bis.org/doclist/cbspeeches.rss",None],
  ["ECB","Blog","https://www.ecb.europa.eu/rss/blog.html",None],
- ["NBER","Working paper","https://www.nber.org/rss/new.xml",r"behavio|investor|sentiment|belief|expectation|attention|household|retire|saving|bias|financial literacy|stock market|inflation"],
+ ["NBER","Working paper","https://www.nber.org/rss/new.xml",r"behavio|investor|sentiment|inflation expectation|household financ|retire|saving|financial literacy|stock market|stock return|portfolio|mutual fund|401\\(k\\)|pension|wealth|bubble|panic|overconfiden|loss aversion"],
 ]
 TOPICS={
  "inflation":r"inflation|prices|price stability|cpi|pce|cost of living",
@@ -52,7 +52,7 @@ def speaker(title):
 p=pathlib.Path("data/experts.json")
 try: old=json.loads(p.read_text()).get("items",[])
 except (OSError,ValueError): old=[]
-rows={x["url"]:x for x in old}
+rows={x["url"]:x for x in old if not (x.get("source")=="NBER" and not re.search(FEEDS[-1][3],x.get("title",""),re.I))}
 errors=[]; now=datetime.now(timezone.utc)
 A="{http://www.w3.org/2005/Atom}"
 local=lambda tag:tag.rsplit("}",1)[-1] if isinstance(tag,str) else ""
@@ -75,13 +75,16 @@ for source,kind,url,filt in FEEDS:
             if not title or urlparse(link).scheme!="https": continue
             raw=txt(it,"description") or txt(it,"summary") or txt(it,"content") or ""
             summ=clip(plain(raw))
-            if filt and not re.search(filt,(title+" "+summ),re.I): continue
+            if filt and not re.search(filt,title,re.I): continue
             d=txt(it,"pubDate") or txt(it,"published") or txt(it,"updated") or txt(it,"date")
             try: date=parsedate_to_datetime(d).astimezone(timezone.utc).isoformat()
             except (ValueError,TypeError):
                 try: date=datetime.fromisoformat(d.strip().replace("Z","+00:00")).isoformat()
                 except ValueError: date=""
             who,headline=speaker(title) if kind in ("Speech","Testimony","Central bank speech") else ("",title)
+            m=re.match(r"^(.*?)\s+--\s+by\s+(.+)$",headline)
+            if m: headline,who=m.group(1).strip(),m.group(2).strip()
+            if not date and source=="NBER": date=rows.get(link,{}).get("published") or now.isoformat()
             text=title+" "+summ
             tags=[k for k,rx in TOPICS.items() if re.search(rx,text,re.I)][:3]
             rows[link]={"source":source,"kind":kind,"who":who,"title":headline,"summary":summ,"url":link,"published":date,

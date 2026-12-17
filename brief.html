@@ -318,7 +318,7 @@ footer a{color:var(--dim)}
 </div></footer>
 
 <script src="assets/merlin.js?v=20261217nowarp"></script>
-<script src="assets/experts.js?v=20261217xp"></script>
+<script src="assets/experts.js?v=20261217xp2"></script>
 <script>
 (()=>{
 'use strict';
@@ -633,7 +633,7 @@ function render(B){
  const words=['quick','talk'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);
  $('readTime').lastChild.textContent='≈ '+Math.max(2,Math.round(words/220))+' min read';
  $('app').setAttribute('aria-busy','false');
- MERLIN.experts?.($('xpBox'),{limit:6});
+ MERLIN.experts?.($('xpBox'),{limit:6,skip:['NBER']});
 }
 
 const TICK_ID=[[/s&p|500/i,'SP500'],[/dow/i,'DJIA'],[/nasdaq/i,'NASDAQCOM'],[/vix/i,'VIXCLS'],[/10.?y|10-year|treasury/i,'DGS10'],[/oil|crude|wti/i,'DCOILWTICO']];

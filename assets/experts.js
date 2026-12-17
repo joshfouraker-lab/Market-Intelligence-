@@ -31,8 +31,8 @@ const TOP={inflation:'Inflation',jobs:'Jobs',rates:'Rates',markets:'Markets',beh
 let data=null;
 const load=()=>data||(data=fetch('data/experts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null));
 const when=d=>{if(!d)return'';const t=Date.parse(d),h=(Date.now()-t)/36e5;return h<1?'just now':h<24?Math.round(h)+'h ago':h<24*7?Math.round(h/24)+'d ago':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
-M.experts=async(box,{limit=9,topics=null,days=21,lead='What the experts are saying'}={})=>{
- const d=await load();const all=(d?.items||[]).filter(x=>M.safeUrl(x.url));if(!all.length){box.closest('section')?.setAttribute('hidden','');return 0}
+M.experts=async(box,{limit=9,topics=null,days=21,skip=[],lead='What the experts are saying'}={})=>{
+ const d=await load();const all=(d?.items||[]).filter(x=>M.safeUrl(x.url)&&!skip.includes(x.source)).map(x=>{const m=/^(.*?)\s+--\s+by\s+(.+)$/.exec(x.title||'');return m?{...x,title:m[1],who:x.who||m[2]}:x});if(!all.length){box.closest('section')?.setAttribute('hidden','');return 0}
  const cut=Date.now()-days*864e5,recent=all.filter(x=>Date.parse(x.published||x.collected)>=cut),pool=(recent.length>=6?recent:all.slice(0,40)).filter(x=>!topics||x.topics?.some(t=>topics.includes(t)));
  if(!pool.length){box.closest('section')?.setAttribute('hidden','');return 0}
  const n={cautious:0,neutral:0,constructive:0};pool.forEach(x=>n[x.tone]=(n[x.tone]||0)+1);
