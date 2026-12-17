@@ -301,10 +301,10 @@ function drawSky(t){if(!sky)return;const px=ptr?(ptr.x/W-.5):0,py=ptr?(ptr.y/H-.
 function sunPos(){const et=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),m=et.getHours()*60+et.getMinutes(),wd=et.getDay(),f=(m-570)/390;if(wd===0||wd===6)return null;return f<-.25||f>1.25?null:f}
 function sunrise(t){if(!CLOCK||!E)return;const f=new URLSearchParams(location.search).has('sun')?+new URLSearchParams(location.search).get('sun'):sunPos();if(f==null)return;
  const ff=Math.min(1.05,Math.max(-.05,f)),span=W>=960?Math.min(.84,2*Math.asin(Math.min(1,W*.23/E.R))/Math.PI):.84,a=Math.PI*(1.5-span/2+span*ff),x=E.cx+Math.cos(a)*E.R,y=E.cy+Math.sin(a)*E.R,edge=f<0||f>1?.5:1,s=Math.min(W,H);ctx.save();ctx.globalCompositeOperation='lighter';
- const g=ctx.createRadialGradient(x,y,0,x,y,s*.55);g.addColorStop(0,`rgba(255,236,200,${.55*edge})`);g.addColorStop(.08,`rgba(255,190,110,${.32*edge})`);g.addColorStop(.35,`rgba(255,120,80,${.08*edge})`);g.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=g;ctx.fillRect(x-s*.55,y-s*.55,s*1.1,s*1.1);
+ const g=ctx.createRadialGradient(x,y,0,x,y,s*.55);g.addColorStop(0,`rgba(255,240,210,${.9*edge})`);g.addColorStop(.06,`rgba(255,200,120,${.55*edge})`);g.addColorStop(.3,`rgba(255,130,80,${.14*edge})`);g.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=g;ctx.fillRect(x-s*.55,y-s*.55,s*1.1,s*1.1);
  // limb lit by the sun, and a starburst
- ctx.strokeStyle=`rgba(255,220,170,${.7*edge})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(E.cx,E.cy,E.R+.5,a-.14,a+.14);ctx.stroke();
- ctx.globalAlpha=.55*edge;ctx.drawImage(SPR.white,x-s*.35,y-4,s*.7,8);ctx.drawImage(SPR.white,x-4,y-s*.12,8,s*.24);ctx.globalAlpha=.9*edge;ctx.drawImage(SPR.white,x-12,y-12,24,24);ctx.restore()}
+ ctx.strokeStyle=`rgba(255,220,170,${.7*edge})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(E.cx,E.cy,E.R+.5,a-.2,a+.2);ctx.stroke();
+ ctx.globalAlpha=.8*edge;ctx.drawImage(SPR.white,x-s*.5,y-5,s,10);ctx.drawImage(SPR.white,x-4,y-s*.12,8,s*.24);ctx.globalAlpha=edge;ctx.drawImage(SPR.white,x-22,y-22,44,44);ctx.restore()}
 function buildEnv(){
  const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
  const R=narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=H*(narrow?.76:.64),lat0=(narrow?-40:-22)*D2R,lon0=(narrow?-68:-22)*D2R;
