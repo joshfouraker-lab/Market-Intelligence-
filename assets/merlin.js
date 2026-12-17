@@ -24,6 +24,25 @@ M.perf=(()=>{const low=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcur
    if(n>30&&tier>0&&(ema>(tier>1?14:20)||gem>(tier>1?30:55))){tier--;n=0;ema=0;gem=0;subs.forEach(f=>f(tier))}},
   onChange:f=>subs.add(f)}})();
 M.todayNY=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+/* ---------- time machine: rewind the whole site to the close of a past week ----------
+   ?asof=YYYY-MM-DD (or the slider in the telemetry bar) sets the day for this browser tab.
+   Data is clipped to what had been released by then: daily closes that day, weekly figures a week
+   later, monthly ~45 days and quarterly ~120 days after the period they describe. */
+M.tm=(()=>{const live=M.todayNY;let day=null;
+ try{const q=new URLSearchParams(location.search).get('asof');if(q!=null){if(/^\d{4}-\d{2}-\d{2}$/.test(q)&&q<live)sessionStorage.setItem('merlin.asof',q);else sessionStorage.removeItem('merlin.asof')}
+  day=sessionStorage.getItem('merlin.asof');if(day&&!(day<live)){sessionStorage.removeItem('merlin.asof');day=null}}catch{}
+ const LAG={d:0,w:7,m:45,q:120},shift=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+ return{on:!!day,day,live,shift,
+  /* hist (data/markets-history.json) holds about a year more than the live file; the tail kept after
+     clipping matches what the live pages normally see, so every chart and score keeps its usual window */
+  merge(mk,hist){if(!mk)return mk;const H=new Map((hist?.series||[]).map(s=>[s.id,s]));return{...mk,series:mk.series.map(s=>{const h=H.get(s.id);return h?.obs?.length>(s.obs?.length||0)?{...s,obs:h.obs}:s})}},
+  clipMarkets(mk,hist){if(!day||!mk)return mk;const KEEP=hist?.keep||{d:130,w:60,m:26,q:20};mk=this.merge(mk,hist);
+   const series=mk.series.map(s=>({...s,obs:(s.obs||[]).filter(o=>shift(o[0],LAG[s.freq]??0)<=day).slice(-(KEEP[s.freq]||130))})).filter(s=>s.obs.length>1);
+   return{...mk,generated:day+'T21:30:00Z',series,asof:day}},
+  clipResearch(rs){if(!day||!rs)return rs;const end=Date.parse(day+'T23:59:59-05:00');return{...rs,items:rs.items.filter(r=>{const t=Date.parse(r.published||r.collected);return t&&t<=end})}},
+  /* the archived brief written that week, if there is one */
+  brief(get){if(!day)return Promise.resolve(undefined);return get('data/briefs/index.json').then(ix=>{const d=(ix?.dates||[]).filter(x=>x<=day&&x>=shift(day,-6)).sort().at(-1);return d?get('data/briefs/'+d+'.json'):null})}}})();
+if(M.tm.on)M.todayNY=M.tm.day;
 const parseDay=M.parseDay=d=>{const[y,m,a]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,a||1)};
 const fmtDay=M.fmtDay=(d,o={month:'short',day:'numeric',year:'numeric'})=>parseDay(d).toLocaleDateString('en-US',o);
 const signed=M.signed=(v,dp=2,suf='')=>{const r=Math.abs(v).toFixed(dp),z=+r===0;return(z?'':v>0?'+':v<0?'−':'')+r+suf};
@@ -46,7 +65,8 @@ M.footer=(notes=[])=>{document.body.append(el('footer',{class:'mfoot'},el('div',
 /* ---------- data ---------- */
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loading=null;
-M.load=()=>loading||(loading=Promise.all([get('data/markets.json'),get('data/research.json'),get('data/brief.json')]).then(([mk,rs,br])=>{M.markets=mk&&Array.isArray(mk.series)?mk:null;M.research=rs&&Array.isArray(rs.items)?rs:null;M.brief=br&&br.date?br:null;return M}));
+M.load=()=>loading||(loading=Promise.all([get('data/markets.json'),get('data/research.json'),M.tm.on?M.tm.brief(get):get('data/brief.json'),M.tm.on?get('data/markets-history.json'):null]).then(([mk,rs,br,hist])=>{mk=mk&&Array.isArray(mk.series)?mk:null;M.tm.raw=mk;M.tm.hist=hist;M.markets=M.tm.clipMarkets(mk,hist);M.research=M.tm.clipResearch(rs&&Array.isArray(rs.items)?rs:null);M.brief=br&&br.date?br:null;return M}));
+M.get=get;
 M.S=id=>M.markets?.series?.find(s=>s.id===id)||null;
 
 /* ---------- formatting ---------- */
@@ -500,9 +520,10 @@ M.hud=(opts={})=>{
  /* telemetry bar */
  if(opts.bar!==false){const tape=el('div',{}),clock=el('span',{class:'clock'}),mkt=el('span',{class:'mkt'}),cmdBtn=el('button',{type:'button',class:'askbtn','aria-label':'Ask MERLIN (Ctrl or ⌘ K)',title:'Ask MERLIN · ⌘K or /'},el('span',{class:'k',text:(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl ')+'K  '}),'ASK MERLIN');
   document.body.append(el('div',{class:'hud-bar',role:'region','aria-label':'Live telemetry'},el('span',{class:'live'},el('b'),el('span',{text:'MERLIN OS · LIVE'})),el('div',{class:'tape','aria-hidden':'true'},tape),mkt,clock,cmdBtn));
-  const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'})+' ET';mkt.textContent=M.marketStatus().text};tick();setInterval(tick,1000);
+  const tick=()=>{clock.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'})+' ET';mkt.textContent=M.tm.on?'WEEK OF '+fmtDay(M.tm.day,{month:'short',day:'numeric'}).toUpperCase():M.marketStatus().text};tick();setInterval(tick,1000);
   cmdBtn.onclick=()=>M.command();
   if(window.SpeechRecognition||window.webkitSpeechRecognition){const micBtn=el('button',{type:'button',class:'askmic','aria-label':'Ask MERLIN out loud',title:'Ask out loud',text:'🎙'});micBtn.onclick=()=>M.command('',{listen:true});cmdBtn.after(micBtn)}
+  M.timeMachine(cmdBtn);
   M.load().then(()=>{const ids=['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DGS2','DCOILWTICO','DTWEXBGS','BAMLH0A0HYM2','UNRATE','CPIAUCSL','MORTGAGE30US','HOUST','TTLCONS'];
    const items=ids.map(M.S).filter(Boolean).map(s=>{const L=M.latest(s);return el('span',{},el('em',{text:s.label.toUpperCase()}),M.fmtVal(s,L.v)+' ',el('b',{class:L.ch.d>0?'u':L.ch.d<0?'d':'',text:(L.ch.d>0?'▲ ':L.ch.d<0?'▼ ':'')+L.ch.t}))});
    if(items.length){tape.append(...items,...items.map(n=>n.cloneNode(true)))}})}
@@ -523,8 +544,53 @@ M.hud=(opts={})=>{
   requestAnimationFrame(arm);let armQ=0;new MutationObserver(()=>{if(!armQ)armQ=requestAnimationFrame(()=>{armQ=0;arm()})}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true})}
  if(opts.visor!==false)M.visor();
  if(location.hash)M.land();
+ if(opts.bar===false)M.timeMachine(null);
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
+};
+/* ---------- time machine control ----------
+   A ⟲ TIME button in the telemetry bar opens a weekly slider over the S&P 500's path. Choosing a week
+   reloads the page with every department rewound to that Friday's close. A ribbon says when you are in the past. */
+M.timeMachine=anchor=>{
+ if(M._tm)return;M._tm=1;const T=M.tm,long={weekday:'short',month:'short',day:'numeric',year:'numeric'};
+ const go=d=>{const u=new URL(location.href);u.searchParams.delete('asof');try{d?sessionStorage.setItem('merlin.asof',d):sessionStorage.removeItem('merlin.asof')}catch{}if(d)u.searchParams.set('asof',d);location.href=u.toString()};
+ document.body.classList.toggle('tm-past',T.on);
+ const btn=el('button',{type:'button',class:'tmbtn','aria-haspopup':'dialog','aria-expanded':'false',title:'Rewind the whole site to a past week',text:T.on?'⟲ '+fmtDay(T.day,{month:'short',day:'numeric'}).toUpperCase():'⟲ TIME'});
+ if(anchor)anchor.before(btn);else{btn.classList.add('float');document.body.append(btn)}
+ if(T.on){const live=document.querySelector('.hud-bar .live span');if(live)live.textContent='MERLIN OS · REWOUND';
+  const rib=el('div',{class:'tm-ribbon',role:'status'},el('b',{text:'⟲ Time machine'}),el('span',{title:'Every page shows only the figures released by then',text:'Viewing '+fmtDay(T.day,M.coarse||innerWidth<700?{month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric',year:'numeric'})}),
+   el('button',{type:'button',text:'Change',onclick:()=>open()}),el('button',{type:'button',class:'now',text:'Today',onclick:()=>go(null)}));
+  document.body.append(rib)}
+ let pane=null;
+ const close=()=>{if(!pane)return;pane.remove();pane=null;document.body.classList.remove('tm-open');btn.setAttribute('aria-expanded','false');removeEventListener('keydown',esc);document.removeEventListener('pointerdown',away,true)};
+ const esc=e=>{if(e.key==='Escape')close()},away=e=>{if(pane&&!pane.contains(e.target)&&e.target!==btn)close()};
+ const open=async()=>{if(pane)return close();await M.load();if(!T.hist&&!T.hist0)T.hist0=(await M.get('data/markets-history.json'))||{};const all=T.merge(T.raw||M.markets,T.hist||T.hist0),sp=all?.series?.find(s=>s.id==='SP500'),vix=all?.series?.find(s=>s.id==='VIXCLS');
+  if(!sp?.obs?.length)return;
+  /* weekly stops: every Friday from five weeks after daily history begins, up to last week; then today */
+  const first=sp.obs[0][0];let f=T.shift(first,35);while(new Date(f+'T12:00:00Z').getUTCDay()!==5)f=T.shift(f,1);
+  const stops=[];for(let d=f;d<T.live;d=T.shift(d,7))stops.push(d);stops.push(null);
+  let i=T.on?Math.max(0,stops.findIndex(d=>d&&d>=T.day)):stops.length-1;if(i<0)i=stops.length-1;
+  const obs=sp.obs,lo=Math.min(...obs.map(o=>o[1])),hi=Math.max(...obs.map(o=>o[1])),W=600,H=90;
+  const xd=d=>{const a=Date.parse(first),b=Date.parse(T.live);return W*(Date.parse(d||T.live)-a)/(b-a)};const y=v=>6+(H-12)*(1-(v-lo)/(hi-lo||1));
+  const path=obs.map((o,k)=>(k?'L':'M')+xd(o[0]).toFixed(1)+' '+y(o[1]).toFixed(1)).join('');
+  const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'}),fade=sv('rect',{y:0,height:H,fill:'rgba(3,6,15,.72)'}),mark=sv('line',{y1:0,y2:H,stroke:'#f5c76b','stroke-width':2,'vector-effect':'non-scaling-stroke'});
+  svg.append(...stops.slice(0,-1).map(d=>sv('line',{x1:xd(d),x2:xd(d),y1:H-5,y2:H,stroke:'rgba(143,243,255,.35)','vector-effect':'non-scaling-stroke'})),sv('path',{d:path,fill:'none',stroke:'#5ee7ff','stroke-width':1.6,'vector-effect':'non-scaling-stroke'}),fade,mark);
+  const range=el('input',{type:'range',min:0,max:stops.length-1,step:1,value:i,'aria-label':'Week to view'}),when=el('strong'),read=el('p',{class:'read'}),goBtn=el('button',{type:'button',class:'go'});
+  const at=(s,d)=>{const o=s?.obs?.filter(p=>p[0]<=d);return o?.length?o:null};
+  const show=()=>{const d=stops[range.value],x=xd(d);mark.setAttribute('x1',x);mark.setAttribute('x2',x);fade.setAttribute('x',x);fade.setAttribute('width',Math.max(0,W-x));
+   when.textContent=d?'Week ending '+fmtDay(d,long):'Today · live';
+   const o=at(sp,d||T.live),v=at(vix,d||T.live),wk=o?o.filter(p=>p[0]<=T.shift(o.at(-1)[0],-7)).at(-1):null;
+   read.textContent=o?`S&P 500 ${M.fmtVal(sp,o.at(-1)[1])}`+(wk?` · week ${M.signed((o.at(-1)[1]/wk[1]-1)*100,1,'%')}`:'')+(v?` · VIX ${v.at(-1)[1].toFixed(1)}`:''):'';
+   const same=(d||null)===(T.day||null);goBtn.textContent=same?(d?'You are here':'You are in the present'):d?'Travel to this week ▸':'Return to today ▸';goBtn.disabled=same};
+  range.addEventListener('input',show);range.addEventListener('keydown',e=>{if(e.key==='Enter')goBtn.click()});goBtn.onclick=()=>go(stops[range.value]);
+  const jump=(label,n)=>el('button',{type:'button',class:'jump',text:label,onclick:()=>{range.value=Math.max(0,stops.length-1-n);show();range.focus()}});
+  pane=el('div',{class:'tm-pane',role:'dialog','aria-label':'Time machine'},
+   el('div',{class:'tm-head'},el('b',{text:'⟲ Time machine'}),el('span',{text:`Rewind every page to the close of any week since ${fmtDay(stops[0],{month:'short',day:'numeric'})}.`}),el('button',{type:'button',class:'x','aria-label':'Close',text:'✕',onclick:close})),
+   el('div',{class:'tm-chart'},svg),range,el('div',{class:'tm-read'},when,read),
+   el('div',{class:'tm-acts'},jump('1 week',1),jump('1 month',4),jump('3 months',13),jump('Earliest',stops.length),el('span',{class:'sp'}),goBtn),
+   el('p',{class:'tm-note',text:'Daily market closes are exact. Monthly and quarterly figures appear once they would have been published. The written brief shows when one was archived that week. The classic terminal always stays live.'}));
+  document.body.append(pane);document.body.classList.add('tm-open');btn.setAttribute('aria-expanded','true');show();range.focus();addEventListener('keydown',esc);document.addEventListener('pointerdown',away,true)};
+ btn.onclick=open;M.timeMachine.open=open;
 };
 /* ---------- visor: the view from inside the helmet ----------
    Lens edge, heading strip (page sections as bearings), sector ladder (scroll depth), a live VIX

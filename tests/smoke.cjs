@@ -62,6 +62,29 @@ const {spawn}=require('node:child_process');
    await amb.waitForFunction(()=>document.getElementById('scene').contentDocument?.getElementById('app')?.getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert(!(await amb.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'ambient has no sideways scroll');
    await amb.close()}
+  /* time machine: rewinding clips data to that week, shows the ribbon, and the slider opens */
+  for(const vp of [{width:1440,height:900},{width:390,height:844}]){
+   const tm=await browser.newPage({viewport:vp});tm.on('pageerror',e=>errors.push('time machine: '+e.message));
+   await tm.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   const day='2026-10-16';
+   await tm.goto('http://127.0.0.1:8765/markets.html?asof='+day,{waitUntil:'domcontentloaded'});
+   await tm.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert(await tm.locator('.tm-ribbon').count()===1,'time machine ribbon shows when rewound');
+   const last=await tm.evaluate(()=>MERLIN.S('SP500')?.obs.at(-1)[0]);
+   assert(last&&last<=day,'rewound S&P data stops at the chosen week ('+last+')');
+   assert(await tm.locator('#app section.block').count()>=2,'rewound markets page renders');
+   await tm.goto('http://127.0.0.1:8765/economy.html',{waitUntil:'domcontentloaded'});
+   await tm.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert(await tm.locator('.tm-ribbon').count()===1,'rewind carries across pages');
+   await tm.locator('.hud-bar .tmbtn').click();await tm.locator('.tm-pane input[type=range]').waitFor({state:'visible'});
+   assert(!(await tm.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'time machine has no sideways scroll at '+vp.width+'px');
+   await tm.goto('http://127.0.0.1:8765/brief.html',{waitUntil:'domcontentloaded'});
+   await tm.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert(await tm.locator('#tiles .tile').count()>0,'rewound brief shows market tiles');
+   await tm.locator('.tm-ribbon button.now').click();await tm.waitForLoadState('domcontentloaded');
+   await tm.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
+   assert.equal(await tm.locator('.tm-ribbon').count(),0,'back to today clears the rewind');
+   await tm.close()}
   assert.deepEqual(errors,[]);
   console.log('Local navigation and JavaScript smoke checks passed. External feeds intentionally blocked; live data not tested.');
  }finally{if(browser)await browser.close();server.kill()}

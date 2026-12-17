@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Command Center</title>
 <meta name="description" content="MERLIN command center: unusual-move radar, a live data wall, station status, today's brief and every department in one place.">
-<link rel="stylesheet" href="assets/merlin.css?v=20261217behavior2">
-<link rel="stylesheet" href="assets/hud.css?v=20261217ask1">
+<link rel="stylesheet" href="assets/merlin.css?v=20261217tm1">
+<link rel="stylesheet" href="assets/hud.css?v=20261217tm1">
 <style>:root{--accent:#5ee7ff}
 .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start;text-decoration:none;color:inherit}
@@ -65,7 +65,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217ask1"></script>
+<script src="assets/merlin.js?v=20261217tm1"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -85,7 +85,7 @@ const briefCur=M.brief?.date===M.todayNY,lead=M.brief?.stories?.find(x=>x.lead)|
 
 /* hero */
 const sp=S('SP500');
-const hero=M.heroMarkup({eyebrow:'MERLIN command center · '+new Date().toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric'}),
+const hero=M.heroMarkup({eyebrow:'MERLIN command center · '+M.fmtDay(M.todayNY,{weekday:'long',month:'long',day:'numeric'}),
  title:`${greet}. ${reg?`Markets read ${reg.lean}`:'Station online'}${unusual.length?`, ${unusual.length} unusual move${unusual.length>1?'s':''}`:''}.`,
  lede:[msTxt,M.markets&&`${series.length} official series on watch`,M.brief&&(briefCur?'today’s brief is ready':'the latest brief is from '+M.fmtDay(M.brief.date,{month:'short',day:'numeric'}))].filter(Boolean).join(' · ')+'. Everything below is live from official data.',
  chips:[M.chip(mkt.text,mkt.open?'#4f9bff':'#f5c76b'),reg&&M.chip(`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution`)].filter(Boolean),cta:['#radar','Open the radar ↓']});

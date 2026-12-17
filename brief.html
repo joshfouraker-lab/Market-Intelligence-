@@ -201,7 +201,7 @@ footer a{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:2800px){main .wrap:has(>section.block~section.block){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,3vw,110px);align-items:start}main .wrap>section.block[hidden]{display:none}}
 </style>
-<link rel="stylesheet" href="assets/hud.css?v=20261217ask1">
+<link rel="stylesheet" href="assets/hud.css?v=20261217tm1">
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
 .deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
@@ -312,7 +312,7 @@ footer a{color:var(--dim)}
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js?v=20261217ask1"></script>
+<script src="assets/merlin.js?v=20261217tm1"></script>
 <script>
 (()=>{
 'use strict';
@@ -323,7 +323,7 @@ const sv=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);for(const[k,v
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DEPTS={markets:['Markets','#a77bff'],trades:['The trades','#f5a35b'],economy:['Economy','#2dd4bf'],benefits:['Benefits','#f472b6'],policy:['Policy','#60a5fa']};
-const todayNY=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+const TM=window.MERLIN?.tm,todayNY=TM?.on?TM.day:new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
 const parseDay=d=>{const[y,m,a]=String(d).split('-').map(Number);return new Date(y,(m||1)-1,a||1)};
 const fmtDay=(d,o)=>parseDay(d).toLocaleDateString('en-US',o);
 const signed=(v,dp=2,suf='')=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(dp)+suf;
@@ -511,7 +511,8 @@ function render(B){
  const lead=leads[0]||stories[0];
  $('headline').textContent=lead?.title||'Your markets and policy brief';
  $('lede').textContent=lead?.short||lead?.body||'';
- if(stale){$('notice').hidden=false;$('noticeText').textContent=B?`Today's brief hasn't arrived yet. You're reading the brief for ${fmtDay(B.date,{weekday:'long',month:'long',day:'numeric'})}.`+(M?' Market tiles use the latest official data.':''):'The curated brief is unavailable, so this page shows official data and releases only.'}
+ if(TM?.on){$('notice').hidden=false;$('noticeText').textContent=B?`Time machine: this is the brief written ${fmtDay(B.date,{weekday:'long',month:'long',day:'numeric'})}, with official data as it stood that week.`:'Time machine: no written brief was archived for this week, so this page shows the official data as it stood then. Briefs are archived from December 2026 on.'}
+ else if(stale){$('notice').hidden=false;$('noticeText').textContent=B?`Today's brief hasn't arrived yet. You're reading the brief for ${fmtDay(B.date,{weekday:'long',month:'long',day:'numeric'})}.`+(M?' Market tiles use the latest official data.':''):'The curated brief is unavailable, so this page shows official data and releases only.'}
 
  // ticks: curated when current, else official series
  let ticks=[];
@@ -677,7 +678,7 @@ if(localStorage.getItem('merlinBriefRead')===todayNY){$('readBtn').textContent='
 /* ---------- load ---------- */
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 heroArt();
-Promise.all([get('data/brief.json'),get('data/markets.json')]).then(([B,mk])=>{M=mk&&Array.isArray(mk.series)?mk:null;if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B)});
+Promise.all([TM?.on?TM.brief(get):get('data/brief.json'),get('data/markets.json'),TM?.on?get('data/markets-history.json'):null]).then(([B,mk,hist])=>{M=mk&&Array.isArray(mk.series)?mk:null;if(TM?.on)M=TM.clipMarkets(M,hist);if(!B&&!M){$('headline').textContent='The brief could not load';$('lede').textContent='Check your connection and refresh. The full research terminal is still available.';return}render(B)});
 })();
 </script>
 <script>window.MERLIN&&MERLIN.hud()</script>
