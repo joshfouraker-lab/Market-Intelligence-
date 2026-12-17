@@ -266,6 +266,45 @@ function along(pts,u){const n=pts.length-1,f=Math.min(n-1e-6,Math.max(0,u*n)),i=
 function densify(wp){const out=[];for(let i=0;i+1<wp.length;i++){const[a1,o1]=wp[i],[a2,o2]=wp[i+1],n=Math.max(2,Math.ceil(Math.hypot(a2-a1,o2-o1)/.6));for(let j=0;j<n;j++)out.push([(a1+(a2-a1)*j/n)*D2R,(o1+(o2-o1)*j/n)*D2R])}out.push(wp.at(-1).map(v=>v*D2R));return out}
 function gc(a,b,n=48){const[la1,lo1]=a,[la2,lo2]=b,v=(la,lo)=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],p=v(la1,lo1),q=v(la2,lo2),d=Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]))||1e-6,out=[];
  for(let i=0;i<=n;i++){const k=i/n,s1=Math.sin((1-k)*d)/Math.sin(d),s2=Math.sin(k*d)/Math.sin(d),x=s1*p[0]+s2*q[0],y=s1*p[1]+s2*q[1],z=s1*p[2]+s2*q[2];out.push([Math.asin(z),Math.atan2(y,x),Math.sin(k*Math.PI)*Math.min(.035,d*.05)])}return out}
+/* ---- deep space behind everything: a prerendered sky (Milky Way, a distant nebula, a moon) drawn in three parallax layers,
+   satellites crossing slowly, and a market-clock sun on Earth's edge: it rises at the open, crosses during the session and
+   sets at the close. The nebula's colour follows the VIX: calm blue, watchful violet, stormy red. ---- */
+const SKYMODE=new URLSearchParams(location.search).get('sky')||'both',DEEP=SKYMODE!=='clock',CLOCK=SKYMODE!=='deep';
+let sky=null,sats=[];
+const vixMood=v=>v==null?['#5b7cff','#8f7bff']:v<15?['#2dd4bf','#4f9bff']:v<22?['#5b7cff','#8f7bff']:v<30?['#a855f7','#ec4899']:['#ef4444','#f97316'];
+function buildSky(){const s=1.1,w=Math.round(W*s),h=Math.round(H*s),k=Math.min(DPR,1.5);const mk=()=>{const c=document.createElement('canvas');c.width=Math.max(1,w*k);c.height=Math.max(1,h*k);const g=c.getContext('2d');g.scale(k,k);return[c,g]};
+ let sd=29;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,det=M.perf.detail?M.perf.detail():1;
+ // far: Milky Way band across the sky
+ const[far,g1]=mk();g1.globalCompositeOperation='lighter';const ang=W<700?-1.1:-.32,bx=w*.6,by=h*.3,L=Math.hypot(w,h);
+ const along=(u,v)=>[bx+Math.cos(ang)*u-Math.sin(ang)*v,by+Math.sin(ang)*u+Math.cos(ang)*v];
+ if(DEEP){for(let i=0;i<60;i++){const u=(rnd()-.5)*L,v=(rnd()-.5)*h*.12,[x,y]=along(u,v),r=40+rnd()*h*.16,gr=g1.createRadialGradient(x,y,0,x,y,r),c=i%4?'#9fb4ff':'#ffd9a8';gr.addColorStop(0,M.hexA(c,.11));gr.addColorStop(1,M.hexA(c,0));g1.fillStyle=gr;g1.fillRect(x-r,y-r,r*2,r*2)}
+  for(let i=0;i<5200*det;i++){const u=(rnd()-.5)*L,v=(rnd()+rnd()+rnd()-1.5)*h*.09,[x,y]=along(u,v);g1.fillStyle=`rgba(${215+rnd()*40|0},${215+rnd()*40|0},255,${.3+rnd()*.6})`;const z=rnd()<.05?1.7:1;g1.fillRect(x,y,z,z)}
+  // dark dust lanes through the band
+  g1.globalCompositeOperation='source-over';for(let i=0;i<26;i++){const u=(rnd()-.5)*L*.9,v=(rnd()-.5)*h*.04,[x,y]=along(u,v),r=20+rnd()*60,gr=g1.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(3,5,14,.55)');gr.addColorStop(1,'rgba(3,5,14,0)');g1.fillStyle=gr;g1.fillRect(x-r,y-r,r*2,r*2)}}
+ g1.globalCompositeOperation='lighter';for(let i=0;i<900*det;i++){g1.fillStyle=`rgba(220,230,255,${.1+rnd()*.5})`;const z=rnd()<.05?1.6:.9;g1.fillRect(rnd()*w,rnd()*h*.85,z,z)}
+ // mid: a large distant nebula, coloured by the VIX
+ const[mid,g2]=mk();g2.globalCompositeOperation='lighter';const[c1,c2]=vixMood(vx),nx=w*(W<700?.3:.18),ny=h*.3;
+ if(DEEP||CLOCK){for(let i=0;i<46;i++){const a=rnd()*7,d=Math.pow(rnd(),.7)*h*.32,x=nx+Math.cos(a)*d*1.5,y=ny+Math.sin(a)*d*.8,r=30+rnd()*h*.2,c=i%3?c1:c2,gr=g2.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,M.hexA(c,(W<700?.035:.06)+rnd()*.05));gr.addColorStop(1,M.hexA(c,0));g2.fillStyle=gr;g2.fillRect(x-r,y-r,r*2,r*2)}
+  g2.lineWidth=1;for(let i=0;i<160*det;i++){let a=rnd()*7,x=nx+(rnd()-.5)*h*.5,y=ny+(rnd()-.5)*h*.3;g2.strokeStyle=M.hexA(i%2?c1:'#ffffff',.04+rnd()*.05);g2.beginPath();g2.moveTo(x,y);for(let j=0;j<18;j++){a+=(rnd()-.5)*.6;x+=Math.cos(a)*6;y+=Math.sin(a)*4;g2.lineTo(x,y)}g2.stroke()}
+  for(let i=0;i<10;i++){const x=nx+(rnd()-.5)*h*.5,y=ny+(rnd()-.5)*h*.3,r=4+rnd()*8;g2.drawImage(SPR.white,x-r,y-r,r*2,r*2)}}
+ // near: the moon
+ const[near,g3]=mk();if(DEEP){const mx=w*(W<700?.82:.86),my=h*(W<700?.08:.16),mr=Math.max(16,Math.min(w,h)*.045),halo=g3.createRadialGradient(mx,my,mr,mx,my,mr*4);halo.addColorStop(0,'rgba(200,215,255,.16)');halo.addColorStop(1,'rgba(200,215,255,0)');g3.fillStyle=halo;g3.fillRect(mx-mr*4,my-mr*4,mr*8,mr*8);
+  g3.save();g3.beginPath();g3.arc(mx,my,mr,0,7);g3.clip();const mg=g3.createRadialGradient(mx-mr*.4,my-mr*.3,mr*.1,mx,my,mr);mg.addColorStop(0,'#e9ecf5');mg.addColorStop(.7,'#9aa3b8');mg.addColorStop(1,'#5d6479');g3.fillStyle=mg;g3.fillRect(mx-mr,my-mr,mr*2,mr*2);
+  for(let i=0;i<14;i++){const a=rnd()*7,d=rnd()*mr*.8,r=mr*(.06+rnd()*.16),x=mx+Math.cos(a)*d,y=my+Math.sin(a)*d;g3.fillStyle=`rgba(70,78,98,${.25+rnd()*.25})`;g3.beginPath();g3.arc(x,y,r,0,7);g3.fill()}
+  g3.fillStyle='rgba(4,7,18,.86)';g3.beginPath();g3.arc(mx+mr*.55,my+mr*.12,mr*1.02,0,7);g3.fill();g3.restore()}
+ sky={far,mid,near,w,h};
+ sats=DEEP?Array.from({length:W<700?2:4},(_,i)=>({y:.08+hrand(i,21)*.45,v:.004+hrand(i,22)*.006,p:hrand(i,23),d:hrand(i,24)<.5?1:-1})):[]}
+function drawSky(t){if(!sky)return;const px=ptr?(ptr.x/W-.5):0,py=ptr?(ptr.y/H-.5):0,sy=scrollY;
+ [[sky.far,4,.004],[sky.mid,10,.012],[sky.near,18,.02]].forEach(([c,amp,sc])=>{const ox=-(sky.w-W)/2-px*amp+Math.sin(t*.01)*amp*.3,oy=-(sky.h-H)/2-py*amp*.6-sy*sc*20;ctx.drawImage(c,ox,oy,sky.w,sky.h)});
+ ctx.save();ctx.globalCompositeOperation='lighter';for(const s of sats){const u=fr(s.p+t*s.v),x=s.d>0?u*(W+40)-20:W+20-u*(W+40),y=s.y*H+u*H*.05,b=(Math.floor(t*1.3+s.p*10)%3===0)?1:.45;ctx.globalAlpha=b;ctx.drawImage(SPR.white,x-3,y-3,6,6);ctx.globalAlpha=.15;ctx.strokeStyle='#cfe3ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-s.d*30,y-H*.05*30/(W+40));ctx.stroke()}ctx.restore();ctx.globalAlpha=1}
+// the market clock: where the sun sits on Earth's edge (0 = open, 1 = close), or null at night
+function sunPos(){const et=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),m=et.getHours()*60+et.getMinutes(),wd=et.getDay(),f=(m-570)/390;if(wd===0||wd===6)return null;return f<-.25||f>1.25?null:f}
+function sunrise(t){if(!CLOCK||!E)return;const f=new URLSearchParams(location.search).has('sun')?+new URLSearchParams(location.search).get('sun'):sunPos();if(f==null)return;
+ const a=Math.PI*(1.08+.84*Math.min(1.05,Math.max(-.05,f))),x=E.cx+Math.cos(a)*E.R,y=E.cy+Math.sin(a)*E.R,edge=f<0||f>1?.5:1,s=Math.min(W,H);ctx.save();ctx.globalCompositeOperation='lighter';
+ const g=ctx.createRadialGradient(x,y,0,x,y,s*.55);g.addColorStop(0,`rgba(255,236,200,${.55*edge})`);g.addColorStop(.08,`rgba(255,190,110,${.32*edge})`);g.addColorStop(.35,`rgba(255,120,80,${.08*edge})`);g.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=g;ctx.fillRect(x-s*.55,y-s*.55,s*1.1,s*1.1);
+ // limb lit by the sun, and a starburst
+ ctx.strokeStyle=`rgba(255,220,170,${.7*edge})`;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(E.cx,E.cy,E.R+.5,a-.14,a+.14);ctx.stroke();
+ ctx.globalAlpha=.55*edge;ctx.drawImage(SPR.white,x-s*.35,y-4,s*.7,8);ctx.drawImage(SPR.white,x-4,y-s*.12,8,s*.24);ctx.globalAlpha=.9*edge;ctx.drawImage(SPR.white,x-12,y-12,24,24);ctx.restore()}
 function buildEnv(){
  const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
  const R=narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=H*(narrow?.76:.64),lat0=(narrow?-40:-22)*D2R,lon0=(narrow?-68:-22)*D2R;
@@ -341,12 +380,13 @@ function coreKey(){const k=$('coreKey');if(!k)return;k.replaceChildren(
  el('span',{},el('i',{style:'--k:linear-gradient(90deg,#a77bff,#2dd4bf)'}),'Orbs = departments, brighter = more to read'));k.hidden=false}
 coreKey();
 function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.42:.44),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
-function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();draw()}
+function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();buildSky();draw()}
 function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const[x,y,r,ph]of stars){ctx.globalAlpha=.2+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
+ drawSky(t);
  FX.back(ctx,t,CI);
- FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);earthLive(t,CI);FX.halo(ctx,t,CI,null);disk(t,CI,0);
+ FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);sunrise(t);earthLive(t,CI);FX.halo(ctx,t,CI,null);disk(t,CI,0);
  // stations
  const st=deps.map((k,i)=>{const a=-Math.PI/2+i/deps.length*Math.PI*2+t*.045,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,depth=(Math.sin(a)+1)/2,h=heat[k]/hMax;return{k,a,x,y,depth,h,col:DEPT[k][2]}});
  ctx.strokeStyle='rgba(245,199,107,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();
