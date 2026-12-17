@@ -55,9 +55,9 @@ body:not(.idle) .hint{opacity:1}
 (async()=>{
 const M=MERLIN,{el,$}=M;
 /* The HQ scene is reused as is: load immersive.html in a frame, hide everything but its sky canvas,
-   and give its core zone the whole screen. The HQ remembers "since you were last here"; ambient mode
-   must not count as a visit, so that memory is put back once the scene has started. */
-const keep=localStorage.getItem('merlin.hq');
+   and give its core zone the whole screen. The HQ remembers "since you were last here" and whether today's
+   flyover has played; ambient mode must not count as a visit, so both are put back once the scene has started. */
+const KEYS=['merlin.hq','merlin.flown'],keep=KEYS.map(k=>{try{return localStorage.getItem(k)}catch{return null}});
 const frame=$('scene');
 const STYLE=`html,body{overflow:hidden!important;padding:0!important;scroll-behavior:auto!important}
 body *{visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}
@@ -65,7 +65,7 @@ body *{visibility:hidden!important;pointer-events:none!important;transition:none
 main,.stage,.center{transform:none!important;filter:none!important;contain:none!important}
 #coreZone{position:fixed!important;left:14vw!important;right:14vw!important;width:auto!important;top:10vh!important;height:64vh!important;min-height:0!important;margin:0!important}
 @media(max-width:960px){#coreZone{left:0!important;right:0!important;top:14vh!important;height:60vh!important}}`;
-const restore=()=>{try{keep==null?localStorage.removeItem('merlin.hq'):localStorage.setItem('merlin.hq',keep)}catch{}};
+const restore=()=>KEYS.forEach((k,i)=>{try{keep[i]==null?localStorage.removeItem(k):localStorage.setItem(k,keep[i])}catch{}});
 frame.addEventListener('load',()=>{
  try{const d=frame.contentDocument;d.head.append(Object.assign(d.createElement('style'),{textContent:STYLE}));
   // nudge the scene to measure again with the new layout
