@@ -24,6 +24,9 @@ jobs:
       - name: Collect market and economic series
         run: python scripts/markets.py
         continue-on-error: true
+      - name: Archive the morning brief for the time machine
+        run: python scripts/archive_brief.py
+        continue-on-error: true
       - run: |
           git config user.name "JARVIS research bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -9,6 +9,7 @@ import csv, io, json, pathlib, sys, time, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 OUT = pathlib.Path("data/markets.json")
+HIST = OUT.parent / "markets-history.json"
 
 # id, label, group, unit, how to describe change, frequency
 SERIES = [
@@ -97,7 +98,10 @@ SERIES = [
 ]
 
 # Enough history for a 3-month chart, and 13 months for year-over-year.
-LOOKBACK = {"d": 190, "w": 430, "m": 1150, "q": 2300}
+# Live pages keep the recent tail (KEEP); data/markets-history.json keeps the whole lookback
+# so the site's time machine can rewind about a year with full chart windows.
+LOOKBACK = {"d": 560, "w": 800, "m": 1500, "q": 2300}
+KEEP = {"d": 130, "w": 60, "m": 26, "q": 20}
 
 
 def parse(text):
@@ -157,11 +161,11 @@ def main():
     # Compare with what was requested last time, so a series FRED rejects does not force a refetch every run.
     asked = set(previous.get("requested") or old) if old else set()
     same_list = asked == {row[0] for row in SERIES}
-    if same_list and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
+    if same_list and HIST.exists() and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
         print(f"markets.json is {age} old; skipping")
         return 0
     today = date.today()
-    series, errors = [], []
+    series, errors, history = [], [], []
     for sid, label, group, unit, change, freq in SERIES:
         start = (today - timedelta(days=LOOKBACK[freq])).isoformat()
         entry = {"id": sid, "label": label, "group": group, "unit": unit, "change": change, "freq": freq}
@@ -171,7 +175,8 @@ def main():
                 rows = yoy(rows)
             if not rows:
                 raise ValueError("no observations")
-            entry["obs"] = rows[-{"d": 130, "w": 60, "m": 26, "q": 20}[freq]:]
+            entry["obs"] = rows[-KEEP[freq]:]
+            history.append({**entry, "obs": rows})
         except Exception as e:
             errors.append(f"{label}: collection failed ({type(e).__name__})")
             if sid in old and old[sid].get("obs"):
@@ -191,6 +196,13 @@ def main():
         "requested": [row[0] for row in SERIES],
         "series": series,
     }, indent=1))
+    if history:
+        HIST.write_text(json.dumps({
+            "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "source": "Federal Reserve Bank of St. Louis (FRED)",
+            "keep": KEEP,
+            "series": history,
+        }, separators=(",", ":")))
     print(f"{len(series)} series, {len(errors)} errors")
     return 0
 
