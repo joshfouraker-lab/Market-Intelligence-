@@ -81,7 +81,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/experts.js?v=20261217xp"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -237,6 +238,10 @@ order.forEach(([n,m,w,how,say],i)=>{const tag=m==='any'?'Any market':m==='fear'?
   card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');card.style.setProperty('--glare',0)})}
  bx.append(card)});
 W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost people money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost people money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged. ${M.coarse?'Tap':'Click'} a card to flip it.`,bx));
+
+/* ---- experts on behavior and expectations ---- */
+const xpBox=el('div');W.append(M.section('experts','What the experts are saying','Research on how people think about money','Central-bank speeches and economics research on sentiment, expectations and household decisions.',xpBox));
+M.experts?.(xpBox,{limit:6,topics:['behavior','markets'],days:45});
 
 /* ---- why people act, or don't ---- */
 const STALL=[

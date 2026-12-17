@@ -273,6 +273,11 @@ footer a{color:var(--dim)}
    <div class="stories" id="stories"></div>
   </section>
 
+  <section class="block" id="experts" aria-labelledby="xpH">
+   <div class="sechead"><div><p class="eyebrow">Beyond the headlines</p><h2 id="xpH">What the experts are saying</h2></div><p>Fed officials, central banks and economists, in their own words.</p></div>
+   <div id="xpBox"></div>
+  </section>
+
   <section class="block" id="moves" aria-labelledby="movesH">
    <div class="sechead"><div><p class="eyebrow">Under the surface</p><h2 id="movesH">Sectors and the last five sessions</h2></div></div>
    <div class="two">
@@ -313,7 +318,8 @@ footer a{color:var(--dim)}
  <p>For your own research. Check figures at the source before using them with clients. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/experts.js?v=20261217xp"></script>
 <script>
 (()=>{
 'use strict';
@@ -628,6 +634,7 @@ function render(B){
  const words=['quick','talk'].map(id=>$(id).innerText).join(' ').split(/\s+/).length+(leads.length?120:0);
  $('readTime').lastChild.textContent='≈ '+Math.max(2,Math.round(words/220))+' min read';
  $('app').setAttribute('aria-busy','false');
+ MERLIN.experts?.($('xpBox'),{limit:6});
 }
 
 const TICK_ID=[[/s&p|500/i,'SP500'],[/dow/i,'DJIA'],[/nasdaq/i,'NASDAQCOM'],[/vix/i,'VIXCLS'],[/10.?y|10-year|treasury/i,'DGS10'],[/oil|crude|wti/i,'DCOILWTICO']];

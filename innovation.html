@@ -20,7 +20,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -45,7 +46,7 @@ const hero=M.heroMarkup({eyebrow:'Strategy discovery lab',title:'Planning ideas,
  lede:'Pick a client situation to see which strategies are worth researching, then test how much a small yearly tax drag costs over decades. These are research ideas, not recommendations.',
  chips:[M.chip(`${STRAT.length} strategies`,AC),M.chip('Confirm Raymond James approval before use')],cta:['#finder','Find a strategy ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:AC,motif:'circuit',nodes:STRAT.map(s=>({key:s[0],label:s[0].replace(' planning','').replace('Qualified charitable distributions','QCDs').replace('Interval funds and private credit','Private credit'),d:0})),mood:.5});
+const art=M.hero(hero,{scene:M.SCENES?.innovation(),accent:AC,motif:'circuit',nodes:STRAT.map(s=>({key:s[0],label:s[0].replace(' planning','').replace('Qualified charitable distributions','QCDs').replace('Interval funds and private credit','Private credit'),d:0})),mood:.5});
 
 const W=el('div',{class:'wrap'});app.append(W);
 

@@ -12,7 +12,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -32,7 +33,7 @@ const title=lean==='cautious'?'The evidence leans cautious':lean==='supportive'?
 const hero=M.heroMarkup({eyebrow:'Financial Advisor desk · Markets & Portfolio',title,lede:`${tally.caution} of ${rules.length} market signals flag caution, ${tally.supportive} are supportive. Every reading below shows its rule, so you can explain it to a client in one sentence.`,
  chips:[sp&&M.chip(`S&P 500 ${sp.ch.t}`,sp.ch.d>0?'#4f9bff':sp.ch.d<0?'#f0645a':null),vix&&M.chip(`VIX ${vix.v.toFixed(1)}`,vix.v<16?'#4f9bff':vix.v<22?'#f5c76b':'#f0645a'),M.chip(`${tally.supportive} supportive · ${tally.neutral} neutral · ${tally.caution} caution`)],cta:['#regime','See the evidence ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:'#38bdf8',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:t.d})),mood:vix?Math.max(.2,Math.min(2,(vix.v-12)/12)):1,dir:sp?.ch.d||0});
+const art=M.hero(hero,{scene:M.SCENES?.markets(['SP500','NASDAQCOM','DJIA','DGS10','DCOILWTICO'].map(id=>M.S(id)?.obs.slice(-90))),accent:'#38bdf8',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:t.d})),mood:vix?Math.max(.2,Math.min(2,(vix.v-12)/12)):1,dir:sp?.ch.d||0});
 const showRib=key=>{const t=tiles.find(x=>x.key===key)||tiles[0];art.ribbon(t,key&&t.key===key?key:null,key?'':M.hint())};showRib(null);
 
 const W=el('div',{class:'wrap'});app.append(W);

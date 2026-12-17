@@ -14,7 +14,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -38,7 +39,8 @@ push('UNRATE');push('PAYEMS_CH',{label:'Jobs added'});push('CPIAUCSL');push('PCE
 const hero=M.heroMarkup({eyebrow:'Economic intelligence center',title,lede:[unNow!=null&&`Unemployment ${unNow.toFixed(1)}%`,jobs&&`${jobs.v>=0?'+':''}${Math.round(jobs.v)}k jobs last month`,cpi&&`CPI inflation ${cpi.v.toFixed(1)}%`,core&&`core PCE ${core.v.toFixed(1)}%`].filter(Boolean).join(' · ')+'. Every chart below reads in plain English and links to its official source.',
  chips:[M.chip('Official data via FRED','#2dd4bf'),M.chip(`${M.markets.series.length} series tracked`)],cta:['#desks','Explore the desks ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:'#2dd4bf',motif:'skyline',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:0})),mood:.6});
+const G=(id,n=12)=>{const s=M.S(id)?.obs;if(!s||s.length<=n)return null;return(s.at(-1)[1]/s.at(-1-n)[1]-1)*100},C=v=>Math.max(0,Math.min(1,v));
+const art=M.hero(hero,{scene:M.SCENES?.economy({spend:C(.35+(G('PCEC96')??2)/6),wages:C((M.S('CES0500000003')?.obs.at(-1)[1]??3)/6),credit:C(.35+(G('BUSLOANS')??2)/8),taxes:.45,benefits:.45}),accent:'#2dd4bf',motif:'skyline',nodes:tiles.map(t=>({key:t.key,label:t.label,change:t.change,d:0})),mood:.6});
 const showRib=key=>{const t=tiles.find(x=>x.key===key)||tiles[0];art.ribbon(t,key&&t.key===key?key:null,key?'':M.hint())};showRib(null);
 
 const W=el('div',{class:'wrap'});app.append(W);

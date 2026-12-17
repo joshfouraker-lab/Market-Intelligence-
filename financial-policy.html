@@ -12,7 +12,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -35,7 +36,7 @@ const hero=M.heroMarkup({eyebrow:'Retirement, benefits & regulation',title:'What
  lede:'A working watchlist for the retirement and group health plans you design, the families you plan for and the rules your practice follows. Each item says how settled it is and links to the agency that writes the rules.',
  chips:[M.chip(`${WATCH.length} items on the watchlist`,AC),M.chip('Status labels, not legal advice')],cta:['#watch','Open the watchlist ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:AC,motif:'shield',nodes:WATCH.map(w=>({key:w[0],label:w[0].replace(/ \(.*\)/,'').replace('Private markets in 401(k)s','401(k) private markets'),d:0})),mood:.4});
+const art=M.hero(hero,{scene:M.SCENES?.policy(),accent:AC,motif:'shield',nodes:WATCH.map(w=>({key:w[0],label:w[0].replace(/ \(.*\)/,'').replace('Private markets in 401(k)s','401(k) private markets'),d:0})),mood:.4});
 const t10=M.S('DGS10');if(t10)art.ribbon({label:'10-year Treasury yield',series:t10,obs:M.win(t10)},null,'drives bond income and annuity pricing in retirement plans');
 
 const W=el('div',{class:'wrap'});app.append(W);

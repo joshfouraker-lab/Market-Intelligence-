@@ -25,7 +25,8 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261217warp"></script>
+<script src="assets/merlin.js?v=20261217scene3"></script>
+<script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -53,7 +54,7 @@ const hero=M.heroMarkup({eyebrow:'Financial intelligence academy',title:'Build c
  lede:'Short lessons tied to today’s numbers, a searchable dictionary and a 12-week plan that remembers your progress. Built for explaining ideas clearly to clients.',
  chips:[M.chip(`${LESSONS.length} quick lessons`,AC),M.chip(`${TERMS.length} terms`),M.chip('12-week plan')],cta:['#lessons','Start learning ↓']});
 app.append(hero);
-const art=M.hero(hero,{accent:AC,motif:'constellation',nodes:LESSONS.slice(0,8).map(l=>({key:l[0],label:l[0],d:0})),mood:.3});
+const art=M.hero(hero,{scene:M.SCENES?.learn(),accent:AC,motif:'constellation',nodes:LESSONS.slice(0,8).map(l=>({key:l[0],label:l[0],d:0})),mood:.3});
 const grow=Array.from({length:31},(_,y)=>[y,10000*1.07**y]);
 art.ribbon({label:'$10,000 compounding at 7% a year',obs:grow,caption:'30 years, hypothetical',fmt:p=>['Year '+p[0],'$'+Math.round(p[1]).toLocaleString('en-US')]},null,'hover the curve: compounding starts slow, then accelerates');
 
