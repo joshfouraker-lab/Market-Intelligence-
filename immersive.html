@@ -78,6 +78,30 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
 .corekey span{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#070d22b3;border:1px solid #ffffff17}
 .corekey i{width:14px;height:3px;border-radius:2px;background:var(--k)}
 .corekey i.bars{height:9px;background:repeating-linear-gradient(90deg,#a99bff 0 2px,transparent 2px 4px)}
+.watch .ph button{background:none;border:1px solid #ffffff2e;color:var(--mute);border-radius:7px;padding:3px 8px;font:500 11.5px system-ui;cursor:pointer}.watch .ph button:hover{color:var(--ink);border-color:var(--accent)}
+#watchN{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}#watchN.hot{color:var(--gold)}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) 60px auto;grid-template-areas:"nm sp v" "nm sp c" "why why why";gap:0 10px;align-items:center;padding:7px 8px;border-radius:9px;border:1px solid transparent}
+.wl li.hot{background:#f5c76b14;border-color:#f5c76b55;box-shadow:0 0 18px -8px #f5c76b}
+.wl .nm{grid-area:nm;font-size:13.5px}.wl svg{grid-area:sp;width:60px;height:18px;color:#8fb8ff}.wl li.hot svg{color:var(--gold)}
+.wl b{grid-area:v;font:600 13px ui-monospace,Menlo,monospace;text-align:right}.wl em{grid-area:c;font:500 11px ui-monospace,Menlo,monospace;font-style:normal;text-align:right;color:var(--mute)}
+.wl small{grid-area:why;color:var(--gold);font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.04em;margin-top:2px}.wl .empty{display:block;color:var(--mute)}
+.wedit{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:240px;overflow:auto;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:#cfd6f3}.wedit label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.regtip{position:fixed;z-index:40;width:270px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,#0c1630f2,#080f22ee);border:1px solid #5ee7ff55;box-shadow:0 18px 40px -18px #000,0 0 24px -10px #5ee7ff;backdrop-filter:blur(10px);font-size:13px}
+.regtip header{display:flex;justify-content:space-between;align-items:center}.regtip header b{font-size:15px}.regtip .x{background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;line-height:1}
+.regtip .st{margin:4px 0 8px;color:var(--mute);font:500 11.5px ui-monospace,Menlo,monospace;display:flex;gap:6px;align-items:center}.regtip .st i{width:7px;height:7px;border-radius:50%;background:#f5c76b}.regtip .st.open i{background:#7fe8ff;box-shadow:0 0 8px #7fe8ff}
+.regtip ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.regtip li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:baseline}.regtip li b{font:600 12.5px ui-monospace,Menlo,monospace}.regtip li em{font:500 11px ui-monospace,Menlo,monospace;font-style:normal;color:var(--mute)}
+.regtip .wait{margin:0;color:var(--mute)}.regtip a{display:inline-block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none}
+body.flying header.hq,body.flying .stage,body.flying .controls{opacity:0;pointer-events:none}
+body.flown header.hq,body.flown .stage,body.flown .controls{animation:flyIn .9s ease both}body.flown .stage{animation-delay:.15s}
+@keyframes flyIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flybrief{position:fixed;left:50%;bottom:calc(var(--hudbar) + 24px);z-index:45;transform:translate(-50%,20px);opacity:0;transition:opacity .5s,transform .5s;padding:12px 20px;border-radius:999px;border:1px solid #f5c76b88;background:#0b1328e6;color:var(--ink);font:600 15px system-ui;cursor:pointer;box-shadow:0 0 30px -8px #f5c76b}
+.flybrief.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){body.flown header.hq,body.flown .stage,body.flown .controls{animation:none}}
+.globebar[hidden]{display:none}.globebar{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:44;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:#0b1328e6;border:1px solid #5ee7ff55;box-shadow:0 0 24px -10px #5ee7ff}
+.globebar button{background:none;border:1px solid transparent;color:var(--ink);font:600 13px system-ui;padding:7px 13px;border-radius:999px;cursor:pointer}.globebar button[aria-pressed=true]{border-color:var(--accent);background:#5ee7ff1f}.globebar .back{color:var(--gold)}.globebar span{color:var(--mute);font-size:12px;padding:0 10px}
+body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-events:none;transition:opacity .5s}
+@media(max-width:700px){.globebar span{display:none}.globebar button{padding:7px 9px;font-size:12px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .loading{color:var(--mute)}
 @media(max-width:1180px){.stage{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(300px,340px)}.dock{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -107,18 +131,21 @@ header.hq{position:relative;z-index:3;display:flex;align-items:center;justify-co
   <h1 id="headline">Reading the overnight data…</h1>
   <p class="sit" id="sit"></p>
   <div class="spacer" id="coreZone"><p class="corekey" id="coreKey" hidden></p></div>
-  <div class="ctas"><button type="button" class="btn" id="speak">▶ Brief me out loud</button><span class="voicewave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="btn ghost" id="cmd">⌘K Search everything</button></div>
+  <div class="ctas"><button type="button" class="btn" id="speak">▶ Brief me out loud</button><span class="voicewave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="btn ghost" id="cmd">⌘K Search everything</button><button type="button" class="btn ghost" id="globeBtn">🌍 Explore the globe</button></div>
   <nav class="dock" id="dock" aria-label="Departments"></nav>
  </section>
  <section class="col since" aria-labelledby="sinceH">
   <div class="glass"><div class="ph"><h2 id="sinceH">Since you were last here</h2><small id="sinceWhen"></small></div><ul class="feed" id="feed"><li class="loading">Loading…</li></ul><p class="note" id="sinceNote"></p></div>
+  <div class="glass watch" id="watch"><div class="ph"><h2 id="watchH">Your watchlist</h2><span id="watchN"></span><button type="button" id="watchBtn" aria-expanded="false" aria-controls="watchEdit">☆ Edit</button></div><ul class="wl" id="watchList" aria-labelledby="watchH"></ul><div class="wedit" id="watchEdit" hidden></div></div>
   <div class="glass"><div class="ph"><h2 id="clockH">On the clock</h2><small>From the brief’s calendar</small></div><ul class="clock" id="clock" aria-labelledby="clockH"></ul></div>
  </section>
  <section class="col attn" aria-labelledby="attnH">
   <div class="glass"><div class="ph"><h2 id="attnH">Direct your attention</h2><small>Ranked by MERLIN</small></div><ol class="queue" id="queue"></ol><p class="note">Points come from unusual data moves (against each series’ own history), the calendar, the brief’s talking point, new advisor rules and your tracked bills.</p></div>
  </section>
 </main>
-<div class="controls"><p id="foot"></p><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
+<div class="controls"><p id="foot"></p><button type="button" id="replayFly">Replay flyover</button><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
+<nav class="globebar" id="globeBar" aria-label="Globe" hidden><button type="button" data-g="am">Americas</button><button type="button" data-g="eu">Europe &amp; Africa</button><button type="button" data-g="as">Asia</button><button type="button" class="back" data-g="">← Back to HQ</button><span>Hover or tap a glowing ring</span></nav>
+<button type="button" class="flybrief" id="flyBrief" hidden>▶ Hear today's top five</button>
 <script src="assets/merlin.js?v=20261217core2"></script>
 <script>
 (async()=>{
@@ -252,13 +279,14 @@ const fr=x=>x-Math.floor(x),hrand=(a,b=0)=>fr(Math.sin(a*12.9898+b*78.233)*43758
 /* ---- night Earth along the bottom of the screen: real coastlines (Natural Earth land mask in assets/earth-land.png),
    city lights, shipping lanes with ships under way, and flights between hubs. The globe itself is drawn once per
    resize into the env canvas; only ships, flights and a few glints move each frame. Counts scale with M.perf.detail(). ---- */
+let globe=null;const GLON={am:-88,eu:12,as:112};
 let env=null,envTop=0,DPR=1,E=null,landData=null,LW=0,LH=0,lanes=[],ships=[],flights=[],hubs=[],links=[],lastE=0;
 const D2R=Math.PI/180;
 {const img=new Image();img.onload=()=>{const c=document.createElement('canvas');LW=c.width=img.width;LH=c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);landData=g.getImageData(0,0,LW,LH).data;if(W){buildEnv();draw()}};img.src='assets/earth-land.png?v=20261216'}
 const landF=(lat,lon)=>{if(!landData)return 0;const fx=(lon+180)/360*LW-.5,fy=(90-lat)/180*LH-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0,at=(x,y)=>landData[((Math.min(LH-1,Math.max(0,y)))*LW+(((x%LW)+LW)%LW))*4]>127?1:0;return(at(x0,y0)*(1-ax)+at(x0+1,y0)*ax)*(1-ay)+(at(x0,y0+1)*(1-ax)+at(x0+1,y0+1)*ax)*ay};
 const isLand=(lat,lon)=>{if(!landData)return false;const x=((Math.floor((lon+180)/360*LW)%LW)+LW)%LW,y=Math.min(LH-1,Math.max(0,Math.floor((90-lat)/180*LH)));return landData[(y*LW+x)*4]>127};
 // [lat, lon, weight 1..10]: the Atlantic world, which is what faces the camera
-const CITIES=[[40.7,-74,10],[42.4,-71.1,6],[39.95,-75.2,6],[38.9,-77,6],[39.3,-76.6,4],[35.2,-80.8,4],[33.75,-84.4,7],[25.8,-80.2,7],[28.5,-81.4,4],[27.95,-82.5,4],[30.3,-81.7,3],[32.8,-79.9,2],[36.85,-76.3,3],[35.8,-78.6,3],[36.2,-86.8,4],[38.25,-85.8,3],[39.1,-84.5,3],[39.96,-83,4],[41.5,-81.7,4],[40.4,-80,4],[42.9,-78.9,3],[43.05,-76.15,2],[42.3,-83,6],[41.9,-87.6,9],[43.05,-87.9,4],[44.98,-93.3,5],[38.6,-90.2,5],[39.1,-94.6,4],[39.77,-86.15,4],[35.15,-90.05,3],[29.95,-90.1,4],[29.76,-95.4,8],[32.8,-96.8,8],[30.3,-97.75,5],[29.4,-98.5,5],[35.5,-97.5,3],[36.15,-95.99,3],[33.5,-86.8,3],[30.7,-88.04,2],[39.74,-105,5],[33.45,-112.07,6],[45.5,-73.6,6],[43.65,-79.4,8],[45.4,-75.7,4],[46.8,-71.2,3],[44.65,-63.6,2],[47.56,-52.7,1],[49.9,-97.1,2],[23.1,-82.4,4],[18.5,-69.9,4],[18.45,-66.1,4],[18.0,-76.8,3],[19.4,-99.1,9],[20.7,-103.35,5],[25.7,-100.3,5],[21.0,-89.6,3],[19.2,-96.1,2],[14.6,-90.5,3],[13.7,-89.2,2],[12.1,-86.25,2],[9.9,-84.1,3],[8.98,-79.5,3],[10.5,-66.9,5],[10.65,-71.6,3],[4.7,-74.1,6],[6.25,-75.6,4],[10.4,-75.5,3],[-0.2,-78.5,3],[-2.2,-79.9,3],[-12.05,-77.05,6],[-3.7,-38.5,4],[-8.05,-34.9,4],[-12.97,-38.5,4],[-15.8,-47.9,4],[-19.9,-43.9,5],[-22.9,-43.2,8],[-23.55,-46.6,10],[-25.4,-49.3,4],[-30.0,-51.2,4],[-34.6,-58.4,8],[-34.9,-56.2,3],[-33.45,-70.65,6],[-1.45,-48.5,3],[51.5,-0.1,9],[53.5,-2.25,5],[52.5,-1.9,5],[53.4,-3.0,3],[55.95,-3.2,2],[55.85,-4.25,3],[53.35,-6.25,4],[51.45,-2.6,2],[48.85,2.35,9],[45.75,4.85,4],[43.3,5.4,4],[43.6,1.45,3],[44.85,-0.6,3],[47.2,-1.55,2],[50.6,3.05,3],[50.85,4.35,5],[51.2,4.4,4],[52.37,4.9,5],[51.9,4.5,5],[52.5,13.4,7],[53.55,10,5],[50.1,8.7,5],[48.15,11.6,5],[51.2,6.8,6],[51.45,7.0,6],[50.95,6.95,5],[48.8,9.2,4],[47.4,8.55,4],[46.2,6.15,3],[45.45,9.2,7],[45.05,7.7,4],[41.9,12.5,6],[40.85,14.25,5],[44.5,11.35,3],[43.8,11.25,3],[45.45,12.3,3],[38.1,13.35,3],[40.4,-3.7,7],[41.4,2.15,6],[39.45,-0.4,4],[37.4,-6.0,4],[36.7,-4.4,3],[43.3,-2.95,3],[38.7,-9.15,5],[41.15,-8.6,4],[48.2,16.4,5],[50.1,14.4,4],[47.5,19.05,4],[52.25,21,5],[50.05,19.95,3],[44.4,26.1,4],[42.7,23.3,3],[44.8,20.45,3],[37.95,23.7,5],[40.6,22.95,3],[41.0,28.95,9],[39.9,32.85,5],[38.4,27.15,4],[55.7,12.55,4],[59.9,10.75,3],[59.3,18.05,4],[60.15,24.95,3],[55.75,37.6,9],[59.95,30.3,6],[50.45,30.5,5],[46.5,30.7,3],[30.05,31.25,9],[31.2,29.9,6],[36.8,10.2,4],[36.75,3.05,5],[35.7,-0.6,3],[33.6,-7.6,5],[34.0,-6.85,3],[31.6,-8.0,3],[35.75,-5.8,3],[32.9,13.2,3],[14.7,-17.45,4],[5.6,-0.2,4],[6.45,3.4,8],[9.05,7.5,4],[12.0,8.5,4],[5.35,-4.0,5],[6.3,-10.8,2],[3.85,11.5,3],[4.05,9.7,3],[-4.3,15.3,6],[-8.85,13.25,5],[32.1,34.8,5],[33.9,35.5,4],[31.95,35.9,4],[33.5,36.3,4],[24.7,46.7,6],[21.5,39.2,5],[25.2,55.3,6],[29.4,47.95,4],[33.3,44.4,6],[15.6,32.5,5],[9.0,38.75,5],[-1.3,36.8,5],[-26.2,28.05,7],[-33.9,18.4,5],[-29.85,31.0,4],[64.15,-21.9,1],[21.3,-157.85,2],[37.77,-122.4,7],[34.05,-118.25,9],[47.6,-122.3,6],[45.5,-122.7,4],[32.7,-117.15,5],[36.17,-115.14,4],[40.76,-111.9,3]];
+const CITIES=[[40.7,-74,10],[42.4,-71.1,6],[39.95,-75.2,6],[38.9,-77,6],[39.3,-76.6,4],[35.2,-80.8,4],[33.75,-84.4,7],[25.8,-80.2,7],[28.5,-81.4,4],[27.95,-82.5,4],[30.3,-81.7,3],[32.8,-79.9,2],[36.85,-76.3,3],[35.8,-78.6,3],[36.2,-86.8,4],[38.25,-85.8,3],[39.1,-84.5,3],[39.96,-83,4],[41.5,-81.7,4],[40.4,-80,4],[42.9,-78.9,3],[43.05,-76.15,2],[42.3,-83,6],[41.9,-87.6,9],[43.05,-87.9,4],[44.98,-93.3,5],[38.6,-90.2,5],[39.1,-94.6,4],[39.77,-86.15,4],[35.15,-90.05,3],[29.95,-90.1,4],[29.76,-95.4,8],[32.8,-96.8,8],[30.3,-97.75,5],[29.4,-98.5,5],[35.5,-97.5,3],[36.15,-95.99,3],[33.5,-86.8,3],[30.7,-88.04,2],[39.74,-105,5],[33.45,-112.07,6],[45.5,-73.6,6],[43.65,-79.4,8],[45.4,-75.7,4],[46.8,-71.2,3],[44.65,-63.6,2],[47.56,-52.7,1],[49.9,-97.1,2],[23.1,-82.4,4],[18.5,-69.9,4],[18.45,-66.1,4],[18.0,-76.8,3],[19.4,-99.1,9],[20.7,-103.35,5],[25.7,-100.3,5],[21.0,-89.6,3],[19.2,-96.1,2],[14.6,-90.5,3],[13.7,-89.2,2],[12.1,-86.25,2],[9.9,-84.1,3],[8.98,-79.5,3],[10.5,-66.9,5],[10.65,-71.6,3],[4.7,-74.1,6],[6.25,-75.6,4],[10.4,-75.5,3],[-0.2,-78.5,3],[-2.2,-79.9,3],[-12.05,-77.05,6],[-3.7,-38.5,4],[-8.05,-34.9,4],[-12.97,-38.5,4],[-15.8,-47.9,4],[-19.9,-43.9,5],[-22.9,-43.2,8],[-23.55,-46.6,10],[-25.4,-49.3,4],[-30.0,-51.2,4],[-34.6,-58.4,8],[-34.9,-56.2,3],[-33.45,-70.65,6],[-1.45,-48.5,3],[51.5,-0.1,9],[53.5,-2.25,5],[52.5,-1.9,5],[53.4,-3.0,3],[55.95,-3.2,2],[55.85,-4.25,3],[53.35,-6.25,4],[51.45,-2.6,2],[48.85,2.35,9],[45.75,4.85,4],[43.3,5.4,4],[43.6,1.45,3],[44.85,-0.6,3],[47.2,-1.55,2],[50.6,3.05,3],[50.85,4.35,5],[51.2,4.4,4],[52.37,4.9,5],[51.9,4.5,5],[52.5,13.4,7],[53.55,10,5],[50.1,8.7,5],[48.15,11.6,5],[51.2,6.8,6],[51.45,7.0,6],[50.95,6.95,5],[48.8,9.2,4],[47.4,8.55,4],[46.2,6.15,3],[45.45,9.2,7],[45.05,7.7,4],[41.9,12.5,6],[40.85,14.25,5],[44.5,11.35,3],[43.8,11.25,3],[45.45,12.3,3],[38.1,13.35,3],[40.4,-3.7,7],[41.4,2.15,6],[39.45,-0.4,4],[37.4,-6.0,4],[36.7,-4.4,3],[43.3,-2.95,3],[38.7,-9.15,5],[41.15,-8.6,4],[48.2,16.4,5],[50.1,14.4,4],[47.5,19.05,4],[52.25,21,5],[50.05,19.95,3],[44.4,26.1,4],[42.7,23.3,3],[44.8,20.45,3],[37.95,23.7,5],[40.6,22.95,3],[41.0,28.95,9],[39.9,32.85,5],[38.4,27.15,4],[55.7,12.55,4],[59.9,10.75,3],[59.3,18.05,4],[60.15,24.95,3],[55.75,37.6,9],[59.95,30.3,6],[50.45,30.5,5],[46.5,30.7,3],[30.05,31.25,9],[31.2,29.9,6],[36.8,10.2,4],[36.75,3.05,5],[35.7,-0.6,3],[33.6,-7.6,5],[34.0,-6.85,3],[31.6,-8.0,3],[35.75,-5.8,3],[32.9,13.2,3],[14.7,-17.45,4],[5.6,-0.2,4],[6.45,3.4,8],[9.05,7.5,4],[12.0,8.5,4],[5.35,-4.0,5],[6.3,-10.8,2],[3.85,11.5,3],[4.05,9.7,3],[-4.3,15.3,6],[-8.85,13.25,5],[32.1,34.8,5],[33.9,35.5,4],[31.95,35.9,4],[33.5,36.3,4],[24.7,46.7,6],[21.5,39.2,5],[25.2,55.3,6],[29.4,47.95,4],[33.3,44.4,6],[15.6,32.5,5],[9.0,38.75,5],[-1.3,36.8,5],[-26.2,28.05,7],[-33.9,18.4,5],[-29.85,31.0,4],[64.15,-21.9,1],[21.3,-157.85,2],[37.77,-122.4,7],[34.05,-118.25,9],[47.6,-122.3,6],[45.5,-122.7,4],[32.7,-117.15,5],[36.17,-115.14,4],[40.76,-111.9,3],[35.7,139.7,10],[34.7,135.5,7],[35.2,136.9,5],[33.6,130.4,4],[37.55,127,9],[35.1,129,5],[39.9,116.4,9],[31.2,121.5,10],[23.1,113.3,9],[22.55,114.05,8],[22.3,114.2,7],[25.03,121.5,6],[30.6,114.3,6],[30.65,104.07,6],[29.56,106.55,5],[34.26,108.95,5],[36.07,120.38,4],[38.9,121.6,4],[41.8,123.4,4],[45.75,126.65,3],[14.6,121,7],[13.75,100.5,7],[1.35,103.8,6],[-6.2,106.8,8],[3.14,101.7,5],[10.8,106.7,6],[21.03,105.85,5],[28.6,77.2,9],[19.07,72.88,9],[12.97,77.6,6],[22.57,88.36,7],[13.08,80.27,5],[17.38,78.48,5],[23.03,72.58,4],[24.86,67.01,6],[31.55,74.35,5],[23.8,90.4,7],[35.7,51.4,7],[-33.87,151.2,5],[-37.8,144.96,4],[-27.47,153.03,3],[-31.95,115.86,2],[-36.85,174.76,2]];
 // shipping lanes as ocean waypoints [lat, lon]
 const LANES=[[[40.4,-73.8],[40.6,-69],[42,-55],[46,-35],[48.6,-15],[49.6,-5],[50.6,0.5],[51.9,3.8]],[[36.0,-5.8],[36.3,-12],[38,-35],[39.8,-60],[40.3,-73]],[[9.4,-79.9],[13,-77.5],[17.5,-74.6],[20.1,-73.6],[24,-72],[33,-74],[40.2,-73.6]],[[29.3,-94.6],[27,-90],[24.2,-83],[24.6,-80],[27.5,-79.6],[33,-75],[45,-35],[49.5,-6],[51.5,2.5]],[[-23.9,-46.3],[-20,-38],[-5,-32],[10,-25],[25,-18],[35.9,-7],[36.0,-5.6]],[[36.0,-5.6],[36.8,0],[37.6,10],[36,15],[34,25],[31.5,32.3]],[[44.5,-63.3],[46,-50],[51,-25],[53.3,-6.5],[53.4,-3.3]],[[6.3,3.3],[4.5,-5],[8,-15],[15,-19],[27,-17],[36,-10],[43.5,-9.5],[48.5,-5.5],[50.5,0.5],[51.9,3.9]],[[-34,18.3],[-25,10],[-5,2],[4,-5]],[[18.3,-64.8],[20,-50],[30,-30],[38,-12],[36.1,-6]],[[25.8,-80],[26.5,-77],[22,-70],[18.6,-67],[15,-62],[10.7,-61.6]],[[37.8,-122.6],[33.7,-118.3]],[[10.5,-75.6],[12,-72],[11,-64],[10.7,-61.5]]];
 function proj(lat,lon,alt=0){const dl=lon-E.lon0,cl=Math.cos(lat),r=E.R*(1+alt),x=r*cl*Math.sin(dl),y=r*(E.cl0*Math.sin(lat)-E.sl0*cl*Math.cos(dl)),z=E.sl0*Math.sin(lat)+E.cl0*cl*Math.cos(dl);return[E.cx+x,E.cy-y,z]}
@@ -299,7 +327,7 @@ function drawSky(t){if(!sky)return;const px=ptr?(ptr.x/W-.5):0,py=ptr?(ptr.y/H-.
  ctx.save();ctx.globalCompositeOperation='lighter';for(const s of sats){const u=fr(s.p+t*s.v),x=s.d>0?u*(W+40)-20:W+20-u*(W+40),y=s.y*H+u*H*.05,b=(Math.floor(t*1.3+s.p*10)%3===0)?1:.45;ctx.globalAlpha=b;ctx.drawImage(SPR.white,x-3,y-3,6,6);ctx.globalAlpha=.15;ctx.strokeStyle='#cfe3ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-s.d*30,y-H*.05*30/(W+40));ctx.stroke()}ctx.restore();ctx.globalAlpha=1}
 // the market clock: where the sun sits on Earth's edge (0 = open, 1 = close), or null at night
 function sunPos(){const et=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),m=et.getHours()*60+et.getMinutes(),wd=et.getDay(),f=(m-570)/390;if(wd===0||wd===6)return null;return f<-.25||f>1.25?null:f}
-function sunrise(t){if(!CLOCK||!E)return;const f=new URLSearchParams(location.search).has('sun')?+new URLSearchParams(location.search).get('sun'):sunPos();if(f==null)return;
+function sunrise(t){if(!CLOCK||!E||globe)return;const f=new URLSearchParams(location.search).has('sun')?+new URLSearchParams(location.search).get('sun'):sunPos();if(f==null)return;
  const ff=Math.min(1.05,Math.max(-.05,f)),span=W>=960?Math.min(.84,2*Math.asin(Math.min(1,W*.23/E.R))/Math.PI):.84,a=Math.PI*(1.5-span/2+span*ff),x=E.cx+Math.cos(a)*E.R,y=E.cy+Math.sin(a)*E.R,edge=f<0||f>1?.5:1,s=Math.min(W,H);ctx.save();ctx.globalCompositeOperation='lighter';
  const g=ctx.createRadialGradient(x,y,0,x,y,s*.55);g.addColorStop(0,`rgba(255,240,210,${.9*edge})`);g.addColorStop(.06,`rgba(255,200,120,${.55*edge})`);g.addColorStop(.3,`rgba(255,130,80,${.14*edge})`);g.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=g;ctx.fillRect(x-s*.55,y-s*.55,s*1.1,s*1.1);
  // limb lit by the sun, and a starburst
@@ -307,7 +335,7 @@ function sunrise(t){if(!CLOCK||!E)return;const f=new URLSearchParams(location.se
  ctx.globalAlpha=.8*edge;ctx.drawImage(SPR.white,x-s*.5,y-5,s,10);ctx.drawImage(SPR.white,x-4,y-s*.12,8,s*.24);ctx.globalAlpha=edge;ctx.drawImage(SPR.white,x-22,y-22,44,44);ctx.restore()}
 function buildEnv(){
  const narrow=W<960,det=M.perf.detail?M.perf.detail():1;
- const R=narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=H*(narrow?.76:.64),lat0=(narrow?-40:-22)*D2R,lon0=(narrow?-68:-22)*D2R;
+ const G=globe?Math.min(W*.46,H*.4):0,R=globe?G:narrow?Math.max(W*1.7,600):Math.max(W*.78,900),limb=globe?H*.54-G:H*(narrow?.76:.64),lat0=(globe?24:narrow?-40:-22)*D2R,lon0=(globe?GLON[globe]:narrow?-68:-22)*D2R;
  E={R,cx:W/2,cy:limb+R,lat0,lon0,cl0:Math.cos(lat0),sl0:Math.sin(lat0),limb};
  envTop=Math.max(0,Math.floor(limb-H*.12));const eh=Math.max(1,H-envTop);
  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*DPR));c.height=Math.max(1,Math.round(eh*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);g.translate(0,-envTop);
@@ -330,7 +358,7 @@ function buildEnv(){
   for(let i=0;i<n;i++){const a=la+gauss()*spr,b=lo+gauss()*spr*1.3;if(!isLand(a,b))continue;const[x,y,z]=proj(a*D2R,b*D2R);if(z<0)continue;const hot=rnd();g.fillStyle=hot<.12?'rgba(255,244,220,.95)':`rgba(255,${190+rnd()*40|0},${100+rnd()*60|0},${.35+rnd()*.55})`;const sz=hot<.12?1.8:1.3;g.fillRect(x,y,sz,sz*Math.max(.5,z))}
   const gs=(6+w*3.2)*(.6+z0*.6);g.globalAlpha=.3+w*.045;g.drawImage(SPR.gold,x0-gs,y0-gs*z0*.8,gs*2,gs*2*z0*.8);g.globalAlpha=1;hubs.push({x:x0,y:y0,z:z0,w,la:la*D2R,lo:lo*D2R})}
  // rural scatter
- if(landData)for(let i=0;i<2600*det;i++){const la=-35+rnd()*95,lo=-130+rnd()*175;if(!isLand(la,lo))continue;const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0||y<limb||x<0||x>W)continue;g.fillStyle=`rgba(255,205,140,${.12+rnd()*.3})`;g.fillRect(x,y,1,1)}
+ if(landData)for(let i=0;i<(globe?5200:2600)*det;i++){const la=-40+rnd()*100,lo=globe?-180+rnd()*360:-130+rnd()*175;if(!isLand(la,lo))continue;const[x,y,z]=proj(la*D2R,lo*D2R);if(z<0||y<limb||x<0||x>W)continue;g.fillStyle=`rgba(255,205,140,${.12+rnd()*.3})`;g.fillRect(x,y,1,1)}
  // shipping lanes
  lanes=LANES.map(densify);g.setLineDash([3,5]);g.strokeStyle='rgba(120,200,255,.16)';for(const L of lanes){g.beginPath();let m=0;for(const[la,lo]of L){const[x,y,z]=proj(la,lo);if(z<0){m=0;continue}m?g.lineTo(x,y):g.moveTo(x,y);m=1}g.stroke()}g.setLineDash([]);
  g.restore();
@@ -344,9 +372,9 @@ function buildEnv(){
 function newFlight(big,i){const a=big[Math.floor(Math.random()*big.length)];let b=a;for(let k=0;k<6&&(b===a||Math.hypot(b.x-a.x,b.y-a.y)<60);k++)b=big[Math.floor(Math.random()*big.length)];return{p:gc([a.la,a.lo],[b.la,b.lo]),u:i===undefined?0:Math.random(),v:.05+Math.random()*.05,c:Math.random()<.5?SPR.cyan:SPR.white}}
 function earthLive(t,{cx,cy,cr}){if(!E)return;const dt=lastE?Math.min(.1,Math.max(0,t-lastE)):0;lastE=t;ctx.save();ctx.globalCompositeOperation='lighter';
  // the core's reflection on the night side
- if(cy<E.limb){ctx.globalAlpha=.3;ctx.drawImage(SPR.violet,cx-cr*1.6,E.limb-cr*.4,cr*3.2,H-E.limb+cr);ctx.globalAlpha=1}
+ if(!globe&&cy<E.limb){ctx.globalAlpha=.3;ctx.drawImage(SPR.violet,cx-cr*1.6,E.limb-cr*.4,cr*3.2,H-E.limb+cr);ctx.globalAlpha=1}
  // data uplinks from the core down to the biggest cities
- links.forEach((h,i)=>{const mx=(cx+h.x)/2,my=Math.min(cy,h.y)+(h.y-cy)*.15;ctx.strokeStyle='rgba(245,199,107,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy+cr);ctx.quadraticCurveTo(mx,my,h.x,h.y);ctx.stroke();
+ (globe?[]:links).forEach((h,i)=>{const mx=(cx+h.x)/2,my=Math.min(cy,h.y)+(h.y-cy)*.15;ctx.strokeStyle='rgba(245,199,107,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy+cr);ctx.quadraticCurveTo(mx,my,h.x,h.y);ctx.stroke();
   const k=fr(t*.22+i*.37),q=1-k,x=q*q*cx+2*q*k*mx+k*k*h.x,y=q*q*(cy+cr)+2*q*k*my+k*k*h.y;ctx.globalAlpha=.8;ctx.drawImage(SPR.gold,x-5,y-5,10,10);ctx.globalAlpha=.35+.3*Math.sin(t*2+i);ctx.drawImage(SPR.gold,h.x-12,h.y-6,24,12);ctx.globalAlpha=1});
  // ships with short wakes
  for(const s of ships){s.u+=s.v*dt;if(s.u>1)s.u-=1;if(s.u<0)s.u+=1;const L=lanes[s.l];const[la,lo]=along(L,s.u),[x,y,z]=proj(la,lo);if(z<.01||y<E.limb||x<-10||x>W+10)continue;
@@ -379,14 +407,62 @@ function coreKey(){const k=$('coreKey');if(!k)return;k.replaceChildren(
  el('span',{},el('i',{style:'--k:#f5c76b'}),`Gold arc = ${urgent} of 5 priorities urgent`),
  el('span',{},el('i',{style:'--k:linear-gradient(90deg,#a77bff,#2dd4bf)'}),'Orbs = departments, brighter = more to read'));k.hidden=false}
 coreKey();
+/* ---- the world on the globe: hover or tap a region for its local time, whether its main exchange is open, and its numbers ---- */
+const REGIONS=[
+ {k:'us',n:'United States',la:39,lo:-98,tz:'America/New_York',ex:'NYSE',h:[570,960],ids:['SP500','NASDAQCOM','DGS10','VIXCLS'],go:'markets.html'},
+ {k:'ca',n:'Canada',la:55,lo:-100,tz:'America/Toronto',ex:'Toronto',h:[570,960],ids:['DEXCAUS']},
+ {k:'mx',n:'Mexico',la:22,lo:-101,tz:'America/Mexico_City',ex:'Mexico City',h:[510,900],ids:['DEXMXUS']},
+ {k:'br',n:'Brazil',la:-12,lo:-50,tz:'America/Sao_Paulo',ex:'São Paulo',h:[600,1020],ids:['DEXBZUS']},
+ {k:'uk',n:'United Kingdom',la:53,lo:-1.8,tz:'Europe/London',ex:'London',h:[480,990],ids:['DEXUSUK','DCOILBRENTEU']},
+ {k:'eu',n:'Euro area',la:49,lo:9,tz:'Europe/Berlin',ex:'Frankfurt',h:[540,1050],ids:['DEXUSEU','DCOILBRENTEU']},
+ {k:'me',n:'Middle East',la:25,lo:46,tz:'Asia/Riyadh',ex:'Riyadh',h:[600,900],days:[0,1,2,3,4],ids:['DCOILBRENTEU','DCOILWTICO']},
+ {k:'jp',n:'Japan',la:36,lo:138,tz:'Asia/Tokyo',ex:'Tokyo',h:[540,930],ids:['NIKKEI225','DEXJPUS']},
+ {k:'cn',n:'China',la:33,lo:112,tz:'Asia/Shanghai',ex:'Shanghai',h:[570,900],ids:['DEXCHUS']}];
+const exState=r=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:r.tz})),m=d.getHours()*60+d.getMinutes(),wd=d.getDay(),days=r.days||[1,2,3,4,5],open=days.includes(wd)&&m>=r.h[0]&&m<r.h[1];
+ const tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return{open,tm,txt:open?`${r.ex} open, closes in ${Math.floor((r.h[1]-m)/60)}h ${String((r.h[1]-m)%60).padStart(2,'0')}m`:!days.includes(wd)?`${r.ex} closed for the weekend`:m<r.h[0]?`${r.ex} opens in ${Math.floor((r.h[0]-m)/60)}h ${String((r.h[0]-m)%60).padStart(2,'0')}m`:`${r.ex} closed for the day`}};
+let rhit=[],pinned=null,hoverR=null;const tipEl=el('div',{class:'regtip',hidden:true,role:'dialog','aria-live':'polite'});document.body.append(tipEl);
+function regionTip(r,x,y){const st=exState(r),rows=r.ids.map(id=>{const s=S(id),L=s&&M.latest(s);return L?el('li',{},el('span',{text:s.label}),el('b',{text:M.fmtVal(s,L.v)}),el('em',{class:L.ch.d>0?'up':L.ch.d<0?'down':'',text:L.ch.t||'unchanged'})):null}).filter(Boolean);
+ tipEl.replaceChildren(el('header',{},el('b',{text:r.n}),el('button',{type:'button',class:'x','aria-label':'Close',text:'×',onclick:()=>{pinned=null;tipEl.hidden=true}})),
+  el('p',{class:'st'+(st.open?' open':'')},el('i'),`${st.tm} local · ${st.txt}`),rows.length?el('ul',{},...rows):el('p',{class:'wait',text:'Its numbers arrive with the next data pull.'}),r.go?el('a',{href:r.go,text:'Open Markets →'}):'');
+ tipEl.hidden=false;const w=tipEl.offsetWidth,h=tipEl.offsetHeight;tipEl.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';tipEl.style.top=Math.max(8,y-h-18)+'px'}
+function regionMarks(t){rhit=[];if(!E)return;ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const r of REGIONS){const[x,y,z]=proj(r.la*D2R,r.lo*D2R);if(z<.04||y<E.limb+6||x<20||x>W-20||y>H-10)continue;const st=exState(r),on=pinned===r||hoverR===r,col=st.open?'#7fe8ff':'#f5c76b',pulse=.5+.5*Math.sin(t*2.2+r.la);
+  ctx.strokeStyle=M.hexA(col,on?.95:.55+.3*pulse);ctx.lineWidth=on?2:1.2;ctx.beginPath();ctx.ellipse(x,y,(on?11:7+3*pulse)*1,(on?11:7+3*pulse)*Math.max(.45,z),0,0,7);ctx.stroke();ctx.globalAlpha=.9;ctx.drawImage(SPR.white,x-4,y-4,8,8);ctx.globalAlpha=1;
+  if(on||W>=960){ctx.font='600 10px ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=M.hexA(col,on?1:.75);ctx.fillText(r.n.toUpperCase(),x,y+10)}
+  rhit.push({r,x,y})}ctx.restore();window.__merlinRegions=rhit}
+const nearR=e=>rhit.find(h=>Math.hypot(h.x-e.clientX,h.y-e.clientY)<18);
+
+/* ---- watchlist: the numbers you star, flagged when today's move is unusual for that series ---- */
+const WDEF=['SP500','DGS10','MORTGAGE30US','VIXCLS','DCOILWTICO'];
+function watch(){const box=$('watch');if(!box)return;const ids=M.store.get('watch',WDEF).filter(id=>S(id)),rows=ids.map(id=>{const s=S(id),L=M.latest(s),z=M.surprise(s),hot=z&&Math.abs(z.z)>=2;return{s,L,z,hot}}).sort((a,b)=>b.hot-a.hot);
+ const n=rows.filter(r=>r.hot).length;$('watchN').textContent=n?`${n} unusual move${n>1?'s':''}`:'All quiet';$('watchN').className=n?'hot':'';
+ $('watchList').replaceChildren(...(rows.length?rows.map(({s,L,z,hot})=>{const v=M.win(s).map(o=>o[1]).slice(-40),lo=Math.min(...v),hi=Math.max(...v),pts=v.map((y,i)=>`${(i/(v.length-1||1)*60).toFixed(1)},${(16-(y-lo)/((hi-lo)||1)*14).toFixed(1)}`).join(' ');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 60 18');svg.setAttribute('aria-hidden','true');svg.innerHTML=`<polyline fill="none" stroke="currentColor" stroke-width="1.4" points="${pts}"/>`;
+  return el('li',{class:hot?'hot':''},el('span',{class:'nm',text:s.label}),svg,el('b',{text:M.fmtVal(s,L.v)}),el('em',{class:L.ch.d>0?'up':L.ch.d<0?'down':'',text:L.ch.t||'—'}),hot?el('small',{text:`${Math.abs(z.z).toFixed(1)}× its usual move`}):'')}):[el('li',{class:'empty',text:'Star a few numbers to watch them here.'})]));
+ const ed=$('watchEdit');if(!ed.hidden){const all=series.slice().sort((a,b)=>a.label.localeCompare(b.label));ed.replaceChildren(...all.map(s=>el('label',{},el('input',{type:'checkbox',checked:ids.includes(s.id)||null,onchange:e=>{const cur=M.store.get('watch',WDEF).filter(x=>x!==s.id);if(e.target.checked)cur.push(s.id);M.store.set('watch',cur);watch()}}),s.label)))}}
+$('watchBtn').onclick=()=>{const ed=$('watchEdit');ed.hidden=!ed.hidden;$('watchBtn').textContent=ed.hidden?'☆ Edit':'Done';$('watchBtn').setAttribute('aria-expanded',String(!ed.hidden));watch()};
+watch();
+
+/* ---- the morning flyover: on the first visit each day the camera falls from deep space to the nucleus ---- */
+const FLY=4.2;let fly=null;
+const startFly=()=>{if(M.reduced)return;fly={t0:performance.now()};document.body.classList.add('flying');kick()};
+const flyCam=()=>{if(!fly)return null;const p=Math.min(1,(performance.now()-fly.t0)/1000/FLY),k=1-Math.pow(1-p,3);if(p>=1){fly=null;document.body.classList.remove('flying');document.body.classList.add('flown');flyDone();return null}return k};
+function flyDone(){const b=$('flyBrief');if(!b||!M.voice.ok)return;b.hidden=false;setTimeout(()=>b.classList.add('show'),30);setTimeout(()=>{b.classList.remove('show');setTimeout(()=>b.hidden=true,600)},12000)}
+$('flyBrief').onclick=()=>{$('flyBrief').hidden=true;sp.click()};
+const setGlobe=g=>{globe=g||null;document.body.classList.toggle('globe',!!globe);$('globeBar').hidden=!globe;pinned=null;hoverR=null;tipEl.hidden=true;$('globeBar').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===globe)));if(globe)window.scrollTo({top:0,behavior:'instant'});buildEnv();kick();if(paused)draw()};
+$('globeBtn').onclick=()=>setGlobe('am');$('globeBar').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setGlobe(b.dataset.g)};addEventListener('keydown',e=>{if(e.key==='Escape'&&globe)setGlobe(null)});
+$('replayFly').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});startFly()};
+const wantFly=M.store.get('flown',null)!==M.todayNY||new URLSearchParams(location.search).has('fly');if(wantFly){M.store.set('flown',M.todayNY);document.body.classList.add('flying')}
 function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.42:.44),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
 function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();buildSky();draw()}
-function draw(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
+function draw(){const cam=flyCam();ctx.save();if(cam!=null){const sc=3.2+(1-3.2)*cam,Cx=W*.32+(W/2-W*.32)*cam,Cy=H*.12+(H/2-H*.12)*cam;ctx.translate(W/2,H/2);ctx.scale(sc,sc);ctx.translate(-Cx,-Cy)}drawScene();ctx.restore();if(cam!=null)warp(1-cam)}
+function warp(a){if(a<.05)return;ctx.save();ctx.globalCompositeOperation='lighter';const cx=W/2,cy=H/2;for(let i=0;i<90;i++){const ang=hrand(i,31)*7,d0=hrand(i,32)*Math.max(W,H)*.7,len=40+260*a*hrand(i,33);ctx.strokeStyle=`rgba(200,220,255,${.5*a*hrand(i,34)})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx+Math.cos(ang)*d0,cy+Math.sin(ang)*d0);ctx.lineTo(cx+Math.cos(ang)*(d0+len),cy+Math.sin(ang)*(d0+len));ctx.stroke()}ctx.restore()}
+function drawScene(){CI=core();const{cx,cy,cr,rx}=CI,ry=rx*.36;
  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0a1130');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  for(const[x,y,r,ph]of stars){ctx.globalAlpha=.2+.55*Math.abs(Math.sin(t*.6+ph));ctx.fillStyle=ph>5.3?'#f5c76b':'#cdd6ff';ctx.fillRect(x*W,y*H,r,r)}ctx.globalAlpha=1;
  drawSky(t);
  FX.back(ctx,t,CI);
- FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);sunrise(t);earthLive(t,CI);FX.halo(ctx,t,CI,null);disk(t,CI,0);
+ FX.step(t,CI);FX.trails(ctx);env&&ctx.drawImage(env,0,envTop,W,env.height/DPR);sunrise(t);earthLive(t,CI);regionMarks(t);if(globe){hit=[];return}FX.halo(ctx,t,CI,null);disk(t,CI,0);
  // stations
  const st=deps.map((k,i)=>{const a=-Math.PI/2+i/deps.length*Math.PI*2+t*.045,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,depth=(Math.sin(a)+1)/2,h=heat[k]/hMax;return{k,a,x,y,depth,h,col:DEPT[k][2]}});
  ctx.strokeStyle='rgba(245,199,107,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();
@@ -417,11 +493,13 @@ const kick=()=>{if(!raf&&!paused&&!document.hidden){last=0;raf=requestAnimationF
 let rsz=0,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<1)return;rw=innerWidth;rh=innerHeight;resize()},150)});M.perf.onChange(resize);addEventListener('scroll',()=>{if(paused)draw()},{passive:true});document.addEventListener('visibilitychange',kick);
 const over=e=>!e.target.closest('.glass,.dock,a,button,header,.controls,.hud-bar');
 const near=e=>hit.find(h=>Math.hypot(h.x-e.clientX,h.y-e.clientY)<h.r);
+addEventListener('pointermove',e=>{if(!over(e)||near(e)){if(hoverR&&!pinned){hoverR=null;tipEl.hidden=true}return}const h=nearR(e);if(h){document.body.style.cursor='pointer';if(hoverR!==h.r){hoverR=h.r;if(!pinned)regionTip(h.r,h.x,h.y)}}else if(hoverR){hoverR=null;if(!pinned)tipEl.hidden=true}},{passive:true});
+addEventListener('click',e=>{if(!over(e)||near(e))return;const h=nearR(e);if(h){pinned=h.r;regionTip(h.r,h.x,h.y)}else if(pinned&&!e.target.closest('.regtip')){pinned=null;tipEl.hidden=true}});
 addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};FX.pointer(ptr);if(!over(e)){document.body.style.cursor='';return}const h=near(e);document.body.style.cursor=h?'pointer':'';if((h?.k||null)!==focus&&!e.target.closest('.att'))setFocus(h?.k||null)},{passive:true});
 addEventListener('click',e=>{if(!over(e))return;const h=near(e);if(h)location.href=DEPT[h.k][1]});
 const pb=$('pause'),sync=()=>{pb.textContent=paused?'Play motion':'Pause motion';pb.setAttribute('aria-pressed',String(paused))};pb.onclick=()=>{paused=!paused;sync();kick()};sync();
 $('speed').onchange=e=>{rate=+e.target.value};
-resize();kick();
+resize();kick();if(wantFly)startFly();
 })();
 </script>
 </body>
