@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Human Behavior</title>
-<meta name="description" content="Investor psychology for financial advisors: a live fear and greed reading, the biases it stirs up, and what to say to clients.">
+<meta name="description" content="Investor psychology: a live fear and greed reading, the biases it stirs up, and why people act or don’t.">
 <link rel="stylesheet" href="assets/merlin.css?v=20261217behavior2">
 <link rel="stylesheet" href="assets/hud.css?v=20261217behavior2">
 <style>:root{--accent:#fb7185}
@@ -86,14 +86,14 @@ const mode=score==null?'any':score<45?'fear':score>55?'greed':'any';
 
 /* ---- hero ---- */
 const hero=M.heroMarkup({eyebrow:'Human behavior desk · Investor psychology',
- title:score==null?'How the crowd feels, and what it makes clients do':`The crowd reads ${Z[1].toLowerCase()} today`,
- lede:'Markets move on numbers, but clients act on feelings. This desk measures the crowd’s mood from public data, flags the biases that mood tends to trigger, and gives you words for the client conversation that follows.',
+ title:score==null?'How the crowd feels, and what it makes people do':`The crowd reads ${Z[1].toLowerCase()} today`,
+ lede:'Markets move on numbers, but people act on feelings. This desk measures the crowd’s mood from public data, flags the biases that mood tends to trigger, and explains why people act, or freeze, when it matters.',
  chips:[score!=null&&M.chip(`Mood ${score} of 100 · ${Z[1]}`,Z[2]),mo!=null&&M.chip(`A month ago: ${Math.round(mo)}`),M.chip('Built from 6 official readings')].filter(Boolean),cta:['#mood','See the mood ↓']});
 app.append(hero);
 M.hero(hero,{accent:AC,motif:'constellation',nodes:(today?.parts||[]).map(p=>({key:p.c.key,label:p.c.label,change:Math.round(p.s)+'/100',d:p.s>55?1:p.s<45?-1:0})),mood:score==null?1:.5+(100-score)/80,dir:score==null?0:score>55?1:score<45?-1:0});
 
 const W=el('div',{class:'wrap'});app.append(W);
-W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#mood','Crowd mood'],['#inputs','What feeds it'],['#biases','Biases to watch'],['#act','Why people act, or don’t'],['#coach','Client coach'],['#math','Loss math']].map(([h,t])=>el('a',{href:h,text:t}))));
+W.append(el('nav',{class:'jumps','aria-label':'On this page'},[['#mood','Crowd mood'],['#inputs','What feeds it'],['#biases','Biases to watch'],['#act','Why people act, or don’t'],['#coach','Check yourself'],['#math','Loss math']].map(([h,t])=>el('a',{href:h,text:t}))));
 
 /* ---- mood gauge ---- */
 const gauge=v=>{const s=M.sv('svg',{viewBox:'0 0 300 180',role:'img','aria-label':`Crowd mood ${v} of 100, ${zone(v)[1]}`});
@@ -104,16 +104,16 @@ const gauge=v=>{const s=M.sv('svg',{viewBox:'0 0 300 180',role:'img','aria-label
  t(cx,cy-30,'score',String(v));const z=zone(v),l=M.sv('text',{x:cx,y:cy-6,class:'lab','text-anchor':'middle',fill:z[2]});l.textContent=z[1];s.append(l);
  t(14,cy+22,'ends','FEAR 0','start');t(286,cy+22,'ends','100 GREED','end');return s};
 const TELL={
- 'Extreme fear':['Clients are likely nervous, and some will want out.','Fear this deep has often shown up near the worst point of a decline, which is exactly when selling locks in the loss. Expect calls about moving to cash. Your job this week is to slow decisions down, not to predict the bottom.','“Feeling this way right now is normal. The plan was built for weeks like this one. Let’s look at what you need cash for in the next few years, and leave the rest working.”'],
- 'Fear':['Worry is ahead of the data.','Clients may be watching the news more and checking balances more often. This is when recency bias and loss aversion do the most damage.','“Markets get bumpy, and that’s the price of long-term growth. Nothing in your plan has changed. Let’s check that your emergency cash is where it should be.”'],
- 'Neutral':['The crowd is calm, a good time for planning.','With no strong emotion in the air, clients can think clearly. Use the quiet to rebalance, review risk tolerance and agree on what you will both do in the next downturn.','“Things are steady, so let’s use the calm to set the rules we’ll follow when it isn’t.”'],
- 'Greed':['Confidence is high, and so is the temptation to chase.','Clients may ask about hot stocks, crypto or adding risk after a good run. Overconfidence and fear of missing out peak here.','“It’s been a good stretch. This is a smart moment to take some gains back to target, so the plan stays in balance.”'],
- 'Extreme greed':['Euphoria. Risk feels small exactly when it is largest.','Crowds feel safest near tops. Expect requests to concentrate in winners or borrow to invest. Rebalancing now is the disciplined move, though it can feel wrong.','“When everyone feels great, it’s worth trimming what has run up. We’re not predicting a drop, just keeping your risk where you chose it.”']};
+ 'Extreme fear':['People are nervous, and many want out.','Fear this deep has often shown up near the worst point of a decline, which is exactly when selling locks in the loss. Headlines will sound urgent. This is a week to slow decisions down, not to predict the bottom.','Feeling this way is normal. A plan is built for weeks like this one. Separate the money needed in the next few years from the money that has time to recover.'],
+ 'Fear':['Worry is ahead of the data.','People watch the news more and check balances more often. This is when recency bias and loss aversion do the most damage.','Markets get bumpy; that is the price of long-term growth. Ask what has actually changed in your own plan. Usually nothing has.'],
+ 'Neutral':['The crowd is calm, a good time for planning.','With no strong emotion in the air, people think more clearly. The quiet is a good time to rebalance and decide in advance what you will do in the next downturn.','Write down the rules you will follow when markets are not calm, while it is easy to think straight.'],
+ 'Greed':['Confidence is high, and so is the temptation to chase.','After a good run, people pile into hot stocks, crypto and whatever is up the most. Overconfidence and fear of missing out peak here.','A good stretch is a smart moment to take some gains back to target, so the mix stays where you chose it.'],
+ 'Extreme greed':['Euphoria. Risk feels small exactly when it is largest.','Crowds feel safest near tops, and people concentrate in winners or borrow to invest. Rebalancing is the disciplined move, though it can feel wrong.','When everyone feels great, trim what has run up. It is not a prediction of a drop, just keeping risk where you chose it.']};
 if(today){const T=TELL[Z[1]],chg=(a,lbl)=>a==null?null:el('span',{},lbl+': ',el('b',{text:String(Math.round(a))}),` (${M.signed(score-a,0)})`);
  const chart=el('div');
  W.append(M.section('mood','Crowd mood','Fear and greed, measured',`A Merlin reading from ${COMP.length} public data series, as of ${M.fmtDay(days.at(-1),{month:'short',day:'numeric'})}. It is our own composite, not the CNN Fear & Greed Index.`,
   el('div',{class:'panel'},el('div',{class:'mood'},el('div',{class:'gauge'},gauge(score)),
-   el('div',{class:'read'},el('h3',{text:T[0]}),el('p',{text:T[1]}),el('div',{class:'then'},chg(wk,'1 week ago'),chg(mo,'1 month ago')),el('p',{class:'say'},el('b',{text:'Say it to a client'}),T[2]))),
+   el('div',{class:'read'},el('h3',{text:T[0]}),el('p',{text:T[1]}),el('div',{class:'then'},chg(wk,'1 week ago'),chg(mo,'1 month ago')),el('p',{class:'say'},el('b',{text:'Worth remembering'}),T[2]))),
    hist.length>10?el('div',{style:'margin-top:18px'},el('p',{class:'note',text:'Mood over the last few months (0 = extreme fear, 100 = extreme greed)'}),chart):null)));
  if(hist.length>10)M.lineChart(chart,[{obs:hist,label:'Crowd mood',color:AC}],{fmt:v=>Math.round(v)+'',height:180});
 
@@ -128,34 +128,34 @@ if(today){const T=TELL[Z[1]],chg=(a,lbl)=>a==null?null:el('span',{},lbl+': ',el(
 /* ---- biases ---- */
 /* [name, mode it flares in, what it is, how it shows up, what to say] */
 const BIAS=[
- ['Loss aversion','fear','Losses hurt about twice as much as equal gains feel good, a finding from Kahneman and Tversky’s prospect theory.','A client who calmly rode a 20% gain now wants to sell after a 10% drop.','“Let’s measure this against your plan, not against last month’s high.”'],
- ['Recency bias','any','Treating what just happened as what will keep happening.','After a bad month, the client expects more bad months; after a great year, more great years.','“The last few weeks are one chapter. Your plan is built on decades of data.”'],
- ['Herding','any','Following what everyone else seems to be doing.','“My neighbor moved everything to cash,” or “everyone at work owns this stock.”','“What fits your neighbor may not fit your goals or timeline. Let’s look at yours.”'],
- ['Overconfidence','greed','Overrating one’s own skill at picking winners or timing the market.','More trading, bigger single-stock bets, dismissing diversification after a run of wins.','“You’ve made good calls. Let’s cap any one idea so a miss can’t derail the plan.”'],
- ['Fear of missing out','greed','The pull to jump in because others are making money.','Sudden interest in whatever is up the most: a theme, a coin, a hot IPO.','“If you want to explore it, let’s size it so that losing it all wouldn’t hurt your plan.”'],
- ['Anchoring','fear','Fixating on a reference number, such as a purchase price or an old account high.','“I’ll sell once it gets back to what I paid.”','“The market doesn’t know what you paid. Would you buy it today at this price?”'],
- ['Disposition effect','any','Selling winners too early and holding losers too long.','Trimming the strong positions to “lock in gains” while keeping the laggards.','“Let’s judge each holding on where it’s going, and see if a loss can save you taxes.”'],
- ['Mental accounting','any','Treating money differently depending on which “bucket” it came from.','Spending a bonus freely while carrying credit card debt, or keeping too much in checking.','“A dollar is a dollar. Let’s point each one at the job that helps you most.”'],
- ['Status quo bias','fear','Preferring to do nothing, even when a change clearly helps.','An old 401(k) never rolled over, a beneficiary form from 2009, cash that never got invested.','“Let’s pick one small step today and put the next one on the calendar.”'],
- ['Confirmation bias','greed','Seeking out only the news that agrees with what you already believe.','A client forwards articles that all support the trade they already want to make.','“Let’s look at the best case against this idea before we act.”']];
+ ['Loss aversion','fear','Losses hurt about twice as much as equal gains feel good, a finding from Kahneman and Tversky’s prospect theory.','Calmly riding a 20% gain, then wanting to sell everything after a 10% drop.','Measure it against the long-term plan, not against last month’s high.'],
+ ['Recency bias','any','Treating what just happened as what will keep happening.','After a bad month, expecting more bad months; after a great year, more great years.','The last few weeks are one chapter. Long-term plans rest on decades of data.'],
+ ['Herding','any','Following what everyone else seems to be doing.','“My neighbor moved everything to cash,” or “everyone at work owns this stock.”','What fits someone else may not fit your goals or timeline.'],
+ ['Overconfidence','greed','Overrating one’s own skill at picking winners or timing the market.','More trading, bigger single-stock bets, dismissing diversification after a run of wins.','Cap any one idea so that being wrong can’t derail the plan.'],
+ ['Fear of missing out','greed','The pull to jump in because others are making money.','Sudden interest in whatever is up the most: a theme, a coin, a hot IPO.','If you want in, size it so that losing all of it wouldn’t hurt.'],
+ ['Anchoring','fear','Fixating on a reference number, such as a purchase price or an old account high.','“I’ll sell once it gets back to what I paid.”','The market doesn’t know what you paid. Would you buy it today at this price?'],
+ ['Disposition effect','any','Selling winners too early and holding losers too long.','Trimming the strong positions to “lock in gains” while keeping the laggards.','Judge each holding on where it’s going, not where it’s been.'],
+ ['Mental accounting','any','Treating money differently depending on which “bucket” it came from.','Spending a bonus freely while carrying credit card debt, or keeping too much in checking.','A dollar is a dollar. Point each one at the job that helps most.'],
+ ['Status quo bias','fear','Preferring to do nothing, even when a change clearly helps.','An old 401(k) never rolled over, a beneficiary form from 2009, cash that never got invested.','Pick one small step today and put the next one on the calendar.'],
+ ['Confirmation bias','greed','Seeking out only the news that agrees with what you already believe.','Reading only the articles that support the trade you already want to make.','Look for the best case against an idea before acting on it.']];
 const bx=el('div',{class:'cards'}),order=mode==='any'?BIAS:[...BIAS].sort((a,b)=>(b[1]===mode)-(a[1]===mode));
 M.infoCards(bx,order.map(([n,m,w,how,say])=>({tag:m==='any'?'Any market':m==='fear'?'Flares in fearful markets':'Flares in greedy markets',title:n,text:w,color:AC,motif:m==='fear'?'shield':m==='greed'?'markets':'constellation',
  status:m===mode?{label:'Watch for it now',kind:'caution'}:null,
- extra:el('div',{},el('p',{class:'note',style:'margin:6px 0 0'},el('b',{text:'Shows up as: '}),how),el('p',{class:'say'},el('b',{text:'Try saying'}),say))})),{art:innerWidth>=760});
-W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost investors money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost investors money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged.`,bx));
+ extra:el('div',{},el('p',{class:'note',style:'margin:6px 0 0'},el('b',{text:'Shows up as: '}),how),el('p',{class:'say'},el('b',{text:'Try instead'}),say))})),{art:innerWidth>=760});
+W.append(M.section('biases','Behavioral finance','Biases to watch for',mode==='any'?'Ten common mental shortcuts that cost people money. The mood is neutral, so none is flagged.':`Ten common mental shortcuts that cost people money. The ones that flare in ${mode==='fear'?'fearful':'greedy'} markets are first and flagged.`,bx));
 
 /* ---- why people act, or don't ---- */
 const STALL=[
  ['Present bias','A reward today feels bigger than a larger one later, so the future keeps getting postponed.','“I’ll start maxing out the 401(k) next year.” Every year.'],
- ['Too many choices','When the menu is long, the easiest choice is to choose nothing.','A 30-fund plan menu, and the money sits in cash.'],
+ ['Too many choices','When the menu is long, the easiest choice is to choose nothing.','A 401(k) with 30 fund choices, and the money sits in cash.'],
  ['Fear of regret','Harm from acting feels worse than the same harm from not acting, so waiting feels safer.','“If I rebalance and stocks keep rising, I’ll kick myself.”'],
  ['Friction','Small hassles like forms, logins and signatures stall big decisions.','The rollover paperwork has been on the kitchen counter since spring.'],
- ['Waiting for certainty','People hold off for a clearer moment that never comes.','“Let’s revisit after the election,” then after the Fed meeting, then after earnings.'],
+ ['Waiting for certainty','People hold off for a clearer moment that never comes.','“I’ll decide after the election,” then after the Fed meeting, then after earnings.'],
  ['Looking away','When news might be bad, people stop checking at all.','Statements go unopened during a downturn, so no decision gets made.']];
 const MOVE=[
  ['Make the good choice the default','People tend to stick with whatever happens automatically. Plans that enroll people automatically see far higher participation.','Set up automatic contributions, yearly increases and rebalancing, so doing nothing is doing the right thing.'],
- ['Name the when, where and how','A specific plan turns an intention into an action.','“Let’s sign the transfer form now, and I’ll call you Tuesday at 10 to confirm it went through.”'],
- ['Use fresh starts','Birthdays, new jobs, a new year and a new house make people more open to change.','A client turning 50 is a natural moment to start catch-up contributions.'],
+ ['Name the when, where and how','A specific plan turns an intention into an action.','“On Saturday morning I’ll fill out the rollover form and mail it on the way to the gym.”'],
+ ['Use fresh starts','Birthdays, new jobs, a new year and a new house make people more open to change.','Turning 50 is a natural moment to start catch-up contributions.'],
  ['Shrink the first step','One small, easy action beats a big plan that never starts.','Pre-fill the forms and mark the two lines that need a signature.'],
  ['Commit future money','Committing raises not yet received avoids the sting of a smaller paycheck today.','Agree now that half of every future raise goes to savings.'],
  ['Make the future concrete','A vivid goal beats an abstract number.','Turn “retirement” into the lake house in 2041 and the monthly income it takes to pay for it.']];
@@ -168,25 +168,25 @@ const dcalc=()=>{const m=+dAmt.value,y=+dYrs.value,w=Math.min(+dWait.value,y-1);
 [dAmt,dYrs,dWait].forEach(x=>x.addEventListener('input',dcalc));
 const dlab=(t,inp,out)=>el('label',{for:inp.id},el('span',{},t+': ',out),inp);
 W.append(M.section('act','Action and inaction','Why people act, or don’t','Most financial mistakes are things people meant to do and never did. Here is what stalls them, and what gets them moving.',
- el('div',{class:'actgrid'},mk('What stalls people','Doing nothing is the most common decision clients make.','#f0645a',STALL,'Sounds like:'),mk('What gets people moving','Small changes in how a choice is set up can matter more than the advice itself.','#4ade80',MOVE,'Try:')),
- el('div',{class:'panel',style:'margin-top:16px'},el('h3',{text:'The cost of waiting'}),el('p',{class:'note',text:'Show a client what “I’ll start next year” costs. Assumes a steady 6% yearly return.'}),
+ el('div',{class:'actgrid'},mk('What stalls people','Doing nothing is the most common money decision people make.','#f0645a',STALL,'Sounds like:'),mk('What gets people moving','Small changes in how a choice is set up can matter more than the choice itself.','#4ade80',MOVE,'Try:')),
+ el('div',{class:'panel',style:'margin-top:16px'},el('h3',{text:'The cost of waiting'}),el('p',{class:'note',text:'What “I’ll start next year” really costs. Assumes a steady 6% yearly return.'}),
   el('div',{class:'calc'},el('div',{class:'ctl'},dlab('Monthly savings',dAmt,dO.a),dlab('Years until the goal',dYrs,dO.y),dlab('Years spent waiting',dWait,dO.w)),el('div',{},dBig,dNote)),
   el('p',{class:'note',style:'margin-top:12px',text:'Hypothetical illustration with a constant return, before fees and taxes. Not a projection of any investment.'}))));
 dcalc();
 
-/* ---- client coach ---- */
+/* ---- check yourself ---- */
 const COACH=[
- ['sell','“Get me out. I want to sell everything.”','Loss aversion and recency bias','Acknowledge the feeling first. Show how much cash they actually need in the next 2 to 3 years, and that it is already set aside. Offer a smaller step, like pausing new contributions to stocks for a month, instead of a full exit.','“I hear you, and you’re not wrong to feel this. Let’s separate the money you need soon from the money that has years to recover.”'],
- ['cash','“I’ll wait in cash until things settle down.”','Status quo bias and anchoring','Cash feels safe, but “settled” rarely comes with a signal. If they won’t invest a lump sum, propose a schedule: equal amounts every month for 6 to 12 months.','“Nobody rings a bell at the bottom. Let’s put it to work on a schedule, so you don’t have to guess the day.”'],
- ['chase','“Why don’t we own what’s up the most?”','Fear of missing out and herding','Ask what draws them to it. If interest is real, carve out a small, capped “explore” amount, sized so a total loss would not change the plan.','“Let’s give it a small slice we can afford to be wrong about, and keep the core plan where it is.”'],
- ['loser','“I won’t sell it until it gets back to what I paid.”','Anchoring and the disposition effect','Reframe around today: would they buy it now at this price? If not, selling may harvest a tax loss and free the money for a better use.','“The price you paid is history. Let’s decide based on where this money does the most good from here.”'],
- ['news','“Did you see the headline this morning?”','Availability and recency bias','Scary stories are memorable, which makes them feel more likely. Bring it back to the few things that actually drive their plan.','“It’s a big story. Here’s what it means for your plan, and here’s what it doesn’t change.”'],
- ['genius','“I’ve been right on my last three picks.”','Overconfidence and confirmation bias','Celebrate the wins, then set guardrails: a maximum position size and a rule for when to trim. Ask what would prove the idea wrong.','“Nice work. Let’s set a size limit and a trim rule now, while the decision is easy.”']];
-let cpick='sell';const cpills=el('div',{class:'pillrow',role:'group','aria-label':'What the client is saying'}),cout=el('div');
+ ['sell','“Get me out. I want to sell everything.”','Loss aversion and recency bias','Name the feeling first. Work out how much cash is actually needed in the next 2 to 3 years and set that aside. If you still want to act, take a smaller step, like pausing new stock purchases for a month, instead of a full exit.','“Am I reacting to my plan, or to this week’s headlines?”'],
+ ['cash','“I’ll wait in cash until things settle down.”','Status quo bias and anchoring','Cash feels safe, but “settled” rarely comes with a signal. If a lump sum feels too hard, use a schedule: equal amounts every month for 6 to 12 months.','“Nobody rings a bell at the bottom. A schedule means I don’t have to guess the day.”'],
+ ['chase','“Why don’t I own what’s up the most?”','Fear of missing out and herding','Ask what draws you to it. If the interest is real, carve out a small, capped amount, sized so a total loss would not change your plans.','“Would I buy this if nobody were talking about it?”'],
+ ['loser','“I won’t sell it until it gets back to what I paid.”','Anchoring and the disposition effect','Look at it as of today: would you buy it now at this price? If not, selling may harvest a tax loss and free the money for a better use.','“The price I paid is history. Where does this money do the most good from here?”'],
+ ['news','“Did you see the headline this morning?”','Availability and recency bias','Scary stories are memorable, which makes them feel more likely. Bring it back to the few things that actually drive your own plans.','“What does this change for me, specifically? Usually less than it feels like.”'],
+ ['genius','“I’ve been right on my last three picks.”','Overconfidence and confirmation bias','Enjoy the wins, then set guardrails: a maximum position size and a rule for when to trim. Write down what would prove the idea wrong.','“Set the limits now, while the decision is easy.”']];
+let cpick='sell';const cpills=el('div',{class:'pillrow',role:'group','aria-label':'What you are thinking'}),cout=el('div');
 const crender=()=>{[...cpills.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cpick)));const c=COACH.find(x=>x[0]===cpick);
- cout.replaceChildren(el('div',{class:'coach'},el('div',{},el('h4',{text:'What is driving it'}),el('p',{text:c[2]})),el('div',{},el('h4',{text:'How to respond'}),el('p',{text:c[3]})),el('div',{},el('h4',{text:'Words to use'}),el('p',{text:c[4]}))))};
+ cout.replaceChildren(el('div',{class:'coach'},el('div',{},el('h4',{text:'What is driving it'}),el('p',{text:c[2]})),el('div',{},el('h4',{text:'A better next step'}),el('p',{text:c[3]})),el('div',{},el('h4',{text:'Ask yourself'}),el('p',{text:c[4]}))))};
 COACH.forEach(([k,t])=>cpills.append(el('button',{type:'button',class:'pill','data-k':k,text:t,onclick:()=>{cpick=k;crender()}})));
-W.append(M.section('coach','Client conversation coach','What is your client saying?','Pick the line closest to what you are hearing.',el('div',{class:'panel'},cpills,cout)));crender();
+W.append(M.section('coach','Check yourself','What is your gut telling you?','Pick the thought closest to the one in your head.',el('div',{class:'panel'},cpills,cout)));crender();
 
 /* ---- loss math ---- */
 const drop=el('input',{type:'range',min:5,max:60,step:5,value:20,id:'drop'}),dOut=el('output'),need=el('p',{class:'big'}),needNote=el('p',{class:'note'}),lchart=el('div');
@@ -201,7 +201,7 @@ W.append(M.section('math','Why losses feel bigger','The math behind loss aversio
 lcalc();
 
 W.append(M.studyPanel([['Prospect theory and loss aversion','https://www.investor.gov/'],['Behavioral finance biases','https://www.investor.gov/'],['Market volatility and investor behavior','https://www.finra.org/investors'],['Dollar-cost averaging','https://www.investor.gov/']],'behavior'));
-M.footer(['Crowd mood is a Merlin composite of public FRED data on fixed scales. It is a description of sentiment, not a timing signal or a forecast.','Client scripts are starting points; adapt them to the client and to firm communication policies.']);
+M.footer(['Crowd mood is a Merlin composite of public FRED data on fixed scales. It is a description of sentiment, not a timing signal or a forecast.','General education about behavior and markets, for personal use.']);
 app.setAttribute('aria-busy','false');
 })();
 </script>
