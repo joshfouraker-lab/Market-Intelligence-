@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T15:16:38.933211+00:00",
+ "generated": "2026-12-18T15:53:30.744629+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
@@ -865,6 +865,18 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-18T12:49:22.205291+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Opening remarks - Inaugural Macro-Finance Conference",
+   "summary": "Opening remarks by Mr Howard Lee, Deputy Chief Executive of the Hong Kong Monetary Authority, at the Inaugural Macro-Finance Conference, organised by the Hong Kong University of Science and Technology and the Institute for Financial Research, Hong Kong, 4 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-opening-remarks-inaugural-macro-finance-conference",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-18T15:53:30.744629+00:00"
   },
   {
    "source": "ECB",
