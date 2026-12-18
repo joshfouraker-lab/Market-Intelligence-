@@ -1,10 +1,22 @@
 {
- "generated": "2026-12-18T15:53:30.744629+00:00",
+ "generated": "2026-12-18T16:36:46.490602+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
  ],
  "items": [
+  {
+   "source": "Federal Reserve",
+   "kind": "Speech",
+   "who": "Bowman",
+   "title": "Opening Remarks",
+   "summary": "Speech At the Policy Roundtable: A Discussion with Federal and State Financial Regulators and Industry Leaders, Little Rock, Arkansas",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
+   "published": "2026-12-18T16:00:00+00:00",
+   "topics": [],
+   "tone": "neutral",
+   "collected": "2026-12-18T16:36:46.490602+00:00"
+  },
   {
    "source": "New York Fed",
    "kind": "Research blog",
