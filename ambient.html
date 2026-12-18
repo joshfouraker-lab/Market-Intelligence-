@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Ambient</title>
-<meta name="description" content="MERLIN ambient mode: the HQ scene full screen, with the day's key numbers drifting by. Made for a second monitor or a TV.">
+<meta name="description" content="MERLIN ambient mode: the HQ scene full screen, a slow tour of a live Earth, and the day's key numbers drifting by. Made for a second monitor or a TV.">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#050913;color:#e8edff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
 #scene{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none;opacity:0;transition:opacity 2.4s ease}
 #scene.on{opacity:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+#veil{position:fixed;inset:0;z-index:6;background:#02040b;opacity:0;pointer-events:none;transition:opacity .9s ease}
+#veil.on{opacity:1}
 body.idle{cursor:none}
+/* ticker along the top edge */
+.ticker{position:fixed;z-index:3;left:0;right:0;top:0;height:30px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#02040bd9,#02040b00);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker div{position:absolute;left:0;top:0;display:flex;white-space:nowrap;will-change:transform;font:500 12.5px/30px ui-monospace,Menlo,monospace;color:#cfd6f3}
+.ticker span{padding:0 22px;border-right:1px solid #ffffff14}.ticker em{font-style:normal;color:#8c97c2;letter-spacing:.08em;margin-right:8px}
 /* corner readouts: they creep a few pixels every minute so nothing sits still on a TV */
 .corner{position:fixed;z-index:3;pointer-events:none;text-shadow:0 1px 14px #050913,0 0 2px #050913;transition:transform 6s ease}
 .clock{left:3vw;bottom:3.4vh}
@@ -19,13 +26,35 @@ body.idle{cursor:none}
 .clock span.open{color:#5ee7ff}
 .mark{right:3vw;bottom:3vh;text-align:right;font:600 clamp(10px,.75vw,13px) ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#8c97c2}
 .mark small{display:block;margin-top:4px;letter-spacing:.06em;font-weight:500;color:#6f7aa6}
+/* world market clocks */
+.world{position:fixed;z-index:3;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;gap:4px;max-width:min(48vw,1000px);overflow:hidden;pointer-events:none;padding:6px;border-radius:14px;background:#050a1a99;border:1px solid #ffffff12}
+.world div{display:grid;gap:1px;padding:4px 10px;min-width:max-content;border-radius:9px}
+.world div.open{background:#5ee7ff12}
+.world em{font:600 10px ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.14em;color:#8c97c2;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.world em i{width:6px;height:6px;border-radius:50%;background:#f5c76b66}.world .open em i{background:#5ee7ff;box-shadow:0 0 8px #5ee7ff}
+.world b{font:500 clamp(13px,1vw,17px) ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+/* scene title during the Earth tour */
+.title{position:fixed;z-index:4;left:50%;top:6vh;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease;text-shadow:0 2px 24px #050913;width:min(90vw,900px)}
+.title.on{opacity:1}
+.title em{display:block;font:600 clamp(11px,.8vw,14px) ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.3em;color:#5ee7ff;text-transform:uppercase}
+.title b{display:block;margin-top:6px;font:400 clamp(28px,3vw,54px)/1.1 Georgia,serif;letter-spacing:.06em}
+.title span{display:block;margin-top:8px;color:#b9c3e8;font-size:clamp(12px,.9vw,16px)}
+/* region callouts on the globe */
+#calls{position:fixed;inset:0;z-index:2;pointer-events:none}
+.call{position:absolute;left:0;top:0;width:clamp(210px,14vw,290px);padding:10px 14px 11px;border-radius:12px;background:linear-gradient(160deg,#0c1630d9,#080f22c4);border:1px solid #5ee7ff2e;opacity:0;transition:opacity 1.2s ease}
+.call.on{opacity:1}
+.call header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.call header b{font:600 clamp(13px,.95vw,17px) system-ui}.call header span{font:500 clamp(14px,1.05vw,19px) ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.call p{margin:3px 0 6px;font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#f5c76b}.call p.open{color:#5ee7ff}
+.call ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.call li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;font-size:12.5px;color:#c3cbea}.call li b{font:500 12.5px ui-monospace,Menlo,monospace;color:#e8edff}.call li em{font:500 11.5px ui-monospace,Menlo,monospace;font-style:normal}
 /* controls appear when the mouse moves, then fade away */
-.ctl{position:fixed;z-index:5;right:2.4vw;top:2.4vh;display:flex;gap:8px;opacity:0;transition:opacity .6s}
+.ctl{position:fixed;z-index:7;right:2.4vw;top:42px;display:flex;gap:8px;opacity:0;transition:opacity .6s}
 body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
 .ctl a,.ctl button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid #ffffff2e;background:#0b1328d9;color:#e8edff;text-decoration:none;font:600 13px system-ui;cursor:pointer}
 .ctl a:hover,.ctl button:hover{border-color:#5ee7ff}
 .ctl :focus-visible{outline:2px solid #5ee7ff;outline-offset:2px}
-.hint{position:fixed;z-index:4;left:50%;bottom:4vh;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:#070d22cc;border:1px solid #ffffff17;color:#b9c3e8;font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+.hint{position:fixed;z-index:4;left:50%;bottom:calc(3vh + 70px);transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:#070d22cc;border:1px solid #ffffff17;color:#b9c3e8;font:500 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
 body:not(.idle) .hint{opacity:1}
 /* drifting cards */
 #drift{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -38,27 +67,40 @@ body:not(.idle) .hint{opacity:1}
 .card p{margin:0;color:#c3cbea;font-size:clamp(12px,.85vw,16px);line-height:1.4}
 .card h3{margin:0;font:500 clamp(18px,1.45vw,28px)/1.2 Georgia,serif}
 .card svg{display:block;width:100%;height:clamp(26px,2.4vw,44px);margin-top:4px;overflow:visible}
+.card .bars{display:flex;align-items:flex-end;gap:6px;height:clamp(64px,5.2vw,96px);margin-top:6px}
+.card .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font:500 10px ui-monospace,Menlo,monospace;color:#8c97c2}
+.card .bars i{width:100%;border-radius:4px 4px 1px 1px;min-height:2px}
+.card .rows{display:grid;gap:3px;margin-top:4px}
+.card .rows div{display:grid;grid-template-columns:14ch minmax(0,1fr) 7ch;gap:8px;align-items:center;font:500 clamp(11px,.75vw,13px) ui-monospace,Menlo,monospace}
+.card .rows i{height:7px;border-radius:4px}
 .up{color:#7fb6ff}.down{color:#ff8a80}.flat{color:#a9b3d6}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:700px){.clock{left:5vw;top:2.5vh;bottom:auto}.mark{display:none}.hint{display:none}}
+@media(max-width:1100px){.world{display:none}.hint{bottom:3vh}}
+@media(max-width:700px){.clock{left:5vw;top:40px;bottom:auto}.mark,.hint{display:none}.title{top:auto;bottom:6vh}}
 </style>
 </head>
 <body>
 <iframe id="scene" src="immersive.html" title="MERLIN HQ scene" tabindex="-1" aria-hidden="true"></iframe>
-<div class="corner clock" id="clock" aria-hidden="true"><b id="time">--:--</b><span id="status"></span></div>
-<div class="corner mark" id="mark" aria-hidden="true">M.E.R.L.I.N. · AMBIENT<small id="asof"></small></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="calls" aria-hidden="true"></div>
 <div id="drift" aria-hidden="true"></div>
-<nav class="ctl" aria-label="Ambient controls"><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
-<p class="hint">F full screen · Esc leave full screen · H back to HQ</p>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<div class="title" id="title" aria-hidden="true"><em id="titleE"></em><b id="titleB"></b><span id="titleS"></span></div>
+<div class="corner clock" id="clock" aria-hidden="true"><b id="time">--:--</b><span id="status"></span></div>
+<div class="world" id="world" aria-hidden="true"></div>
+<div class="corner mark" id="mark" aria-hidden="true">M.E.R.L.I.N. · AMBIENT<small id="asof"></small></div>
+<div id="veil" aria-hidden="true"></div>
+<nav class="ctl" aria-label="Ambient controls"><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<p class="hint">F full screen · T tour on/off · 0 HQ · 1 Americas · 2 Europe · 3 Asia · H back to HQ</p>
 <script src="assets/merlin.js?v=20261218fast"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
+const TAU=Math.PI*2,D2R=Math.PI/180,Q=new URLSearchParams(location.search);
 /* The HQ scene is reused as is: load immersive.html in a frame, hide everything but its sky canvas,
    and give its core zone the whole screen. The HQ remembers "since you were last here" and whether today's
    flyover has played; ambient mode must not count as a visit, so both are put back once the scene has started. */
 const KEYS=['merlin.hq','merlin.flown'],keep=KEYS.map(k=>{try{return localStorage.getItem(k)}catch{return null}});
-const frame=$('scene');
+const frame=$('scene');let FD=null,FW=null,ready=false;
 const STYLE=`html,body{overflow:hidden!important;padding:0!important;scroll-behavior:auto!important}
 body *{visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}
 #sky{visibility:visible!important}
@@ -67,58 +109,240 @@ main,.stage,.center{transform:none!important;filter:none!important;contain:none!
 @media(max-width:960px){#coreZone{left:0!important;right:0!important;top:14vh!important;height:60vh!important}}`;
 const restore=()=>KEYS.forEach((k,i)=>{try{keep[i]==null?localStorage.removeItem(k):localStorage.setItem(k,keep[i])}catch{}});
 frame.addEventListener('load',()=>{
- try{const d=frame.contentDocument;d.head.append(Object.assign(d.createElement('style'),{textContent:STYLE}));
+ try{FD=frame.contentDocument;FW=frame.contentWindow;FD.head.append(Object.assign(FD.createElement('style'),{textContent:STYLE}));
   // nudge the scene to measure again with the new layout
   frame.style.width='calc(100% + 1px)';setTimeout(()=>{frame.style.width='';frame.classList.add('on')},400);
-  let n=0;const wait=setInterval(()=>{const a=d.getElementById('app');if(a?.getAttribute('aria-busy')==='false'||++n>60){clearInterval(wait);restore()}},250);
+  let n=0;const wait=setInterval(()=>{const a=FD.getElementById('app');if(a?.getAttribute('aria-busy')==='false'||++n>60){clearInterval(wait);restore();ready=true;startTour()}},250);
  }catch{frame.classList.add('on')}
 });
 
 await M.load();
 const S=M.S,mk=M.markets,brief=M.brief;
 
-/* ---- clock and market status, New York time ---- */
-const tick=()=>{const now=new Date();$('time').textContent=now.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
- const st=M.marketStatus(now);$('status').textContent=now.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})+' · '+st.text;$('status').className=st.open?'open':''};
+/* ---- clocks: New York in the corner, the world's main exchanges along the bottom ---- */
+const HUBS=[
+ {n:'New York',la:40.7,lo:-74,tz:'America/New_York',h:[570,960]},{n:'Chicago',la:41.9,lo:-87.6,tz:'America/Chicago',h:[510,900],quiet:1},
+ {n:'Toronto',la:43.7,lo:-79.4,tz:'America/Toronto',h:[570,960],quiet:1},{n:'São Paulo',la:-23.5,lo:-46.6,tz:'America/Sao_Paulo',h:[600,1020]},
+ {n:'London',la:51.5,lo:-.1,tz:'Europe/London',h:[480,990]},{n:'Frankfurt',la:50.1,lo:8.7,tz:'Europe/Berlin',h:[540,1050]},
+ {n:'Johannesburg',la:-26.2,lo:28,tz:'Africa/Johannesburg',h:[540,1020],quiet:1},{n:'Riyadh',la:24.7,lo:46.7,tz:'Asia/Riyadh',h:[600,900],days:[0,1,2,3,4]},
+ {n:'Mumbai',la:19,lo:72.8,tz:'Asia/Kolkata',h:[555,930]},{n:'Singapore',la:1.3,lo:103.8,tz:'Asia/Singapore',h:[540,1020],quiet:1},
+ {n:'Hong Kong',la:22.3,lo:114.2,tz:'Asia/Hong_Kong',h:[570,960],quiet:1},{n:'Shanghai',la:31.2,lo:121.5,tz:'Asia/Shanghai',h:[570,900]},
+ {n:'Tokyo',la:35.7,lo:139.7,tz:'Asia/Tokyo',h:[540,930]},{n:'Sydney',la:-33.9,lo:151.2,tz:'Australia/Sydney',h:[600,960]}];
+const local=(tz,now=new Date())=>new Date(now.toLocaleString('en-US',{timeZone:tz}));
+const isOpen=h=>{const d=local(h.tz),m=d.getHours()*60+d.getMinutes();return(h.days||[1,2,3,4,5]).includes(d.getDay())&&m>=h.h[0]&&m<h.h[1]};
+const hm=(tz,now)=>now.toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'});
+const tick=()=>{const now=new Date();$('time').textContent=hm('America/New_York',now);
+ const st=M.marketStatus(now);$('status').textContent=now.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})+' · '+st.text;$('status').className=st.open?'open':'';
+ HUBS.forEach(h=>h.open=isOpen(h));
+ $('world').replaceChildren(...HUBS.filter(h=>!h.quiet).map(h=>el('div',{class:h.open?'open':''},el('em',{},el('i'),h.n),el('b',{text:hm(h.tz,now)}))))};
 tick();setInterval(tick,15e3);
 $('asof').textContent=brief?.marketsAsOf||(mk?.generated?'Data from '+new Date(mk.generated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'');
 let shift=0;setInterval(()=>{shift++;const dx=(shift%5)*3-6,dy=(shift%3)*3-3;$('clock').style.transform=`translate(${dx}px,${dy}px)`;$('mark').style.transform=`translate(${-dx}px,${-dy}px)`},60e3);
 
-/* ---- the day's key numbers ---- */
+/* ---- ticker: every daily market, rate, credit and currency series, scrolling slowly along the top ---- */
+{const ids=(mk?.series||[]).filter(s=>['markets','rates','credit','global'].includes(s.group)&&s.freq==='d'&&!s.id.endsWith('_CH'));
+ const item=s=>{const L=M.latest(s);if(!L)return null;const c=L.ch.d>0?'up':L.ch.d<0?'down':'flat';return el('span',{},el('em',{text:s.label.toUpperCase()}),M.fmtVal(s,L.v)+' ',el('b',{class:c,text:M.arrow(L.ch.d)+(L.ch.t||'')}))};
+ const row=$('tick'),items=ids.map(item).filter(Boolean);
+ if(items.length){row.append(...items,...items.map(n=>n.cloneNode(true)));
+  requestAnimationFrame(()=>{const w=row.scrollWidth/2;if(!M.reduced&&w>0)row.animate([{transform:'translateX(0)'},{transform:`translateX(${-w}px)`}],{duration:w/55*1000,iterations:Infinity})})}}
+
+/* ---- the day's key numbers, as drifting cards ---- */
 const spark=s=>{const o=(s.obs||[]).slice(-(s.freq==='d'?66:24));if(o.length<3)return null;const vs=o.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;
  const pts=o.map((p,i)=>`${(i/(o.length-1)*100).toFixed(2)},${(30-(p[1]-lo)/r*28-1).toFixed(2)}`).join(' ');
  const svg=M.sv('svg',{viewBox:'0 0 100 30',preserveAspectRatio:'none'});svg.append(M.sv('polyline',{points:pts,fill:'none',stroke:'currentColor','stroke-width':'1.6','vector-effect':'non-scaling-stroke','stroke-linejoin':'round',opacity:'.85'}));return svg};
-const NUM=[['SP500','#a77bff'],['DJIA','#a77bff'],['NASDAQCOM','#a77bff'],['VIXCLS','#fb7185'],['DGS10','#60a5fa'],['DGS2','#60a5fa'],['MORTGAGE30US','#f5a35b'],['DCOILWTICO','#f5a35b'],['DTWEXBGS','#2dd4bf'],['BAMLH0A0HYM2','#2dd4bf'],['DFF','#60a5fa'],['UNRATE','#2dd4bf'],['ICSA','#2dd4bf']];
+const NUM=[['SP500','#a77bff'],['DJIA','#a77bff'],['NASDAQCOM','#a77bff'],['VIXCLS','#fb7185'],['DGS10','#60a5fa'],['DGS2','#60a5fa'],['T10Y2Y','#60a5fa'],['MORTGAGE30US','#f5a35b'],['DCOILWTICO','#f5a35b'],['DCOILBRENTEU','#f5a35b'],['DTWEXBGS','#2dd4bf'],['DEXUSEU','#2dd4bf'],['DEXJPUS','#2dd4bf'],['NIKKEI225','#e879f9'],['BAMLH0A0HYM2','#2dd4bf'],['DFF','#60a5fa'],['UNRATE','#2dd4bf'],['ICSA','#2dd4bf']];
 const cards=[];
-NUM.forEach(([id,c])=>{const s=S(id);if(!s)return;const L=M.latest(s);if(!L)return;const cls=L.ch.d>0?'up':L.ch.d<0?'down':'flat';
- cards.push({say:`${s.label} ${M.fmtVal(s,L.v)} ${L.ch.t}`,make:()=>el('div',{class:'card',style:'--c:'+c},el('em',{text:s.label}),el('div',{class:'v'},el('b',{text:M.fmtVal(s,L.v)}),L.ch.t?el('span',{class:cls,text:M.arrow(L.ch.d)+L.ch.t}):null),el('p',{text:M.dateLabel(s)}),el('div',{class:cls},spark(s)))})});
-// the brief: lead story, sector leader and laggard, today's calendar, concept of the day
-const lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0];
-if(lead)cards.push({wide:1,say:lead.title,make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:'Lead story'}),el('h3',{text:lead.title}),lead.short?el('p',{text:lead.short}):null)});
-(brief?.stories||[]).filter(x=>x!==lead).slice(0,3).forEach(x=>cards.push({wide:1,say:x.title,make:()=>el('div',{class:'card',style:'--c:'+((M.DEPTS[x.dept]||[])[1]||'#5ee7ff')},el('em',{text:(M.DEPTS[x.dept]||['Story'])[0]}),el('h3',{text:x.title}))}));
+const numCard=(s,c,tag)=>{const L=M.latest(s);if(!L)return null;const cls=L.ch.d>0?'up':L.ch.d<0?'down':'flat';
+ return{make:()=>el('div',{class:'card',style:'--c:'+c},el('em',{text:tag||s.label}),tag?el('p',{text:s.label}):null,el('div',{class:'v'},el('b',{text:M.fmtVal(s,L.v)}),L.ch.t?el('span',{class:cls,text:M.arrow(L.ch.d)+L.ch.t}):null),el('p',{text:M.dateLabel(s)}),el('div',{class:cls},spark(s)))}};
+NUM.forEach(([id,c])=>{const s=S(id),k=s&&numCard(s,c);if(k)cards.push(k)});
+// unusual moves: anything moving two or more times its usual step
+if(M.surprise)(mk?.series||[]).filter(s=>!s.id.endsWith('_CH')).map(s=>({s,z:M.surprise(s)})).filter(x=>x.z&&Math.abs(x.z.z)>=2).sort((a,b)=>Math.abs(b.z.z)-Math.abs(a.z.z)).slice(0,4)
+ .forEach(({s,z})=>{const k=numCard(s,'#f5c76b',`Unusual move · ${Math.abs(z.z).toFixed(1)}× typical`);if(k)cards.push(k)});
+// the last five sessions of the S&P 500
+if(brief?.sp5?.length){const mx=Math.max(.2,...brief.sp5.map(d=>Math.abs(d.v)));
+ cards.push({make:()=>el('div',{class:'card',style:'--c:#a77bff'},el('em',{text:'S&P 500 · last five sessions'}),el('div',{class:'bars'},...brief.sp5.map(d=>el('div',{},el('span',{class:d.v>0?'up':d.v<0?'down':'flat',text:M.signed(d.v,1,'%')}),el('i',{style:`height:${Math.max(3,Math.abs(d.v)/mx*62)}%;background:${d.v>=0?'#7fb6ff':'#ff8a80'}`}),d.n.split(' ')[0]))))})}
+// every sector, best to worst
 const sec=(brief?.sectors||[]).filter(x=>typeof x.v==='number').sort((a,b)=>b.v-a.v);
-if(sec.length>1)cards.push({say:'Sectors',make:()=>el('div',{class:'card',style:'--c:#a77bff'},el('em',{text:'Sectors · best and worst'}),
- ...[sec[0],sec.at(-1)].map(x=>el('div',{class:'v'},el('span',{text:x.n,style:'color:#e8edff;min-width:9ch'}),el('span',{class:x.v>0?'up':x.v<0?'down':'flat',text:M.signed(x.v,2,'%')}))))});
+if(sec.length>1){const mx=Math.max(.2,...sec.map(x=>Math.abs(x.v)));
+ cards.push({make:()=>el('div',{class:'card',style:'--c:#a77bff'},el('em',{text:'Sectors · last session'}),el('div',{class:'rows'},...sec.map(x=>el('div',{},el('span',{text:x.n}),el('i',{style:`width:${Math.max(4,Math.abs(x.v)/mx*100)}%;background:${x.v>=0?'#7fb6ff':'#ff8a80'}`}),el('span',{class:x.v>0?'up':x.v<0?'down':'flat',text:M.signed(x.v,2,'%'),style:'text-align:right'})))))})}
+// the brief: lead story and the rest, the week's calendar, concept of the day
+const DEPTS=M.DEPTS||{};
+const lead=brief?.stories?.find(x=>x.lead)||brief?.stories?.[0];
+if(lead)cards.push({make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:'Lead story'}),el('h3',{text:lead.title}),lead.short?el('p',{text:lead.short}):null)});
+(brief?.stories||[]).filter(x=>x!==lead).slice(0,5).forEach(x=>cards.push({make:()=>el('div',{class:'card',style:'--c:'+((DEPTS[x.dept]||[])[1]||'#5ee7ff')},el('em',{text:(DEPTS[x.dept]||['Story'])[0]}),el('h3',{text:x.title}),x.short?el('p',{text:x.short}):null)}));
 const dayDiff=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(M.todayNY+'T12:00:00'))/864e5);
-(brief?.calendar||[]).filter(c=>{const k=dayDiff(c.date);return k>=0&&k<=3}).slice(0,2).forEach(c=>{const k=dayDiff(c.date);
- cards.push({wide:1,say:c.what,make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:k===0?'Today':k===1?'Tomorrow':M.fmtDay(c.date,{weekday:'long'})}),el('h3',{text:c.what}),c.note?el('p',{text:c.note}):null)})});
-if(brief?.learn?.t)cards.push({wide:1,say:brief.learn.t,make:()=>el('div',{class:'card',style:'--c:#cbd5e1'},el('em',{text:'Learn'}),el('h3',{text:brief.learn.t.replace(/^Concept of the day:\s*/i,'')}),el('p',{text:'Concept of the day'}))});
-const reg=mk?M.regime():null;
-if(reg)cards.push({say:'Markets read '+reg.lean,make:()=>el('div',{class:'card',style:'--c:#5ee7ff'},el('em',{text:'Market posture'}),el('h3',{text:'Reads '+reg.lean}),el('p',{text:`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution signals`}))});
+(brief?.calendar||[]).filter(c=>{const k=dayDiff(c.date);return k>=0&&k<=6}).slice(0,3).forEach(c=>{const k=dayDiff(c.date);
+ cards.push({make:()=>el('div',{class:'card',style:'--c:#f5c76b'},el('em',{text:k===0?'Today':k===1?'Tomorrow':M.fmtDay(c.date,{weekday:'long',month:'short',day:'numeric'})}),el('h3',{text:c.what}),c.note?el('p',{text:c.note}):null)})});
+if(brief?.learn?.t)cards.push({make:()=>el('div',{class:'card',style:'--c:#cbd5e1'},el('em',{text:'Learn · concept of the day'}),el('h3',{text:brief.learn.t.replace(/^Concept of the day:\s*/i,'')}),brief.learn.b?el('p',{text:brief.learn.b.split(/(?<=\.)\s/)[0]}):null)});
+const reg=mk&&M.regime?M.regime():null;
+if(reg)cards.push({make:()=>el('div',{class:'card',style:'--c:#5ee7ff'},el('em',{text:'Market posture'}),el('h3',{text:'Reads '+reg.lean}),el('p',{text:`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution signals`}))});
 
-/* ---- drift: cards cross the screen slowly in two lanes, above and below the core ---- */
-const box=$('drift');let order=[],lane=0,dir=1,live=0;
+/* drift: cards cross the screen slowly in two lanes, above and below the core. Paused while the tour is on the globe. */
+const box=$('drift');let order=[],lane=0,dir=1,live=0,scene='hq';
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const next=()=>{if(!order.length)order=shuffle(cards.slice());return order.pop()};
-const lanes=()=>innerWidth<700?[.16,.70]:[.13,.69];
-function spawn(){if(!cards.length||document.hidden||live>=4)return;const c=next(),n=c.make();box.append(n);live++;
- const W=innerWidth,H=innerHeight,w=n.offsetWidth,h=n.offsetHeight,ln=lanes()[lane],y=Math.max(8,Math.min(H-h-8,H*ln-h/2+(Math.random()*.06-.03)*H));
+const lanes=()=>innerWidth<700?[.2,.7]:[.14,.69];
+function spawn(){if(!cards.length||document.hidden||live>=4||scene!=='hq')return;const c=next(),n=c.make();box.append(n);live++;
+ const W=innerWidth,H=innerHeight,w=n.offsetWidth,h=n.offsetHeight,ln=lanes()[lane],y=Math.max(36,Math.min(H-h-8,H*ln-h/2+(Math.random()*.06-.03)*H));
  lane=1-lane;if(lane===0)dir=-dir;
  if(M.reduced){const x=W*(.12+Math.random()*.76)-w/2;n.style.transform=`translate(${Math.max(8,Math.min(W-w-8,x))}px,${y}px)`;
   n.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.88},{opacity:0}],{duration:16e3,fill:'forwards'}).onfinish=()=>{n.remove();live--};return}
  const a=dir>0?-w-40:W+40,b=dir>0?W+40:-w-40,speed=Math.max(28,W/38),dur=(W+w+80)/speed*1000;
- n.animate([{transform:`translate(${a}px,${y}px)`,opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{transform:`translate(${b}px,${y}px)`,opacity:0}],{duration:dur,easing:'linear',fill:'forwards'}).onfinish=()=>{n.remove();live--};}
-spawn();setTimeout(spawn,5e3);setInterval(spawn,M.reduced?9e3:11e3);
+ n.animate([{transform:`translate(${a}px,${y}px)`,opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{transform:`translate(${b}px,${y}px)`,opacity:0}],{duration:dur,easing:'linear',fill:'forwards'}).onfinish=()=>{n.remove();live--}}
+setTimeout(spawn,2500);setTimeout(spawn,7e3);setInterval(spawn,M.reduced?9e3:11e3);
+
+/* =====================================================================================================
+   The living Earth. The HQ draws a night Earth; this layer, drawn on top in ambient mode only, adds:
+   - on the globe: the real day and night for this minute (sun position from the date), sunlit oceans
+     and land, the warm terminator band, a sun glint on the water and a lit atmosphere rim
+   - everywhere: drifting cloud systems, lightning in night storms, aurora curtains on both poles,
+     satellites with trails, and data arcs between the world's exchanges (cyan while a market is open)
+   Earth geometry comes from the HQ (window.__merlinEarth), so the layer lines up with whatever it draws.
+   ===================================================================================================== */
+const cv=$('fx'),ctx=cv.getContext('2d');let W=0,H=0;
+const size=()=>{const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);M.perf.onChange(size);
+const det=()=>M.perf.detail();
+// land mask, shared with the HQ
+let LAND=null,LW=0,LH=0;{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');LW=c.width=img.width;LH=c.height=img.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);LAND=g.getImageData(0,0,LW,LH).data};img.src='assets/earth-land.png?v=20261216'}
+const land=(lat,lon)=>{if(!LAND)return 0;const fx=(lon/TAU+.5)*LW-.5,fy=(.5-lat/Math.PI)*LH-.5,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0,at=(x,y)=>LAND[(Math.min(LH-1,Math.max(0,y))*LW+((x%LW)+LW)%LW)*4]>127?1:0;
+ return(at(x0,y0)*(1-ax)+at(x0+1,y0)*ax)*(1-ay)+(at(x0,y0+1)*(1-ax)+at(x0+1,y0+1)*ax)*ay};
+// 3D value noise on the unit sphere (no seams), used for clouds and land colour
+const hash=(x,y,z)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1440662683)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
+const vnoise=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf),L=(a,b,t)=>a+(b-a)*t;
+ return L(L(L(hash(xi,yi,zi),hash(xi+1,yi,zi),u),L(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),L(L(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),L(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w)};
+const fbm=(x,y,z,o=5)=>{let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vnoise(x*f,y*f,z*f);f*=2.03;a*=.5}return s/(1-Math.pow(.5,o))};
+// an equirectangular cloud map, built once: storm belts near the equator and at 50-60°, clearer skies near 25°
+const CW=512,CH=256,CLOUD=new Float32Array(CW*CH),TINT=new Float32Array(CW*CH);
+for(let j=0;j<CH;j++){const lat=(.5-(j+.5)/CH)*Math.PI,cl=Math.cos(lat),sl=Math.sin(lat),dg=Math.abs(lat/D2R);
+ const belt=.56+.28*Math.exp(-(((lat/D2R-6)/9)**2))+.3*Math.exp(-(((dg-48)/14)**2))-.12*Math.exp(-(((dg-24)/7)**2));
+ for(let i=0;i<CW;i++){const lon=((i+.5)/CW-.5)*TAU,x=cl*Math.cos(lon)*3,y=cl*Math.sin(lon)*3,z=sl*3;
+  // warp the lookup by another noise field so the systems curl
+  const wx=fbm(x+5.2,y+1.3,z,3)-.5,wy=fbm(x+1.7,y+9.2,z,3)-.5,n=fbm(x+wx*1.6,y+wy*1.6,z+(wx-wy),5);
+  const c=Math.min(1,Math.max(0,(n*belt*1.6-.36)/.38));CLOUD[j*CW+i]=c*c*(3-2*c);TINT[j*CW+i]=fbm(x*3.1+7,y*3.1,z*3.1,3)}}
+// how dry the ground is: soft blobs over the great deserts, broken up by noise so there are no hard edges
+const DESERTS=[[23,10,14],[22,47,9],[43,104,9],[-25,133,10],[-23,21,6],[33,-112,6],[-24,-69,5],[27,71,5],[42,62,7],[33,58,6],[40,85,6],[-40,-68,5]];
+const arid=(la,lg,tn)=>{let k=0;for(const[a,o,r]of DESERTS){let dl=Math.abs(lg-o);if(dl>180)dl=360-dl;k+=Math.exp(-((la-a)**2+(dl*Math.cos(a*D2R))**2)/(r*r))}return Math.min(1,Math.max(0,k*1.3-.25+(tn-.5)*.9))};
+// where the sun is overhead right now
+function sunNow(ms=Date.now()){const d=ms/864e5-10957.5,g=(357.529+.98560028*d)*D2R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*D2R,e=(23.439-3.6e-7*d)*D2R;
+ const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),gmst=((18.697374558+24.06570982441908*d)%24+24)%24;let lon=ra/D2R-gmst*15;lon=((lon%360)+540)%360-180;return{dec,lon:lon*D2R}}
+const EARTH=()=>{try{return FW&&FW.__merlinEarth||null}catch{return null}};
+const proj=(E,lat,lon,alt=0)=>{const dl=lon-E.lon0,cl=Math.cos(lat),r=E.R*(1+alt),x=r*cl*Math.sin(dl),y=r*(E.cl0*Math.sin(lat)-E.sl0*cl*Math.cos(dl)),z=E.sl0*Math.sin(lat)+E.cl0*cl*Math.cos(dl);
+ const X=E.cx+x,Y=E.cy-y;return{x:X,y:Y,z,vis:z>=0||Math.hypot(X-E.cx,Y-E.cy)>E.R}};
+const globeOn=()=>!!FD?.body?.classList.contains('globe'),flying=()=>!!FD?.body?.classList.contains('flying');
+// the surface pass: low resolution, redrawn a few times a second as the clouds turn
+const surf=document.createElement('canvas'),sg=surf.getContext('2d');let surfBox=null,lightning=[],lastPass=0,cloudSpin=0;
+function surfacePass(E,day){const s=W<960?4:M.perf.tier>1?2:3,cx=E.cx,cy=E.cy,R=E.R,x0=Math.max(0,Math.floor(cx-R)),x1=Math.min(W,Math.ceil(cx+R)),y0=Math.max(0,Math.floor(Math.max(cy-R,E.limb-2))),y1=Math.min(H,Math.ceil(cy+R));
+ if(x1<=x0||y1<=y0){surfBox=null;return}const gw=Math.ceil((x1-x0)/s),gh=Math.ceil((y1-y0)/s);if(surf.width!==gw||surf.height!==gh){surf.width=gw;surf.height=gh}
+ const id=sg.createImageData(gw,gh),px=id.data,sn=sunNow(),cl0=E.cl0,sl0=E.sl0,lon0=E.lon0,dl=sn.lon-lon0,cd=Math.cos(sn.dec),sd=Math.sin(sn.dec);
+ const Sx=cd*Math.sin(dl),Sy=cl0*sd-sl0*cd*Math.cos(dl),Sz=sl0*sd+cl0*cd*Math.cos(dl);let hx=Sx,hy=Sy,hz=Sz+1;const hl=Math.hypot(hx,hy,hz)||1;hx/=hl;hy/=hl;hz/=hl;
+ const cand=[];
+ for(let j=0;j<gh;j++){const py=y0+j*s+s/2,y=(cy-py)/R;for(let i=0;i<gw;i++){const pxx=x0+i*s+s/2,x=(pxx-cx)/R,r2=x*x+y*y;if(r2>=1)continue;
+  const z=Math.sqrt(1-r2),sinlat=cl0*y+sl0*z,lat=Math.asin(Math.max(-1,Math.min(1,sinlat))),A=-sl0*y+cl0*z,lon=lon0+Math.atan2(x,A);
+  const u=((((lon-cloudSpin)/TAU+.5)%1)+1)%1,ci=Math.min(CH-1,Math.max(0,Math.floor((.5-lat/Math.PI)*CH)))*CW+Math.floor(u*CW)%CW,cloud=CLOUD[ci];
+  const d=day?x*Sx+y*Sy+z*Sz:-1,dayA=day?Math.min(1,Math.max(0,(d+.08)/.2)):0,edge=Math.pow(Math.max(0,1-r2),day?.35:.18);
+  let r=0,g=0,b=0,a=0;
+  if(dayA>0){const lit=.18+.95*Math.max(0,d),la=lat/D2R,dg=Math.abs(la),tn=TINT[ci];
+   const lf=land(lat,lon),gl=Math.pow(Math.max(0,x*hx+y*hy+z*hz),260)*.9*(1-lf);let lr=0,lg2=0,lb=0;
+   if(lf>0){if(dg>66||la<-60){lr=214;lg2=224;lb=236}else{const lg=((lon/D2R+540)%360)-180,ds=arid(la,lg,tn),w=Math.min(1,Math.max(0,(tn-.35)*2.2));
+     const gr0=[42+w*60,74+w*34,36+w*14],dsr=[176+tn*40,146+tn*32,98+tn*16],k=Math.max(ds,(tn-.62)*1.2);lr=gr0[0]+(dsr[0]-gr0[0])*Math.min(1,k);lg2=gr0[1]+(dsr[1]-gr0[1])*Math.min(1,k);lb=gr0[2]+(dsr[2]-gr0[2])*Math.min(1,k)}}
+   const sh=Math.max(0,1-lf)*(.6+.4*Math.min(1,tn*1.3));r=(8+gl*230)*sh+lr*lf;g=(36+gl*220)*sh+lg2*lf;b=(82+gl*190)*sh+lb*lf;if(lf>0&&lf<1){r+=lf*(1-lf)*60;g+=lf*(1-lf)*70;b+=lf*(1-lf)*60}
+   r*=lit;g*=lit;b*=lit;a=dayA*.96*edge}
+  // warm terminator band
+  if(day&&d>-.14&&d<.1){const k=(1-Math.abs(d+.02)/.12)*.55;if(k>0){r=r+(255-r)*k*.55;g=g+(140-g)*k*.45;b=b+(70-b)*k*.4;a=Math.max(a,k*.35*edge)}}
+  if(cloud>.02){const m=day?Math.min(1,dayA*(.35+.75*Math.max(0,d))):0,cr=100+140*m,cg=114+130*m,cb=150+102*m,ca=cloud*(dayA>0?.5+.4*dayA:.72)*edge,oa=ca+a*(1-ca);
+   if(oa>0){r=(cr*ca+r*a*(1-ca))/oa;g=(cg*ca+g*a*(1-ca))/oa;b=(cb*ca+b*a*(1-ca))/oa}a=oa;
+   if(cloud>.6&&dayA<.05&&cand.length<400&&(i+j)%3===0)cand.push([pxx,py])}
+  if(a<=0)continue;const o=(j*gw+i)*4;px[o]=r;px[o+1]=g;px[o+2]=b;px[o+3]=Math.min(255,a*255)}}
+ sg.putImageData(id,0,0);surfBox={x:x0,y:y0,w:gw*s,h:gh*s,day,S:[Sx,Sy,Sz]};lightning=cand}
+// aurora curtains around both geomagnetic poles
+const POLES=[{la:80.7*D2R,lo:-72.7*D2R,col:'90,255,170',top:'200,110,255'},{la:-80.7*D2R,lo:107.3*D2R,col:'80,240,190',top:'160,120,255'}];
+const dest=(la,lo,brg,d)=>{const s=Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(brg),la2=Math.asin(s);return[la2,lo+Math.atan2(Math.sin(brg)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*s)]};
+function aurora(E,t){const N=Math.round(240*Math.max(.5,det())),boost=globeOn()?2.4:1.7;ctx.save();ctx.globalCompositeOperation='lighter';
+ for(const P of POLES){let prev=null;for(let k=0;k<=N;k++){const b=k/N*TAU,wav=Math.sin(b*3+t*.15)*.5+Math.sin(b*7-t*.23)*.3+Math.sin(b*17+t*.5)*.08,[la,lo]=dest(P.la,P.lo,b,(21+2.5*wav)*D2R);
+  const amp=Math.max(0,.55+.45*Math.sin(b*6+t*.35)*Math.sin(b*2.3-t*.21)+.15*Math.sin(b*41+t*1.7)),hgt=(.006+.02*amp)*boost,p0=proj(E,la,lo,.004*boost),p1=proj(E,la,lo,.004*boost+hgt),cur={p0,p1,amp};
+  if(prev&&(p0.vis||p1.vis)&&(prev.p0.vis||prev.p1.vis)&&Math.hypot(p0.x-prev.p0.x,p0.y-prev.p0.y)<60){const a=(.05+.16*(amp+prev.amp)/2),mx0=(p0.x+prev.p0.x)/2,my0=(p0.y+prev.p0.y)/2,mx1=(p1.x+prev.p1.x)/2,my1=(p1.y+prev.p1.y)/2;
+   const gr=ctx.createLinearGradient(mx0,my0,mx1,my1);gr.addColorStop(0,`rgba(${P.col},${a})`);gr.addColorStop(.45,`rgba(${P.col},${a*.55})`);gr.addColorStop(1,`rgba(${P.top},0)`);
+   ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(prev.p0.x,prev.p0.y);ctx.lineTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(prev.p1.x,prev.p1.y);ctx.closePath();ctx.fill();
+   // fine vertical rays
+   if(k%3===0){ctx.strokeStyle=`rgba(${P.col},${a*.9})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p0.x+(p1.x-p0.x)*.8,p0.y+(p1.y-p0.y)*.8);ctx.stroke()}}
+  prev=cur}}ctx.restore()}
+// satellites on inclined orbits, with fading trails
+const SATS=Array.from({length:9},(_,i)=>({inc:[51.6,97.5,53,87.4,98.2,55,63.4,28.5,70][i]*D2R,node:i*.7,alt:[.07,.05,.09,.06,.045,.11,.13,.08,.1][i],per:[150,120,190,140,115,230,280,170,210][i],ph:i*1.3,lead:i===0}));
+function sats(E,t){ctx.save();ctx.globalCompositeOperation='lighter';const g=globeOn()?1.7:1;
+ for(const s of SATS.slice(0,Math.max(3,Math.round(SATS.length*det())))){let prev=null;
+  for(let k=24;k>=0;k--){const u=(t-k*.35)/s.per*TAU+s.ph,la=Math.asin(Math.sin(s.inc)*Math.sin(u)),lo=s.node+t*.002+Math.atan2(Math.cos(s.inc)*Math.sin(u),Math.cos(u)),p=proj(E,la,lo,s.alt*g);
+   if(prev&&p.vis&&prev.vis&&Math.hypot(p.x-prev.x,p.y-prev.y)<200){ctx.strokeStyle=`rgba(190,220,255,${(1-k/24)*(s.lead?.5:.22)})`;ctx.lineWidth=s.lead?1.6:1;ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(p.x,p.y);ctx.stroke()}prev=p}
+  if(prev?.vis){const r=s.lead?3.2:1.8,blink=s.lead?1:.6+.4*Math.sin(t*4+s.ph);ctx.fillStyle=`rgba(235,245,255,${blink})`;ctx.beginPath();ctx.arc(prev.x,prev.y,r,0,TAU);ctx.fill();
+   if(s.lead){const gr=ctx.createRadialGradient(prev.x,prev.y,0,prev.x,prev.y,14);gr.addColorStop(0,'rgba(200,230,255,.5)');gr.addColorStop(1,'rgba(200,230,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(prev.x,prev.y,14,0,TAU);ctx.fill()}}}ctx.restore()}
+// data arcs between exchanges
+const byN=Object.fromEntries(HUBS.map(h=>[h.n,h]));
+const PAIRS=[['New York','London'],['London','Frankfurt'],['New York','Toronto'],['New York','Chicago'],['New York','São Paulo'],['London','Johannesburg'],['Frankfurt','Riyadh'],['Riyadh','Mumbai'],['Mumbai','Singapore'],['Singapore','Hong Kong'],['Hong Kong','Shanghai'],['Shanghai','Tokyo'],['Tokyo','Sydney'],['Tokyo','Chicago'],['London','Mumbai'],['Singapore','Sydney'],['Frankfurt','Shanghai']];
+const gc=(a,b,n=56)=>{const v=(la,lo)=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],p=v(a.la*D2R,a.lo*D2R),q=v(b.la*D2R,b.lo*D2R),d=Math.acos(Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2]))||1e-6,out=[];
+ for(let i=0;i<=n;i++){const k=i/n,s1=Math.sin((1-k)*d)/Math.sin(d),s2=Math.sin(k*d)/Math.sin(d),x=s1*p[0]+s2*q[0],y=s1*p[1]+s2*q[1],z=s1*p[2]+s2*q[2];out.push([Math.asin(z),Math.atan2(y,x),Math.sin(k*Math.PI)*Math.min(.09,d*.07)])}return out};
+const ARCS=PAIRS.map(([a,b],i)=>({a:byN[a],b:byN[b],pts:gc(byN[a],byN[b]),sp:.05+.03*((i*7)%5)/5,ph:i*.37}));
+function arcs(E,t){ctx.save();ctx.globalCompositeOperation='lighter';const g=globeOn()?1.5:1,sz=Math.min(1,Math.max(.45,E.R/420));
+ for(const A of ARCS){const on=A.a.open||A.b.open,col=on?'94,231,255':'245,199,107',P=A.pts.map(([la,lo,al])=>proj(E,la,lo,al*g));
+  ctx.strokeStyle=`rgba(${col},${on?.38:.2})`;ctx.lineWidth=1.3;ctx.beginPath();let pen=false;for(const p of P){if(!p.vis){pen=false;continue}pen?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);pen=true}ctx.stroke();
+  for(let j=0;j<(on?3:1);j++){const k=((t*A.sp+A.ph+j/3)%1),f=k*(P.length-1),i=Math.floor(f),p=P[i],q=P[Math.min(P.length-1,i+1)];if(!p.vis||!q.vis)continue;const x=p.x+(q.x-p.x)*(f-i),y=p.y+(q.y-p.y)*(f-i),r=(on?9:6)*sz;
+   const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${on?.95:.5})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}}
+ for(const h of HUBS){const p=proj(E,h.la*D2R,h.lo*D2R);if(!p.vis||p.z<.02)continue;const pulse=.5+.5*Math.sin(t*2.4+h.lo),r=(h.open?5+3*pulse:3)*sz;
+  const gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3);gr.addColorStop(0,h.open?'rgba(140,240,255,.9)':'rgba(245,199,107,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,r*3,0,TAU);ctx.fill();
+  if(h.open){const k=((t*.6+h.la)%1+1)%1;ctx.strokeStyle=`rgba(140,240,255,${.6*(1-k)})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,(6+k*22)*sz,0,TAU);ctx.stroke()}}
+ ctx.restore()}
+// lightning: brief flashes inside thick night-side clouds
+let bolts=[];
+function storms(now){if(lightning.length&&Math.random()<.06*det()){const c=lightning[Math.floor(Math.random()*lightning.length)];bolts.push({x:c[0]+(Math.random()-.5)*8,y:c[1]+(Math.random()-.5)*8,t0:now,r:10+Math.random()*16,dbl:Math.random()<.4})}
+ ctx.save();ctx.globalCompositeOperation='lighter';bolts=bolts.filter(b=>now-b.t0<420);
+ for(const b of bolts){const age=now-b.t0,a=age<90?1-age/90:b.dbl&&age>180&&age<300?.8*(1-(age-180)/120):0;if(a<=0)continue;const gr=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);gr.addColorStop(0,`rgba(230,235,255,${.85*a})`);gr.addColorStop(.4,`rgba(170,190,255,${.35*a})`);gr.addColorStop(1,'rgba(120,140,255,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill()}ctx.restore()}
+// a meteor now and then across the sky above the Earth
+let meteor=null;
+function meteors(E,now){if(M.reduced)return;if(!meteor&&Math.random()<.004){const top=E?Math.min(E.limb,H*.6):H*.5;meteor={x:W*(.1+Math.random()*.8),y:36+Math.random()*top*.6,dx:(Math.random()<.5?-1:1)*(.6+Math.random()*.4),t0:now,len:120+Math.random()*160}}
+ if(!meteor)return;const k=(now-meteor.t0)/900;if(k>1){meteor=null;return}const x=meteor.x+meteor.dx*k*420,y=meteor.y+k*190,tx=x-meteor.dx*meteor.len*.9,ty=y-meteor.len*.42;
+ const gr=ctx.createLinearGradient(x,y,tx,ty);gr.addColorStop(0,`rgba(255,250,235,${.9*(1-k)})`);gr.addColorStop(1,'rgba(255,250,235,0)');ctx.strokeStyle=gr;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.stroke()}
+// lit atmosphere rim on the day side of the globe
+function rim(E){if(!surfBox?.day)return;const[Sx,Sy]=surfBox.S;ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<96;i++){const a0=i/96*TAU,a1=(i+1)/96*TAU,am=(a0+a1)/2,k=Math.max(0,Math.cos(am)*Sx-Math.sin(am)*Sy+.15);if(k<=0)continue;
+  ctx.strokeStyle=`rgba(120,190,255,${Math.min(.75,k*.6)})`;ctx.lineWidth=E.R*.018;ctx.beginPath();ctx.arc(E.cx,E.cy,E.R*1.006,a0,a1);ctx.stroke()}ctx.restore()}
+
+/* region callouts while the tour is on the globe: local time, the main exchange, and a couple of its numbers */
+const calls=$('calls');const callMap=new Map();let lastCalls=0;
+const clearCalls=()=>{if(callMap.size){calls.replaceChildren();callMap.clear()}};
+function callouts(E,now){if(!globeOn()||W<1000){clearCalls();return}
+ if(now-lastCalls>500){lastCalls=now;let R=[];try{R=(FW.__merlinRegions||[]).map(h=>({r:h.r,x:h.x,y:h.y}))}catch{}const seen=new Set(),side={L:[],R:[]};R.forEach(h=>(h.x<E.cx?side.L:side.R).push(h));
+  for(const[k,arr]of Object.entries(side)){arr.sort((a,b)=>a.y-b.y);let yy=60;for(const h of arr){const r=h.r,key=r.n;seen.add(key);let n=callMap.get(key);
+   if(!n){n=el('div',{class:'call'});calls.append(n);callMap.set(key,n);requestAnimationFrame(()=>n.classList.add('on'))}
+   const d=local(r.tz),m=d.getHours()*60+d.getMinutes(),days=r.days||[1,2,3,4,5],open=days.includes(d.getDay())&&m>=r.h[0]&&m<r.h[1],f=x=>`${Math.floor(x/60)}h ${String(x%60).padStart(2,'0')}m`;
+   const st=open?`${r.ex} OPEN · CLOSES IN ${f(r.h[1]-m)}`:!days.includes(d.getDay())?`${r.ex} CLOSED · WEEKEND`:m<r.h[0]?`${r.ex} OPENS IN ${f(r.h[0]-m)}`:`${r.ex} CLOSED FOR THE DAY`;
+   const rows=(r.ids||[]).map(id=>{const s=S(id),L=s&&M.latest(s);return L?el('li',{},el('span',{text:s.label}),el('b',{text:M.fmtVal(s,L.v)}),el('em',{class:L.ch.d>0?'up':L.ch.d<0?'down':'flat',text:L.ch.t||'—'})):null}).filter(Boolean).slice(0,3);
+   n.replaceChildren(el('header',{},el('b',{text:r.n}),el('span',{text:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})})),el('p',{class:open?'open':'',text:st}),rows.length?el('ul',{},...rows):null);
+   const w=n.offsetWidth,hh=n.offsetHeight,y=Math.max(yy,Math.min(H-hh-110,h.y-hh/2)),x=k==='L'?Math.max(12,E.cx-E.R-60-w):Math.min(W-w-12,E.cx+E.R+60);
+   n.style.transform=`translate(${x}px,${y}px)`;Object.assign(n.dataset,{ax:k==='L'?x+w:x,ay:y+hh/2,px:h.x,py:h.y});yy=y+hh+12}}
+  for(const[k,n]of callMap)if(!seen.has(k)){n.remove();callMap.delete(k)}}
+ // leader lines from each region to its card
+ ctx.save();ctx.globalCompositeOperation='lighter';for(const n of callMap.values()){const ax=+n.dataset.ax,ay=+n.dataset.ay,px=+n.dataset.px,py=+n.dataset.py;if(!isFinite(ax))continue;
+  ctx.strokeStyle='rgba(94,231,255,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo((px+ax)/2,ay);ctx.lineTo(ax,ay);ctx.stroke();ctx.fillStyle='rgba(94,231,255,.9)';ctx.beginPath();ctx.arc(ax,ay,2.5,0,TAU);ctx.fill()}ctx.restore()}
+
+/* the frame loop for this layer */
+const t0=performance.now();let lastF=0;
+function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;const t=(now-t0)/1000;
+ M.perf.time(()=>{ctx.clearRect(0,0,W,H);const E=EARTH();meteors(E,now);if(!E||!ready||flying()){clearCalls();return}
+  const day=globeOn();cloudSpin=M.reduced?0:t*TAU/2400;if(now-lastPass>(W<960?700:350)){lastPass=now;surfacePass(E,day)}
+  if(surfBox){ctx.imageSmoothingEnabled=true;ctx.drawImage(surf,surfBox.x,surfBox.y,surfBox.w,surfBox.h)}
+  rim(E);storms(now);aurora(E,t);arcs(E,t);sats(E,t);callouts(E,now)})}
+requestAnimationFrame(loop);
+
+/* ---- the Earth tour: the HQ, then the Americas, Europe and Africa, and Asia, with a fade between ---- */
+const SCENES={hq:{dur:110,g:''},am:{dur:50,g:'am',b:'The Americas',tz:'America/New_York',c:'New York'},eu:{dur:50,g:'eu',b:'Europe & Africa',tz:'Europe/London',c:'London'},as:{dur:50,g:'as',b:'Asia',tz:'Asia/Tokyo',c:'Tokyo'}};
+const ORDER=['hq','am','eu','as'];let touring=!Q.has('still'),tourT=0,idx=0;
+const veil=$('veil'),tt=$('title');
+function go(k){if(!FD)return;const sc=SCENES[k];veil.classList.add('on');
+ setTimeout(()=>{scene=k;try{const b=FD.querySelector(`#globeBar [data-g="${sc.g}"]`);b&&b.click()}catch{}clearCalls();lastPass=0;
+  if(sc.b){$('titleE').textContent='Live Earth';$('titleB').textContent=sc.b;$('titleS').textContent=`${hm(sc.tz,new Date())} in ${sc.c} · day and night as they are right now`;tt.classList.add('on');setTimeout(()=>tt.classList.remove('on'),9e3)}else tt.classList.remove('on');
+  setTimeout(()=>veil.classList.remove('on'),250)},900)}
+function startTour(){const first=Q.get('scene');if(first&&SCENES[first]&&first!=='hq'){idx=ORDER.indexOf(first);go(first)}tourT=performance.now()}
+setInterval(()=>{if(!touring||!ready||document.hidden)return;if(performance.now()-tourT>SCENES[ORDER[idx]].dur*1000){idx=(idx+1)%ORDER.length;tourT=performance.now();go(ORDER[idx])}},1000);
+const tb=$('tourBtn'),syncT=()=>{tb.textContent=touring?'Earth tour on':'Earth tour off';tb.setAttribute('aria-pressed',String(touring))};tb.onclick=()=>{touring=!touring;tourT=performance.now();syncT()};syncT();
+const jump=k=>{idx=ORDER.indexOf(k);tourT=performance.now();go(k)};
 
 /* ---- controls: full screen, keep the screen awake, hide the cursor when idle ---- */
 let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),3e3)};
@@ -129,7 +353,8 @@ const fsBtn=$('fs'),canFs=!!document.documentElement.requestFullscreen;
 const toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});keepAwake()};
 if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;
 document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen'});
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html'});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+ if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='t')tb.click();else if(ready&&['0','1','2','3'].includes(k))jump(ORDER[+k])});
 // fresh data every hour: the daily jobs update the JSON files during the day
 setTimeout(()=>location.reload(),60*60e3);
 })();
