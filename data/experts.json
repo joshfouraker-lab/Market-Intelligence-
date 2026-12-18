@@ -1,10 +1,25 @@
 {
- "generated": "2026-12-17T23:04:47.456996+00:00",
+ "generated": "2026-12-18T12:49:22.205291+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
  ],
  "items": [
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Stablecoins, Tokenized Deposits, or Both?",
+   "summary": "The first post in this series described three key features of money and how stablecoins and tokenized bank deposits provide them in different ways. This post, which is based on a recent Staff Report , focuses on the macroeconomic implications of whether firms and households use stablecoins, tokenized deposits, or a mix of the two.",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/stablecoins-tokenized-deposits-or-both/",
+   "published": "2026-12-18T12:00:00+00:00",
+   "topics": [
+    "behavior",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T12:49:22.205291+00:00"
+  },
   {
    "source": "New York Fed",
    "kind": "Research blog",
@@ -776,6 +791,36 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:40:05.516970+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Advancing intelligent economies through AI, digital transformation, and sustainable innovation",
+   "summary": "Greeting address by Mr Gent Sejko, Governor of the Bank of Albania, at the ICEBIT (International Conference on Education, Business, Islamic and Technology) 2026 \u201cAdvancing intelligent economies through AI, digital transformation, and sustainable innovation\u201d, hosted by the Faculty of Economy at the University of Tirana, 4 December 2026.",
+   "url": "https://www.bis.org/speeches/20261210-advancing-intelligent-economies-through-ai-digital-transformation-and-sustainable-innovation",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T12:49:22.205291+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Paving the way for Sri Lanka\u2019s knowledge economy",
+   "summary": "Address by Dr Chandranath Amarasekara, Senior Deputy Governor of the Central Bank of Sri Lanka, at the Sri Lankan Economic Association Annual International Conference, Colombo, 21 November 2026.",
+   "url": "https://www.bis.org/speeches/20261210-paving-way-sri-lankas-knowledge-economy",
+   "published": "2026-12-10T00:00:00+00:00",
+   "topics": [
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T12:49:22.205291+00:00"
   },
   {
    "source": "ECB",
