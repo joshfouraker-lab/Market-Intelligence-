@@ -29,7 +29,7 @@ if(!document.getElementById('xp-css'))document.head.append(el('style',{id:'xp-cs
 const TONE={cautious:['Cautious','#f0645a'],neutral:['Neutral','#f5c76b'],constructive:['Constructive','#4ade80']};
 const TOP={inflation:'Inflation',jobs:'Jobs',rates:'Rates',markets:'Markets',behavior:'Behavior',global:'Global',banks:'Banks',growth:'Growth'};
 let data=null;
-const load=()=>data||(data=fetch('data/experts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null));
+const load=()=>data||(data=fetch('data/experts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
 const when=d=>{if(!d)return'';const t=Date.parse(d),h=(Date.now()-t)/36e5;return h<1?'just now':h<24?Math.round(h)+'h ago':h<24*7?Math.round(h/24)+'d ago':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 M.experts=async(box,{limit=9,topics=null,days=21,skip=[],lead='What the experts are saying'}={})=>{
  const d=await load();const all=(d?.items||[]).filter(x=>M.safeUrl(x.url)&&!skip.includes(x.source)).map(x=>{const m=/^(.*?)\s+--\s+by\s+(.+)$/.exec(x.title||'');return m?{...x,title:m[1],who:x.who||m[2]}:x});if(!all.length){box.closest('section')?.setAttribute('hidden','');return 0}

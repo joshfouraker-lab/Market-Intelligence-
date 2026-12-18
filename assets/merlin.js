@@ -15,10 +15,12 @@ M.coarse=matchMedia('(pointer:coarse)').matches;
    M.perf.dpr() for its pixel ratio, M.perf.detail() for particle counts, M.perf.fancy() for shadow
    blur, and asks M.perf.due(now,lastDraw) before drawing a frame (paces frames, rests while scrolling). */
 M.perf=(()=>{const low=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
- let tier=M.coarse||innerWidth<760||low?1:2,ema=0,gem=0,n=0,prev=0,scrolled=-1e9;const subs=new Set();
+ let tier=M.coarse||innerWidth<760||low?1:2,ema=0,gem=0,n=0,prev=0,scrolled=-1e9,settle=/(immersive|ambient)\.html$/.test(location.pathname)?0:performance.now()+700;
+ /* settle: for the first moments after a page opens, artwork draws its first frame but holds its motion, so the text and layout paint first */
+ const subs=new Set();
  addEventListener('scroll',()=>{scrolled=performance.now()},{passive:true});
  return{get tier(){return tier},dpr:()=>Math.min(devicePixelRatio||1,[1,1.5,2][tier]),detail:()=>[.3,.5,1][tier],fancy:()=>tier>1,
-  due:(now,last)=>!(tier<2&&now-scrolled<180)&&now-last>=[45,31,0][tier],
+  due:(now,last)=>now>=settle&&!(tier<2&&now-scrolled<180)&&now-last>=[45,31,0][tier],
   /* run one frame's drawing; if drawing runs long, or frames arrive far apart (the GPU is behind), step down a tier */
   time(fn){const a=performance.now(),gap=a-prev;prev=a;fn();const d=performance.now()-a;ema=n++?ema*.9+d*.1:d;if(gap<250)gem=gem?gem*.9+gap*.1:gap;
    if(n>30&&tier>0&&(ema>(tier>1?14:20)||gem>(tier>1?30:55))){tier--;n=0;ema=0;gem=0;subs.forEach(f=>f(tier))}},
@@ -63,7 +65,8 @@ M.nav=active=>{
 M.footer=(notes=[])=>{document.body.append(el('footer',{class:'mfoot'},el('div',{class:'wrap'},notes.filter(Boolean).map(t=>el('p',{text:t})),el('p',{text:'For your own research. Check figures at the source before using them with clients. This is not investment advice.'}))))};
 
 /* ---------- data ---------- */
-const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+/* no-cache: the browser keeps a copy and asks the server if it changed (a quick 304), instead of re-downloading every file on every page */
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 let loading=null;
 M.load=()=>loading||(loading=Promise.all([get('data/markets.json'),get('data/research.json'),M.tm.on?M.tm.brief(get):get('data/brief.json'),M.tm.on?get('data/markets-history.json'):null]).then(([mk,rs,br,hist])=>{mk=mk&&Array.isArray(mk.series)?mk:null;M.tm.raw=mk;M.tm.hist=hist;M.markets=M.tm.clipMarkets(mk,hist);M.research=M.tm.clipResearch(rs&&Array.isArray(rs.items)?rs:null);M.brief=br&&br.date?br:null;return M}));
 M.get=get;
@@ -955,7 +958,7 @@ M.hero=(host,opts={})=>{
  const arcs=Array.from({length:9},(_,i)=>{const r=rng(i*71+5);return[Math.floor(r()*46),Math.floor(r()*46),r()]});
  const sky=Array.from({length:34},(_,i)=>{const r=rng(i*53+11);return[r(),.35+r()*.65,r()]});
  const glow=(x,y,r,col,a=1)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
- function resize(){const b=host.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=M.perf.dpr();W=b.width;H=b.height;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX.resize(W,H,core());draw()}
+ function resize(){const b=host.getBoundingClientRect(),z=zoneEl.getBoundingClientRect(),d=M.perf.dpr();W=b.width;H=b.height;rw=W;rh=H;Z={x:z.left-b.left,y:z.top-b.top,w:z.width,h:z.height};c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);FX.resize(W,H,core());draw()}
  function geom(){const rb=A.rib;if(!rb||rb.pts.length<2)return null;const narrow=W<860,x0=Z.x+Z.w*.06,x1=Z.x+Z.w*(narrow?.94:.9),yTop=Z.y+Z.h*(narrow?.5:.6),yBot=Z.y+Z.h*(narrow?.72:.82);const v=rb.pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;return{x0,x1,yTop,yBot,pts:rb.pts.map((p,i)=>[x0+(x1-x0)*i/(rb.pts.length-1),yBot-(p[1]-lo)/sp*(yBot-yTop),p])}}
  function draw(){
   ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0b1230');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
@@ -1017,4 +1020,15 @@ M.heroMarkup=({eyebrow,title,lede,chips=[],cta})=>el('section',{class:'mhero','a
 M.chip=(text,color)=>el('span',{class:'chip',style:color?`--c:${color}`:null},el('i'),text);
 M.section=(id,eyebrow,title,side,...kids)=>el('section',{class:'block',id,'aria-labelledby':id+'H'},el('div',{class:'sechead'},el('div',{},el('p',{class:'eyebrow',text:eyebrow}),el('h2',{id:id+'H',text:title})),side?(typeof side==='string'?el('p',{text:side}):side):null),...kids);
 M.hint=()=>M.coarse?'tap a tile for its chart':'hover a tile to light up its chart';
+/* faster page switches: when the pointer rests on a link (on phones, when a finger touches it) to another MERLIN page, the browser
+   starts loading it (Chrome/Edge render it ahead; others fetch it), so the click opens it at once.
+   HQ, ambient and the classic terminal are only fetched, not run ahead, since they save visit state. */
+(()=>{if(navigator.connection?.saveData)return;const s=document.createElement('script');
+ const self=['immersive.html','ambient.html','index.html'];
+ if(HTMLScriptElement.supports?.('speculationrules')){s.type='speculationrules';
+  s.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'*.html'},{not:{or:self.map(h=>({href_matches:h+'*'}))}},{not:{selector_matches:'[target],[download]'}}]},eagerness:M.coarse?'conservative':'moderate'}],
+   prefetch:[{where:{or:self.map(h=>({href_matches:h+'*'}))},eagerness:M.coarse?'conservative':'moderate'}]});document.head.append(s);return}
+ const done=new Set();document.addEventListener('pointerover',e=>{const a=e.target.closest?.('a[href]');if(!a||a.target)return;let u;try{u=new URL(a.href)}catch{return}
+  if(u.origin!==location.origin||!/\.html$/.test(u.pathname)||u.pathname===location.pathname||done.has(u.pathname))return;done.add(u.pathname);
+  document.head.append(Object.assign(document.createElement('link'),{rel:'prefetch',href:u.pathname}))},{passive:true})})();
 })();
