@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T13:39:22.782638+00:00",
+ "generated": "2026-12-18T14:30:59.000829+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
@@ -19,6 +19,50 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-18T12:49:22.205291+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "We have kept the policy rate unchanged",
+   "summary": "Introductory statement by Ms Ida Wolden Bache, Governor of Norges Bank (Central Bank of Norway), at the press conference following Norway's announcement of the policy rate, Oslo, 17 December 2026.",
+   "url": "https://www.bis.org/speeches/20261218-we-have-kept-policy-rate-unchanged",
+   "published": "2026-12-18T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T14:30:59.000829+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Monetary policy in the age of AI and supply shocks",
+   "summary": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 7 December 2026.",
+   "url": "https://www.bis.org/speeches/20261218-monetary-policy-age-ai-and-supply-shocks",
+   "published": "2026-12-18T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T14:30:59.000829+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The trading room at the Bank of France is 100 years old \u2013 \u201c100 years at the heart of the markets, building trust\u201d",
+   "summary": "Speech by Mr Emmanuel Moulin, Governor of the Bank of France, at the Golden Gallery to celebrate the centenary of the trading room at the Bank of France, Paris, 3 December 2026.",
+   "url": "https://www.bis.org/speeches/20261218-trading-room-bank-france-100-years-old-100-years-heart-markets-building-trust",
+   "published": "2026-12-18T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-18T14:30:59.000829+00:00"
   },
   {
    "source": "New York Fed",
