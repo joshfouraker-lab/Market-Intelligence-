@@ -444,7 +444,7 @@ function watch(){const box=$('watch');if(!box)return;const ids=M.store.get('watc
 $('watchBtn').onclick=()=>{const ed=$('watchEdit');ed.hidden=!ed.hidden;$('watchBtn').textContent=ed.hidden?'☆ Edit':'Done';$('watchBtn').setAttribute('aria-expanded',String(!ed.hidden));watch()};
 watch();
 
-/* ---- the morning flyover: on the first visit each day the camera falls from deep space to the nucleus ---- */
+/* ---- the flyover: each time HQ opens, the camera falls from deep space to the nucleus ---- */
 const FLY=4.2;let fly=null;
 const startFly=()=>{if(M.reduced)return;fly={t0:performance.now()};document.body.classList.add('flying');kick()};
 const flyCam=()=>{if(!fly)return null;const p=Math.min(1,(performance.now()-fly.t0)/1000/FLY),k=1-Math.pow(1-p,3);if(p>=1){fly=null;document.body.classList.remove('flying');document.body.classList.add('flown');flyDone();return null}return k};
@@ -453,7 +453,12 @@ $('flyBrief').onclick=()=>{$('flyBrief').hidden=true;sp.click()};
 const setGlobe=g=>{globe=g||null;document.body.classList.toggle('globe',!!globe);$('globeBar').hidden=!globe;pinned=null;hoverR=null;tipEl.hidden=true;$('globeBar').querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===globe)));if(globe)window.scrollTo({top:0,behavior:'instant'});buildEnv();kick();if(paused)draw()};
 $('globeBtn').onclick=()=>setGlobe('am');$('globeBar').onclick=e=>{const b=e.target.closest('[data-g]');if(b)setGlobe(b.dataset.g)};addEventListener('keydown',e=>{if(e.key==='Escape'&&globe)setGlobe(null)});
 $('replayFly').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});startFly()};
-const wantFly=M.store.get('flown',null)!==M.todayNY||new URLSearchParams(location.search).has('fly');if(wantFly){M.store.set('flown',M.todayNY);document.body.classList.add('flying')}
+/* Josh asked (Dec 18) for the flyover every time he opens HQ, not just once a day. It is skipped inside
+   ambient mode's frame and with ?fly=0, and any click, key or scroll lands the camera at once. */
+const embedded=window.top!==window,qFly=new URLSearchParams(location.search).get('fly');
+const wantFly=!embedded&&qFly!=='0'&&!M.reduced;if(wantFly){M.store.set('flown',M.todayNY);document.body.classList.add('flying')}
+const skipFly=()=>{if(fly)fly.t0=performance.now()-FLY*1000};['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,skipFly,{passive:true}));
+addEventListener('pageshow',e=>{if(e.persisted&&!embedded&&qFly!=='0'){window.scrollTo({top:0,behavior:'instant'});startFly()}});
 function core(){const z=$('coreZone').getBoundingClientRect(),narrow=W<960;const cr=narrow?Math.max(30,Math.min(46,W*.1)):Math.max(40,Math.min(H*.075,z.width*.1));return{cx:z.left+z.width/2,cy:z.top+z.height*(narrow?.42:.44),cr,mood:(vx||18)/18,dir:spx?Math.sign(M.latest(spx).ch.d):0,zone:null,rx:narrow?Math.min(W*.42,190):Math.min(z.width*.48,Math.max(330,H*.42))}}
 function resize(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);DPR=d;CI=core();FX.resize(W,H,CI);buildEnv();buildSky();draw()}
 function draw(){const cam=flyCam();ctx.save();if(cam!=null){const sc=3.2+(1-3.2)*cam,Cx=W*.32+(W/2-W*.32)*cam,Cy=H*.12+(H/2-H*.12)*cam;ctx.translate(W/2,H/2);ctx.scale(sc,sc);ctx.translate(-Cx,-Cy)}drawScene();ctx.restore();if(cam!=null)warp(1-cam)}
