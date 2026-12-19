@@ -1,7 +1,80 @@
 {
- "generated": "2026-12-18T20:08:44+00:00",
+ "generated": "2026-12-19T00:02:39+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
- "errors": [],
+ "errors": [
+  "S&P 500: collection failed (HTTPError)",
+  "Dow: collection failed (HTTPError)",
+  "Nasdaq: collection failed (HTTPError)",
+  "VIX: collection failed (HTTPError)",
+  "Oil (WTI): collection failed (HTTPError)",
+  "US dollar: collection failed (HTTPError)",
+  "3-month Treasury: collection failed (HTTPError)",
+  "2-yr Treasury: collection failed (HTTPError)",
+  "10-yr Treasury: collection failed (HTTPError)",
+  "30-yr Treasury: collection failed (HTTPError)",
+  "10-yr real yield: collection failed (HTTPError)",
+  "10-yr breakeven inflation: collection failed (HTTPError)",
+  "10-yr minus 2-yr: collection failed (HTTPError)",
+  "10-yr minus 3-month: collection failed (HTTPError)",
+  "Fed funds rate: collection failed (HTTPError)",
+  "SOFR: collection failed (HTTPError)",
+  "30-yr mortgage: collection failed (HTTPError)",
+  "High-yield spread: collection failed (HTTPError)",
+  "Investment-grade spread: collection failed (HTTPError)",
+  "CCC and lower spread: collection failed (HTTPError)",
+  "Financial conditions (NFCI): collection failed (HTTPError)",
+  "Financial stress index: collection failed (HTTPError)",
+  "Credit card delinquency: collection failed (HTTPError)",
+  "Banks tightening business loans: collection failed (HTTPError)",
+  "Fed balance sheet: collection failed (HTTPError)",
+  "Overnight reverse repo: collection failed (HTTPError)",
+  "Retail money market funds: collection failed (HTTPError)",
+  "M2 money supply: collection failed (HTTPError)",
+  "Real consumer spending: collection failed (HTTPError)",
+  "Real retail sales: collection failed (HTTPError)",
+  "Personal saving rate: collection failed (HTTPError)",
+  "Real disposable income: collection failed (HTTPError)",
+  "Consumer sentiment: collection failed (HTTPError)",
+  "Unemployment rate: collection failed (HTTPError)",
+  "Payroll jobs: collection failed (HTTPError)",
+  "Initial jobless claims: collection failed (HTTPError)",
+  "Job openings: collection failed (HTTPError)",
+  "Hourly earnings growth: collection failed (HTTPError)",
+  "Labor force participation: collection failed (HTTPError)",
+  "Inflation (CPI): collection failed (HTTPError)",
+  "Core CPI: collection failed (HTTPError)",
+  "Core PCE (Fed's gauge): collection failed (HTTPError)",
+  "Shelter inflation: collection failed (HTTPError)",
+  "Food inflation: collection failed (HTTPError)",
+  "Medical care inflation: collection failed (HTTPError)",
+  "Employment cost index: collection failed (HTTPError)",
+  "Real GDP growth: collection failed (HTTPError)",
+  "Industrial production: collection failed (HTTPError)",
+  "Durable goods orders: collection failed (HTTPError)",
+  "Housing starts: collection failed (HTTPError)",
+  "Building permits: collection failed (HTTPError)",
+  "Construction jobs: collection failed (HTTPError)",
+  "Construction spending: collection failed (HTTPError)",
+  "Construction materials prices: collection failed (HTTPError)",
+  "Home prices: collection failed (HTTPError)",
+  "Residential construction spending: collection failed (HTTPError)",
+  "Nonresidential construction spending: collection failed (HTTPError)",
+  "Construction hourly earnings: collection failed (HTTPError)",
+  "Construction job openings: collection failed (HTTPError)",
+  "Lumber and wood prices: collection failed (HTTPError)",
+  "Steel mill products prices: collection failed (HTTPError)",
+  "Business loans at banks: collection failed (HTTPError)",
+  "Trade balance: collection failed (HTTPError)",
+  "Nikkei 225: collection failed (HTTPError)",
+  "Oil (Brent): collection failed (HTTPError)",
+  "Euro (US$ per euro): collection failed (HTTPError)",
+  "Pound (US$ per pound): collection failed (HTTPError)",
+  "Yen per US$: collection failed (HTTPError)",
+  "Canadian $ per US$: collection failed (HTTPError)",
+  "Peso per US$: collection failed (HTTPError)",
+  "Real per US$: collection failed (HTTPError)",
+  "Yuan per US$: collection failed (HTTPError)"
+ ],
  "requested": [
   "SP500",
   "DJIA",
@@ -605,7 +678,8 @@
      "2026-12-17",
      7196.6
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DJIA",
@@ -1135,7 +1209,8 @@
      "2026-12-17",
      48973.79
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "NASDAQCOM",
@@ -1665,7 +1740,8 @@
      "2026-12-17",
      24420.18
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "VIXCLS",
@@ -2195,7 +2271,8 @@
      "2026-12-17",
      20.38
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DCOILWTICO",
@@ -2725,7 +2802,8 @@
      "2026-12-15",
      77.73
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DTWEXBGS",
@@ -3255,7 +3333,8 @@
      "2026-12-11",
      125.1602
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DGS3MO",
@@ -3785,7 +3864,8 @@
      "2026-12-16",
      4.39
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DGS2",
@@ -4315,7 +4395,8 @@
      "2026-12-16",
      4.71
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DGS10",
@@ -4845,7 +4926,8 @@
      "2026-12-16",
      4.9
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DGS30",
@@ -5375,7 +5457,8 @@
      "2026-12-16",
      5.3
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DFII10",
@@ -5905,7 +5988,8 @@
      "2026-12-16",
      2.81
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "T10YIE",
@@ -6435,7 +6519,8 @@
      "2026-12-17",
      2.13
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "T10Y2Y",
@@ -6965,7 +7050,8 @@
      "2026-12-17",
      0.18
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "T10Y3M",
@@ -7495,7 +7581,8 @@
      "2026-12-17",
      0.59
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DFF",
@@ -8025,7 +8112,8 @@
      "2026-12-16",
      4.14
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "SOFR",
@@ -8555,7 +8643,8 @@
      "2026-12-17",
      4.17
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "MORTGAGE30US",
@@ -8805,7 +8894,8 @@
      "2026-12-17",
      7.15
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "BAMLH0A0HYM2",
@@ -9335,7 +9425,8 @@
      "2026-12-17",
      3.71
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "BAMLC0A0CM",
@@ -9865,7 +9956,8 @@
      "2026-12-17",
      0.99
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "BAMLH0A3HYC",
@@ -10395,7 +10487,8 @@
      "2026-12-17",
      13.54
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "NFCI",
@@ -10645,7 +10738,8 @@
      "2026-12-11",
      -0.433
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "STLFSI4",
@@ -10895,7 +10989,8 @@
      "2026-12-11",
      -0.2243
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DRCCLACBS",
@@ -10985,7 +11080,8 @@
      "2026-07-01",
      2.83
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DRTSCILM",
@@ -11075,7 +11171,8 @@
      "2026-10-01",
      1.7
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WALCL",
@@ -11325,7 +11422,8 @@
      "2026-12-16",
      6749679.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "RRPONTSYD",
@@ -11855,7 +11953,8 @@
      "2026-12-18",
      0.468
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WRMFNS",
@@ -12105,7 +12204,8 @@
      "2026-11-02",
      3037.6
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "M2SL",
@@ -12219,7 +12319,8 @@
      "2026-10-01",
      5.89
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "PCEC96",
@@ -12333,7 +12434,8 @@
      "2026-10-01",
      17003.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "RRSFS",
@@ -12447,7 +12549,8 @@
      "2026-11-01",
      222048.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "PSAVERT",
@@ -12561,7 +12664,8 @@
      "2026-10-01",
      4.1
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DSPIC96",
@@ -12675,7 +12779,8 @@
      "2026-10-01",
      18460.3
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "UMCSENT",
@@ -12789,7 +12894,8 @@
      "2026-11-01",
      51.5
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "UNRATE",
@@ -12903,7 +13009,8 @@
      "2026-11-01",
      4.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "PAYEMS",
@@ -13017,7 +13124,8 @@
      "2026-11-01",
      159209.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "ICSA",
@@ -13267,7 +13375,8 @@
      "2026-12-12",
      181000.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "JTSJOL",
@@ -13381,7 +13490,8 @@
      "2026-10-01",
      7739.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CES0500000003",
@@ -13495,7 +13605,8 @@
      "2026-11-01",
      2.97
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CIVPART",
@@ -13609,7 +13720,8 @@
      "2026-11-01",
      61.8
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CPIAUCSL",
@@ -13723,7 +13835,8 @@
      "2026-11-01",
      3.73
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CPILFESL",
@@ -13837,7 +13950,8 @@
      "2026-11-01",
      2.93
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "PCEPILFE",
@@ -13951,7 +14065,8 @@
      "2026-10-01",
      3.26
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CUSR0000SAH1",
@@ -14065,7 +14180,8 @@
      "2026-11-01",
      3.71
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CPIUFDSL",
@@ -14179,7 +14295,8 @@
      "2026-11-01",
      3.38
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CPIMEDSL",
@@ -14293,7 +14410,8 @@
      "2026-11-01",
      1.62
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "ECIALLCIV",
@@ -14383,7 +14501,8 @@
      "2026-07-01",
      3.37
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "GDPC1",
@@ -14473,7 +14592,8 @@
      "2026-07-01",
      2.29
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "INDPRO",
@@ -14587,7 +14707,8 @@
      "2026-11-01",
      1.84
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DGORDER",
@@ -14701,7 +14822,8 @@
      "2026-10-01",
      346848.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "HOUST",
@@ -14815,7 +14937,8 @@
      "2026-11-01",
      1191.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "PERMIT",
@@ -14929,7 +15052,8 @@
      "2026-11-01",
      1191.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "USCONS",
@@ -15043,7 +15167,8 @@
      "2026-11-01",
      8372.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "TTLCONS",
@@ -15157,7 +15282,8 @@
      "2026-10-01",
      2215704.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WPUSI012011",
@@ -15271,7 +15397,8 @@
      "2026-11-01",
      12.93
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CSUSHPINSA",
@@ -15385,7 +15512,8 @@
      "2026-09-01",
      2.09
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "TLRESCONS",
@@ -15499,7 +15627,8 @@
      "2026-10-01",
      877659.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "TLNRESCONS",
@@ -15613,7 +15742,8 @@
      "2026-10-01",
      1338045.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "CES2000000003",
@@ -15727,7 +15857,8 @@
      "2026-11-01",
      42.11
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "JTS2300JOL",
@@ -15841,7 +15972,8 @@
      "2026-10-01",
      259.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WPU081",
@@ -15955,7 +16087,8 @@
      "2026-11-01",
      3.3
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WPU1017",
@@ -16069,7 +16202,8 @@
      "2026-11-01",
      38.9
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "BUSLOANS",
@@ -16183,7 +16317,8 @@
      "2026-11-01",
      3014.2486
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "BOPGSTB",
@@ -16297,7 +16432,8 @@
      "2026-10-01",
      -120267.0
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "NIKKEI225",
@@ -16827,7 +16963,8 @@
      "2026-12-18",
      60482.35
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DCOILBRENTEU",
@@ -17357,7 +17494,8 @@
      "2026-12-15",
      83.33
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXUSEU",
@@ -17887,7 +18025,8 @@
      "2026-12-11",
      1.079
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXUSUK",
@@ -18417,7 +18556,8 @@
      "2026-12-11",
      1.2918
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXJPUS",
@@ -18947,7 +19087,8 @@
      "2026-12-11",
      161.33
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXCAUS",
@@ -19477,7 +19618,8 @@
      "2026-12-11",
      1.4365
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXMXUS",
@@ -20007,7 +20149,8 @@
      "2026-12-11",
      19.839
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXBZUS",
@@ -20537,7 +20680,8 @@
      "2026-12-11",
      5.7299
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DEXCHUS",
@@ -21067,7 +21211,8 @@
      "2026-12-11",
      6.6808
     ]
-   ]
+   ],
+   "stale": true
   }
  ]
 }
