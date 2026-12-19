@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:02:39+00:00",
+ "generated": "2026-12-19T12:32:26+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
  "errors": [
   "S&P 500: collection failed (HTTPError)",
@@ -37,7 +37,6 @@
   "Consumer sentiment: collection failed (HTTPError)",
   "Unemployment rate: collection failed (HTTPError)",
   "Payroll jobs: collection failed (HTTPError)",
-  "Initial jobless claims: collection failed (HTTPError)",
   "Job openings: collection failed (HTTPError)",
   "Hourly earnings growth: collection failed (HTTPError)",
   "Labor force participation: collection failed (HTTPError)",
@@ -13375,8 +13374,7 @@
      "2026-12-12",
      181000.0
     ]
-   ],
-   "stale": true
+   ]
   },
   {
    "id": "JTSJOL",
