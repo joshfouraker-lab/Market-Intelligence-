@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERLIN | Ambient · Neural core</title>
+<meta name="description" content="MERLIN ambient mode, AI view: every market and economic series on the site as a living neural network, with price terrain, a signal heatmap, correlations and a reading log. Made for a second monitor or a TV.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#02030a;color:#e6ecff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+:root{--cy:#5ee7ff;--vi:#a78bfa;--mg:#f472b6;--gr:#7dffb0;--rd:#ff6b7a;--am:#ffb547;--hud:clamp(10px,min(.62vw,1.25vh),17px)}
+body.idle{cursor:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+/* scanlines + vignette over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 50% 45%,transparent 55%,#000a 100%)}
+/* header */
+header.top{position:fixed;z-index:10;left:0;right:0;top:0;height:clamp(40px,4.4vh,56px);display:flex;align-items:center;gap:2vw;padding:0 1.4vw;background:linear-gradient(180deg,#070a18f0,#070a1800);font:600 var(--hud) ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#8b95c8}
+header.top b{color:var(--cy);letter-spacing:.32em}
+header.top .sp{flex:1}
+header.top em{font-style:normal;color:#e6ecff}
+header.top .live{display:flex;align-items:center;gap:8px}header.top .live i{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:blink 2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+/* the core's caption */
+#core{position:fixed;z-index:6;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;font-family:ui-monospace,Menlo,monospace}
+#core small{display:block;font-size:var(--hud);letter-spacing:.4em;color:#9aa6dd}
+#core b{display:block;margin:.15em 0;font:600 clamp(22px,min(2.1vw,4.4vh),58px)/1 Georgia,serif;letter-spacing:.12em;text-shadow:0 0 24px currentColor}
+#core span{display:block;font-size:calc(var(--hud)*.95);letter-spacing:.16em;color:#c8d0f5}
+/* holographic wings: panels tilt toward the center, like a cockpit wrapped around you */
+.wing{position:fixed;z-index:8;top:clamp(54px,6.5vh,80px);bottom:3.2vh;display:grid;gap:1.4vh;perspective:1400px;pointer-events:none}
+.wing.l{left:1.2vw}.wing.r{right:1.2vw}
+.wing.l .pnl{transform:rotateY(14deg);transform-origin:left center}
+.wing.r .pnl{transform:rotateY(-14deg);transform-origin:right center}
+.wing.far.l{left:1.2vw}.wing.near.l{left:calc(1.2vw + var(--farW) + 1.2vw)}
+.wing.far.r{right:1.2vw}.wing.near.r{right:calc(1.2vw + var(--farW) + 1.2vw)}
+:root{--farW:17vw;--nearW:15vw}
+.wing.far{width:var(--farW)}.wing.near{width:var(--nearW)}
+.pnl{position:relative;min-height:0;display:flex;flex-direction:column;padding:1.1vh .9vw 1.2vh;border-radius:14px;
+ background:linear-gradient(160deg,#0d1636c4,#070b1ec8 60%,#0a0f2bc4);border:1px solid #5ee7ff2e;
+ box-shadow:0 0 0 1px #000 inset,0 0 40px #5ee7ff12,inset 0 1px #ffffff14,0 24px 60px #000c;overflow:hidden}
+.pnl::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.7}
+.pnl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff07 45%,transparent 60%);background-size:300% 100%;animation:sheen 14s linear infinite}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.pnl h2{margin:0 0 .8vh;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 var(--hud) ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#9aa6dd;text-transform:uppercase}
+.pnl h2 small{font-weight:500;letter-spacing:.1em;color:#5f6aa0;text-transform:none}
+.pnl canvas{display:block;width:100%;flex:1;min-height:0}
+.note{margin:.6vh 0 0;font:500 calc(var(--hud)*.85) ui-monospace,Menlo,monospace;color:#5f6aa0;letter-spacing:.04em}
+/* regime readings */
+#rules{list-style:none;margin:0;padding:0;display:grid;gap:.75vh;flex:1;align-content:start}
+#rules li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font:500 calc(var(--hud)*1.05) ui-monospace,Menlo,monospace;color:#c8d0f5}
+#rules li b{font-weight:600;color:#e6ecff}#rules li em{font-style:normal}
+#rules li i{grid-column:1/-1;height:4px;border-radius:3px;background:#ffffff10;overflow:hidden}
+#rules li i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);box-shadow:0 0 10px var(--c)}
+/* inference log */
+#log{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.55vh;overflow:hidden;font:500 calc(var(--hud)*1.05)/1.4 ui-monospace,Menlo,monospace;color:#b9f6d6}
+#log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+#log li b{color:var(--vi);font-weight:700}#log li span{overflow-wrap:anywhere}
+#log li.cur span::after{content:"▌";color:var(--gr);animation:blink 1s steps(2) infinite}
+/* movers */
+#movers{list-style:none;margin:0;padding:0;display:grid;gap:.5vh;flex:1;align-content:start}
+#movers li{display:grid;grid-template-columns:minmax(0,1fr) 28% auto;gap:10px;align-items:center;font:500 calc(var(--hud)*1.05) ui-monospace,Menlo,monospace;color:#c8d0f5}
+#movers li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#movers canvas{height:calc(var(--hud)*1.8);width:100%}
+#movers b{font-weight:600;text-align:right;min-width:5.5em}
+.up{color:var(--gr)}.dn{color:var(--rd)}
+/* bottom caption */
+.foot{position:fixed;z-index:9;left:50%;bottom:1vh;transform:translateX(-50%);font:500 calc(var(--hud)*.9) ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#5f6aa0;white-space:nowrap}
+/* controls */
+.ctl{position:fixed;z-index:40;right:20px;top:clamp(48px,5.6vh,70px);display:flex;gap:8px;opacity:0;transition:opacity .6s}
+body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
+.ctl a,.ctl button{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;border:1px solid #ffffff2e;background:#0b1328e6;color:#e8edff;text-decoration:none;font:600 13px system-ui;cursor:pointer}
+.ctl a:hover,.ctl button:hover{border-color:var(--cy)}
+.ctl :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+/* layout by screen shape: 32:9 shows four wings, 16:9 two, narrow screens one */
+@media(max-width:2600px),(max-aspect-ratio:21/9){.wing.far{display:none}.wing.near.l{left:1.2vw}.wing.near.r{right:1.2vw}:root{--nearW:21vw}}
+@media(max-width:1000px){.wing.near.l{display:none}:root{--nearW:calc(100vw - 2.4vw)}.wing.near.r{top:auto;height:34vh}.wing.near.r .pnl{transform:none}#moverP{display:none}.foot{display:none}}
+@media(prefers-reduced-motion:reduce){.pnl::after,#log li.cur span::after,header.top .live i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="top"><b>MRLN · NEURAL CORE</b><span id="hdS"></span><span class="sp"></span><span id="hdT"></span><span class="live"><i></i>LIVE</span></header>
+<div id="core" aria-live="off"><small>MARKET POSTURE</small><b id="coreB">—</b><span id="coreS"></span></div>
+<aside class="wing far l" aria-label="Signal heatmap"><section class="pnl"><h2>Signal heatmap<small>daily moves vs normal, last 40 days</small></h2><canvas id="heat"></canvas><p class="note">Brighter = a more unusual day for that series</p></section></aside>
+<aside class="wing near l" style="grid-template-rows:auto minmax(0,1fr)" aria-label="Posture"><section class="pnl"><h2>Fear / greed<small id="moodN"></small></h2><canvas id="mood" style="height:15vh;flex:none"></canvas></section><section class="pnl"><h2>Posture readings<small id="tally"></small></h2><ul id="rules"></ul></section></aside>
+<aside class="wing near r" style="grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)" aria-label="Reading log"><section class="pnl"><h2>Reading log<small>MERLIN</small></h2><ol id="log"></ol></section><section class="pnl" id="moverP"><h2>Most unusual today<small>z = move ÷ normal move</small></h2><ul id="movers"></ul></section></aside>
+<aside class="wing far r" aria-label="Correlations"><section class="pnl"><h2>Correlation lattice<small>60-day daily moves</small></h2><canvas id="corr"></canvas><p class="note">Blue moves together · red moves opposite</p></section></aside>
+<p class="foot" id="foot"></p>
+<nav class="ctl" aria-label="Ambient controls"><a href="ambient.html?view=tower" id="toTower">Tower view</a><a href="ambient-world.html">World board</a><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<script src="assets/merlin.js?v=20261220load"></script>
+<script>
+(async()=>{
+const M=MERLIN,{$}=M,TAU=Math.PI*2;
+try{localStorage.setItem('merlin.ambView','ai')}catch{}
+await M.load();
+const mk=M.markets,ALL=(mk?.series||[]).filter(s=>s.obs?.length>3&&!s.id.endsWith('_CH')),brief=M.brief;
+const GROUPS=[...new Set(ALL.map(s=>s.group))];
+const GCOL={markets:[94,231,255],rates:[167,139,250],credit:[244,114,182],liquidity:[56,189,248],consumer:[251,191,36],labor:[125,255,176],inflation:[255,122,110],growth:[52,211,153],trades:[253,164,175],global:[129,140,248]};
+const gc=g=>GCOL[g]||[180,190,255];
+/* ---- statistics: each series' latest move against its own normal move (z), and 60-day correlations ---- */
+const moves=s=>{const o=s.obs,r=[];for(let i=1;i<o.length;i++){const a=o[i-1][1],b=o[i][1];r.push([o[i][0],s.change==='pct'&&a?Math.log(b/a)*100:b-a])}return r};
+const sd=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/Math.max(1,a.length-1))||1e-9};
+ALL.forEach(s=>{const mv=moves(s),v=mv.map(m=>m[1]),base=v.slice(-61,-1);s._mv=mv;s._sd=sd(base.length>5?base:v);s._z=v.at(-1)/s._sd;s._zs=v.map(x=>x/s._sd)});
+const DAILY=ALL.filter(s=>s.freq==='d');
+const corr=(a,b)=>{const A=new Map(a._mv.slice(-60)),x=[],y=[];b._mv.slice(-60).forEach(([d,v])=>{if(A.has(d)){x.push(A.get(d));y.push(v)}});if(x.length<20)return 0;
+ const mx=x.reduce((p,q)=>p+q,0)/x.length,my=y.reduce((p,q)=>p+q,0)/y.length;let sxy=0,sxx=0,syy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sxx+=(v-mx)**2;syy+=(y[i]-my)**2});return sxy/Math.sqrt(sxx*syy||1)};
+/* ---- the network: one node per series, clustered by group on a sphere; links = strong correlations ---- */
+const fib=(i,n)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.39996;return[Math.cos(t)*r,y,Math.sin(t)*r]};
+const centers=Object.fromEntries(GROUPS.map((g,i)=>[g,fib(i,GROUPS.length)]));
+const rnd=(k=>()=>(k=(k*16807)%2147483647)/2147483647)(7);
+const SORTED=ALL.slice().sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group));
+const NODES=SORTED.map((s,i)=>{const n=SORTED.length,y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),th=i*.55+GROUPS.indexOf(s.group)*1.3;let p=[Math.cos(th)*r,y,Math.sin(th)*r].map(v=>v*(.78+rnd()*.24));return{s,p,z:s._z,ph:rnd()*TAU}});
+const LINKS=[];
+for(let i=0;i<NODES.length;i++)for(let j=i+1;j<NODES.length;j++){const a=NODES[i],b=NODES[j];
+ if(a.s.freq==='d'&&b.s.freq==='d'){const c=corr(a.s,b.s);if(Math.abs(c)>.45)LINKS.push({a,b,c,w:Math.abs(c)})}
+ else if(a.s.group===b.s.group&&rnd()<.55)LINKS.push({a,b,c:.3,w:.3})}
+const PULSES=[];
+/* ---- the canvas ---- */
+const cv=$('bg'),ctx=cv.getContext('2d');let W=0,H=0;
+function size(){const d=M.perf.dpr();W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);layout()}
+let CX=0,CY=0,R=0,HOR=0;
+function layout(){CX=W/2;CY=H*.42;R=Math.min(H*.31,W*.2);HOR=H*.74;const c=$('core');c.style.top=CY+'px'}
+const det=()=>M.perf.detail();
+/* starfield + data dust */
+const STARS=Array.from({length:420},()=>({x:Math.random(),y:Math.random()*.7,r:Math.random()**3*1.6+.2,t:Math.random()*TAU}));
+/* price terrain: daily series as glowing ridgelines rolling toward you over a grid floor */
+const RIDGE=['SP500','NASDAQCOM','DJIA','NIKKEI225','VIXCLS','DGS10','DGS2','BAMLH0A0HYM2','DCOILWTICO','DTWEXBGS','DEXUSEU','DEXJPUS','T10Y2Y','DCOILBRENTEU','DFII10','SOFR'].map(id=>ALL.find(s=>s.id===id)).filter(Boolean);
+function terrain(t){const n=RIDGE.length;if(!n)return;const span=9,spd=M.reduced?0:t*.045;
+ // floor grid
+ ctx.save();ctx.strokeStyle='rgba(94,231,255,.07)';ctx.lineWidth=1;
+ for(let i=-40;i<=40;i++){const x=CX+i*W*.035;ctx.beginPath();ctx.moveTo(CX+(x-CX)*.02,HOR);ctx.lineTo(CX+(x-CX)*2.6,H);ctx.stroke()}
+ for(let k=0;k<14;k++){const z=1+((k+(spd*2)%1)/14)*span,y=HOR+(H-HOR)*(1/z-1/(1+span))/(1-1/(1+span));ctx.globalAlpha=1-k/14;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.restore();
+ // ridges, back to front so nearer ones hide the ones behind
+ const items=[];for(let i=0;i<n;i++){let f=((i/n)-spd/span*1.4)%1;if(f<0)f+=1;items.push({s:RIDGE[i],f})}
+ items.sort((a,b)=>b.f-a.f);
+ items.forEach(({s,f})=>{const z=1+f*span,sc=1/z,y0=HOR+(H-HOR)*(sc-1/(1+span))/(1-1/(1+span)),wid=Math.min(W*.62,H*2.2)*(.55+sc*.9),amp=H*.085*sc*(s.id==='VIXCLS'?.8:1);
+  const o=s.obs.slice(-130),v=o.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),L=M.latest(s),up=L?.ch.d>=0,col=s.id==='VIXCLS'?(up?'255,107,122':'125,255,176'):(up?'125,255,176':'255,107,122');
+  const fade=Math.min(1,(1-f)*1.6)*Math.min(1,f*8+.15),x0=CX-wid/2;
+  ctx.beginPath();ctx.moveTo(x0,y0+2);v.forEach((p,i)=>ctx.lineTo(x0+wid*i/(v.length-1),y0-amp*(p-lo)/((hi-lo)||1)));ctx.lineTo(x0+wid,y0+2);ctx.closePath();
+  const g=ctx.createLinearGradient(0,y0-amp,0,y0);g.addColorStop(0,`rgba(${col},${.16*fade})`);g.addColorStop(1,'rgba(4,6,16,.96)');ctx.fillStyle=g;ctx.fill();
+  ctx.save();ctx.shadowColor=`rgba(${col},${.9*fade})`;ctx.shadowBlur=M.perf.fancy()?10*sc*3:0;ctx.strokeStyle=`rgba(${col},${.85*fade})`;ctx.lineWidth=Math.max(.7,2.2*sc*2);
+  ctx.beginPath();v.forEach((p,i)=>{const x=x0+wid*i/(v.length-1),y=y0-amp*(p-lo)/((hi-lo)||1);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.restore();
+  // label at the right end of each ridge
+  if(fade>.25&&L&&x0+wid<W*.8){const yy=y0-amp*(v.at(-1)-lo)/((hi-lo)||1),fs=Math.max(9,Math.min(22,15*sc*2.2));ctx.globalAlpha=fade;ctx.fillStyle=`rgb(${col})`;ctx.beginPath();ctx.arc(x0+wid,yy,3*sc*2+1,0,TAU);ctx.fill();
+   ctx.font=`600 ${fs}px ui-monospace,Menlo,monospace`;ctx.fillStyle='#e6ecff';ctx.textAlign='left';ctx.fillText(s.label.toUpperCase(),x0+wid+10,yy-fs*.2);ctx.fillStyle=`rgb(${col})`;ctx.fillText(M.fmtVal(s,L.v)+'  '+(L.ch.t||''),x0+wid+10,yy+fs*.95);ctx.globalAlpha=1}});
+ // horizon glow
+ const hg=ctx.createLinearGradient(0,HOR-H*.08,0,HOR+H*.05);hg.addColorStop(0,'rgba(94,231,255,0)');hg.addColorStop(.6,'rgba(120,110,255,.14)');hg.addColorStop(1,'rgba(94,231,255,0)');ctx.fillStyle=hg;ctx.fillRect(0,HOR-H*.08,W,H*.13)}
+/* the 3D network */
+function rot(p,a,b){const[x,y,z]=p,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);const x1=x*ca+z*sa,z1=-x*sa+z*ca;return[x1,y*cb-z1*sb,y*sb+z1*cb]}
+function proj(p){const f=3.2/(3.2+p[2]);return[CX+p[0]*R*f,CY+p[1]*R*f,f,p[2]]}
+const zc=z=>z>=0?[125,255,176]:[255,107,122];
+function network(t){const a=M.reduced?.6:t*.05,b=.32+Math.sin(t*.03)*.12,P=NODES.map(n=>(n.q=proj(rot(n.p,a,b)),n.q));
+ // outer shell: latitude rings and a spinning equator scale
+ ctx.save();ctx.lineWidth=1;for(let k=-3;k<=3;k++){const la=k*.38,rr=Math.cos(la),yy=Math.sin(la);ctx.beginPath();for(let i=0;i<=72;i++){const th=i/72*TAU,q=proj(rot([Math.cos(th)*rr*1.18,yy*1.18,Math.sin(th)*rr*1.18],a*.4,b));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.strokeStyle=`rgba(120,140,255,${k?.05:.14})`;ctx.stroke()}
+ for(let i=0;i<120;i++){const th=i/120*TAU-a*.8,q=proj(rot([Math.cos(th)*1.3,0,Math.sin(th)*1.3],0,b)),l=i%10?4:10;ctx.fillStyle=`rgba(94,231,255,${.12+.35*(1-(q[3]+1.3)/2.6)})`;ctx.fillRect(q[0]-.6,q[1]-l/2*q[2],1.2,l*q[2])}
+ ctx.restore();
+ // links
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ LINKS.forEach(L=>{const p=L.a.q,q=L.b.q,dz=1-((p[3]+q[3])/2+1)/2;ctx.strokeStyle=L.c<0?`rgba(255,107,122,${.05+.22*L.w*dz})`:`rgba(94,200,255,${.04+.2*L.w*dz})`;ctx.lineWidth=.6+L.w*1.2*dz;
+  ctx.beginPath();ctx.moveTo(p[0],p[1]);const mx=(p[0]+q[0])/2+(CX-(p[0]+q[0])/2)*.18,my=(p[1]+q[1])/2+(CY-(p[1]+q[1])/2)*.18;ctx.quadraticCurveTo(mx,my,q[0],q[1]);ctx.stroke();L.m=[mx,my]});
+ // pulses travel along strong links: information moving through the network
+ if(!M.reduced&&PULSES.length<260*det()&&LINKS.length)for(let k=0;k<4;k++){const L=LINKS[(Math.random()*LINKS.length)|0];if(Math.random()<L.w)PULSES.push({L,u:0,v:.006+Math.random()*.012,dir:Math.random()<.5})}
+ for(let i=PULSES.length-1;i>=0;i--){const P2=PULSES[i];P2.u+=P2.v;if(P2.u>=1){PULSES.splice(i,1);continue}const L=P2.L,u=P2.dir?P2.u:1-P2.u,p=L.a.q,q=L.b.q,m=L.m||[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  const x=(1-u)**2*p[0]+2*(1-u)*u*m[0]+u*u*q[0],y=(1-u)**2*p[1]+2*(1-u)*u*m[1]+u*u*q[1],s=1.6*((p[2]+q[2])/2);
+  ctx.fillStyle=L.c<0?'rgba(255,150,160,.9)':'rgba(170,240,255,.9)';ctx.beginPath();ctx.arc(x,y,s,0,TAU);ctx.fill()}
+ // nodes, far to near
+ const order=NODES.slice().sort((x,y)=>y.q[3]-x.q[3]);
+ order.forEach(n=>{const[x,y,f,z]=n.q,zz=Math.min(4,Math.abs(n.z)),r=(2+zz*2.2)*f*(1+.12*Math.sin(t*2+n.ph)),c=gc(n.s.group),d=.35+.65*(1-(z+1)/2);
+  const g=ctx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,`rgba(${c},${.55*d})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*4,0,TAU);ctx.fill();
+  ctx.fillStyle=`rgba(${zc(n.z)},${.9*d})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+  if(zz>1.5){ctx.strokeStyle=`rgba(${zc(n.z)},${.5*d*(.5+.5*Math.sin(t*3+n.ph))})`;ctx.beginPath();ctx.arc(x,y,r+4+((t*14+n.ph*10)%14),0,TAU);ctx.stroke()}});
+ ctx.restore();
+ // labels: the most unusual movers that face you
+ const PLACED=[];ctx.save();ctx.font=`600 ${Math.max(10,Math.min(15,H*.012))}px ui-monospace,Menlo,monospace`;const fs=Math.max(10,Math.min(15,H*.012));
+ order.filter(n=>n.q[3]<-.15).sort((x,y)=>Math.abs(y.z)-Math.abs(x.z)).slice(0,W>2600?10:7).forEach(n=>{const[x,y]=n.q,side=x<CX?-1:1,lx=x+side*R*.32;let ly=y-R*.06;for(let g=0;g<8&&PLACED.some(p=>p[0]===side&&Math.abs(p[1]-ly)<fs*2.6);g++)ly+=fs*2.7;PLACED.push([side,ly]);
+  ctx.strokeStyle='rgba(200,210,255,.35)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.lineTo(lx+side*16,ly);ctx.stroke();
+  ctx.textAlign=side<0?'right':'left';ctx.fillStyle='#e6ecff';ctx.fillText(n.s.label,lx+side*20,ly-2);ctx.fillStyle=`rgb(${zc(n.z)})`;ctx.fillText(`z ${n.z>=0?'+':'−'}${Math.abs(n.z).toFixed(1)}  ${M.latest(n.s)?.ch.t||''}`,lx+side*20,ly+fs)});
+ ctx.restore()}
+/* the reactor at the center: sector ring from the morning brief, plus a rotating lattice */
+const SECT=brief?.sectors||[],SHORT={Communication:'Comms',Discretionary:'Discret.','Real estate':'Real est.','Health care':'Health',Industrials:'Industrial'};
+function reactor(t){const r0=R*.36,a=M.reduced?0:t*.12;ctx.save();ctx.globalCompositeOperation='lighter';
+ const g=ctx.createRadialGradient(CX,CY,0,CX,CY,r0*1.6);g.addColorStop(0,'rgba(140,120,255,.32)');g.addColorStop(.5,'rgba(94,231,255,.09)');g.addColorStop(1,'rgba(94,231,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,CY,r0*1.6,0,TAU);ctx.fill();
+ for(let k=0;k<3;k++){ctx.strokeStyle=`rgba(${k===1?'244,114,182':'94,231,255'},${.35-k*.08})`;ctx.lineWidth=1.2;ctx.setLineDash([2+k*6,6+k*4]);ctx.lineDashOffset=(k%2?-1:1)*t*20;ctx.beginPath();ctx.arc(CX,CY,r0*(.78+k*.14),0,TAU);ctx.stroke()}
+ ctx.setLineDash([]);
+ // sector ring: arc length = share, outward height = the day's move
+ if(SECT.length){const mx=Math.max(...SECT.map(s=>Math.abs(s.v)))||1,n=SECT.length;SECT.forEach((s,i)=>{const a0=a+i/n*TAU+.03,a1=a+(i+1)/n*TAU-.03,h=r0*.35*Math.abs(s.v)/mx,c=s.v>=0?'125,255,176':'255,107,122';
+  ctx.strokeStyle=`rgba(${c},.75)`;ctx.lineWidth=Math.max(2,h);ctx.beginPath();ctx.arc(CX,CY,r0*1.22+h/2,a0,a1);ctx.stroke();
+  const am=(a0+a1)/2,lx=CX+Math.cos(am)*(r0*1.22+h+14),ly=CY+Math.sin(am)*(r0*1.22+h+14);ctx.fillStyle='rgba(220,228,255,.7)';ctx.font=`600 ${Math.max(9,Math.min(13,H*.011))}px ui-monospace,Menlo,monospace`;ctx.textAlign=Math.cos(am)<0?'right':'left';ctx.fillText(`${(SHORT[s.n]||s.n).toUpperCase()} ${s.v>0?'+':''}${s.v}%`,lx,ly)})}
+ ctx.restore()}
+function sky(t){const g=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*.7);g.addColorStop(0,'#160f3a');g.addColorStop(.45,'#070a1f');g.addColorStop(1,'#02030a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ STARS.forEach(s=>{ctx.fillStyle=`rgba(200,210,255,${.25+.35*Math.sin(t*.8+s.t)**2})`;ctx.fillRect(s.x*W,s.y*H,s.r,s.r)});
+ // vertical light shafts on the far wall, for depth
+ ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const x=W*(i+.5)/9,gg=ctx.createLinearGradient(0,0,0,HOR);gg.addColorStop(0,'rgba(120,110,255,0)');gg.addColorStop(1,`rgba(120,110,255,${.03+.02*Math.sin(t*.2+i)})`);ctx.fillStyle=gg;ctx.fillRect(x-W*.004,0,W*.008,HOR)}ctx.restore()}
+let lastF=0;const t0=performance.now();
+function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;const t=(now-t0)/1000;
+ M.perf.time(()=>{sky(t);terrain(t);reactor(t);network(t)})}
+size();addEventListener('resize',()=>{size();drawPanels()});M.perf.onChange(size);requestAnimationFrame(loop);
+
+/* ---- header + core caption ---- */
+const reg=M.regime?M.regime():null,mood=M.mood?M.mood():null;
+const lean=reg?.lean||'mixed',LC={supportive:'#7dffb0',mixed:'#ffb547',cautious:'#ff6b7a'};
+$('coreB').textContent=lean.toUpperCase();$('coreB').style.color=LC[lean];
+$('coreS').textContent=reg?`${reg.tally.supportive} supportive · ${reg.tally.neutral} neutral · ${reg.tally.caution} caution`:'';
+$('hdS').innerHTML=`<em>${ALL.length}</em> SIGNALS · <em>${LINKS.length}</em> LINKS · <em>${DAILY.length}</em> DAILY FEEDS`;
+const clock=()=>{const n=new Date();$('hdT').textContent='NEW YORK '+n.toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit'})};clock();setInterval(clock,1000);
+const asOf=M.latest(M.S('SP500'))?.date;$('foot').textContent=`Every node is a real series from the site's data (markets close ${asOf||''}). Links are 60-day correlations. Nothing here is a forecast.`;
+
+/* ---- posture readings ---- */
+{const C={supportive:'#7dffb0',neutral:'#ffb547',caution:'#ff6b7a'},W2={supportive:'100%',neutral:'60%',caution:'30%'};
+ if(reg){$('tally').textContent=lean;$('rules').replaceChildren(...reg.rules.map(r=>{const li=document.createElement('li');li.innerHTML=`<b></b><em></em><i></i>`;li.querySelector('b').textContent=r.label;const e=li.querySelector('em');e.textContent=r.value;e.style.color=C[r.signal];li.style.setProperty('--c',C[r.signal]);li.style.setProperty('--w',W2[r.signal]);return li}))}}
+/* ---- side canvases ---- */
+const cvs=id=>{const c=$(id);if(!c||!c.offsetParent)return null;const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]};
+function drawMood(){const k=cvs('mood');if(!k||!mood)return;const[x,w,h]=k,cx=w/2,cy=h*.92,r=Math.min(w*.42,h*.82);
+ $('moodN').textContent=mood.zone;
+ for(let i=0;i<60;i++){const a=Math.PI+i/59*Math.PI,f=i/59,c=f<.25?'255,107,122':f<.45?'255,160,110':f<=.55?'255,214,120':f<=.75?'160,240,150':'125,255,176';x.strokeStyle=`rgba(${c},${f*100<=mood.score?.9:.15})`;x.lineWidth=r*.14;x.beginPath();x.arc(cx,cy,r,a,a+Math.PI/66);x.stroke()}
+ const a=Math.PI+mood.score/100*Math.PI;x.strokeStyle='#e6ecff';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r*.8,cy+Math.sin(a)*r*.8);x.stroke();
+ x.fillStyle='#e6ecff';x.font=`600 ${r*.36}px Georgia,serif`;x.textAlign='center';x.fillText(mood.score,cx,cy-r*.22);x.fillStyle='#8b95c8';x.font=`500 ${Math.max(9,r*.1)}px ui-monospace,Menlo,monospace`;x.fillText('FEAR',cx-r,cy+2-r*.0+12);x.fillText('GREED',cx+r,cy+12)}
+function drawHeat(){const k=cvs('heat');if(!k)return;const[x,w,h]=k,rows=DAILY,N=40,lw=Math.min(w*.36,170),cw=(w-lw)/N,rh=h/rows.length;
+ x.font=`500 ${Math.max(8,Math.min(13,rh*.62))}px ui-monospace,Menlo,monospace`;x.textBaseline='middle';
+ rows.forEach((s,i)=>{const zs=s._zs.slice(-N);x.fillStyle='#9aa6dd';x.textAlign='right';x.fillText(s.label.replace(/ \(.*\)/,'').slice(0,19),lw-8,i*rh+rh/2);
+  zs.forEach((z,j)=>{const a=Math.min(1,Math.abs(z)/3),c=z>=0?[94,231,255]:[244,114,182];x.fillStyle=`rgba(${c},${.06+a*.9})`;x.fillRect(lw+(N-zs.length+j)*cw+.5,i*rh+.5,cw-1,rh-1)})})}
+function drawCorr(){const k=cvs('corr');if(!k)return;const[x,w,h]=k,ids=['SP500','NASDAQCOM','DJIA','NIKKEI225','VIXCLS','DGS2','DGS10','DFII10','BAMLH0A0HYM2','DCOILWTICO','DTWEXBGS','DEXUSEU','DEXJPUS','SOFR'],S=ids.map(i=>ALL.find(s=>s.id===i)).filter(Boolean),n=S.length,lw=Math.min(w*.3,120),cs=Math.min((w-lw)/n,(h-lw*.2)/n);
+ x.font=`500 ${Math.max(8,Math.min(12,cs*.42))}px ui-monospace,Menlo,monospace`;x.textBaseline='middle';
+ S.forEach((a,i)=>{x.fillStyle='#9aa6dd';x.textAlign='right';x.fillText(a.label.replace(/ \(.*\)/,'').slice(0,14),lw-6,i*cs+cs/2);
+  S.forEach((b,j)=>{const c=i===j?1:corr(a,b),col=c>=0?[94,200,255]:[255,107,122];x.fillStyle=`rgba(${col},${.05+Math.abs(c)*.85})`;x.fillRect(lw+j*cs+1,i*cs+1,cs-2,cs-2);
+   if(cs>26&&i!==j){x.fillStyle='#e6ecffcc';x.textAlign='center';x.fillText(c.toFixed(1).replace('0.','.').replace('-','−'),lw+j*cs+cs/2,i*cs+cs/2)}})})}
+/* most unusual moves today, with 40-day sparklines */
+const MOV=ALL.filter(s=>s.freq==='d'||s.freq==='w').sort((a,b)=>Math.abs(b._z)-Math.abs(a._z)).slice(0,8);
+$('movers').replaceChildren(...MOV.map(s=>{const li=document.createElement('li'),L=M.latest(s);li.innerHTML='<span></span><canvas></canvas><b></b>';li.querySelector('span').textContent=s.label;const b=li.querySelector('b');b.textContent=`${s._z>=0?'+':'−'}${Math.abs(s._z).toFixed(1)}z`;b.className=s._z>=0?'up':'dn';li._s=s;return li}));
+function drawSparks(){document.querySelectorAll('#movers li').forEach(li=>{const c=li.querySelector('canvas'),r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);
+ const v=li._s.obs.slice(-40).map(o=>o[1]),lo=Math.min(...v),hi=Math.max(...v);x.strokeStyle=li._s._z>=0?'#7dffb0':'#ff6b7a';x.lineWidth=1.4;x.beginPath();v.forEach((p,i)=>{const X=i/(v.length-1)*r.width,Y=r.height-2-(p-lo)/((hi-lo)||1)*(r.height-4);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
+function drawPanels(){drawMood();drawHeat();drawCorr();drawSparks()}
+requestAnimationFrame(()=>requestAnimationFrame(drawPanels));
+
+/* ---- reading log: plain statements built from the data, typed out one by one ---- */
+const LINES=[];
+{const f=s=>`${s.label} ${M.fmtVal(s,M.latest(s).v)} (${M.latest(s).ch.t||'flat'})`;
+ ALL.filter(s=>Math.abs(s._z)>=1.5).sort((a,b)=>Math.abs(b._z)-Math.abs(a._z)).slice(0,6).forEach(s=>LINES.push(['ANOMALY',`${f(s)}: ${Math.abs(s._z).toFixed(1)}× its normal move`]));
+ reg?.rules.forEach(r=>LINES.push(['READ',`${r.label.toLowerCase()} → ${r.signal} (${r.value})`]));
+ const pairs=[];for(const L of LINES.length?LINKS:[])if(L.a.s.freq==='d'&&L.b.s.freq==='d'&&L.a.s.group!==L.b.s.group)pairs.push(L);
+ pairs.sort((a,b)=>b.w-a.w).slice(0,5).forEach(L=>LINES.push(['LINK',`${L.a.s.label} ↔ ${L.b.s.label}: ${L.c>0?'move together':'move opposite'} (ρ ${L.c.toFixed(2)})`]));
+ if(mood)LINES.push(['MOOD',`fear/greed ${mood.score} · ${mood.zone}`]);
+ SECT.length&&LINES.push(['SECTORS',`best ${SECT[0].n} ${SECT[0].v>0?'+':''}${SECT[0].v}% · worst ${SECT.at(-1).n} ${SECT.at(-1).v>0?'+':''}${SECT.at(-1).v}%`]);
+ (brief?.stories||[]).slice(0,4).forEach(s=>s.lead&&LINES.push(['BRIEF',s.lead]));
+ LINES.push(['POSTURE',`${lean} · ${reg?`${reg.tally.supportive}/${reg.rules.length} readings supportive`:''}`])}
+const log=$('log');let li=0;
+function say(){if(!LINES.length||document.hidden)return;const[tag,text]=LINES[li++%LINES.length],row=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=tag;row.append(b,sp);row.className='cur';
+ log.querySelector('.cur')?.classList.remove('cur');log.append(row);while(log.children.length>14)log.firstChild.remove();
+ if(M.reduced){sp.textContent=text;return}const st=performance.now(),tick=()=>{const n=Math.min(text.length,Math.floor((performance.now()-st)/16));sp.textContent=text.slice(0,n);if(n<text.length)requestAnimationFrame(tick)};tick()}
+for(let i=0;i<5;i++){say()}setInterval(say,4200);
+// trim lines that no longer fit
+setInterval(()=>{while(log.scrollHeight>log.clientHeight+2&&log.children.length>1)log.firstChild.remove()},500);
+
+/* ---- controls ---- */
+let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),3e3)};addEventListener('pointermove',wake,{passive:true});addEventListener('keydown',wake);wake();
+let lock=null;const keepAwake=async()=>{try{if('wakeLock'in navigator&&!lock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});keepAwake();
+const fsBtn=$('fs'),canFs=!!document.documentElement.requestFullscreen,toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});keepAwake()};
+if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen';setTimeout(drawPanels,300)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='v')location.href='ambient.html?view=tower'});
+setTimeout(()=>location.reload(),60*60e3);
+})();
+</script>
+</body>
+</html>
