@@ -43,7 +43,7 @@ BIG=[(r"missile|ballistic|icbm|nuclear|warhead",4),(r"\bwar\b|invasion|invade|of
  (r"default|currency|central bank|rate (cut|hike)|stock market|markets? (fall|plunge|rally|soar)|recession",2),(r"killed|dead|deaths|casualt",2),(r"deal|agreement|summit|treaty|accord",1),(r"hormuz|strait|seiz|hijack|piracy",3),(r"threat|warn|tension",1)]
 BAD=r"missile|attack|strike|war\b|kill|dead|death|invasion|bomb|shelling|crisis|collapse|sanction|tariff|coup|protest|unrest|earthquake|flood|famine|threat|tension|clash|seize|arrest|plunge|default|recession|blockade|hostage|explosion|fire\b|crash|escalat"
 GOOD=r"ceasefire|truce|peace|deal|agreement|accord|release[ds]?|freed|rescue|recover|rally|record high|growth|elected|wins?\b|breakthrough|aid\b|reopen|de-escalat|cooperat|summit|lifts? sanction|cut tariff"
-KIND=[("conflict",r"missile|war\b|strike|attack|invasion|military|troops|drone|shelling|bomb|ceasefire|truce"),("disaster",r"earthquake|tsunami|hurricane|typhoon|cyclone|flood|wildfire|volcano|famine|storm"),
+KIND=[("conflict",r"missile|war\b|strike|attack|explosion|assassinat|invasion|military|troops|drone|shelling|bomb|ceasefire|truce"),("disaster",r"earthquake|tsunami|hurricane|typhoon|cyclone|flood|wildfire|volcano|famine|storm"),
  ("trade",r"tariff|sanction|trade|embargo|export|import|oil|opec|shipping|tanker"),("politics",r"election|protest|coup|resign|government|president|prime minister|parliament|vote"),("economy",r"economy|inflation|central bank|currency|market|debt|default|gdp")]
 
 class PlainText(HTMLParser):
@@ -61,8 +61,12 @@ def place(text):
     for label,la,lo,rx in PLACES:
         if re.search(rx,t): return label,la,lo
     return None
-def score(text):
-    t=text.lower(); return sum(w for rx,w in BIG if re.search(rx,t))
+LABOR=r"union|workers|walkout|labou?r|employees|staff|nurses|teachers|pay dispute"
+def score(text,ctx=""):
+    t=text.lower()
+    # a labour strike is not a military strike
+    if re.search(LABOR,(ctx or text).lower()) or re.search(r"central bank|potential strike",t): t=re.sub(r"\bstrikes?\b","",t)
+    return sum(w for rx,w in BIG if re.search(rx,t))
 def tone(text):
     t=text.lower(); b=len(re.findall(BAD,t)); g=len(re.findall(GOOD,t))
     return "good" if g>b else "bad" if b>g else "mixed"
@@ -89,7 +93,7 @@ def collect(fetch):
                     try: date=datetime.fromisoformat(d.strip().replace("Z","+00:00")).astimezone(timezone.utc)
                     except ValueError: date=now
                 if date<now-timedelta(days=4): continue
-                text=title+". "+summ; s=score(title)*2+score(summ); p=place(title) or place(summ)
+                text=title+". "+summ; s=score(title,text)*2+score(summ,text); p=place(title) or place(summ)
                 if s<5 or not p: continue
                 key=re.sub(r"[^a-z]","",title.lower())[:60]
                 if key in rows: continue
