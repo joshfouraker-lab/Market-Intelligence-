@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T22:31:23+00:00",
+ "generated": "2026-12-20T12:32:53+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
  "errors": [
   "S&P 500: collection failed (HTTPError)",
@@ -11,7 +11,6 @@
   "3-month Treasury: collection failed (HTTPError)",
   "2-yr Treasury: collection failed (HTTPError)",
   "10-yr Treasury: collection failed (HTTPError)",
-  "30-yr Treasury: collection failed (HTTPError)",
   "10-yr real yield: collection failed (HTTPError)",
   "10-yr breakeven inflation: collection failed (HTTPError)",
   "10-yr minus 2-yr: collection failed (HTTPError)",
@@ -25,6 +24,7 @@
   "Financial conditions (NFCI): collection failed (HTTPError)",
   "Financial stress index: collection failed (HTTPError)",
   "Credit card delinquency: collection failed (HTTPError)",
+  "Banks tightening business loans: collection failed (HTTPError)",
   "Fed balance sheet: collection failed (HTTPError)",
   "Overnight reverse repo: collection failed (HTTPError)",
   "Retail money market funds: collection failed (HTTPError)",
@@ -4937,10 +4937,6 @@
    "freq": "d",
    "obs": [
     [
-     "2026-06-10",
-     5.03
-    ],
-    [
      "2026-06-11",
      4.95
     ],
@@ -5455,9 +5451,12 @@
     [
      "2026-12-16",
      5.3
+    ],
+    [
+     "2026-12-17",
+     5.38
     ]
-   ],
-   "stale": true
+   ]
   },
   {
    "id": "DFII10",
@@ -11170,7 +11169,8 @@
      "2026-10-01",
      1.7
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "WALCL",
