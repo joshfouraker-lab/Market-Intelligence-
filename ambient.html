@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MERLIN | Ambient</title>
 <meta name="description" content="MERLIN ambient mode: a control tower looking out over the HQ and a live Earth, with radar, a departures board for the world's markets, instruments and a comms log. Made for a second monitor or a TV.">
+<script>/* three ambient views; remember the last one so the HQ's Ambient link reopens it (?view=tower forces this one) */
+{let v=null;try{v=localStorage.getItem('merlin.ambView')}catch{}const q=new URLSearchParams(location.search).get('view');if(!q&&!new URLSearchParams(location.search).has('scene')&&(v==='ai'||v==='world')){location.replace(v==='ai'?'ambient-ai.html':'ambient-world.html')}else{try{localStorage.setItem('merlin.ambView','tower')}catch{}}}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#03060e;color:#e8edff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -18,6 +20,12 @@ body.idle{cursor:none}
 #gl{z-index:1}#fx{z-index:2}
 #calls{position:absolute;inset:0;z-index:5;pointer-events:none}
 #frame{z-index:4!important}.glass{z-index:3!important}
+/* depth: the world outside drifts a little against the frame (parallax), the glass has two panes, rain and reflections */
+#scene,#gl,#fx,#calls{transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.04);transform-origin:50% 45%}
+#drops{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+.refl{position:absolute;inset:-30px;z-index:3;pointer-events:none;transform:translate3d(calc(var(--px,0px) * -.7),calc(var(--py,0px) * -.5),0);mix-blend-mode:screen}
+.refl::before{content:"";position:absolute;left:8%;right:8%;top:64px;height:70px;background:radial-gradient(40% 50% at 15% 50%,#cfe8ff10,transparent 70%),radial-gradient(40% 50% at 50% 50%,#cfe8ff12,transparent 70%),radial-gradient(40% 50% at 85% 50%,#cfe8ff10,transparent 70%);filter:blur(4px)}
+.refl::after{content:"";position:absolute;left:0;right:0;bottom:30px;height:34%;background:radial-gradient(14% 60% at 10% 100%,#7dffb016,transparent 70%),radial-gradient(22% 55% at 32% 100%,#ffb54714,transparent 70%),radial-gradient(18% 50% at 55% 100%,#5ee7ff12,transparent 70%),radial-gradient(16% 55% at 78% 100%,#7dffb010,transparent 70%);filter:blur(10px)}
 #veil{position:absolute;inset:0;z-index:6;background:#02040b;opacity:0;pointer-events:none;transition:opacity .9s ease}
 #veil.on{opacity:1}
 /* glass: tint, reflections of the consoles, smudges, and the slanted frame */
@@ -61,7 +69,7 @@ body.idle{cursor:none}
 #deck::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,#5ee7ff55 20%,#ffb54755 50%,#5ee7ff55 80%,transparent)}
 #deck::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,#0f1626 0 40px,#1a2438 40px 42px)}
 .panel{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;border-radius:10px;padding:8px 10px 10px;background:linear-gradient(180deg,#111a2c,#0a101d);border:1px solid #24304a;box-shadow:inset 0 1px #ffffff10,0 8px 20px #0008}
-.panel>h2{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#7f8fb8;text-transform:uppercase}
+.panel>h2{margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 clamp(10px,1.05vh,14px) ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#7f8fb8;text-transform:uppercase}
 .panel>h2 i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);margin-right:6px;vertical-align:1px;animation:blink 3s steps(2) infinite}
 .panel>h2 small{font-weight:500;letter-spacing:.08em;color:#5d6b92}
 .screen{position:relative;flex:1;min-height:0;border-radius:6px;background:#02060a;border:1px solid #1b2436;box-shadow:inset 0 0 24px #000,inset 0 0 2px #5ee7ff22;overflow:hidden}
@@ -71,7 +79,7 @@ body.idle{cursor:none}
 .radar{aspect-ratio:1;height:100%}
 .radar .screen{border-radius:50%;background:radial-gradient(circle,#03140c,#010805 70%)}
 /* departures board */
-#board{display:grid;grid-auto-rows:minmax(0,1fr);gap:3px;padding:6px;height:100%;font:600 clamp(9px,.74vw,14px)/1 ui-monospace,Menlo,monospace}
+#board{display:grid;grid-auto-rows:minmax(0,1fr);gap:3px;padding:6px;height:100%;font:600 clamp(9px,min(.74vw,1.55vh),19px)/1 ui-monospace,Menlo,monospace}
 #board .row{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:6px;align-items:center}
 #board .hd{color:#7f8fb8;font-size:.8em;letter-spacing:.14em}
 .flap{display:flex;gap:1px;overflow:hidden}
@@ -87,15 +95,15 @@ body.idle{cursor:none}
 .clocks div{padding:4px 8px;border-radius:5px;background:#02060a;border:1px solid #1b2436;text-align:center}
 .clocks em{display:block;font:600 9px ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.2em;color:#6d7ba3}
 .clocks b{display:block;font:500 clamp(14px,1.15vw,22px)/1.2 ui-monospace,Menlo,monospace;color:#ffb547;text-shadow:0 0 8px #ffb54766;font-variant-numeric:tabular-nums}
-.metar{margin:6px 0 0;padding:4px 8px;border-radius:5px;background:#02060a;border:1px solid #1b2436;font:500 clamp(9.5px,.68vw,12px)/1.35 ui-monospace,Menlo,monospace;color:#7dffb0;text-shadow:0 0 6px #7dffb055;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metar{margin:6px 0 0;padding:4px 8px;border-radius:5px;background:#02060a;border:1px solid #1b2436;font:500 clamp(9.5px,min(.68vw,1.3vh),16px)/1.35 ui-monospace,Menlo,monospace;color:#7dffb0;text-shadow:0 0 6px #7dffb055;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* comms log */
-#comms{list-style:none;margin:0;padding:8px 10px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font:500 clamp(10px,.72vw,13px)/1.35 ui-monospace,Menlo,monospace;color:#9ff0c4;text-shadow:0 0 6px #7dffb044}
+#comms{list-style:none;margin:0;padding:8px 10px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font:500 clamp(10px,min(.72vw,1.45vh),17px)/1.35 ui-monospace,Menlo,monospace;color:#9ff0c4;text-shadow:0 0 6px #7dffb044}
 #comms li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px}
 #comms time{color:#4f8f6c}#comms b{color:#5ee7ff;font-weight:700}#comms span{overflow-wrap:anywhere}
 #comms li.cur span::after{content:"▌";animation:blink 1s steps(2) infinite;color:#7dffb0}
 /* flight strips */
 #strips{position:relative;height:100%;overflow:hidden;padding:4px}
-.strip{position:absolute;left:4px;right:4px;top:4px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 8px;padding:5px 8px 5px 12px;border-radius:3px;background:linear-gradient(90deg,#e9e4cf,#d8d2ba);color:#1b2030;font:600 clamp(9.5px,.66vw,12px)/1.25 ui-monospace,Menlo,monospace;box-shadow:0 2px 4px #000a;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.strip{position:absolute;left:4px;right:4px;top:4px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 8px;padding:5px 8px 5px 12px;border-radius:3px;background:linear-gradient(90deg,#e9e4cf,#d8d2ba);color:#1b2030;font:600 clamp(9.5px,min(.66vw,1.35vh),16px)/1.25 ui-monospace,Menlo,monospace;box-shadow:0 2px 4px #000a;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
 .strip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:3px 0 0 3px;background:var(--c)}
 .strip b{grid-row:span 2;align-self:center;font-size:1.15em;letter-spacing:.04em}
 .strip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#3d4458}
@@ -109,6 +117,7 @@ body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
 .ctl :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .hint{position:fixed;z-index:20;left:50%;top:52px;transform:translateX(-50%);margin:0;padding:8px 14px;border-radius:999px;background:#070d22e0;border:1px solid #ffffff17;color:#b9c3e8;font:500 12px ui-monospace,Menlo,monospace;opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
 body:not(.idle) .hint{opacity:1}
+@media(min-aspect-ratio:21/9){:root{--deck:37vh}}
 @media(max-width:1500px){#deck{grid-template-columns:auto minmax(0,1.5fr) minmax(0,1.25fr) minmax(0,1fr)}#deck .stripsP{display:none}}
 @media(max-width:1150px){:root{--deck:38vh}#deck{grid-template-columns:auto minmax(0,1fr)}#deck .instP,#deck .commsP{display:none}.led{left:16px;right:16px}.beam .tag,.beam .rec{display:none}.hint{display:none}}
 @media(max-width:700px){:root{--deck:40vh}#deck{grid-template-columns:minmax(0,1fr);padding:10px}#deck .radarP{display:none}#board .row{grid-template-columns:repeat(3,auto)}#board .row>:nth-child(2),#board .row>:nth-child(5){display:none}.title{top:auto;bottom:12px}}
@@ -123,6 +132,8 @@ body:not(.idle) .hint{opacity:1}
  <div id="calls"></div>
  <div class="title" id="title"><em id="titleE"></em><b id="titleB"></b><span id="titleS"></span></div>
  <div class="glass"></div>
+ <div class="refl"></div>
+ <canvas id="drops"></canvas>
  <svg id="frame" preserveAspectRatio="none"></svg>
  <div id="veil"></div>
 </div>
@@ -135,8 +146,8 @@ body:not(.idle) .hint{opacity:1}
  <section class="panel commsP"><h2><span><i></i>Comms</span><small>MRLN TWR</small></h2><div class="screen"><ol id="comms" aria-live="off"></ol></div></section>
  <section class="panel stripsP"><h2><span><i></i>Strip bay</span><small id="stripNote"></small></h2><div class="screen" style="background:#0d1320"><div id="strips"></div></div></section>
 </main>
-<nav class="ctl" aria-label="Ambient controls"><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
-<p class="hint">F full screen · T tour on/off · 0 HQ · 1 Americas · 2 Europe · 3 Asia · H back to HQ</p>
+<nav class="ctl" aria-label="Ambient controls"><a href="ambient-world.html">World board</a><a href="ambient-ai.html">AI core</a><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<p class="hint">F full screen · V next view · T tour on/off · 0 HQ · 1 Americas · 2 Europe · 3 Asia · H back to HQ</p>
 <script src="assets/merlin.js?v=20261220load"></script>
 <script>
 (async()=>{
@@ -422,13 +433,65 @@ function callouts(E,now){if(!globeOn()||W<1000){clearCalls();return}
  ctx.save();ctx.globalCompositeOperation='lighter';for(const n of callMap.values()){const ax=+n.dataset.ax,ay=+n.dataset.ay,px=+n.dataset.px,py=+n.dataset.py;if(!isFinite(ax))continue;
   ctx.strokeStyle='rgba(94,231,255,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo((px+ax)/2,ay);ctx.lineTo(ax,ay);ctx.stroke();ctx.fillStyle='rgba(94,231,255,.9)';ctx.beginPath();ctx.arc(ax,ay,2.5,0,TAU);ctx.fill()}ctx.restore()}
 
-/* ---- the tower's window frame: slanted mullions, a sill, and rivets ---- */
-function buildFrame(){const s=$('frame'),w=view.clientWidth,h=view.clientHeight,sv=M.sv,panes=w<1150?3:5,top=42;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.replaceChildren();
- const defs=sv('defs'),lg=sv('linearGradient',{id:'mul',x1:'0',x2:'1'});[['0','#0a0f1b'],['.45','#273149'],['.55','#1a2236'],['1','#06090f']].forEach(([o,c])=>lg.append(sv('stop',{offset:o,'stop-color':c})));defs.append(lg);s.append(defs);
- for(let i=0;i<=panes;i++){const xb=w*i/panes,xt=xb-(xb-w/2)*.035,mw=i===0||i===panes?22:16;
-  s.append(sv('polygon',{points:`${xt-mw*.4},${top} ${xt+mw*.4},${top} ${xb+mw/2},${h} ${xb-mw/2},${h}`,fill:'url(#mul)',stroke:'#000','stroke-opacity':'.6'}));
-  for(let k=1;k<6;k++){const yy=top+(h-top)*k/6,xx=xt+(xb-xt)*k/6;s.append(sv('circle',{cx:xx,cy:yy,r:1.6,fill:'#3a4766'}))}}
- s.append(sv('rect',{x:0,y:h-10,width:w,height:10,fill:'#0b1120'}),sv('rect',{x:0,y:h-11,width:w,height:1,fill:'#3a4766','fill-opacity':'.7'}))}
+/* ---- the tower's window frame, in depth: a ceiling soffit, a sill, side jambs, and mullions whose
+   inner faces you can see, all leaning toward one vanishing point; two panes of glass with edge glints ---- */
+function buildFrame(){const s=$('frame'),w=view.clientWidth,h=view.clientHeight,sv=M.sv,panes=w>2600?7:w<1150?3:5,top=42,vx=w/2,vy=h*.46;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.replaceChildren();
+ const dT=Math.min(46,h*.07),dS=Math.min(64,h*.1),dJ=Math.min(70,w*.03),k=.085;// depth of soffit, sill, jambs; how far a face recedes toward the vanishing point
+ const P=(x,y,f)=>[x+(vx-x)*f,y+(vy-y)*f],pts=a=>a.map(p=>p.join(',')).join(' ');
+ const defs=sv('defs'),G=(id,stops,attrs={x1:'0',x2:'1',y1:'0',y2:'0'})=>{const g=sv('linearGradient',{id,...attrs});stops.forEach(([o,c,op=1])=>g.append(sv('stop',{offset:o,'stop-color':c,'stop-opacity':op})));defs.append(g)};
+ G('mul',[['0','#070b14'],['.4','#2b3650'],['.52','#1b2438'],['1','#05080e']]);
+ G('sideL',[['0','#1d2740'],['1','#0a0f1b']]);G('sideR',[['0','#0a0f1b'],['1','#1d2740']]);
+ G('sill',[['0','#2a3550'],['.25','#141c2e'],['1','#070b14']],{x1:'0',x2:'0',y1:'0',y2:'1'});
+ G('soff',[['0','#04070d'],['1','#141c2e']],{x1:'0',x2:'0',y1:'0',y2:'1'});
+ G('jamb',[['0','#04070d'],['1','#18213a']]);G('jambR',[['0','#18213a'],['1','#04070d']]);
+ G('pane',[['0','#9fd8ff',.07],['.08','#9fd8ff',0],['.92','#9fd8ff',0],['1','#9fd8ff',.07]]);
+ const bl=sv('filter',{id:'soft',x:'-20%',y:'-20%',width:'140%',height:'140%'});bl.append(sv('feGaussianBlur',{stdDeviation:'6'}));defs.append(bl);s.append(defs);
+ // inner frame rectangle (where the glass sits), seen deeper than the room
+ const iT=top+dT,iB=h-dS,iL=dJ,iR=w-dJ;
+ // pane edge light: each pane gets a soft fresnel sheen and a second, offset reflection line (double glazing)
+ for(let i=0;i<panes;i++){const x0=iL+(iR-iL)*i/panes,x1=iL+(iR-iL)*(i+1)/panes;
+  s.append(sv('rect',{x:x0,y:iT,width:x1-x0,height:iB-iT,fill:'url(#pane)'}));
+  const off=6+Math.abs((x0+x1)/2-vx)/w*10;
+  s.append(sv('line',{x1:x0+off,y1:iT+4,x2:x0+off*1.6,y2:iB-4,stroke:'#cfe8ff','stroke-opacity':'.06','stroke-width':'1'}),
+           sv('line',{x1:x1-off,y1:iT+4,x2:x1-off*1.6,y2:iB-4,stroke:'#cfe8ff','stroke-opacity':'.045','stroke-width':'1'}),
+           sv('polygon',{points:pts([[x0+(x1-x0)*.18,iT],[x0+(x1-x0)*.27,iT],[x0+(x1-x0)*.06,iB],[x0-(x1-x0)*.03,iB]]),fill:'#dff1ff','fill-opacity':'.022'}))}
+ // soffit (ceiling of the window bay) with recessed lights
+ s.append(sv('polygon',{points:pts([[0,top],[w,top],[iR,iT],[iL,iT]]),fill:'url(#soff)'}));
+ for(let i=0;i<panes;i++){const cx=iL+(iR-iL)*(i+.5)/panes;s.append(sv('ellipse',{cx,cy:top+dT*.45,rx:Math.min(60,(iR-iL)/panes*.18),ry:2.2,fill:'#ffe2b0','fill-opacity':'.55'}),sv('ellipse',{cx,cy:top+dT*.6,rx:Math.min(120,(iR-iL)/panes*.35),ry:dT*.5,fill:'#ffd9a0','fill-opacity':'.07',filter:'url(#soft)'}))}
+ // side jambs
+ s.append(sv('polygon',{points:pts([[0,top],[iL,iT],[iL,iB],[0,h]]),fill:'url(#jamb)'}),sv('polygon',{points:pts([[w,top],[iR,iT],[iR,iB],[w,h]]),fill:'url(#jambR)'}));
+ // sill: a deep ledge you could set a coffee on, lit by the consoles below
+ s.append(sv('polygon',{points:pts([[0,h],[w,h],[iR,iB],[iL,iB]]),fill:'url(#sill)'}),
+          sv('line',{x1:iL,y1:iB,x2:iR,y2:iB,stroke:'#8fb4ff','stroke-opacity':'.35','stroke-width':'1'}),
+          sv('rect',{x:0,y:h-3,width:w,height:3,fill:'#2c3954'}));
+ const glow=[['#7dffb0',.1],['#ffb547',.3],['#5ee7ff',.55],['#7dffb0',.8]];glow.forEach(([c,f])=>s.append(sv('ellipse',{cx:w*f,cy:h-dS*.25,rx:w*.09,ry:dS*.35,fill:c,'fill-opacity':'.06',filter:'url(#soft)'})));
+ // mullions: front face plus the inner side face that faces you, getting wider away from the center
+ for(let i=0;i<=panes;i++){const xb=iL+(iR-iL)*i/panes;if(i===0||i===panes)continue;const mw=14,side=(xb-vx)/w*dJ*2.2;
+  const ft=[xb-mw/2,iT],fb=[xb-mw/2,iB],gt=[xb+mw/2,iT],gb=[xb+mw/2,iB];
+  // the face on the side toward the room: the mullion comes toward the viewer, so its side shows on the far-from-center edge
+  const e=side<0?[ft,fb]:[gt,gb],rt=[e[0][0]+side,e[0][1]-dT*.9],rb=[e[1][0]+side,e[1][1]+dS*.9];
+  s.append(sv('polygon',{points:pts([e[0],rt,rb,e[1]]),fill:side<0?'url(#sideL)':'url(#sideR)'}));
+  const ft2=[xb-mw/2+(side<0?side:0),iT-dT*(side<0?.9:0)];
+  s.append(sv('polygon',{points:pts([[xb-mw/2+side*.5+(side<0?side*.5:0),iT-dT*.9],[xb+mw/2+side*.5+(side>0?side*.5:0),iT-dT*.9],[xb+mw/2+(side>0?side:0),iB+dS*.9],[xb-mw/2+(side<0?side:0),iB+dS*.9]]),fill:'url(#mul)',stroke:'#000','stroke-opacity':'.6'}));
+  for(let q=1;q<6;q++){const yy=iT+(iB-iT)*q/6;s.append(sv('circle',{cx:xb+side,cy:yy,r:1.5,fill:'#3a4766'}))}}
+ // inner frame lip around the glass
+ s.append(sv('rect',{x:iL,y:iT,width:iR-iL,height:iB-iT,fill:'none',stroke:'#0a0f1b','stroke-width':'5'}),sv('rect',{x:iL+2.5,y:iT+2.5,width:iR-iL-5,height:iB-iT-5,fill:'none',stroke:'#5d7bb0','stroke-opacity':'.18','stroke-width':'1'}))}
+
+/* ---- rain on the glass: heavier when the VIX is higher; a few drops run down now and then ---- */
+const dcv=$('drops'),dctx=dcv.getContext('2d');let DROPS=[],RUN=[];
+function seedDrops(){const d=Math.min(2,devicePixelRatio||1),w=view.clientWidth,h=view.clientHeight;dcv.width=w*d;dcv.height=h*d;dctx.setTransform(d,0,0,d,0,0);
+ const vx=val('VIXCLS')?.L.v??16,n=M.reduced?0:Math.round(Math.max(30,Math.min(600,(vx-10)*22))*Math.max(.4,det())*(w/1920));
+ DROPS=Array.from({length:n},()=>({x:Math.random()*w,y:60+Math.random()*(h-80),r:.6+Math.random()**3*3.2}));paintDrops()}
+function drop(x,y,r,a=1){const g=dctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,`rgba(220,240,255,${.3*a})`);g.addColorStop(.6,`rgba(120,150,200,${.08*a})`);g.addColorStop(1,`rgba(10,16,30,${.35*a})`);
+ dctx.fillStyle=g;dctx.beginPath();dctx.ellipse(x,y,r,r*1.1,0,0,TAU);dctx.fill();dctx.fillStyle=`rgba(255,255,255,${.5*a})`;dctx.beginPath();dctx.arc(x-r*.35,y-r*.4,Math.max(.4,r*.22),0,TAU);dctx.fill()}
+function paintDrops(){const w=view.clientWidth,h=view.clientHeight;dctx.clearRect(0,0,w,h);DROPS.forEach(p=>drop(p.x,p.y,p.r));
+ RUN.forEach(r=>{dctx.strokeStyle='rgba(180,210,255,.07)';dctx.lineWidth=r.r*1.2;dctx.beginPath();dctx.moveTo(r.x0,r.y0);r.path.forEach(([x,y])=>dctx.lineTo(x,y));dctx.stroke();drop(r.x,r.y,r.r*1.25)})}
+function rainStep(){if(!DROPS.length)return;const h=view.clientHeight;if(RUN.length<3&&Math.random()<.04){const i=DROPS.findIndex(p=>p.r>2);if(i>=0){const p=DROPS.splice(i,1)[0];RUN.push({x:p.x,y:p.y,x0:p.x,y0:p.y,r:p.r,path:[],v:.6})}}
+ if(!RUN.length)return;RUN.forEach(r=>{r.v=Math.min(6,r.v*1.06);r.y+=r.v;r.x+=(Math.random()-.5)*.8;r.path.push([r.x,r.y]);DROPS=DROPS.filter(p=>Math.hypot(p.x-r.x,p.y-r.y)>p.r+r.r||(r.r=Math.min(4,r.r+p.r*.15),false))});
+ RUN=RUN.filter(r=>r.y<h+10);paintDrops()}
+/* ---- parallax: the world outside drifts slowly against the frame, and follows the mouse a little ---- */
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function parallax(t){if(M.reduced)return;const x=Math.sin(t/37)*9+mx*-22,y=Math.cos(t/53)*5+my*-12;view.style.setProperty('--px',x.toFixed(1)+'px');view.style.setProperty('--py',y.toFixed(1)+'px')}
 
 /* ---- the frame loop ---- */
 const t0=performance.now();let lastF=0,lastDeck=0;
@@ -437,8 +500,8 @@ function drawView(now){const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);const E=EART
  if(!E||!ready||flying()){clearCalls();GL&&GL.clear();return}
  GL&&GL.draw(E,globeOn(),M.reduced?0:t*TAU/2400);rim(E);storms(E,now);aurora(E,t);arcs(E,t);sats(E,t);callouts(E,now)}
 function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;
- M.perf.time(()=>{drawView(now);const t=(now-t0)/1000;drawRadar(t,new Date());if(now-lastDeck>66){lastDeck=now;drawGauges(t)}})}
-size();buildFrame();addEventListener('resize',()=>{size();buildFrame();layoutStrips()});M.perf.onChange(size);
+ M.perf.time(()=>{drawView(now);const t=(now-t0)/1000;drawRadar(t,new Date());if(now-lastDeck>66){lastDeck=now;drawGauges(t);rainStep();parallax(t)}})}
+size();buildFrame();seedDrops();addEventListener('resize',()=>{size();buildFrame();seedDrops();layoutStrips()});M.perf.onChange(size);
 requestAnimationFrame(loop);
 
 /* ---- the Earth tour, seen through the glass ---- */
@@ -464,7 +527,7 @@ const toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFul
 if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;
 document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen'});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
- if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='t')tb.click();else if(ready&&['0','1','2','3'].includes(k))jump(ORDER[+k])});
+ if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='v')location.href='ambient-world.html';else if(k==='t')tb.click();else if(ready&&['0','1','2','3'].includes(k))jump(ORDER[+k])});
 // fresh data every hour: the daily jobs update the JSON files during the day
 setTimeout(()=>location.reload(),60*60e3);
 })();
