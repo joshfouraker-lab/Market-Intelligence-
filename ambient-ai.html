@@ -170,6 +170,9 @@ function network(t){const a=M.reduced?.6:t*.05,b=.32+Math.sin(t*.03)*.12,P=NODES
   ctx.fillStyle=`rgba(${zc(n.z)},${.9*d})`;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
   if(zz>1.5){ctx.strokeStyle=`rgba(${zc(n.z)},${.5*d*(.5+.5*Math.sin(t*3+n.ph))})`;ctx.beginPath();ctx.arc(x,y,r+4+((t*14+n.ph*10)%14),0,TAU);ctx.stroke()}});
  ctx.restore();
+ // group names float at the middle of each group's nodes
+ ctx.save();ctx.font=`700 ${Math.max(9,Math.min(13,H*.0105))}px ui-monospace,Menlo,monospace`;ctx.textAlign='center';GROUPS.forEach(g=>{const ns=NODES.filter(n=>n.s.group===g);let x=0,y=0,z=0;ns.forEach(n=>{x+=n.q[0];y+=n.q[1];z+=n.q[3]});x/=ns.length;y/=ns.length;z/=ns.length;const c=gc(g);
+  ctx.fillStyle=`rgba(${c},${.25+.5*(1-(z+1)/2)})`;ctx.fillText(g.toUpperCase()+' · '+ns.length,x,y)});ctx.restore();
  // labels: the most unusual movers that face you
  const PLACED=[];ctx.save();ctx.font=`600 ${Math.max(10,Math.min(15,H*.012))}px ui-monospace,Menlo,monospace`;const fs=Math.max(10,Math.min(15,H*.012));
  order.filter(n=>n.q[3]<-.15).sort((x,y)=>Math.abs(y.z)-Math.abs(x.z)).slice(0,W>2600?10:7).forEach(n=>{const[x,y]=n.q,side=x<CX?-1:1,lx=x+side*R*.32;let ly=y-R*.06;for(let g=0;g<8&&PLACED.some(p=>p[0]===side&&Math.abs(p[1]-ly)<fs*2.6);g++)ly+=fs*2.7;PLACED.push([side,ly]);
@@ -187,13 +190,18 @@ function reactor(t){const r0=R*.36,a=M.reduced?0:t*.12;ctx.save();ctx.globalComp
   ctx.strokeStyle=`rgba(${c},.75)`;ctx.lineWidth=Math.max(2,h);ctx.beginPath();ctx.arc(CX,CY,r0*1.22+h/2,a0,a1);ctx.stroke();
   const am=(a0+a1)/2,lx=CX+Math.cos(am)*(r0*1.22+h+14),ly=CY+Math.sin(am)*(r0*1.22+h+14);ctx.fillStyle='rgba(220,228,255,.7)';ctx.font=`600 ${Math.max(9,Math.min(13,H*.011))}px ui-monospace,Menlo,monospace`;ctx.textAlign=Math.cos(am)<0?'right':'left';ctx.fillText(`${(SHORT[s.n]||s.n).toUpperCase()} ${s.v>0?'+':''}${s.v}%`,lx,ly)})}
  ctx.restore()}
+const EEG=['SP500','VIXCLS','DGS10','DCOILWTICO','DTWEXBGS','BAMLH0A0HYM2'].map(id=>ALL.find(s=>s.id===id)).filter(Boolean);
+function eeg(t){const w=Math.min(W*.34,1100),x0=CX-w/2,y0=H*.075,rh=Math.max(12,H*.016),n=EEG.length;ctx.save();ctx.font=`600 ${Math.max(9,rh*.62)}px ui-monospace,Menlo,monospace`;
+ EEG.forEach((s,i)=>{const z=s._zs.slice(-120),y=y0+i*rh*1.15,off=M.reduced?0:(t*6)%1,c=gc(s.group);ctx.fillStyle='rgba(150,160,220,.55)';ctx.textAlign='right';ctx.fillText(s.label.replace(/ \(.*\)/,'').slice(0,12).toUpperCase(),x0-8,y+3);
+  ctx.strokeStyle=`rgba(${c},.75)`;ctx.lineWidth=1.1;ctx.beginPath();z.forEach((v,j)=>{const k=(j+Math.floor(t*4))%z.length,X2=x0+j/(z.length-1)*w,Y2=y-Math.max(-1,Math.min(1,z[k]/3))*rh*.48;j?ctx.lineTo(X2,Y2):ctx.moveTo(X2,Y2)});ctx.stroke();
+  ctx.textAlign='left';ctx.fillStyle=s._z>=0?'#7dffb0':'#ff6b7a';ctx.fillText(`${s._z>=0?'+':'−'}${Math.abs(s._z).toFixed(1)}z`,x0+w+8,y+3)});ctx.restore()}
 function sky(t){const g=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*.7);g.addColorStop(0,'#160f3a');g.addColorStop(.45,'#070a1f');g.addColorStop(1,'#02030a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  STARS.forEach(s=>{ctx.fillStyle=`rgba(200,210,255,${.25+.35*Math.sin(t*.8+s.t)**2})`;ctx.fillRect(s.x*W,s.y*H,s.r,s.r)});
  // vertical light shafts on the far wall, for depth
  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const x=W*(i+.5)/9,gg=ctx.createLinearGradient(0,0,0,HOR);gg.addColorStop(0,'rgba(120,110,255,0)');gg.addColorStop(1,`rgba(120,110,255,${.03+.02*Math.sin(t*.2+i)})`);ctx.fillStyle=gg;ctx.fillRect(x-W*.004,0,W*.008,HOR)}ctx.restore()}
 let lastF=0;const t0=performance.now();
 function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;const t=(now-t0)/1000;
- M.perf.time(()=>{sky(t);terrain(t);reactor(t);network(t)})}
+ M.perf.time(()=>{sky(t);terrain(t);reactor(t);network(t);eeg(t)})}
 size();addEventListener('resize',()=>{size();drawPanels()});M.perf.onChange(size);requestAnimationFrame(loop);
 
 /* ---- header + core caption ---- */

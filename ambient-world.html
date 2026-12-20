@@ -124,6 +124,9 @@ function prerender(){const[dc,dg]=mk2(W,H),[nc,ng]=mk2(W,H);
  // country-ish coast glow: a faint halo along land edges on the night board
  // city lights on the night board
  CITIES.forEach(([la,lo,w])=>{const x=X(lo),y=Y(la),rr=Math.max(2,w*.9*MP.kx/6);const g=ng.createRadialGradient(x,y,0,x,y,rr*3);g.addColorStop(0,'rgba(255,214,140,.95)');g.addColorStop(.25,'rgba(255,170,80,.45)');g.addColorStop(1,'rgba(255,150,60,0)');ng.fillStyle=g;ng.beginPath();ng.arc(x,y,rr*3,0,TAU);ng.fill()});
+ // the biggest metros get names, faintly
+ const NAMES={'40.7,-74':'New York','34.05,-118.25':'Los Angeles','41.9,-87.6':'Chicago','19.4,-99.1':'Mexico City','-23.55,-46.6':'São Paulo','-34.6,-58.4':'Buenos Aires','51.5,-0.1':'London','48.85,2.35':'Paris','55.75,37.6':'Moscow','41,28.95':'Istanbul','30.05,31.25':'Cairo','6.45,3.4':'Lagos','28.6,77.2':'Delhi','19.07,72.88':'Mumbai','39.9,116.4':'Beijing','31.2,121.5':'Shanghai','35.7,139.7':'Tokyo','37.55,127':'Seoul','-6.2,106.8':'Jakarta','14.6,121':'Manila','13.75,100.5':'Bangkok','-33.87,151.2':'Sydney','-26.2,28.05':'Johannesburg','25.2,55.3':'Dubai','35.7,51.4':'Tehran','43.65,-79.4':'Toronto','23.1,113.3':'Guangzhou','22.57,88.36':'Kolkata','-12.05,-77.05':'Lima','4.7,-74.1':'Bogotá'};
+ [dg,ng].forEach((g,k)=>{g.font=`500 ${Math.max(9,MP.ky*1.15)}px system-ui`;g.fillStyle=k?'rgba(255,220,170,.55)':'rgba(10,30,20,.7)';g.textAlign='left';CITIES.forEach(([la,lo])=>{const n=NAMES[la+','+lo];if(n)g.fillText(n,X(lo)+5,Y(la)+3)})});
  // labels: oceans and lat/lon
  [[dg,'rgba(200,230,255,.35)'],[ng,'rgba(140,170,255,.3)']].forEach(([g,c])=>{g.fillStyle=c;g.font=`italic 500 ${Math.max(11,MP.ky*2)}px Georgia,serif`;g.textAlign='center';
   [['PACIFIC OCEAN',0,-150],['ATLANTIC OCEAN',28,-42],['INDIAN OCEAN',-22,80],['PACIFIC OCEAN',8,165],['ARCTIC OCEAN',72,0],['SOUTHERN OCEAN',-54,40]].forEach(([t,la,lo])=>g.fillText(t,X(lo),Y(la)));
@@ -155,6 +158,11 @@ const TC={bad:'255,107,122',good:'125,255,176',mixed:'255,181,71'};
 {const by={};EV.forEach(e=>{const k=e.place;(by[k]=by[k]||[]).push(e)});Object.values(by).forEach(a=>a.forEach((e,i)=>{const r=i?1.8:0,t=i*2.1;e.la=e.lat+Math.sin(t)*r;e.lo=e.lon+Math.cos(t)*r*1.4}))}
 const ago=iso=>{const m=Math.max(0,(Date.now()-new Date(iso))/6e4);return m<60?Math.round(m)+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
 let spot=0;
+/* ---------------- live extras straight from public feeds: earthquakes in the last day (USGS) and the space station ---------------- */
+let QUAKES=[],ISS=null,ISST=[];
+const getQ=()=>fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson').then(r=>r.json()).then(j=>{QUAKES=(j.features||[]).map(f=>({lo:f.geometry.coordinates[0],la:f.geometry.coordinates[1],m:f.properties.mag||2.5,t:f.properties.time,pl:f.properties.place||''}))}).catch(()=>{});
+const getI=()=>fetch('https://api.wheretheiss.at/v1/satellites/25544').then(r=>r.json()).then(j=>{if(j&&j.latitude!=null){ISS={la:j.latitude,lo:j.longitude,v:j.velocity,alt:j.altitude};ISST.push([ISS.la,ISS.lo]);if(ISST.length>400)ISST.shift()}}).catch(()=>{});
+getQ();setInterval(getQ,10*60e3);getI();setInterval(()=>{if(!document.hidden)getI()},15e3);
 /* ---------------- Strait of Hormuz inset ---------------- */
 const HZ={lo0:54,lo1:58.6,la0:24,la1:27.7};
 const IRAN=[[54,28.5],[54,26.75],[54.5,26.6],[54.9,26.55],[55.4,26.75],[55.9,26.98],[56.3,27.18],[56.75,27.08],[57.05,26.75],[57.25,26.2],[57.45,25.8],[57.8,25.66],[58.6,25.55],[58.6,28.5]];
@@ -200,6 +208,13 @@ function frame(now){const t=now/1000,nd=new Date(),s=sun(nd);if(!COMP)return;com
   let dl=b[1]-a[1];if(dl>180)dl-=360;if(dl<-180)dl+=360;const la=a[0]+(b[0]-a[0])*k,lo=a[1]+dl*k,x=X(((lo+540)%360)-180),y=Y(la),ang=Math.atan2(-(b[0]-a[0]),dl*MP.kx/MP.ky);
   const tg=ctx.createLinearGradient(x,y,x-Math.cos(ang)*26,y-Math.sin(ang)*26);tg.addColorStop(0,'rgba(220,235,255,.5)');tg.addColorStop(1,'rgba(220,235,255,0)');ctx.strokeStyle=tg;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-Math.cos(ang)*26,y-Math.sin(ang)*26);ctx.stroke();
   ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle='#eaf2ff';ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-3,-2.6);ctx.lineTo(-1.6,0);ctx.lineTo(-3,2.6);ctx.closePath();ctx.fill();ctx.restore()});
+ // earthquakes: rings sized by magnitude, brighter when recent
+ QUAKES.forEach((q,i)=>{const x=X(q.lo),y=Y(q.la),age=(Date.now()-q.t)/36e5,a=Math.max(.15,1-age/24),r=1.5+Math.pow(q.m-2,1.6)*1.6,p=(t*.4+i*.13)%1;
+  ctx.strokeStyle=`rgba(255,120,200,${a*.9})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();if(q.m>=4.5){ctx.strokeStyle=`rgba(255,120,200,${a*(1-p)*.7})`;ctx.beginPath();ctx.arc(x,y,r+p*r*3,0,TAU);ctx.stroke();
+   if(W>=760){ctx.font=`600 ${Math.max(9,MP.ky*1.2)}px ui-monospace,Menlo,monospace`;ctx.fillStyle='rgba(255,170,220,.85)';ctx.textAlign='left';ctx.fillText('M'+q.m.toFixed(1),x+r+3,y-r)}}});
+ // the space station and its recent track
+ if(ISS){ctx.strokeStyle='rgba(180,255,255,.35)';ctx.setLineDash([3,4]);ctx.beginPath();let px=null;ISST.forEach(([la,lo])=>{const x=X(lo),y=Y(la);if(px==null||Math.abs(x-px)>MP.w/2)ctx.moveTo(x,y);else ctx.lineTo(x,y);px=x});ctx.stroke();ctx.setLineDash([]);
+  const x=X(ISS.lo),y=Y(ISS.la);ctx.fillStyle='#b4ffff';ctx.fillRect(x-6,y-1.2,12,2.4);ctx.fillRect(x-1.5,y-3,3,6);ctx.font=`700 ${Math.max(9,MP.ky*1.3)}px ui-monospace,Menlo,monospace`;ctx.textAlign='left';ctx.fillText(`ISS · ${Math.round(ISS.v).toLocaleString()} km/h · ${Math.round(ISS.alt)} km`,x+10,y+4)}
  // money flows between open exchanges
  const H2=HUBS.map(h=>(h.s=state(h,nd),h)),open=H2.filter(h=>h.s.open);
  ctx.save();ctx.globalCompositeOperation='lighter';
@@ -212,8 +227,8 @@ function frame(now){const t=now/1000,nd=new Date(),s=sun(nd);if(!COMP)return;com
   if(h.s.open){ctx.strokeStyle=`rgba(${c},${.7*(1-p)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,5+p*MP.kx*4,0,TAU);ctx.stroke()}
   ctx.fillStyle=`rgb(${c})`;ctx.beginPath();ctx.arc(x,y,h.s.open?4.5:3.2,0,TAU);ctx.fill();ctx.strokeStyle='#020409';ctx.lineWidth=1;ctx.stroke();
   const o=LOFF[h.c]||[8,1.4],ly=y+fs*o[1],lx=o[0]<0?x+o[0]-LW(h,fs,nd):x+o[0];ctx.font=`700 ${fs}px ui-monospace,Menlo,monospace`;ctx.textAlign='left';
-  const label=`${h.c} ${hm24(h.tz,nd)}`,sub=`${h.s.st} · ${h.s.rem}`;ctx.fillStyle='rgba(2,4,9,.7)';const tw=Math.max(ctx.measureText(label).width,ctx.measureText(sub).width*.82)+10;ctx.fillRect(lx-4,ly-fs,tw,fs*2.25);
-  ctx.fillStyle='#eaf0ff';ctx.fillText(label,lx,ly);ctx.font=`600 ${fs*.8}px ui-monospace,Menlo,monospace`;ctx.fillStyle=`rgb(${c})`;ctx.fillText(sub,lx,ly+fs*.95)});
+  const label=`${h.c} ${hm24(h.tz,nd)}`,sub=`${h.s.st} · ${h.s.rem}`,mv=h.ix||h.fx?val(h.ix||h.fx):null;ctx.fillStyle='rgba(2,4,9,.7)';const tw=Math.max(ctx.measureText(label).width,ctx.measureText(sub).width*.82)+10;ctx.fillRect(lx-4,ly-fs,tw,fs*2.25);
+  ctx.fillStyle='#eaf0ff';ctx.fillText(label,lx,ly);ctx.font=`600 ${fs*.8}px ui-monospace,Menlo,monospace`;ctx.fillStyle=`rgb(${c})`;ctx.fillText(sub,lx,ly+fs*.95);if(mv){ctx.fillStyle='rgba(2,4,9,.7)';ctx.fillRect(lx-4,ly+fs*1.25,tw,fs*1.1);ctx.fillStyle=mv.L.ch.d>0?'#7dffb0':mv.L.ch.d<0?'#ff6b7a':'#c8d0f5';ctx.fillText(`${mv.s.label.replace(/ \(.*\)/,'').replace(' per US$','/$')} ${M.fmtVal(mv.s,mv.L.v)} ${mv.L.ch.t||''}`,lx,ly+fs*2.05)}});
  // world events
  EV.forEach((e,i)=>{const x=X(e.lo),y=Y(e.la),c=TC[e.tone]||TC.mixed,r=3+Math.min(10,e.score*.45),p=(t*.5+i*.31)%1,hot=i===spot%Math.max(1,EV.length);
   ctx.strokeStyle=`rgba(${c},${(hot?.9:.5)*(1-p)})`;ctx.lineWidth=hot?2:1.2;ctx.beginPath();ctx.arc(x,y,r+p*r*3,0,TAU);ctx.stroke();
