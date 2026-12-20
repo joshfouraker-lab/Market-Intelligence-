@@ -62,6 +62,14 @@ const {spawn}=require('node:child_process');
    await amb.waitForFunction(()=>document.getElementById('scene').contentDocument?.getElementById('app')?.getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert(!(await amb.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'ambient has no sideways scroll');
    await amb.close()}
+  /* the other two ambient views, on a 32:9 ultrawide and a 16:9 screen */
+  for(const [page,ready] of [['ambient-ai.html','#movers li'],['ambient-world.html','#fx div']])for(const vp of [{width:3840,height:1080},{width:1920,height:1080}]){
+   const v=await browser.newPage({viewport:vp});v.on('pageerror',e=>errors.push(page+': '+e.message));
+   await v.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await v.goto('http://127.0.0.1:8765/'+page,{waitUntil:'domcontentloaded'});
+   await v.locator(ready).first().waitFor({state:'attached',timeout:15000});await v.waitForTimeout(800);
+   assert(!(await v.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),page+' has no sideways scroll at '+vp.width+'px');
+   await v.close()}
   /* time machine: rewinding clips data to that week, shows the ribbon, and the slider opens */
   for(const vp of [{width:1440,height:900},{width:390,height:844}]){
    const tm=await browser.newPage({viewport:vp});tm.on('pageerror',e=>errors.push('time machine: '+e.message));

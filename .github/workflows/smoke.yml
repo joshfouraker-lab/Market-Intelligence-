@@ -18,6 +18,8 @@ on:
       - assets/**
       - immersive.html
       - ambient.html
+      - ambient-ai.html
+      - ambient-world.html
       - data/brief.json
       - tests/**
       - .github/workflows/smoke.yml
