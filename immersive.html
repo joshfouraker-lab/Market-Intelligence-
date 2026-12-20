@@ -343,7 +343,7 @@ function buildEnv(){
  // atmosphere glow above the limb
  const at=g.createRadialGradient(E.cx,E.cy,R*.998,E.cx,E.cy,R+H*.12);at.addColorStop(0,'rgba(110,180,255,.5)');at.addColorStop(.1,'rgba(90,150,255,.2)');at.addColorStop(.5,'rgba(124,92,255,.06)');at.addColorStop(1,'rgba(124,92,255,0)');g.fillStyle=at;g.fillRect(0,envTop,W,eh);
  // the globe, raster at reduced resolution: ocean, land, glowing coastlines
- if(landData){const s=narrow?.75:1,gw=Math.ceil(W/s),gh=Math.ceil((H-limb)/s)+1,img=g.createImageData?null:null,oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const og=oc.getContext('2d'),id=og.createImageData(gw,gh),px=id.data,land=new Uint8Array(gw*gh),zz=new Float32Array(gw*gh);
+ if(landData){const s=(narrow?.75:1)/(window.parent!==window?Math.min(2,DPR):1),gw=Math.ceil(W/s),gh=Math.ceil((H-limb)/s)+1,img=g.createImageData?null:null,oc=document.createElement('canvas');oc.width=gw;oc.height=gh;const og=oc.getContext('2d'),id=og.createImageData(gw,gh),px=id.data,land=new Uint8Array(gw*gh),zz=new Float32Array(gw*gh);
   for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=(i*s-E.cx)/R,y=(E.cy-(limb+j*s))/R,rho=Math.hypot(x,y);if(rho>=1)continue;const cz=Math.sqrt(1-rho*rho),sc=rho,lat=Math.asin(cz*E.sl0+(rho?y*sc*E.cl0/rho:0)),lon=lon0+Math.atan2(x*sc,rho*cz*E.cl0-y*sc*E.sl0);const k=j*gw+i;zz[k]=cz;land[k]=1+Math.round(landF(lat/D2R,lon/D2R)*254)}
   for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const k=j*gw+i,L=land[k];if(!L)continue;const z=zz[k],rim=Math.pow(1-z,6),o=k*4,cov=(L-1)/254,coast=1-Math.min(1,Math.abs(cov-.5)*2.2);
    px[o]=4+cov*12+rim*28+coast*40;px[o+1]=10+cov*20+rim*48+coast*110;px[o+2]=28+cov*34+rim*88+coast*170;px[o+3]=255}

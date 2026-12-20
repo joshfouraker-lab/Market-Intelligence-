@@ -58,7 +58,7 @@ const {spawn}=require('node:child_process');
   {const amb=await browser.newPage({viewport:{width:1920,height:1080}});amb.on('pageerror',e=>errors.push('ambient: '+e.message));
    await amb.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
    await amb.goto('http://127.0.0.1:8765/ambient.html',{waitUntil:'domcontentloaded'});
-   await amb.locator('#drift .card').first().waitFor({state:'attached',timeout:15000});
+   await amb.locator('#board .row').nth(3).waitFor({state:'attached',timeout:15000});
    await amb.waitForFunction(()=>document.getElementById('scene').contentDocument?.getElementById('app')?.getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert(!(await amb.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'ambient has no sideways scroll');
    await amb.close()}
