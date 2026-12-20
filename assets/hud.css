@@ -47,7 +47,7 @@ body.hud .sechead h2::before{content:'◢ ';color:var(--holo);font-size:.6em;ver
 @keyframes hudspin{to{rotate:360deg}}
 /* boot sequence */
 .hud-boot{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#0d1838,#03060f 70%);display:grid;place-items:center;color:#bfefff;font:500 13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:opacity .6s,filter .6s}
-.hud-boot.out{opacity:0;filter:blur(8px) brightness(2);pointer-events:none}
+.hud-boot.out{opacity:0;pointer-events:none}
 .hud-boot .bx{display:grid;justify-items:center;gap:18px;width:min(520px,88vw)}
 .hud-boot svg{width:170px;height:170px;filter:drop-shadow(0 0 18px rgba(94,231,255,.7))}
 .hud-boot .r1{animation:hudspin 6s linear infinite;transform-origin:85px 85px}.hud-boot .r2{animation:hudspin 3.5s linear infinite reverse;transform-origin:85px 85px}

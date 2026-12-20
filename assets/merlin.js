@@ -20,7 +20,7 @@ M.perf=(()=>{const low=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcur
  const subs=new Set();
  addEventListener('scroll',()=>{scrolled=performance.now()},{passive:true});
  return{get tier(){return tier},dpr:()=>Math.min(devicePixelRatio||1,[1,1.5,2][tier]),detail:()=>[.3,.5,1][tier],fancy:()=>tier>1,
-  due:(now,last)=>now>=settle&&!(tier<2&&now-scrolled<180)&&now-last>=[45,31,0][tier],
+  due:(now,last)=>now>=settle&&!M.booting&&!(tier<2&&now-scrolled<180)&&now-last>=[45,31,0][tier],
   /* run one frame's drawing; if drawing runs long, or frames arrive far apart (the GPU is behind), step down a tier */
   time(fn){const a=performance.now(),gap=a-prev;prev=a;fn();const d=performance.now()-a;ema=n++?ema*.9+d*.1:d;if(gap<250)gem=gem?gem*.9+gap*.1:gap;
    if(n>30&&tier>0&&(ema>(tier>1?14:20)||gem>(tier>1?30:55))){tier--;n=0;ema=0;gem=0;subs.forEach(f=>f(tier))}},
@@ -66,7 +66,9 @@ M.footer=(notes=[])=>{document.body.append(el('footer',{class:'mfoot'},el('div',
 
 /* ---------- data ---------- */
 /* no-cache: the browser keeps a copy and asks the server if it changed (a quick 304), instead of re-downloading every file on every page */
-const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+/* one download per file per page view: callers share the text and each parses its own copy */
+const texts=new Map();
+const get=M.get=u=>{if(!texts.has(u))texts.set(u,fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():null).catch(()=>null));return texts.get(u).then(t=>{try{return t==null?null:JSON.parse(t)}catch{return null}})};
 let loading=null;
 M.load=()=>loading||(loading=Promise.all([get('data/markets.json'),get('data/research.json'),M.tm.on?M.tm.brief(get):get('data/brief.json'),M.tm.on?get('data/markets-history.json'):null]).then(([mk,rs,br,hist])=>{mk=mk&&Array.isArray(mk.series)?mk:null;M.tm.raw=mk;M.tm.hist=hist;M.markets=M.tm.clipMarkets(mk,hist);M.research=M.tm.clipResearch(rs&&Array.isArray(rs.items)?rs:null);M.brief=br&&br.date?br:null;return M}));
 M.get=get;
@@ -511,8 +513,8 @@ M.hud=(opts={})=>{
   const list=el('ol'),bar=el('i'),skip=el('button',{class:'skip',type:'button',text:'Skip ▸'});
   const ring=`<svg viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="78" fill="none" stroke="#5ee7ff" stroke-opacity=".25"/><g class="r1"><circle cx="85" cy="85" r="70" fill="none" stroke="#5ee7ff" stroke-width="2" stroke-dasharray="60 18 8 18"/></g><g class="r2"><circle cx="85" cy="85" r="56" fill="none" stroke="#f5c76b" stroke-width="1.5" stroke-dasharray="3 7"/></g><circle cx="85" cy="85" r="34" fill="url(#bg1)"/><defs><radialGradient id="bg1" cx=".4" cy=".35"><stop offset="0" stop-color="#f3e9ff"/><stop offset=".4" stop-color="#b48cff"/><stop offset="1" stop-color="#3a1f8f"/></radialGradient></defs><text x="85" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#fffaf0">M</text></svg>`;
   const box=el('div',{class:'bx'});box.innerHTML=ring;box.append(el('div',{class:'ttl',text:'M.E.R.L.I.N.'}),list,el('div',{class:'bar'},bar),skip);
-  const ov=el('div',{class:'hud-boot',role:'status','aria-label':'MERLIN is starting'},box);document.body.append(ov);
-  let done=false;const end=()=>{if(done)return;done=true;ov.classList.add('out');setTimeout(()=>ov.remove(),650);removeEventListener('keydown',end)};
+  const ov=el('div',{class:'hud-boot',role:'status','aria-label':'MERLIN is starting'},box);M.booting=1;document.body.append(ov);
+  let done=false;const end=()=>{if(done)return;done=true;M.booting=0;ov.classList.add('out');setTimeout(()=>ov.remove(),650);removeEventListener('keydown',end)};
   skip.onclick=end;ov.addEventListener('click',end);addEventListener('keydown',end);
   const line=(a,b,cls='ok')=>list.append(el('li',{},el('span',{text:a}),el('span',{class:'dots'}),el('span',{class:cls,text:b})));
   const steps=[()=>line('Holographic interface','ONLINE'),()=>M.load().then(()=>{line('FRED economic feed',M.markets?`${M.markets.series.length} SERIES`:'OFFLINE',M.markets?'ok':'warn')}),
