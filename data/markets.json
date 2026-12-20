@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T12:32:53+00:00",
+ "generated": "2026-12-20T16:37:31+00:00",
  "source": "Federal Reserve Bank of St. Louis (FRED)",
  "errors": [
   "S&P 500: collection failed (HTTPError)",
@@ -11,6 +11,7 @@
   "3-month Treasury: collection failed (HTTPError)",
   "2-yr Treasury: collection failed (HTTPError)",
   "10-yr Treasury: collection failed (HTTPError)",
+  "30-yr Treasury: collection failed (HTTPError)",
   "10-yr real yield: collection failed (HTTPError)",
   "10-yr breakeven inflation: collection failed (HTTPError)",
   "10-yr minus 2-yr: collection failed (HTTPError)",
@@ -5456,7 +5457,8 @@
      "2026-12-17",
      5.38
     ]
-   ]
+   ],
+   "stale": true
   },
   {
    "id": "DFII10",
