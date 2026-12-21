@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T13:44:11.677971+00:00",
+ "generated": "2026-12-21T14:00:30.824220+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -225,6 +225,20 @@
    "score": 7,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Killing of Pakistani man by India border forces deepens diplomatic tensions",
+   "summary": "Rift between the nuclear-armed neighbours widens, with hostility also spilling into cricket grounds and OTT platforms.",
+   "url": "https://www.aljazeera.com/news/2026/12/21/killing-of-pakistani-man-by-india-border-forces-deepens-diplomatic-tensions?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-21T13:40:58+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
    "hormuz": false
   },
   {
