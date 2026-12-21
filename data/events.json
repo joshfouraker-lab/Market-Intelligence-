@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T19:59:56.126704+00:00",
+ "generated": "2026-12-21T20:41:21.502194+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -186,6 +186,20 @@
    "hormuz": false
   },
   {
+   "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+   "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
+   "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-21T18:35:49+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 8,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Burundi dismisses rebel claims over drone attacks in eastern DR Congo",
    "summary": "Army spokesman Brigadier General Gaspard Baratuza accused the rebels of making threats against Burundi.",
    "url": "https://www.bbc.co.uk/news/articles/ckq66r00gny6o?at_medium=RSS&at_campaign=rss",
@@ -320,20 +334,6 @@
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
-   "summary": "Services across the bridge have been suspended as officials inspect the structure for damage.",
-   "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-21T09:41:29+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
