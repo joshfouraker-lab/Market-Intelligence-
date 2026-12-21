@@ -529,6 +529,7 @@ M.hud=(opts={})=>{
   cmdBtn.onclick=()=>M.command();
   if(window.SpeechRecognition||window.webkitSpeechRecognition){const micBtn=el('button',{type:'button',class:'askmic','aria-label':'Ask MERLIN out loud',title:'Ask out loud',text:'🎙'});micBtn.onclick=()=>M.command('',{listen:true});cmdBtn.after(micBtn)}
   M.timeMachine(cmdBtn);
+  if(!M.tm.on)M.freshness(mkt);
   M.load().then(()=>{const ids=['SP500','DJIA','NASDAQCOM','VIXCLS','DGS10','DGS2','DCOILWTICO','DTWEXBGS','BAMLH0A0HYM2','UNRATE','CPIAUCSL','MORTGAGE30US','HOUST','TTLCONS'];
    const items=ids.map(M.S).filter(Boolean).map(s=>{const L=M.latest(s);return el('span',{},el('em',{text:s.label.toUpperCase()}),M.fmtVal(s,L.v)+' ',el('b',{class:L.ch.d>0?'u':L.ch.d<0?'d':'',text:(L.ch.d>0?'▲ ':L.ch.d<0?'▼ ':'')+L.ch.t}))});
    if(items.length){tape.append(...items,...items.map(n=>n.cloneNode(true)))}})}
@@ -552,6 +553,49 @@ M.hud=(opts={})=>{
  if(opts.bar===false)M.timeMachine(null);
  /* command console */
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.metaKey||e.ctrlKey))||(k==='/'&&!/input|textarea|select/i.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable)){e.preventDefault();M.command()}});
+};
+/* ---------- data freshness ----------
+   A pill in the telemetry bar says when the data was last updated: green when current, amber when late, red when stale.
+   Click it for each feed's own date. */
+M.freshness=anchor=>{
+ if(M._fresh)return;M._fresh=1;
+ const pill=el('button',{type:'button',class:'freshpill',title:'When was the data last updated?','aria-haspopup':'dialog','aria-expanded':'false'},el('i'),el('span',{text:'DATA …'}));
+ anchor.before(pill);
+ const ago=iso=>{if(!iso)return'';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<2?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago'};
+ const stamp=iso=>{try{return new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET'}catch{return''}};
+ const dayDiff=d=>Math.round((parseDay(M.todayNY)-parseDay(d))/864e5);
+ const rank={ok:0,warn:1,bad:2};
+ Promise.all([M.load(),get('data/events.json'),get('data/experts.json')]).then(([,ev,xp])=>{
+  const rows=[];
+  const mk=M.markets;
+  if(mk){const sp=M.S('SP500'),last=sp?.obs?.at(-1)?.[0],errs=(mk.errors||[]).length,n=mk.series.length,stale=mk.series.filter(s=>s.stale).length;
+   const lag=last?dayDiff(last):99,hrs=(Date.now()-new Date(mk.generated))/36e5;
+   const st=(errs>n/2||lag>4)?'bad':(errs||stale||lag>3||hrs>8)?'warn':'ok';
+   rows.push({st,name:'Market prices',when:last?'Latest close '+fmtDay(last,{weekday:'short',month:'short',day:'numeric'}):'No closes',note:`Checked ${ago(mk.generated)}${errs?` · ${errs} of ${n} series failed to download`:''}${stale?` · ${stale} showing older values`:''}`})}
+  else rows.push({st:'bad',name:'Market prices',when:'Not found',note:''});
+  const br=M.brief;
+  if(br?.date){const d=dayDiff(br.date);rows.push({st:d<=0?'ok':d===1?'warn':'bad',name:'Morning brief',when:fmtDay(br.date,{weekday:'short',month:'short',day:'numeric'})+(br.updated?' · '+br.updated:''),note:d<=0?'Today’s edition':d===1?'Yesterday’s edition; today’s is due about 6:45 AM ET':`${d} days old`})}
+  else rows.push({st:'bad',name:'Morning brief',when:'Not found',note:''});
+  const rs=M.research;
+  if(rs?.generated){const h=(Date.now()-new Date(rs.generated))/36e5;rows.push({st:h<12?'ok':h<48?'warn':'bad',name:'Official releases',when:stamp(rs.generated),note:'Checked '+ago(rs.generated)})}
+  if(ev?.generated){const h=(Date.now()-new Date(ev.generated))/36e5;rows.push({st:h<12?'ok':h<48?'warn':'bad',name:'World events',when:stamp(ev.generated),note:'Checked '+ago(ev.generated)})}
+  if(xp?.generated){const h=(Date.now()-new Date(xp.generated))/36e5;rows.push({st:h<30?'ok':h<72?'warn':'bad',name:'Expert commentary',when:stamp(xp.generated),note:'Checked '+ago(xp.generated)})}
+  const worst=rows.reduce((a,r)=>rank[r.st]>rank[a]?r.st:a,'ok');
+  pill.dataset.st=worst;
+  pill.lastChild.textContent=worst==='ok'?'DATA CURRENT':worst==='warn'?'DATA · CHECK':'DATA STALE';
+  pill.title=rows.map(r=>`${r.name}: ${r.when}`).join('\n');
+  const panel=el('div',{class:'freshpanel',role:'dialog','aria-label':'Data last updated',hidden:''},
+   el('h4',{text:'When the data was last updated'}),
+   ...rows.map(r=>el('div',{class:'fr','data-st':r.st},el('i'),el('div',{},el('b',{text:r.name}),el('span',{text:r.when}),r.note?el('small',{text:r.note}):''))),
+   el('p',{text:'Green is current, amber is a little late, red means something stopped updating.'}));
+  document.body.append(panel);
+  const close=()=>{panel.hidden=true;pill.setAttribute('aria-expanded','false')};
+  pill.onclick=e=>{e.stopPropagation();const open=panel.hidden;panel.hidden=!open;pill.setAttribute('aria-expanded',String(open))};
+  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  /* pages that show their own update line can use the same verdict */
+  M.freshRows=rows;document.dispatchEvent(new CustomEvent('merlin:fresh',{detail:rows}));
+ });
 };
 /* ---------- time machine control ----------
    A ⟲ TIME button in the telemetry bar opens a weekly slider over the S&P 500's path. Choosing a week

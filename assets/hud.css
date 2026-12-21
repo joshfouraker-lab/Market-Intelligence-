@@ -34,6 +34,15 @@ body.hud .sechead h2::before{content:'◢ ';color:var(--holo);font-size:.6em;ver
 .hud-bar .u{color:#9cc8ff}.hud-bar .d{color:#ffa49d}
 .hud-bar .clock{white-space:nowrap;color:#d9f6ff}
 .hud-bar .mkt{white-space:nowrap;padding:3px 8px;border:1px solid rgba(94,231,255,.35);border-radius:6px}
+.hud-bar .freshpill{--c:#94a3b8;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 9px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:6px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font:inherit;letter-spacing:inherit;cursor:pointer}
+.hud-bar .freshpill i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.freshpill[data-st=ok]{--c:#34d399}.freshpill[data-st=warn]{--c:#fbbf24}.freshpill[data-st=bad]{--c:#f87171}
+.freshpill[data-st=bad] i{animation:freshblink 1.2s steps(2) infinite}@keyframes freshblink{50%{opacity:.25}}
+.freshpanel{position:fixed;right:12px;bottom:calc(var(--hudbar) + 10px);z-index:62;width:min(380px,calc(100vw - 24px));padding:14px 16px;border:1px solid rgba(94,231,255,.35);border-radius:10px;background:rgba(4,8,20,.96);box-shadow:0 12px 40px rgba(0,0,0,.6);color:#d7f6ff;font:13px/1.35 system-ui,sans-serif}
+.freshpanel[hidden]{display:none}.freshpanel h4{margin:0 0 10px;font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8ff3ff}
+.freshpanel .fr{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(94,231,255,.12)}.freshpanel .fr>i{flex:none;margin-top:5px;width:8px;height:8px;border-radius:50%;background:#34d399}
+.freshpanel .fr[data-st=warn]>i{background:#fbbf24}.freshpanel .fr[data-st=bad]>i{background:#f87171}
+.freshpanel .fr div{display:flex;flex-direction:column;gap:2px}.freshpanel .fr span{color:#fff}.freshpanel .fr small{color:#8aa3b5}.freshpanel p{margin:10px 0 0;color:#8aa3b5;font-size:12px}
 .hud-bar button{font:inherit;color:#06101f;background:var(--holo);border:0;border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px rgba(94,231,255,.6)}
 @media(max-width:700px){.hud-bar .clock,.hud-bar .live span{display:none}.hud-bar .mkt{display:none}}
 @keyframes hudtape{to{transform:translateX(-50%)}}
