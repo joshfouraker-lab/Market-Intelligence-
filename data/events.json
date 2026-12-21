@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T21:24:31.198527+00:00",
+ "generated": "2026-12-21T22:15:19.462241+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -43,6 +43,20 @@
    "score": 13,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Famine threatens South Sudan as millions face worsening hunger",
+   "summary": "A UN-backed panel warns famine could hit parts of South Sudan by March 2027, as millions face severe hunger.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/famine-threatens-south-sudan-as-millions-face-worsening-hunger?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-21T21:41:29+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 12,
+   "tone": "bad",
+   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -270,20 +284,6 @@
    "hormuz": false
   },
   {
-   "title": "Killing of Pakistani man by India border forces deepens diplomatic tensions",
-   "summary": "Rift between the nuclear-armed neighbours widens, with hostility also spilling into cricket grounds and OTT platforms.",
-   "url": "https://www.aljazeera.com/news/2026/12/21/killing-of-pakistani-man-by-india-border-forces-deepens-diplomatic-tensions?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-21T13:40:58+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
    "title": "Twelve killed after lorry hits bus on highway in UAE's Sharjah",
    "summary": "It is the third road accident resulting in multiple casualties in the UAE in six weeks.",
    "url": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss",
@@ -390,34 +390,6 @@
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
-   "score": 6,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Rare reporting from inside Sudan's Darfur region amid civil war",
-   "summary": "NPR's Felix Contreras speaks with AP correspondent Sam Mednick about her recent reporting from the Darfur region of Sudan.",
-   "url": "https://www.npr.org/2026/12/19/nx-s1-6081490/rare-reporting-from-inside-sudans-darfur-region-amid-civil-war",
-   "source": "NPR",
-   "published": "2026-12-19T22:27:10+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Egypt to train new police force in Gaza after deal with Trump\u2019s Board of Peace",
-   "summary": "The new civilian police force is a step towards security arrangements to replace Hamas rule in the territory Donald Trump\u2019s Board of Peace and a US-backed Palestinian administration have signed an agreement with \u2060Egypt to train a new \u2060civil",
-   "url": "https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump",
-   "source": "Guardian",
-   "published": "2026-12-17T21:58:47+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
    "score": 6,
    "tone": "good",
    "kind": "conflict",
