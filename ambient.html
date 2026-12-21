@@ -6,7 +6,7 @@
 <title>MERLIN | Ambient</title>
 <meta name="description" content="MERLIN ambient mode: a control tower looking out over the HQ and a live Earth, with radar, a departures board for the world's markets, instruments and a comms log. Made for a second monitor or a TV.">
 <script>/* three ambient views; remember the last one so the HQ's Ambient link reopens it (?view=tower forces this one) */
-{let v=null;try{v=localStorage.getItem('merlin.ambView')}catch{}const q=new URLSearchParams(location.search).get('view');if(!q&&!new URLSearchParams(location.search).has('scene')&&(v==='ai'||v==='world')){location.replace(v==='ai'?'ambient-ai.html':'ambient-world.html')}else{try{localStorage.setItem('merlin.ambView','tower')}catch{}}}</script>
+{let v=null;try{v=localStorage.getItem('merlin.ambView')}catch{}const q=new URLSearchParams(location.search).get('view');if(!q&&!new URLSearchParams(location.search).has('scene')&&(v==='ai'||v==='world'||/^room:\w+$/.test(v||''))){location.replace(v==='ai'?'ambient-ai.html':v==='world'?'ambient-world.html':'ambient-room.html?scene='+v.slice(5))}else{try{localStorage.setItem('merlin.ambView','tower')}catch{}}}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#03060e;color:#e8edff;font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -146,7 +146,7 @@ body:not(.idle) .hint{opacity:1}
  <section class="panel commsP"><h2><span><i></i>Comms</span><small>MRLN TWR</small></h2><div class="screen"><ol id="comms" aria-live="off"></ol></div></section>
  <section class="panel stripsP"><h2><span><i></i>Strip bay</span><small id="stripNote"></small></h2><div class="screen" style="background:#0d1320"><div id="strips"></div></div></section>
 </main>
-<nav class="ctl" aria-label="Ambient controls"><a href="ambient-world.html">World board</a><a href="ambient-ai.html">AI core</a><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<nav class="ctl" aria-label="Ambient controls"><a href="ambient-world.html">World board</a><a href="ambient-ai.html">AI core</a><a href="ambient-room.html?scene=combined">Rooms</a><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
 <p class="hint">F full screen · V next view · T tour on/off · 0 HQ · 1 Americas · 2 Europe · 3 Asia · H back to HQ</p>
 <script src="assets/merlin.js?v=20261220load"></script>
 <script>

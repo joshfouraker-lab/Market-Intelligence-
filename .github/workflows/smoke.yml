@@ -20,6 +20,7 @@ on:
       - ambient.html
       - ambient-ai.html
       - ambient-world.html
+      - ambient-room.html
       - data/brief.json
       - tests/**
       - .github/workflows/smoke.yml
