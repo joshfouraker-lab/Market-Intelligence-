@@ -27,12 +27,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;bac
 .pnl h2 small{font-weight:500;letter-spacing:.06em;color:#5d6b92;text-transform:none}
 .scr{position:relative;flex:1;min-height:0;border-radius:6px;background:#02060a;border:1px solid #1b2436;overflow:hidden}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%}
+/* world events over the map: real HTML text, so it stays sharp at any screen size */
+#evLay{position:fixed;inset:0;pointer-events:none;z-index:31}
+.evt{position:absolute;transform:translateY(-50%);padding:2px 7px;border-radius:5px;background:#050a16d9;border:1px solid rgba(var(--c),.55);color:#eef2ff;font:700 clamp(11px,.62vw,15px)/1.2 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.04em;white-space:nowrap;text-shadow:0 1px 2px #000}
+.evt small{font-weight:500;color:rgb(var(--c));margin-left:6px;letter-spacing:.02em}
+.evt.l{transform:translate(-100%,-50%)}
+.evc{position:absolute;width:var(--cw);padding:12px 16px 12px 18px;border-radius:10px;background:linear-gradient(160deg,#0a1226f5,#050914f5);border:1px solid rgba(var(--c),.8);box-shadow:0 0 0 1px #000,0 18px 50px #000c,0 0 30px rgba(var(--c),.18);color:#f2f5ff;font:600 var(--fs)/1.32 system-ui,-apple-system,Segoe UI,sans-serif;animation:evIn .5s ease both}
+.evc::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:2px;background:rgb(var(--c))}
+.evc b{display:block;margin-bottom:6px;font:700 calc(var(--fs)*.72) ui-monospace,Menlo,monospace;letter-spacing:.1em;color:rgb(var(--c))}
+.evc p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.evc em{display:block;margin-top:7px;font:500 calc(var(--fs)*.72) ui-monospace,Menlo,monospace;font-style:normal;color:#9aa6dd}
+@keyframes evIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.evc{animation:none}}
 /* events list */
-#evl{list-style:none;margin:0;padding:6px 8px;height:100%;display:flex;flex-direction:column;gap:5px;overflow:hidden;font:500 calc(var(--hud)*1.02)/1.3 system-ui}
+#evl{list-style:none;margin:0;padding:6px 8px;height:100%;display:flex;flex-direction:column;gap:6px;overflow:hidden;font:500 calc(var(--hud)*1.12)/1.3 system-ui}
 #evl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline;transition:background .6s;border-radius:4px;padding:1px 4px}
 #evl li.hot{background:#ffffff0d}
 #evl i{width:9px;height:9px;border-radius:50%;display:inline-block}
-#evl b{font:600 calc(var(--hud)*.9) ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#9aa6dd;margin-right:6px}
+#evl b{font:700 calc(var(--hud)*.95) ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#9aa6dd;margin-right:6px}
 #evl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#dfe5ff}
 #evl em{font:500 calc(var(--hud)*.85) ui-monospace,Menlo,monospace;font-style:normal;color:#5d6b92;white-space:nowrap}
 .empty{margin:auto;padding:12px;color:#5d6b92;font:500 var(--hud) ui-monospace,Menlo,monospace;text-align:center}
@@ -52,6 +64,7 @@ body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
 </head>
 <body>
 <canvas id="map" aria-hidden="true"></canvas>
+<div id="evLay" aria-hidden="true"></div>
 <div class="beam"><span class="tag"><b>MRLN</b> WORLD BOARD</span><div class="led"><div id="tick"></div></div><span class="utc" id="utc"></span></div>
 <main id="deck" aria-label="World board consoles">
  <section class="pnl sessP"><h2>Trading sessions · 24 hours UTC<small id="sessN"></small></h2><div class="scr"><canvas id="sess"></canvas></div></section>
@@ -233,14 +246,7 @@ function frame(now){const t=now/1000,nd=new Date(),s=sun(nd);if(!COMP)return;com
  EV.forEach((e,i)=>{const x=X(e.lo),y=Y(e.la),c=TC[e.tone]||TC.mixed,r=3+Math.min(10,e.score*.45),p=(t*.5+i*.31)%1,hot=i===spot%Math.max(1,EV.length);
   ctx.strokeStyle=`rgba(${c},${(hot?.9:.5)*(1-p)})`;ctx.lineWidth=hot?2:1.2;ctx.beginPath();ctx.arc(x,y,r+p*r*3,0,TAU);ctx.stroke();
   ctx.fillStyle=`rgba(${c},.9)`;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill()});
- // the event in the spotlight gets a card
- if(EV.length&&W>=760){const e=EV[spot%EV.length],x=X(e.lo),y=Y(e.la),c=TC[e.tone]||TC.mixed,cw=Math.min(MP.w*.24,460),fs2=Math.max(11,Math.min(16,MP.ky*2));
-  const right=x<MP.x+MP.w*.7,cx=right?x+40:x-40-cw,cy=Math.max(MP.y+10,Math.min(MP.y+MP.h-fs2*7,y-fs2*3));ctx.font=`600 ${fs2}px system-ui`;
-  const words=e.title.split(' '),lines=[];let cur='';words.forEach(w=>{const tt=cur?cur+' '+w:w;if(ctx.measureText(tt).width>cw-20){lines.push(cur);cur=w}else cur=tt});lines.push(cur);const L3=lines.slice(0,3);if(lines.length>3)L3[2]+='…';
-  const ch=fs2*(2.6+L3.length*1.3);ctx.strokeStyle=`rgba(${c},.7)`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(right?cx:cx+cw,cy+ch/2);ctx.stroke();
-  ctx.fillStyle='#060b18ee';ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,8);ctx.fill();ctx.strokeStyle=`rgba(${c},.8)`;ctx.stroke();ctx.fillStyle=`rgb(${c})`;ctx.fillRect(cx,cy+6,3,ch-12);
-  ctx.font=`700 ${fs2*.78}px ui-monospace,Menlo,monospace`;ctx.fillText(`${e.place.toUpperCase()} · ${e.tone==='good'?'GOOD NEWS':e.tone==='bad'?'BAD NEWS':'MIXED'} · ${e.kind.toUpperCase()}`,cx+12,cy+fs2*1.2);
-  ctx.font=`600 ${fs2}px system-ui`;ctx.fillStyle='#eef2ff';L3.forEach((l,k)=>ctx.fillText(l,cx+12,cy+fs2*(2.5+k*1.3)));ctx.font=`500 ${fs2*.75}px ui-monospace,Menlo,monospace`;ctx.fillStyle='#7f8fb8';ctx.fillText(`${e.source} · ${ago(e.published)}`,cx+12,cy+ch-fs2*.5)}
+ const lk=placeEv.link;if(lk&&W>=760){ctx.strokeStyle=`rgba(${lk.c},.75)`;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(lk.x,lk.y);ctx.lineTo(lk.right?lk.cx:lk.cx+lk.cw,lk.cy+lk.h/2);ctx.stroke()}
  ctx.restore();
  // map frame + local solar time ruler along the top
  ctx.strokeStyle='#2a3a5c';ctx.lineWidth=1.5;ctx.strokeRect(MP.x,MP.y,MP.w,MP.h);
@@ -289,9 +295,18 @@ function fillFx(){const ids=['DEXUSEU','DEXUSUK','DEXJPUS','DEXCHUS','DEXCAUS','
  row.append(...items,...items.map(n=>n.cloneNode(true)));let x=0,last=performance.now();const spd=()=>{const now=performance.now(),dt=Math.min(100,now-last);last=now;if(!M.reduced&&!document.hidden){x-=dt*.06;const half=row.scrollWidth/2;if(-x>half)x+=half;row.style.transform=`translate(${x}px,-50%)`}requestAnimationFrame(spd)};requestAnimationFrame(spd)}
 const utc=()=>{$('utc').textContent='UTC '+new Date().toISOString().slice(11,19)};utc();setInterval(utc,1000);
 /* ---------------- loop ---------------- */
-function resize(){layout();prerender();drawSess()}
+/* event tags and the spotlight card, as HTML over the map */
+function placeEv(){const lay=$('evLay');lay.replaceChildren();if(!EV.length||W<760)return;const fs=Math.max(15,Math.min(22,MP.ky*2.5)),seen=new Set(),tags=[];
+ EV.slice().sort((a,b)=>b.score-a.score).forEach(e=>{if(seen.has(e.place)||tags.length>=14)return;seen.add(e.place);tags.push(e)});
+ const sp=EV[spot%EV.length],boxes=[];
+ tags.forEach(e=>{if(e===sp)return;const x=X(e.lo),y=Y(e.la),left=x>MP.x+MP.w*.85,d=el('div',{class:'evt'+(left?' l':'')},e.place,el('small',{text:e.kind||e.tone}));const lx=left?x-14:x+14;
+  if(boxes.some(b=>Math.abs(b[0]-lx)<150&&Math.abs(b[1]-y)<fs*1.3))return;boxes.push([lx,y]);d.style.cssText=`left:${lx}px;top:${y}px;--c:${TC[e.tone]||TC.mixed}`;lay.append(d)});
+ const x=X(sp.lo),y=Y(sp.la),cw=Math.min(MP.w*.28,620),right=x<MP.x+MP.w*.68,cx=right?x+44:x-44-cw,cy=Math.max(MP.y+10,Math.min(MP.y+MP.h-fs*7,y-fs*2.6));
+ const card=el('div',{class:'evc'},el('b',{text:`${sp.place.toUpperCase()} · ${sp.tone==='good'?'GOOD NEWS':sp.tone==='bad'?'BAD NEWS':'MIXED'} · ${(sp.kind||'').toUpperCase()}`}),el('p',{text:sp.title}),el('em',{text:`${sp.source} · ${ago(sp.published)}`}));
+ card.style.cssText=`left:${cx}px;top:${cy}px;--cw:${cw}px;--fs:${fs}px;--c:${TC[sp.tone]||TC.mixed}`;lay.append(card);placeEv.link={x,y,right,cx,cw,cy,c:TC[sp.tone]||TC.mixed,h:card.offsetHeight}}
+function resize(){layout();prerender();drawSess();placeEv()}
 resize();addEventListener('resize',resize);M.perf.onChange(resize);fillEvents();fillFx();hot();
-setInterval(()=>{spot++;hot()},9000);setInterval(drawSess,3e4);
+setInterval(()=>{spot++;hot();placeEv()},9000);setInterval(drawSess,3e4);
 let lastF=0;function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;M.perf.time(()=>frame(now))}requestAnimationFrame(loop);
 /* controls */
 let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),3e3)};addEventListener('pointermove',wake,{passive:true});addEventListener('keydown',wake);wake();

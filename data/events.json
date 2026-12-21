@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T17:53:22.611147+00:00",
+ "generated": "2026-12-21T19:15:50.978614+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -242,20 +242,6 @@
    "hormuz": false
   },
   {
-   "title": "Why South Korea\u2019s central bank is staring at a potential strike for the first time in 76 years",
-   "summary": "The threat of a first-ever strike looms over South Korea\u2019s central bank amid opposition to its potential relocation outside Seoul.",
-   "url": "https://www.cnbc.com/2026/12/18/bok-south-korea-central-bank-strike.html",
-   "source": "CNBC",
-   "published": "2026-12-18T06:19:28+00:00",
-   "place": "South Korea",
-   "lat": 36.5,
-   "lon": 127.8,
-   "score": 7,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Russia accused of involvement in deadly Serbia factory blasts",
    "summary": "US intelligence reportedly links Russia\u2019s military intelligence agency to deadly blasts in Serbia.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/russia-accused-of-involvement-in-deadly-serbia-factory-blasts?traffic_source=rss",
@@ -383,7 +369,7 @@
   },
   {
    "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
-   "summary": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would that Canada is a reliable partner.",
+   "summary": "Energy minister Tim Hodgson told the BBC that the completing the proposed Pacific Link pipeline would demonstrate that Canada is a reliable economic partner.",
    "url": "https://www.bbc.co.uk/news/articles/cw4gn17l4yyro?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "published": "2026-12-21T00:28:22+00:00",
