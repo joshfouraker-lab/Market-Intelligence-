@@ -62,6 +62,13 @@ header.top .live{display:flex;align-items:center;gap:8px}header.top .live i{widt
 #movers canvas{height:calc(var(--hud)*1.8);width:100%}
 #movers b{font-weight:600;text-align:right;min-width:5.5em}
 .up{color:var(--gr)}.dn{color:var(--rd)}
+/* world wire */
+#wire{list-style:none;margin:0;padding:0;display:grid;gap:.6vh;flex:1;align-content:start;overflow:hidden;font:500 calc(var(--hud)*1.0)/1.35 ui-monospace,Menlo,monospace;color:#c8d0f5}
+#wire li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;animation:wIn .8s ease both}
+#wire li b{font-weight:700;letter-spacing:.06em}#wire li b.bad{color:var(--rd)}#wire li b.good{color:var(--gr)}#wire li b.mixed{color:var(--am)}
+#wire li span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#wire li small{grid-column:2;color:#5f6aa0;font-size:.85em}
+@keyframes wIn{from{opacity:0;transform:translateX(12px)}}
 /* bottom caption */
 .foot{position:fixed;z-index:9;left:50%;bottom:1vh;transform:translateX(-50%);font:500 calc(var(--hud)*.9) ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#5f6aa0;white-space:nowrap}
 /* controls */
@@ -80,10 +87,10 @@ body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
 <canvas id="bg" aria-hidden="true"></canvas>
 <header class="top"><b>MRLN · NEURAL CORE</b><span id="hdS"></span><span class="sp"></span><span id="hdT"></span><span class="live"><i></i>LIVE</span></header>
 <div id="core" aria-live="off"><small>MARKET POSTURE</small><b id="coreB">—</b><span id="coreS"></span></div>
-<aside class="wing far l" aria-label="Signal heatmap"><section class="pnl"><h2>Signal heatmap<small>daily moves vs normal, last 40 days</small></h2><canvas id="heat"></canvas><p class="note">Brighter = a more unusual day for that series</p></section></aside>
-<aside class="wing near l" style="grid-template-rows:auto minmax(0,1fr)" aria-label="Posture"><section class="pnl"><h2>Fear / greed<small id="moodN"></small></h2><canvas id="mood" style="height:15vh;flex:none"></canvas></section><section class="pnl"><h2>Posture readings<small id="tally"></small></h2><ul id="rules"></ul></section></aside>
-<aside class="wing near r" style="grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)" aria-label="Reading log"><section class="pnl"><h2>Reading log<small>MERLIN</small></h2><ol id="log"></ol></section><section class="pnl" id="moverP"><h2>Most unusual today<small>z = move ÷ normal move</small></h2><ul id="movers"></ul></section></aside>
-<aside class="wing far r" aria-label="Correlations"><section class="pnl"><h2>Correlation lattice<small>60-day daily moves</small></h2><canvas id="corr"></canvas><p class="note">Blue moves together · red moves opposite</p></section></aside>
+<aside class="wing far l" style="grid-template-rows:minmax(0,1.75fr) minmax(0,1fr)" aria-label="Signal heatmap"><section class="pnl"><h2>Signal heatmap<small>daily moves vs normal, last 40 days</small></h2><canvas id="heat"></canvas><p class="note">Brighter = a more unusual day for that series</p></section><section class="pnl"><h2>Group pulse<small>average z today, and 20 days</small></h2><canvas id="pulse"></canvas></section></aside>
+<aside class="wing near l" style="grid-template-rows:auto auto minmax(0,1fr)" aria-label="Posture"><section class="pnl"><h2>Fear / greed<small id="moodN"></small></h2><canvas id="mood" style="height:15vh;flex:none"></canvas></section><section class="pnl"><h2>Posture readings<small id="tally"></small></h2><ul id="rules"></ul></section><section class="pnl"><h2>Breadth<small id="brN"></small></h2><canvas id="breadth"></canvas><p class="note">Bars: share of series up each day, last 30 days</p></section></aside>
+<aside class="wing near r" style="grid-template-rows:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr)" aria-label="Reading log"><section class="pnl"><h2>Reading log<small>MERLIN</small></h2><ol id="log"></ol></section><section class="pnl"><h2>World wire<small id="wwN"></small></h2><ul id="wire"></ul></section><section class="pnl" id="moverP"><h2>Most unusual today<small>z = move ÷ normal move</small></h2><ul id="movers"></ul></section></aside>
+<aside class="wing far r" style="grid-template-rows:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1fr)" aria-label="Correlations"><section class="pnl"><h2>Correlation lattice<small>60-day daily moves</small></h2><canvas id="corr"></canvas><p class="note">Blue moves together · red moves opposite</p></section><section class="pnl"><h2>Surprise spread<small>today's z for every series</small></h2><canvas id="hist"></canvas></section><section class="pnl"><h2>Group links<small>average 60-day correlation</small></h2><canvas id="gcorr"></canvas></section></aside>
 <p class="foot" id="foot"></p>
 <nav class="ctl" aria-label="Ambient controls"><a href="ambient.html?view=tower" id="toTower">Tower view</a><a href="ambient-world.html">World board</a><a href="ambient-room.html">Mission control</a><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
 <script src="assets/merlin.js?v=20261221personal"></script>
@@ -175,7 +182,7 @@ function network(t){const a=M.reduced?.6:t*.05,b=.32+Math.sin(t*.03)*.12,P=NODES
   ctx.fillStyle=`rgba(${c},${.25+.5*(1-(z+1)/2)})`;ctx.fillText(g.toUpperCase()+' · '+ns.length,x,y)});ctx.restore();
  // labels: the most unusual movers that face you
  const PLACED=[];ctx.save();ctx.font=`600 ${Math.max(10,Math.min(15,H*.012))}px ui-monospace,Menlo,monospace`;const fs=Math.max(10,Math.min(15,H*.012));
- order.filter(n=>n.q[3]<-.15).sort((x,y)=>Math.abs(y.z)-Math.abs(x.z)).slice(0,W>2600?10:7).forEach(n=>{const[x,y]=n.q,side=x<CX?-1:1,lx=x+side*R*.32;let ly=y-R*.06;for(let g=0;g<8&&PLACED.some(p=>p[0]===side&&Math.abs(p[1]-ly)<fs*2.6);g++)ly+=fs*2.7;PLACED.push([side,ly]);
+ order.filter(n=>n.q[3]<-.15).sort((x,y)=>Math.abs(y.z)-Math.abs(x.z)).slice(0,W>2600?14:8).forEach(n=>{const[x,y]=n.q,side=x<CX?-1:1,lx=x+side*R*.32;let ly=y-R*.06;for(let g=0;g<8&&PLACED.some(p=>p[0]===side&&Math.abs(p[1]-ly)<fs*2.6);g++)ly+=fs*2.7;PLACED.push([side,ly]);
   ctx.strokeStyle='rgba(200,210,255,.35)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.lineTo(lx+side*16,ly);ctx.stroke();
   ctx.textAlign=side<0?'right':'left';ctx.fillStyle='#e6ecff';ctx.fillText(n.s.label,lx+side*20,ly-2);ctx.fillStyle=`rgb(${zc(n.z)})`;ctx.fillText(`z ${n.z>=0?'+':'−'}${Math.abs(n.z).toFixed(1)}  ${M.latest(n.s)?.ch.t||''}`,lx+side*20,ly+fs)});
  ctx.restore()}
@@ -195,13 +202,38 @@ function eeg(t){const w=Math.min(W*.34,1100),x0=CX-w/2,y0=H*.075,rh=Math.max(12,
  EEG.forEach((s,i)=>{const z=s._zs.slice(-120),y=y0+i*rh*1.15,off=M.reduced?0:(t*6)%1,c=gc(s.group);ctx.fillStyle='rgba(150,160,220,.55)';ctx.textAlign='right';ctx.fillText(s.label.replace(/ \(.*\)/,'').slice(0,12).toUpperCase(),x0-8,y+3);
   ctx.strokeStyle=`rgba(${c},.75)`;ctx.lineWidth=1.1;ctx.beginPath();z.forEach((v,j)=>{const k=(j+Math.floor(t*4))%z.length,X2=x0+j/(z.length-1)*w,Y2=y-Math.max(-1,Math.min(1,z[k]/3))*rh*.48;j?ctx.lineTo(X2,Y2):ctx.moveTo(X2,Y2)});ctx.stroke();
   ctx.textAlign='left';ctx.fillStyle=s._z>=0?'#7dffb0':'#ff6b7a';ctx.fillText(`${s._z>=0?'+':'−'}${Math.abs(s._z).toFixed(1)}z`,x0+w+8,y+3)});ctx.restore()}
+/* exchange ring: each exchange sits around the core at its longitude; lit when open */
+const HUBS=[['NYSE',-74,'America/New_York',570,960],['TSX',-79.4,'America/Toronto',570,960],['B3',-46.6,'America/Sao_Paulo',600,1020],['LSE',-.1,'Europe/London',480,990],['XETRA',8.7,'Europe/Berlin',540,1050],['JSE',28,'Africa/Johannesburg',540,1020],['TADAWUL',46.7,'Asia/Riyadh',600,900],['NSE',72.8,'Asia/Kolkata',555,930],['SGX',103.8,'Asia/Singapore',540,1020],['HKEX',114.2,'Asia/Hong_Kong',570,960],['SSE',121.5,'Asia/Shanghai',570,900],['TSE',139.7,'Asia/Tokyo',540,930],['ASX',151.2,'Australia/Sydney',600,960]];
+const openNow=h=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:h[2]})),m=d.getHours()*60+d.getMinutes();return{o:d.getDay()>0&&d.getDay()<6&&m>=h[3]&&m<h[4],tm:d.toTimeString().slice(0,5)}};
+let HS=[],hsT=0;
+function exRing(t){if(t-hsT>20||!HS.length){HS=HUBS.map(h=>({h,...openNow(h)}));hsT=t}
+ const nl=document.querySelector('.wing.near.l'),gap=nl&&getComputedStyle(nl).display!=='none'?CX-nl.getBoundingClientRect().right:CX,rx=Math.max(R*1.1,Math.min(R*1.6,gap-110)),ry=R*.38,oy=CY+R*.2,sun=((12-(new Date().getUTCHours()+new Date().getUTCMinutes()/60))*15),fs=Math.max(9,Math.min(13,H*.0105));ctx.save();
+ ctx.strokeStyle='rgba(94,231,255,.10)';ctx.lineWidth=1;ctx.setLineDash([1,5]);ctx.beginPath();ctx.ellipse(CX,oy,rx,ry,0,0,TAU);ctx.stroke();ctx.setLineDash([]);const at=(a,k=0)=>[CX+Math.cos(a)*(rx+k),oy+Math.sin(a)*(ry+k*.4)];
+ // daylight arc: the half of the world where the sun is up
+ const ang=lo=>(lo/180)*Math.PI-Math.PI/2,sa=ang(sun);ctx.strokeStyle='rgba(255,214,120,.22)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(CX,oy,rx+6,ry+3,0,sa-Math.PI/2,sa+Math.PI/2);ctx.stroke();
+ ctx.fillStyle='#ffd678';ctx.beginPath();{const[sx,sy]=at(sa,6);ctx.arc(sx,sy,4,0,TAU)};ctx.fill();
+ ctx.font=`600 ${fs}px ui-monospace,Menlo,monospace`;ctx.textBaseline='middle';
+ HS.forEach(({h,o,tm},i)=>{const a=ang(h[1]),[x,y]=at(a),pul=o&&!M.reduced?.5+.5*Math.sin(t*3+i):1;
+  ctx.fillStyle=o?`rgba(125,255,176,${.5+.5*pul})`:'rgba(139,149,200,.5)';ctx.beginPath();ctx.arc(x,y,o?4:2.6,0,TAU);ctx.fill();
+  if(o){ctx.strokeStyle=`rgba(125,255,176,${.4*(1-((t*.6+i*.1)%1))})`;ctx.beginPath();ctx.arc(x,y,4+((t*.6+i*.1)%1)*14,0,TAU);ctx.stroke()}
+  const[lx,ly0]=at(a,16),ly=ly0+(Math.sin(a)>0?fs*.8:-fs*.8)+(Math.abs(Math.cos(a))<.5?(i%2?fs*.9:-fs*.4):0);ctx.textAlign=Math.cos(a)<-.15?'right':Math.cos(a)>.15?'left':'center';
+  if(Math.hypot(lx-CX,ly-CY)<R*.62)return;ctx.fillStyle=o?'#c8ffe0':'rgba(150,160,220,.6)';ctx.fillText(`${h[0]} ${tm}`,lx,ly)});ctx.restore()}
+/* data ticker under the core: every series, its last value and change, scrolling */
+const TK=ALL.map(s=>{const L=M.latest(s);return L?{t:`${s.label.replace(/ \(.*\)/,'')} ${M.fmtVal(s,L.v)}`,c:L.ch.t||'',z:s._z}:null}).filter(Boolean);let TKW=0;
+function ticker(t){const nl=document.querySelector('.wing.near.l'),nr=document.querySelector('.wing.near.r'),vis=e=>e&&getComputedStyle(e).display!=='none',x0=vis(nl)?nl.getBoundingClientRect().right+20:20,x1=vis(nr)?nr.getBoundingClientRect().left-20:W-20,y=H*.905,fs=Math.max(10,Math.min(14,H*.012));
+ if(x1-x0<200)return;ctx.save();ctx.beginPath();ctx.rect(x0,y-fs*1.4,x1-x0,fs*2.8);ctx.clip();ctx.fillStyle='rgba(5,8,22,.72)';ctx.fillRect(x0,y-fs*1.4,x1-x0,fs*2.8);
+ ctx.strokeStyle='rgba(94,231,255,.25)';ctx.beginPath();ctx.moveTo(x0,y-fs*1.4+.5);ctx.lineTo(x1,y-fs*1.4+.5);ctx.moveTo(x0,y+fs*1.4-.5);ctx.lineTo(x1,y+fs*1.4-.5);ctx.stroke();
+ ctx.font=`600 ${fs}px ui-monospace,Menlo,monospace`;ctx.textBaseline='middle';if(!TKW)TKW=TK.reduce((a,k)=>a+ctx.measureText(k.t+' '+k.c).width+fs*3,0);
+ let x=x0-(M.reduced?0:(t*48)%TKW);while(x<x1){for(const k of TK){if(x>x1)break;const w1=ctx.measureText(k.t+' ').width,w2=ctx.measureText(k.c).width;if(x+w1+w2>x0){ctx.fillStyle='#dfe5ff';ctx.textAlign='left';ctx.fillText(k.t,x,y);ctx.fillStyle=k.c.startsWith('-')||k.c.startsWith('−')?'#ff6b7a':'#7dffb0';ctx.fillText(k.c,x+w1,y)}
+  x+=w1+w2+fs*1.5;ctx.fillStyle=Math.abs(k.z)>1.5?'#ffb547':'rgba(94,231,255,.4)';ctx.fillRect(x-1.5,y-1.5,3,3);x+=fs*1.5}}
+ const fade=(a,b)=>{const g=ctx.createLinearGradient(a,0,b,0);g.addColorStop(0,'rgba(5,8,22,1)');g.addColorStop(1,'rgba(5,8,22,0)');return g};ctx.fillStyle=fade(x0,x0+60);ctx.fillRect(x0,y-fs*1.4,60,fs*2.8);ctx.fillStyle=fade(x1,x1-60);ctx.fillRect(x1-60,y-fs*1.4,60,fs*2.8);ctx.restore()}
 function sky(t){const g=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*.7);g.addColorStop(0,'#160f3a');g.addColorStop(.45,'#070a1f');g.addColorStop(1,'#02030a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  STARS.forEach(s=>{ctx.fillStyle=`rgba(200,210,255,${.25+.35*Math.sin(t*.8+s.t)**2})`;ctx.fillRect(s.x*W,s.y*H,s.r,s.r)});
  // vertical light shafts on the far wall, for depth
  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const x=W*(i+.5)/9,gg=ctx.createLinearGradient(0,0,0,HOR);gg.addColorStop(0,'rgba(120,110,255,0)');gg.addColorStop(1,`rgba(120,110,255,${.03+.02*Math.sin(t*.2+i)})`);ctx.fillStyle=gg;ctx.fillRect(x-W*.004,0,W*.008,HOR)}ctx.restore()}
 let lastF=0;const t0=performance.now();
 function loop(now){requestAnimationFrame(loop);if(document.hidden||(lastF&&!M.perf.due(now,lastF)))return;lastF=now;const t=(now-t0)/1000;
- M.perf.time(()=>{sky(t);terrain(t);reactor(t);network(t);eeg(t)})}
+ M.perf.time(()=>{sky(t);terrain(t);exRing(t);reactor(t);network(t);eeg(t);ticker(t)})}
 size();addEventListener('resize',()=>{size();drawPanels()});M.perf.onChange(size);requestAnimationFrame(loop);
 
 /* ---- header + core caption ---- */
@@ -237,9 +269,46 @@ const MOV=ALL.filter(s=>s.freq==='d'||s.freq==='w').sort((a,b)=>Math.abs(b._z)-M
 $('movers').replaceChildren(...MOV.map(s=>{const li=document.createElement('li'),L=M.latest(s);li.innerHTML='<span></span><canvas></canvas><b></b>';li.querySelector('span').textContent=s.label;const b=li.querySelector('b');b.textContent=`${s._z>=0?'+':'−'}${Math.abs(s._z).toFixed(1)}z`;b.className=s._z>=0?'up':'dn';li._s=s;return li}));
 function drawSparks(){document.querySelectorAll('#movers li').forEach(li=>{const c=li.querySelector('canvas'),r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);
  const v=li._s.obs.slice(-40).map(o=>o[1]),lo=Math.min(...v),hi=Math.max(...v);x.strokeStyle=li._s._z>=0?'#7dffb0':'#ff6b7a';x.lineWidth=1.4;x.beginPath();v.forEach((p,i)=>{const X=i/(v.length-1)*r.width,Y=r.height-2-(p-lo)/((hi-lo)||1)*(r.height-4);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()})}
-function drawPanels(){drawMood();drawHeat();drawCorr();drawSparks()}
+/* group pulse: each group's average z, today as a bar and the last 20 days as a strip */
+function drawPulse(){const k=cvs('pulse');if(!k)return;const[x,w,h]=k,n=GROUPS.length,rh=h/n,lw=Math.min(w*.26,110),bw=(w-lw)*.38,sx=lw+bw+12,sw=w-sx,N=20;
+ x.font=`600 ${Math.max(8,Math.min(13,rh*.5))}px ui-monospace,Menlo,monospace`;x.textBaseline='middle';
+ GROUPS.forEach((g,i)=>{const ss=ALL.filter(s=>s.group===g),av=ss.reduce((a,s)=>a+s._z,0)/ss.length,c=gc(g),y=i*rh+rh/2;
+  x.fillStyle=`rgb(${c})`;x.textAlign='right';x.fillText(g.toUpperCase(),lw-8,y);
+  x.fillStyle='#ffffff10';x.fillRect(lw,y-rh*.3,bw,rh*.6);x.fillStyle='#ffffff30';x.fillRect(lw+bw/2,y-rh*.38,1,rh*.76);
+  const v=Math.max(-1,Math.min(1,av/2))*bw/2;x.fillStyle=av>=0?'#7dffb0':'#ff6b7a';x.fillRect(lw+bw/2+Math.min(0,v),y-rh*.22,Math.abs(v),rh*.44);
+  for(let j=0;j<N;j++){let m=0,c2=0;ss.forEach(s=>{const z=s._zs[s._zs.length-N+j];if(z!=null){m+=z;c2++}});m=c2?m/c2:0;const a=Math.min(1,Math.abs(m)/1.5);x.fillStyle=m>=0?`rgba(94,231,255,${.06+a*.85})`:`rgba(244,114,182,${.06+a*.85})`;x.fillRect(sx+j*sw/N+.5,y-rh*.36,sw/N-1,rh*.72)}
+  x.fillStyle='#e6ecff';x.textAlign='left'})}
+/* breadth: how many series rose vs fell, today and for 30 days */
+function drawBreadth(){const k=cvs('breadth');if(!k)return;const[x,w,h]=k,N=30,S=DAILY;let up=0,dn=0;S.forEach(s=>{const v=s._zs.at(-1);v>0?up++:v<0&&dn++});
+ $('brN').textContent=`${up} up · ${dn} down of ${S.length} daily`;
+ const top=h*.34,fs=Math.max(10,Math.min(22,h*.16));x.font=`600 ${fs}px Georgia,serif`;x.textBaseline='middle';x.textAlign='left';x.fillStyle='#7dffb0';x.fillText(up+' ▲',0,top/2);x.textAlign='right';x.fillStyle='#ff6b7a';x.fillText('▼ '+dn,w,top/2);
+ const bx=w*.25,bw2=w*.5,f=up/((up+dn)||1);x.fillStyle='#ff6b7a';x.fillRect(bx,top/2-5,bw2,10);x.fillStyle='#7dffb0';x.fillRect(bx,top/2-5,bw2*f,10);
+ const bh=h-top-6,cw=w/N;for(let j=0;j<N;j++){let u=0,c=0;S.forEach(s=>{const z=s._zs[s._zs.length-N+j];if(z!=null){c++;z>0&&u++}});const fr=c?u/c:.5;
+  x.fillStyle='#ff6b7a66';x.fillRect(j*cw+1,top,cw-2,bh);x.fillStyle=fr>=.5?'#7dffb0cc':'#7dffb088';x.fillRect(j*cw+1,top+bh*(1-fr),cw-2,bh*fr)}
+ x.strokeStyle='#ffffff55';x.setLineDash([3,3]);x.beginPath();x.moveTo(0,top+bh/2);x.lineTo(w,top+bh/2);x.stroke();x.setLineDash([])}
+/* surprise spread: histogram of today's z across every series, against the bell curve you'd expect */
+function drawHist(){const k=cvs('hist');if(!k)return;const[x,w,h]=k,B=24,lo=-4,hi=4,bins=new Array(B).fill(0);ALL.forEach(s=>{const z=Math.max(lo,Math.min(hi-1e-6,s._z));bins[Math.floor((z-lo)/(hi-lo)*B)]++});
+ const mx=Math.max(...bins,ALL.length*(8/B)*.4),bw=w/B,base=h-16;x.font=`500 ${Math.max(8,Math.min(11,h*.07))}px ui-monospace,Menlo,monospace`;
+ bins.forEach((c,i)=>{const z=lo+(i+.5)*(hi-lo)/B,a=Math.min(1,Math.abs(z)/3);x.fillStyle=z>=0?`rgba(94,231,255,${.3+.6*a})`:`rgba(244,114,182,${.3+.6*a})`;const bh=c/mx*(base-6);x.fillRect(i*bw+1,base-bh,bw-2,bh)});
+ x.strokeStyle='#ffd678aa';x.lineWidth=1.4;x.beginPath();for(let i=0;i<=60;i++){const z=lo+i/60*(hi-lo),e=ALL.length*(hi-lo)/B*Math.exp(-z*z/2)/Math.sqrt(TAU),X=i/60*w,Y=base-e/mx*(base-6);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+ x.fillStyle='#8b95c8';x.textAlign='center';[-3,-2,-1,0,1,2,3].forEach(z=>x.fillText((z>0?'+':'')+z,(z-lo)/(hi-lo)*w,h-5));
+ const big=ALL.filter(s=>Math.abs(s._z)>2).length;x.textAlign='left';x.fillStyle='#e6ecff';x.fillText(`${big} beyond ±2z · normal ≈ ${Math.round(ALL.length*.046)}`,4,10);x.textAlign='right';x.fillStyle='#ffd678';x.fillText('— bell curve',w-4,10)}
+/* group links: average correlation between groups (daily series only) */
+function drawGcorr(){const k=cvs('gcorr');if(!k)return;const[x,w,h]=k,G=GROUPS.filter(g=>DAILY.some(s=>s.group===g)),n=G.length,lw=Math.min(w*.26,100),cs=Math.min((w-lw)/n,(h-4)/n);
+ if(!drawGcorr.m){drawGcorr.m=G.map(a=>G.map(b=>{const A=DAILY.filter(s=>s.group===a),B=DAILY.filter(s=>s.group===b);let t=0,c=0;A.forEach(p=>B.forEach(q=>{if(p!==q){t+=corr(p,q);c++}}));return c?t/c:1}))}
+ x.font=`600 ${Math.max(8,Math.min(12,cs*.4))}px ui-monospace,Menlo,monospace`;x.textBaseline='middle';
+ G.forEach((a,i)=>{x.fillStyle=`rgb(${gc(a)})`;x.textAlign='right';x.fillText(a.toUpperCase(),lw-6,i*cs+cs/2);G.forEach((b,j)=>{const c=drawGcorr.m[i][j],col=c>=0?[94,200,255]:[255,107,122];x.fillStyle=`rgba(${col},${.06+Math.min(1,Math.abs(c)*1.6)*.85})`;x.fillRect(lw+j*cs+1,i*cs+1,cs-2,cs-2);
+  if(cs>24){x.fillStyle='#e6ecffcc';x.textAlign='center';x.fillText(c.toFixed(2).replace('0.','.').replace('-','−'),lw+j*cs+cs/2,i*cs+cs/2)}})})}
+function drawPanels(){drawMood();drawHeat();drawCorr();drawSparks();drawPulse();drawBreadth();drawHist();drawGcorr()}
 requestAnimationFrame(()=>requestAnimationFrame(drawPanels));
 
+/* ---- world wire: top stories from the world-events feed, rotating ---- */
+let EV=[];try{const r=await fetch('data/events.json',{cache:'no-cache'});EV=((await r.json()).items||[]).slice(0,40)}catch{}
+{const wire=$('wire');let wi=0;const ago=d=>{const m=(Date.now()-new Date(d))/6e4;return m<60?Math.round(m)+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+ $('wwN').textContent=EV.length?`${EV.length} stories · ${new Set(EV.map(e=>e.place)).size} places`:'feed offline';
+ const add=()=>{if(!EV.length||document.hidden)return;const e=EV[wi++%EV.length],li=document.createElement('li');li.innerHTML='<b></b><span></span><small></small>';const b=li.querySelector('b');b.textContent=(e.place||'World').toUpperCase().slice(0,12);b.className=e.tone||'mixed';li.querySelector('span').textContent=e.title;li.querySelector('small').textContent=`${e.source} · ${e.kind||'news'} · ${ago(e.published)}`;
+  wire.prepend(li);while(wire.children.length>8)wire.lastChild.remove();while(wire.scrollHeight>wire.clientHeight+2&&wire.children.length>1)wire.lastChild.remove()};
+ for(let i=0;i<6;i++)add();setInterval(add,7000)}
 /* ---- reading log: plain statements built from the data, typed out one by one ---- */
 const LINES=[];
 {const f=s=>`${s.label} ${M.fmtVal(s,M.latest(s).v)} (${M.latest(s).ch.t||'flat'})`;
@@ -249,6 +318,9 @@ const LINES=[];
  pairs.sort((a,b)=>b.w-a.w).slice(0,5).forEach(L=>LINES.push(['LINK',`${L.a.s.label} ↔ ${L.b.s.label}: ${L.c>0?'move together':'move opposite'} (ρ ${L.c.toFixed(2)})`]));
  if(mood)LINES.push(['MOOD',`fear/greed ${mood.score} · ${mood.zone}`]);
  SECT.length&&LINES.push(['SECTORS',`best ${SECT[0].n} ${SECT[0].v>0?'+':''}${SECT[0].v}% · worst ${SECT.at(-1).n} ${SECT.at(-1).v>0?'+':''}${SECT.at(-1).v}%`]);
+ EV.slice(0,4).forEach(e=>LINES.push(['WORLD',`${e.place}: ${e.title}`]));
+ {let up=0,dn=0;DAILY.forEach(s=>{const v=s._zs.at(-1);v>0?up++:v<0&&dn++});LINES.push(['BREADTH',`${up} of ${DAILY.length} daily series rose, ${dn} fell`])}
+ GROUPS.map(g=>[g,ALL.filter(s=>s.group===g)]).map(([g,ss])=>[g,ss.reduce((a,s)=>a+s._z,0)/ss.length]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2).forEach(([g,v])=>LINES.push(['GROUP',`${g} is the loudest group today (average ${v>=0?'+':'−'}${Math.abs(v).toFixed(1)}z)`]));
  (brief?.stories||[]).slice(0,4).forEach(s=>s.lead&&LINES.push(['BRIEF',s.lead]));
  LINES.push(['POSTURE',`${lean} · ${reg?`${reg.tally.supportive}/${reg.rules.length} readings supportive`:''}`])}
 const log=$('log');let li=0;
