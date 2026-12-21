@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:15:19.462241+00:00",
+ "generated": "2026-12-21T22:55:26.864097+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -86,6 +86,20 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
+  },
+  {
+   "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+   "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
+   "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-21T22:44:35+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
   },
   {
    "title": "3 people survive U.S. strike on boat in Eastern Pacific",
