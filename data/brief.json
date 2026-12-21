@@ -1,29 +1,29 @@
 {
  "calendar": [
   {
-   "date": "2026-12-18",
-   "note": "Trading can be heavier and choppier than usual",
-   "what": "Quarterly options and futures expiration"
-  },
-  {
-   "date": "2026-12-18",
-   "note": "Due after the market opens",
-   "what": "University of Michigan consumer sentiment, final December reading"
-  },
-  {
    "date": "2026-12-21",
-   "note": "Prevailing wage extends to off-site custom fabrication for public projects",
-   "what": "Pennsylvania's Act 101 takes effect"
+   "note": "Votes scheduled for 1:00 PM ET. Two-thirds majority needed",
+   "what": "House votes on chip export limits"
   },
   {
    "date": "2026-12-22",
-   "note": "The site's standard timeline shows an earlier date, so confirm there",
-   "what": "HealthCare.gov banner date for January 1 coverage"
+   "note": "HealthCare.gov and Pennsylvania's Pennie",
+   "what": "Deadline for January 1 health coverage"
+  },
+  {
+   "date": "2026-12-22",
+   "note": "10:00 AM ET. Homebuilder KB Home reports after the close",
+   "what": "Consumer confidence for December"
   },
   {
    "date": "2026-12-23",
-   "note": "8:30 AM ET. PCE is the Fed's preferred inflation gauge",
-   "what": "Third-quarter GDP (third estimate), PCE inflation and durable goods"
+   "note": "8:30 AM ET. November new home sales follow at 10:00",
+   "what": "Third-quarter GDP, PCE inflation and durable goods"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "1:00 PM ET",
+   "what": "US stock markets close early"
   },
   {
    "date": "2026-12-25",
@@ -31,65 +31,61 @@
    "what": "US markets closed for Christmas"
   }
  ],
- "date": "2026-12-18",
- "gaps": "The Fed rate, the Dec 11 S&P change and the Dec 21, 23 and 25 calendar dates carry over from earlier briefings and were not rechecked; the Philadelphia Fed survey page could not be opened, and the IRS items rely on the agency's summaries, not the full notices.",
+ "date": "2026-12-21",
+ "gaps": "One early report citing Reuters says the House has already passed the chip export bill, but this could not be confirmed; no report of a signature on H.R. 11373 was found; the 2027 mileage rate was last checked by its source on December 13; and the LIMRA story's date is approximate.",
  "learn": {
-  "b": "The regular S&P 500 gives bigger companies more influence. An equal-weight version counts each company the same. Comparing the two shows how broad a move is: on Thursday the regular index rose 3.19% and the equal-weight one 1.73%, so the largest companies did much of the work.",
-  "t": "Concept of the day: equal-weight index"
+  "b": "A correction is a drop of 10% or more from a recent high. The word describes how far prices have fallen, not why they fell or what comes next. The S&P 500 was in one last Tuesday, at 11.84% below its October record, and gained on each of the next three days. A drop of 20% or more is usually called a bear market.",
+  "t": "Concept of the day: market correction"
  },
- "marketsAsOf": "Markets at the close on Thursday, Dec 17. Fed rate set Dec 9.",
- "sectorNote": "Sectors, Thursday Dec 17, from Portfolio Terminal. All 11 are shown.",
+ "marketsAsOf": "Index figures are from the last close, Friday, Dec 18. Markets are open today, and midday moves are in the stories. Fed rate set Dec 9.",
+ "sectorNote": "Sectors, Friday Dec 18, from Portfolio Terminal. All 11 are shown.",
  "sectors": [
   {
-   "n": "Technology",
-   "v": 5.71
+   "n": "Communication",
+   "v": 2.58
   },
   {
    "n": "Energy",
-   "v": 2.62
-  },
-  {
-   "n": "Industrials",
-   "v": 2.2
-  },
-  {
-   "n": "Communication",
-   "v": 2.13
-  },
-  {
-   "n": "Financials",
-   "v": 2.03
-  },
-  {
-   "n": "Utilities",
-   "v": 1.81
+   "v": 2.32
   },
   {
    "n": "Discretionary",
-   "v": 1.79
+   "v": 2
   },
   {
-   "n": "Materials",
-   "v": 1.11
+   "n": "Technology",
+   "v": 1.69
   },
   {
-   "n": "Real estate",
-   "v": 1.03
-  },
-  {
-   "n": "Health care",
-   "v": 0.83
+   "n": "Industrials",
+   "v": 1.43
   },
   {
    "n": "Staples",
-   "v": 0.34
+   "v": 1.27
+  },
+  {
+   "n": "Financials",
+   "v": 1.22
+  },
+  {
+   "n": "Materials",
+   "v": 1.01
+  },
+  {
+   "n": "Utilities",
+   "v": 0.59
+  },
+  {
+   "n": "Real estate",
+   "v": 0.2
+  },
+  {
+   "n": "Health care",
+   "v": 0.13
   }
  ],
  "sp5": [
-  {
-   "n": "Fri Dec 11",
-   "v": 0.28
-  },
   {
    "n": "Mon Dec 14",
    "v": -1.15
@@ -105,208 +101,212 @@
   {
    "n": "Thu Dec 17",
    "v": 3.19
+  },
+  {
+   "n": "Fri Dec 18",
+   "v": 1.46
   }
  ],
  "stories": [
   {
    "art": "market",
-   "body": "The S&P 500 rose 3.19% to 7,196.60 on Thursday and the Nasdaq gained 4.14%. The Dow added 1,057 points. Only November 23 was a bigger day for the S&P 500 this year. The index is still about 8% below its October 6 record.",
-   "date": "2026-12-17",
+   "body": "The S&P 500 jumped 0.9% in the first minutes of trading, then faded to a 0.3% gain at 12:10 PM ET. The Dow was up 0.2% and the Nasdaq 0.1%. KLA, Applied Materials and Lam Research, which make chip equipment, each fell 5% or more ahead of a House vote on China export limits.",
+   "date": "2026-12-21",
    "dept": "markets",
    "lead": true,
-   "short": "The S&P 500 jumped 3.19% on Thursday as chip stocks surged, but futures slipped early today.",
-   "source": "The Company Chronicle",
-   "title": "Stocks had their second-best day of 2026",
-   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026",
-   "why": "The index went from down on the week to up 1.85% in one session. Big up days often come close to big down days, which is what makes short-term timing so hard."
-  },
-  {
-   "art": "dome",
-   "body": "The Senate passed H.R. 11373 by unanimous consent on Wednesday, two days after the House cleared it 355 to 9. The bill corrects drafting errors in the 2022 SECURE 2.0 retirement law and changes a range of IRS procedures. It is not law yet and awaits the president's signature.",
-   "date": "2026-12-17",
-   "dept": "policy",
-   "lead": true,
-   "short": "Both chambers passed H.R. 11373, which corrects SECURE 2.0 and updates IRS procedures. It awaits a signature.",
-   "source": "Forbes",
-   "title": "Retirement and IRS fixes go to the president",
-   "url": "https://www.forbes.com/sites/nathangoldman/2026/12/17/irs-reform-bill-and-secure-20-fixes-head-to-trump-for-his-signature/",
-   "why": "It would settle several open questions about retirement rules that savers and plan sponsors have been working around. Most of the taxpayer provisions will take time to show up at the IRS."
-  },
-  {
-   "art": "trades",
-   "body": "Builders started homes at an annual rate of 1.191 million, down 9.7% from a year earlier. Permits fell 8.2% on the month to the same 1.191 million rate. Single-family starts dropped 6.5% to 786,000. The monthly change in starts is within the survey's margin of error.",
-   "date": "2026-12-17",
-   "dept": "trades",
-   "lead": true,
-   "short": "Permits fell even more, down 8.2%, which points to a thinner residential pipeline in early 2027.",
-   "source": "US Census Bureau",
-   "title": "Housing starts fell 7.1% in November",
-   "url": "https://www.census.gov/construction/nrc/pdf/newresconst.pdf",
-   "why": "Permits lead construction work by weeks or months, so the drop points to a thinner residential pipeline in early 2027. It fits the weak builder confidence reported earlier this week."
-  },
-  {
-   "art": "sail",
-   "body": "From January, eligible lower-income workers can earn a federal match of 50% on the first $2,000 they save, up to $1,000. It phases out completely at $35,500 of income for single filers and $71,000 for joint filers. The match is claimed on the 2027 tax return, so the first deposits arrive in 2028.",
-   "date": "2026-12-18",
-   "dept": "benefits",
-   "lead": true,
-   "short": "Eligible workers can earn up to $1,000 a year from the Treasury on money saved from January.",
-   "source": "24/7 Wall St.",
-   "title": "The Saver's Match begins with 2027 savings",
-   "url": "https://247wallst.com/personal-finance/2026/12/18/the-savers-match-starts-in-january-and-it-cant-go-into-a-roth-the-governments-1000-lands-in-a-pre-tax-account-and-single-workers-earning-over-35500-get-nothing/",
-   "why": "It brings a match to people whose employer offers none, including those who only use an IRA. The money must go into a pre-tax account, and not every plan has to accept it."
-  },
-  {
-   "art": "market",
-   "body": "At 5:26 AM ET, S&P 500 futures were down 0.23%, Nasdaq 100 futures 0.51% and Dow futures 0.03%. Micron fell 5.4% before the open after citing export controls and weak Chinese demand for some chips. Nike slipped 3% after missing revenue estimates.",
-   "date": "2026-12-18",
-   "dept": "markets",
-   "source": "Reuters via Duke FM",
-   "title": "Futures slipped as Micron and Nike fell",
-   "url": "https://duke.fm/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/",
-   "why": "The dip is small next to Thursday's gain. A quarterly expiration of options and futures today could make trading choppier than usual."
-  },
-  {
-   "art": "market",
-   "body": "Nvidia rose 11.75% and Broadcom 7.87%, and the Philadelphia Semiconductor Index gained 8.65%. A version of the S&P 500 that weights every company equally rose 1.73%, about half the headline gain. All 11 sectors still finished higher.",
-   "date": "2026-12-17",
-   "dept": "markets",
-   "source": "The Company Chronicle",
-   "title": "A few chip giants did most of the lifting",
-   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026",
-   "why": "Index funds weighted by company size lean heavily on a small group of technology stocks. That cuts both ways on days like this."
-  },
-  {
-   "art": "shop",
-   "body": "New claims for unemployment benefits came in at 181,000 in Thursday's report. Coverage of the market close described the figure as a sign of a steady labor backdrop.",
-   "date": "2026-12-17",
-   "dept": "economy",
-   "source": "The Company Chronicle",
-   "title": "Jobless claims dropped back to 181,000",
-   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026",
-   "why": "Layoffs remain low even as housing weakens. For trades employers, that means few experienced workers are being pushed back into the job market."
-  },
-  {
-   "art": "dome",
-   "body": "The 10-year Treasury yield rose to 4.97% on Thursday from about 4.90%. Freddie Mac's average 30-year mortgage rate stands at 7.15%. Yields climbed on the same day that stocks surged.",
-   "date": "2026-12-17",
-   "dept": "economy",
-   "source": "The Company Chronicle",
-   "title": "The 10-year yield is close to 5%",
-   "url": "https://thecompanychronicle.com/story/stocks-close-sp500-up-3-2-percent-nasdaq-4-1-percent-chips-december-17-2026",
-   "why": "The 10-year yield influences mortgages and many business loans. Higher yields pay savers more but raise the cost of buying homes, buildings and equipment."
-  },
-  {
-   "art": "shop",
-   "body": "The Dodge Momentum Index rose 6.8% to 273.0. Institutional planning, led by health care, education and public buildings, is up 52% from a year ago. Commercial planning is down 11.1% over the same period, or 1.8% without data centers.",
-   "date": "2026-12-07",
-   "dept": "trades",
-   "source": "Dodge Construction Network",
-   "title": "Nonresidential planning rebounded in November",
-   "url": "https://www.construction.com/dodge-momentum-index-rebounds-7-in-november/",
-   "why": "The index tracks projects entering planning, so it hints at future nonresidential work. The strength is in schools, hospitals and public buildings more than private commercial jobs."
-  },
-  {
-   "art": "steel",
-   "body": "Steel lead times have stretched to 10.4 weeks, and some mills are not taking new orders for certain plate until the second quarter of 2027. Plate prices rose about $100 a ton in one week. One roofing supplier is raising insulation board prices 5% to 8% on January 4.",
-   "date": "2026-12-11",
-   "dept": "trades",
-   "source": "AGC Data Digest via Construction Citizen",
-   "title": "Steel plate is getting scarce and costlier",
-   "url": "https://constructioncitizen.com/blog/agcs-data-digest-december-7-11-2026/2612111",
-   "why": "Jobs priced today may be built with materials bought at higher prices later. Long lead times also make early ordering and price-escalation terms matter more."
-  },
-  {
-   "art": "sail",
-   "body": "The bill clears up conflicting language on when required withdrawals begin for people born in 1959. The later starting age of 75 applies to those who turn 73 after 2032. It also ties the larger catch-up amount for ages 60 to 63 to the 2025 limits. The corrections would reach back to the 2022 law.",
-   "date": "2026-12-17",
-   "dept": "benefits",
-   "source": "Forbes",
-   "title": "What the bill would change for savers",
-   "url": "https://www.forbes.com/sites/nathangoldman/2026/12/17/irs-reform-bill-and-secure-20-fixes-head-to-trump-for-his-signature/",
-   "why": "People in their late 60s use these dates to plan withdrawals and Roth conversions. Nothing changes until the bill becomes law."
+   "short": "The S&P 500 was up 0.3% at 12:10 PM ET after opening 0.9% higher. Chip equipment makers fell 5% or more.",
+   "source": "TheStreet Pro",
+   "title": "Stocks give back most of a strong open",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-21",
+   "why": "Even with the fade, the S&P 500 was on pace for a fourth straight gain. Midday levels can change a lot by the 4 PM close."
   },
   {
    "art": "health",
-   "body": "The site's standard timeline lists January 15 as the end of open enrollment. A banner on the same page says enrollment runs to January 31 this year, and that acting by December 22 gets coverage starting January 1.",
-   "date": "2026-12-17",
+   "body": "December 22 is the last day to pick a HealthCare.gov plan that starts January 1. Pennsylvania's marketplace, Pennie, has the same cutoff. On HealthCare.gov, signing up from December 23 through January 31 generally means coverage starts February 1.",
+   "date": "2026-12-16",
    "dept": "benefits",
-   "source": "HealthCare.gov",
-   "title": "HealthCare.gov shows two sets of deadlines",
-   "url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-   "why": "Anyone still without 2027 coverage, including self-employed workers, may have a few more days for a January 1 start. The two sets of dates conflict, so confirm on the site before relying on the later one."
+   "lead": true,
+   "short": "Miss December 22 on HealthCare.gov and coverage generally starts February 1 instead.",
+   "source": "HealthCareInsider",
+   "title": "January 1 health coverage closes tomorrow",
+   "url": "https://healthcareinsider.com/healthcare-gov-deadline-extended-2027",
+   "why": "Waiting even one extra day can mean a month without insurance. This matters most to self-employed people who buy their own plans."
   },
   {
    "art": "dome",
-   "body": "The IRS extended its penalty, reporting and recordkeeping relief for dyed diesel fuel by three months. The relief applies nationwide and now runs through March 31, 2027.",
-   "date": "2026-12-17",
+   "body": "The yield reached 5.02% around midday, up from 4.98% at Friday's close. This morning's level was the highest since December 4. Growth and inflation reports on Wednesday are the next big test.",
+   "date": "2026-12-21",
+   "dept": "economy",
+   "lead": true,
+   "short": "The yield touched its highest level since December 4, two days before a key inflation report.",
+   "source": "TheStreet Pro",
+   "title": "The 10-year Treasury yield is back above 5%",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-21",
+   "why": "Mortgages and many long-term business loans are priced off this yield. It can push borrowing costs up without any new move by the Fed."
+  },
+  {
+   "art": "steel",
+   "body": "As of today, prevailing wage covers nonstandard items built off site for a specific public project. That includes plumbing, HVAC, sheet metal, electrical and prefabricated modules. Structural steel members, precast concrete and residential rehabilitation are excluded.",
+   "date": "2026-12-14",
+   "dept": "trades",
+   "lead": true,
+   "short": "Custom plumbing, HVAC, sheet metal and electrical work built off site for public jobs is now covered.",
+   "source": "Clark Hill",
+   "title": "Pennsylvania's shop wage rule is now in effect",
+   "url": "https://www.clarkhill.com/news-events/news/pennsylvania-expands-prevailing-wage-requirements-to-off-site-custom-fabrication/",
+   "why": "Breaking the rule can lead to wage claims and penalties. Existing public contracts may need a second look, including their fringe benefit terms."
+  },
+  {
+   "art": "dome",
+   "body": "The House scheduled votes for 1 PM ET today on a package limiting sales of advanced AI chips and chipmaking tools to China. It needs a two-thirds majority under the fast-track process. The Senate passed it by unanimous consent early Sunday.",
+   "date": "2026-12-20",
    "dept": "policy",
-   "source": "IRS",
-   "title": "IRS extends dyed diesel relief to March 31",
-   "url": "https://www.irs.gov/newsroom/news-releases-for-current-month",
-   "why": "Dyed diesel is the untaxed fuel used in off-road equipment, so this touches contractors and fuel suppliers. Read the full IRS notice for the exact conditions before relying on it."
+   "source": "Political.org",
+   "title": "Chip export limits reach the House floor",
+   "url": "https://political.org/2026/12/20/house-returns-monday-for-final-votes-of-2026-taking-up-ai-chip-export-controls-package/",
+   "why": "If the House passes the same text, the bill goes to the president. Chip companies weigh heavily in the major indexes, so the result can reach ordinary index funds."
   },
   {
    "art": "trades",
-   "body": "Diesel averaged $5.29 a gallon on December 7, down 17% from a $6.38 high on September 21. It was still 44% more expensive than a year earlier.",
-   "date": "2026-12-11",
+   "body": "The Chicago Fed's national activity index slipped to -0.15 from 0.00 in October, the lowest since November 2025. Three of its four categories were negative, led by production. The three-month average eased to -0.05.",
+   "date": "2026-12-21",
    "dept": "economy",
-   "source": "AGC Data Digest via Construction Citizen",
-   "title": "Diesel is down from its peak but still costly",
-   "url": "https://constructioncitizen.com/blog/agcs-data-digest-december-7-11-2026/2612111",
-   "why": "Fuel runs trucks, heavy equipment and deliveries, so it reaches most construction budgets. The recent drop helps, but costs remain well above last year's."
+   "source": "TheStreet Pro",
+   "title": "A broad gauge of growth fell in November",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-21",
+   "why": "Readings below zero point to growth a little slower than its long-run trend. It is an early hint before Wednesday's larger reports."
+  },
+  {
+   "art": "trades",
+   "body": "Average hourly pay for construction's production workers was $39.89 in November, up 5.2% from a year earlier. The private sector as a whole rose 3.4%. About 330,000 people with recent construction experience were looking for work, 23% fewer than a year ago.",
+   "date": "2026-12-07",
+   "dept": "trades",
+   "source": "Alabama AGC, citing the Bureau of Labor Statistics",
+   "title": "Construction pay is rising faster than most",
+   "url": "https://alagc.org/construction-adds-jobs-in-november-as-total-employment-dips-sectors-unemployment-hits-new-low/",
+   "why": "A small pool of available workers keeps pressure on wages and bids. It also gives skilled tradespeople more bargaining power."
+  },
+  {
+   "art": "health",
+   "body": "Almost a third of large US employers now restrict spousal coverage or charge extra for it, up from 22% in 2022, according to KFF. Disney and Albertsons are dropping spouses who can get insurance through their own jobs. The average family premium reached $28,303 this year.",
+   "date": "2026-12-16",
+   "dept": "benefits",
+   "source": "FA Magazine",
+   "title": "More big employers limit coverage for spouses",
+   "url": "https://www.fa-mag.com/news/disney--albertsons-and-more-big-employers-drop-spouses-from-company-health-plans-89606.html",
+   "why": "Two-income households may need to compare both employers' plans instead of defaulting to one. Splitting a family across plans can also mean two deductibles."
+  },
+  {
+   "art": "sail",
+   "body": "H.R. 11373 passed the Senate on December 16 and went to the president. Most of its retirement changes would apply as if they had been in the original 2022 law. They cover Roth catch-up contributions, part-time workers, the Saver's Match and employer matches on student loan payments.",
+   "date": "2026-12-21",
+   "dept": "policy",
+   "source": "Thomson Reuters",
+   "title": "Retirement fix bill still waits for a signature",
+   "url": "https://tax.thomsonreuters.com/news/retirement-reforms-clear-congress-in-year-end-package/",
+   "why": "Nothing changes until the bill is signed. Because many fixes reach back in time, they would mostly settle confusion instead of creating new rules."
+  },
+  {
+   "art": "market",
+   "body": "The S&P 500 closed Tuesday at 6,893.46, which was 11.84% below its October 6 record. It then gained 1.17%, 3.19% and 1.46% over the next three days. For the full week it rose 3.33%.",
+   "date": "2026-12-18",
+   "dept": "markets",
+   "source": "The Glass Desk",
+   "title": "Last week went from correction to rally",
+   "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026",
+   "why": "Some of the best days come right after the worst ones. The index still finished the week below its record."
+  },
+  {
+   "art": "shop",
+   "body": "Federally funded transportation projects bid after January 14 will again set subcontracting goals for certified disadvantaged businesses. More than 1,400 firms were re-evaluated under new federal rules, and applications are open. A related program reimburses up to $5,000 for training, technology and marketing.",
+   "date": "2026-12-15",
+   "dept": "trades",
+   "source": "PennWatch",
+   "title": "Pennsylvania reopens a road-work program",
+   "url": "https://pennwatch.org/pennsylvania-restarts-federal-disadvantaged-business-program-for-transportation-projects-2/",
+   "why": "Smaller subcontractors get another way into highway and bridge work. The new federal rules no longer presume disadvantage based on race or gender, so each firm must qualify on its own."
   },
   {
    "art": "dome",
-   "body": "The IRS issued its second reminder to get ready to file 2026 returns, pointing people to new tools. A separate December 11 notice says people who misreported digital assets may avoid penalties by amending past returns and paying any tax owed.",
-   "date": "2026-12-11",
+   "body": "The middle projection from the Fed's December 9 meeting puts its rate at 4.6% at the end of 2027, up from 4.1% in September's projections. The current range is 4% to 4.25%. Officials also see core inflation at 2.7% next year.",
+   "date": "2026-12-09",
+   "dept": "economy",
+   "source": "Stock Analysis",
+   "title": "Fed officials pencil in two more hikes for 2027",
+   "url": "https://stockanalysis.com/news/fed-raises-rates-december-2026/",
+   "why": "Credit lines and other variable-rate loans would cost more on that path. Projections are updated every few months and often change."
+  },
+  {
+   "art": "shop",
+   "body": "Business driving is worth 72.5 cents a mile through June 30 and 76 cents from July 1 through December 31. The 2027 rate had not been announced as of December 13. The IRS usually publishes it in December.",
+   "date": "2026-12-14",
    "dept": "policy",
-   "source": "IRS",
-   "title": "The IRS says to prepare for filing season now",
-   "url": "https://www.irs.gov/newsroom/news-releases-for-current-month",
-   "why": "Sorting out records in December is easier than in April. Fixing an old digital asset error voluntarily can cost less than waiting for a notice."
+   "source": "Canada News Media, citing the IRS",
+   "title": "2026 has two IRS mileage rates",
+   "url": "https://canadanewsmedia.ca/irs-standard-mileage-rate-us",
+   "why": "Anyone who deducts miles needs separate totals for each half of the year. Using one rate for all of 2026 would give the wrong deduction."
+  },
+  {
+   "art": "market",
+   "body": "At midday 267 stocks in the S&P 500 were up and 235 were down. Communication services led with a 2.2% gain, helped by Alphabet and Meta. Consumer staples lagged, down 1.1%. Anthropic fell 8.2% on its first day in the Nasdaq-100, while General Motors gained 4.7%.",
+   "date": "2026-12-21",
+   "dept": "markets",
+   "source": "TheStreet Pro",
+   "title": "Winners and losers hide under a quiet index",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-21",
+   "why": "A small move in the index can cover large moves in single stocks. Owning a broad mix softens both kinds of surprise."
+  },
+  {
+   "art": "sail",
+   "body": "One in eight workers whose health premiums rose this year cut back on retirement contributions, according to LIMRA. Some 77% of workers with coverage through their job saw an increase. For 17%, it was more than 10%.",
+   "date": "2026-10-31",
+   "dept": "benefits",
+   "source": "401(k) Specialist, citing LIMRA",
+   "title": "Health premiums are eating into retirement saving",
+   "url": "https://401kspecialistmag.com/rising-healthcare-costs-force-cuts-to-401k-savings-limra/",
+   "why": "Lower contributions can also mean missing part of an employer match. Small cuts add up over a long career."
   }
  ],
  "talk": {
-  "q": "Housing is weakening while the job market holds: permits fell 8.2% in November, yet new jobless claims were just 181,000.",
-  "why": "Residential work may thin out in early 2027 without freeing up many skilled workers. High borrowing costs, with the 10-year yield near 5%, add to the pressure on housing."
+  "q": "The 10-year Treasury yield is back above 5%, so long-term borrowing can get more expensive even before the Fed meets again on January 26-27.",
+  "why": "Mortgages and many equipment and property loans follow long-term yields more than the Fed's own rate. Wednesday's inflation report could push the yield either way."
  },
  "ticks": [
   {
-   "c": "+3.19%",
+   "c": "+1.46%",
    "d": 1,
    "n": "S&P 500",
-   "v": "7,196.60"
+   "v": "7,301.33"
   },
   {
-   "c": "+2.21%",
+   "c": "+1.23%",
    "d": 1,
    "n": "Dow",
-   "v": "48,973.79"
+   "v": "49,574.63"
   },
   {
-   "c": "+4.14%",
+   "c": "+1.92%",
    "d": 1,
    "n": "Nasdaq",
-   "v": "24,420.18"
+   "v": "24,888.18"
   },
   {
-   "c": "+2.34%",
+   "c": "+0.72%",
    "d": 1,
    "n": "Russell 2000",
-   "v": "2,667.86"
+   "v": "2,687.17"
   },
   {
-   "c": "+0.08 points",
+   "c": "+0.01 points",
    "d": 0,
    "n": "10-year yield",
-   "v": "4.97%"
+   "v": "4.98%"
   },
   {
-   "c": "down from 23.77",
+   "c": "down from 20.38",
    "d": 0,
    "n": "VIX",
-   "v": "20.38"
+   "v": "17.39"
   },
   {
    "c": "raised 0.25 on Dec 9",
@@ -315,5 +315,5 @@
    "v": "4–4.25%"
   }
  ],
- "updated": "6:37 AM ET"
+ "updated": "12:57 PM ET"
 }
