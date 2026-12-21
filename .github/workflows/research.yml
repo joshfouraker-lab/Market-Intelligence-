@@ -23,6 +23,8 @@ jobs:
         continue-on-error: true
       - name: Collect market and economic series
         run: python scripts/markets.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         continue-on-error: true
       - name: Collect major world events for the ambient world board
         run: python scripts/events.py

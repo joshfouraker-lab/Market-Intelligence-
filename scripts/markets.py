@@ -5,7 +5,7 @@ data/markets.json with recent observations for each series. A failed
 series keeps its previous observations and is listed in "errors", so one
 bad request never blanks the brief.
 """
-import csv, io, json, pathlib, sys, time, urllib.request
+import csv, io, json, os, pathlib, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 OUT = pathlib.Path("data/markets.json")
@@ -139,34 +139,47 @@ def yoy(rows):
 FETCH_LOG = {}
 
 
+def fetch_api(sid, start, key):
+    """FRED's official API (free key from fredaccount.stlouisfed.org), returned as CSV text like fredgraph."""
+    q = urllib.parse.urlencode({"series_id": sid, "observation_start": start, "api_key": key, "file_type": "json"})
+    req = urllib.request.Request(f"https://api.stlouisfed.org/fred/series/observations?{q}", headers={"User-Agent": "MERLIN market brief"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.loads(r.read(4_000_000))
+    return "observation_date," + sid + "\n" + "\n".join(f"{o['date']},{o['value'] if o['value'] != '.' else ''}" for o in data.get("observations", []))
+
+
 def fetch(sid, start):
-    """Read one FRED series as CSV. Tries the dated URL first, then fallbacks,
-    because FRED has at times rejected the date parameter or non-browser readers."""
+    """Read one FRED series as CSV. Uses the official API when FRED_API_KEY is set, then the public CSV
+    download, trying a browser-style request and an undated URL as fallbacks."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    browser = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
     tries = [
         (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", "MERLIN market brief (GitHub Actions)"),
-        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}",
-         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
-        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}",
-         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", browser),
+        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", browser),
     ]
     last = None
+    if key:
+        try:
+            text = fetch_api(sid, start, key)
+            FETCH_LOG["api"] = FETCH_LOG.get("api", 0) + 1
+            return text
+        except Exception as e:
+            last = e
+            print(f"{sid}: API failed: {type(e).__name__} {getattr(e, 'code', '') or e}", flush=True)
     for i, (url, ua) in enumerate(tries):
         req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/csv,*/*"})
-        for attempt in range(2):
-            try:
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    text = r.read(2_000_000).decode("utf-8", "replace")
-                if "," not in text.splitlines()[0]:
-                    raise ValueError("not a CSV")
-                FETCH_LOG[i] = FETCH_LOG.get(i, 0) + 1
-                return text
-            except Exception as e:  # retry transient failures, then try the next variant
-                last = e
-                code = getattr(e, "code", None)
-                print(f"{sid}: try {i} failed: {type(e).__name__} {code or e}", flush=True)
-                if code and 400 <= code < 500 and code != 429:
-                    break
-                time.sleep(2 * (attempt + 1))
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                text = r.read(2_000_000).decode("utf-8", "replace")
+            if "," not in text.splitlines()[0]:
+                raise ValueError("not a CSV")
+            FETCH_LOG[i] = FETCH_LOG.get(i, 0) + 1
+            return text
+        except Exception as e:  # try the next variant
+            last = e
+            print(f"{sid}: try {i} failed after {time.time() - t0:.1f}s: {type(e).__name__} {getattr(e, 'code', '') or e}", flush=True)
     raise last
 
 
@@ -189,10 +202,16 @@ def main():
         return 0
     today = date.today()
     series, errors, history = [], [], []
+    began, ok, failed_run = time.time(), 0, 0
     for sid, label, group, unit, change, freq in SERIES:
+        # FRED down or blocking us: stop after 4 straight misses (or 12 minutes) and keep the last good values,
+        # so one run cannot tie up the workflow for most of an hour.
+        give_up = (ok == 0 and failed_run >= 4) or time.time() - began > 720
         start = (today - timedelta(days=LOOKBACK[freq])).isoformat()
         entry = {"id": sid, "label": label, "group": group, "unit": unit, "change": change, "freq": freq}
         try:
+            if give_up:
+                raise TimeoutError("skipped: source not responding")
             rows = parse(fetch(sid, start))
             if unit == "yoy":
                 rows = yoy(rows)
@@ -200,7 +219,9 @@ def main():
                 raise ValueError("no observations")
             entry["obs"] = rows[-KEEP[freq]:]
             history.append({**entry, "obs": rows})
+            ok, failed_run = ok + 1, 0
         except Exception as e:
+            failed_run += 1
             errors.append(f"{label}: collection failed ({type(e).__name__} {getattr(e, 'code', '') or ''})".replace(" )", ")"))
             if sid in old and old[sid].get("obs"):
                 entry["obs"] = old[sid]["obs"]
@@ -226,7 +247,7 @@ def main():
             "keep": KEEP,
             "series": history,
         }, separators=(",", ":")))
-    print(f"{len(series)} series, {len(errors)} errors")
+    print(f"{len(series)} series, {len(errors)} errors; fetched by {FETCH_LOG}")
     return 0
 
 
