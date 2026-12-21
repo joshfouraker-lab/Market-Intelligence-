@@ -63,7 +63,7 @@ const {spawn}=require('node:child_process');
    assert(!(await amb.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'ambient has no sideways scroll');
    await amb.close()}
   /* the other two ambient views, on a 32:9 ultrawide and a 16:9 screen */
-  for(const [page,ready] of [['ambient-ai.html','#movers li'],['ambient-world.html','#fx div'],...['combined','mission','floor','street'].map(s=>['ambient-room.html?scene='+s,'body[data-ready]'])])for(const vp of [{width:3840,height:1080},{width:1920,height:1080}]){
+  for(const [page,ready] of [['ambient-ai.html','#movers li'],['ambient-world.html','#fx div'],['ambient-room.html','body[data-ready]']])for(const vp of [{width:3840,height:1080},{width:1920,height:1080}]){
    const v=await browser.newPage({viewport:vp});v.on('pageerror',e=>errors.push(page+': '+e.message));
    await v.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
    await v.goto('http://127.0.0.1:8765/'+page,{waitUntil:'domcontentloaded'});

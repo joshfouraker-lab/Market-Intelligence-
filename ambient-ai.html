@@ -85,7 +85,7 @@ body:not(.idle) .ctl,.ctl:focus-within{opacity:1}
 <aside class="wing near r" style="grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)" aria-label="Reading log"><section class="pnl"><h2>Reading log<small>MERLIN</small></h2><ol id="log"></ol></section><section class="pnl" id="moverP"><h2>Most unusual today<small>z = move ÷ normal move</small></h2><ul id="movers"></ul></section></aside>
 <aside class="wing far r" aria-label="Correlations"><section class="pnl"><h2>Correlation lattice<small>60-day daily moves</small></h2><canvas id="corr"></canvas><p class="note">Blue moves together · red moves opposite</p></section></aside>
 <p class="foot" id="foot"></p>
-<nav class="ctl" aria-label="Ambient controls"><a href="ambient.html?view=tower" id="toTower">Tower view</a><a href="ambient-world.html">World board</a><a href="ambient-room.html?scene=combined">Rooms</a><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<nav class="ctl" aria-label="Ambient controls"><a href="ambient.html?view=tower" id="toTower">Tower view</a><a href="ambient-world.html">World board</a><a href="ambient-room.html">Mission control</a><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
 <script src="assets/merlin.js?v=20261221personal"></script>
 <script>
 (async()=>{
@@ -264,7 +264,7 @@ let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(i
 let lock=null;const keepAwake=async()=>{try{if('wakeLock'in navigator&&!lock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)keepAwake()});keepAwake();
 const fsBtn=$('fs'),canFs=!!document.documentElement.requestFullscreen,toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});keepAwake()};
 if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen';setTimeout(drawPanels,300)});
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='v')location.href='ambient-room.html?scene=combined'});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='v')location.href='ambient-room.html'});
 setTimeout(()=>location.reload(),60*60e3);
 })();
 </script>
