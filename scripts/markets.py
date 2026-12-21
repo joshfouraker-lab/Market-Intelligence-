@@ -136,17 +136,37 @@ def yoy(rows):
     return out
 
 
+FETCH_LOG = {}
+
+
 def fetch(sid, start):
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
-    req = urllib.request.Request(url, headers={"User-Agent": "MERLIN market brief (GitHub Actions)"})
+    """Read one FRED series as CSV. Tries the dated URL first, then fallbacks,
+    because FRED has at times rejected the date parameter or non-browser readers."""
+    tries = [
+        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}", "MERLIN market brief (GitHub Actions)"),
+        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}",
+         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+        (f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}",
+         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+    ]
     last = None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read(2_000_000).decode("utf-8", "replace")
-        except Exception as e:  # retry transient failures
-            last = e
-            time.sleep(2 * (attempt + 1))
+    for i, (url, ua) in enumerate(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/csv,*/*"})
+        for attempt in range(2):
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    text = r.read(2_000_000).decode("utf-8", "replace")
+                if "," not in text.splitlines()[0]:
+                    raise ValueError("not a CSV")
+                FETCH_LOG[i] = FETCH_LOG.get(i, 0) + 1
+                return text
+            except Exception as e:  # retry transient failures, then try the next variant
+                last = e
+                code = getattr(e, "code", None)
+                print(f"{sid}: try {i} failed: {type(e).__name__} {code or e}", flush=True)
+                if code and 400 <= code < 500 and code != 429:
+                    break
+                time.sleep(2 * (attempt + 1))
     raise last
 
 
@@ -161,7 +181,10 @@ def main():
     # Compare with what was requested last time, so a series FRED rejects does not force a refetch every run.
     asked = set(previous.get("requested") or old) if old else set()
     same_list = asked == {row[0] for row in SERIES}
-    if same_list and HIST.exists() and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
+    failing = len(previous.get("errors") or []) if old else 0
+    if failing > len(SERIES) // 2:
+        print(f"last run had {failing} errors; collecting again")
+    elif same_list and HIST.exists() and age is not None and age < timedelta(hours=3) and "--force" not in sys.argv:
         print(f"markets.json is {age} old; skipping")
         return 0
     today = date.today()
@@ -178,7 +201,7 @@ def main():
             entry["obs"] = rows[-KEEP[freq]:]
             history.append({**entry, "obs": rows})
         except Exception as e:
-            errors.append(f"{label}: collection failed ({type(e).__name__})")
+            errors.append(f"{label}: collection failed ({type(e).__name__} {getattr(e, 'code', '') or ''})".replace(" )", ")"))
             if sid in old and old[sid].get("obs"):
                 entry["obs"] = old[sid]["obs"]
                 entry["stale"] = True
