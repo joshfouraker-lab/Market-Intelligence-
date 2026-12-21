@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-21T13:59:07.897647+00:00",
+ "generated": "2026-12-21T14:51:46.665830+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
-  "NBER Working paper: collection failed (HTTPError)"
+  "NBER Working paper: no usable items"
  ],
  "items": [
   {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T14:00:30.824220+00:00",
+ "generated": "2026-12-21T14:52:39.177858+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -60,6 +60,20 @@
    "hormuz": false
   },
   {
+   "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+   "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
+   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
+   "source": "CNBC",
+   "published": "2026-12-21T14:10:04+00:00",
+   "place": "Strait of Hormuz",
+   "lat": 26.6,
+   "lon": 56.3,
+   "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": true
+  },
+  {
    "title": "North Korea\u2019s growing nuclear and missile arsenal, visualised",
    "summary": "Pyongyang has carried out six nuclear tests, has an estimated 60 warheads and has missiles that can reach the US.",
    "url": "https://www.aljazeera.com/news/2026/12/21/north-koreas-growing-nuclear-and-missile-arsenal-visualised?traffic_source=rss",
@@ -72,20 +86,6 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
-  },
-  {
-   "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
-   "summary": "Speaking in an interview to Fox News, Rubio said \"no\" when asked if the U.S. was any closer to a resolution of the conflict.",
-   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
-   "source": "CNBC",
-   "published": "2026-12-21T05:04:04+00:00",
-   "place": "Strait of Hormuz",
-   "lat": 26.6,
-   "lon": 56.3,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": true
   },
   {
    "title": "3 people survive U.S. strike on boat in Eastern Pacific",
@@ -116,6 +116,20 @@
    "hormuz": false
   },
   {
+   "title": "Russia suspends rail traffic on Kerch bridge after Ukraine\u2019s latest strike",
+   "summary": "Stoppage means hazardous journey via occupied southern Ukraine is only overland route from Russia to Crimea Russia has suspended rail traffic across the Kerch bridge linking mainland Russia to occupied Crimea after Ukraine struck the crossi",
+   "url": "https://www.theguardian.com/world/2026/dec/21/russia-suspends-rail-traffic-kerch-bridge-ukraine-strike",
+   "source": "Guardian",
+   "published": "2026-12-21T13:49:18+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Thousands rally, one killed: Hezbollah protests in Lebanon raise alarm",
    "summary": "The government orders an investigation into the death of a protester as Hezbollah talks down fears of sectarian strife.",
    "url": "https://www.aljazeera.com/features/2026/12/21/thousands-rally-one-killed-hezbollah-protests-in-lebanon-raise-alarm?traffic_source=rss",
@@ -130,20 +144,6 @@
    "hormuz": false
   },
   {
-   "title": "Ship ablaze at Yemeni port after reported Saudi-led strike",
-   "summary": "A ship burst into flames in Yemen after reported Saudi-led coalition strikes targeting the Houthis.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/ship-ablaze-at-yemeni-port-after-reported-saudi-led-strike?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-21T08:24:17+00:00",
-   "place": "Yemen",
-   "lat": 15.5,
-   "lon": 48,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
    "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
    "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
@@ -155,20 +155,6 @@
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Thousands protest against Victorian Coalition\u2019s plan to tear up Australia\u2019s first treaty with Indigenous people",
-   "summary": "Mass rally in Melbourne CBD on first day of new parliament over premier Jess Wilson\u2019s pledge to repeal First Nations treaty Get our breaking news email , free app or daily news podcast In their thousands, protesters descended on Victoria\u2019s ",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/21/treaty-rally-protest-melbourne-victoria-ntwnfb",
-   "source": "Guardian",
-   "published": "2026-12-21T04:07:50+00:00",
-   "place": "Australia",
-   "lat": -25,
-   "lon": 134,
-   "score": 9,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
@@ -376,20 +362,6 @@
    "place": "Israel",
    "lat": 31.5,
    "lon": 34.9,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukraine launches fresh attack on Kerch bridge as Russia-Europe tensions rise",
-   "summary": "Series of incidents in Europe signal apparent steep escalation of Moscow\u2019s war on Ukraine beyond the frontline Ukraine launched an attack on the Kerch bridge connecting annexed Crimea to Russia for the second time in three days on Sunday, a",
-   "url": "https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions",
-   "source": "Guardian",
-   "published": "2026-12-20T15:28:15+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
