@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T16:20:45.969615+00:00",
+ "generated": "2026-12-21T17:53:22.611147+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -15,20 +15,6 @@
    "score": 13,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Iranian \u2018expert\u2019 killed in a \u2018targeted assassination\u2019: What do we know?",
-   "summary": "Iranian media have called it an assassination but authorities have yet to confirm the identity of the victims.",
-   "url": "https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-21T09:47:43+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -158,6 +144,20 @@
    "hormuz": false
   },
   {
+   "title": "Netanyahu says Israel must strike Iran \u2018with or without the US\u2019",
+   "summary": "Former Israeli PM Benjamin Netanyahu is urging a strike on Iran \u2018with or without US support\u2019.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-21T16:08:03+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Sudan drone attack kills more than 40 civilians, says MSF",
    "summary": "Sudan drone attack kills more than 40 civilians, says MSF",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/sudan-drone-attack-kills-more-than-40-civilians-says-msf?traffic_source=rss",
@@ -181,6 +181,20 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Israel increases security minister\u2019s protection after violent rightwing protests",
+   "summary": "Yair Golan says \u2018elected officials are under attack\u2019 and warns Benjamin Netanyahu is \u2018working to undermine\u2019 government Israel has increased protection for the security minister, Yair Golan, after a week of violent rightwing protests and inc",
+   "url": "https://www.theguardian.com/world/2026/dec/21/israel-increases-protection-security-minister-yair-golan-violent-rightwing-protests",
+   "source": "Guardian",
+   "published": "2026-12-21T16:50:44+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 7,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -242,6 +256,48 @@
    "hormuz": false
   },
   {
+   "title": "Russia accused of involvement in deadly Serbia factory blasts",
+   "summary": "US intelligence reportedly links Russia\u2019s military intelligence agency to deadly blasts in Serbia.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/russia-accused-of-involvement-in-deadly-serbia-factory-blasts?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-21T17:08:05+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Greenland's PM says plan made in case he was seized by US",
+   "summary": "Jens-Frederik Nielsen says a plan was put in place after the US capture of Venezuela's leader raised fears of a similar operation.",
+   "url": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-21T16:47:35+00:00",
+   "place": "Greenland",
+   "lat": 72,
+   "lon": -40,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "At least three killed after Israel shells UNRWA building in Gaza",
+   "summary": "A child was among those killed in the attack on the warehouse, which was being used to shelter displaced Palestinians.",
+   "url": "https://www.aljazeera.com/news/2026/12/21/at-least-three-killed-after-israel-shells-unrwa-building-in-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-21T16:01:21+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Killing of Pakistani man by India border forces deepens diplomatic tensions",
    "summary": "Rift between the nuclear-armed neighbours widens, with hostility also spilling into cricket grounds and OTT platforms.",
    "url": "https://www.aljazeera.com/news/2026/12/21/killing-of-pakistani-man-by-india-border-forces-deepens-diplomatic-tensions?traffic_source=rss",
@@ -280,20 +336,6 @@
    "lon": 54,
    "score": 6,
    "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Iran pitch invader, 13, hailed by women\u2019s rights activist Narges Mohammadi",
-   "summary": "Arefeh Azimi, 13, was not wearing the mandatory headscarf when she ran onto the pitch during a football match.",
-   "url": "https://www.aljazeera.com/sports/2026/12/21/iran-pitch-invader-13-hailed-by-womens-rights-activist-narges-mohammadi?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-21T10:14:05+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 6,
-   "tone": "mixed",
    "kind": "world",
    "hormuz": false
   },
@@ -368,34 +410,6 @@
    "hormuz": false
   },
   {
-   "title": "Israel security minister accuses Netanyahu of \u2018inciting hatred\u2019 against police amid anti-government protests \u2013 as it happened",
-   "summary": "At least 45 people, including many officers, were injured after a night of protests in Tel Aviv We have video from the streets of Tel Aviv yesterday, where violent protesters wounded a number of police officers. Police responded by deployin",
-   "url": "https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-20T15:52:00+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Israeli PM Eisenkot condemns violence at rightwing protests as 43 police injured",
-   "summary": "Prime minister urges opposition to \u2018act responsibly\u2019 after Netanyahu said he would fight against government \u2018in the streets and everywhere\u2019 The Israeli prime minister, Gadi Eisenkot, has condemned violence during mass rightwing protests on ",
-   "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
-   "source": "Guardian",
-   "published": "2026-12-20T14:31:02+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 6,
-   "tone": "mixed",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine",
    "summary": "Leo made the comments at the close of his weekly Sunday noon blessing, his last before he presides over the Vatican's festive Christmas celebrations at the end of the week.",
    "url": "https://www.npr.org/2026/12/20/g-s1-160583/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine",
@@ -418,20 +432,6 @@
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Christmas in Ukraine: Bombarded by Russia and hoping for a miracle",
-   "summary": "In spite of power outages and the biting winter winds, Ukrainians are doing their best to spread a little holiday cheer. Many find hope in celebrating holiday traditions and spending time with others.",
-   "url": "https://www.dw.com/en/christmas-in-ukraine-bombarded-by-russia-and-hoping-for-a-miracle/a-80256748?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-19T20:47:00+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
