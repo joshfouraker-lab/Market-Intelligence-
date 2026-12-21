@@ -123,7 +123,7 @@ body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-ev
 <canvas id="sky" aria-hidden="true"></canvas>
 <header class="hq">
  <a class="logo" href="immersive.html" aria-label="MERLIN HQ"><b>M.E.R.L.I.N.</b><small>Market Economics, Research, Learning &amp; Investment Navigator</small></a>
- <nav class="links" aria-label="Quick links"><a class="btn gold" href="brief.html">Morning Brief · 3 min</a><a class="btn" href="merlin.html">Command center</a><a class="btn ghost" href="index.html#home">Classic terminal</a><a class="btn ghost" href="ambient.html" title="Full-screen HQ for a second screen or a TV">Ambient</a></nav>
+ <nav class="links" aria-label="Quick links"><a class="btn gold" href="brief.html">Morning Brief · 3 min</a><a class="btn" href="merlin.html">Command center</a><a class="btn ghost" href="index.html#home">Classic terminal</a><a class="btn ghost" href="ambient.html" title="Full-screen HQ for a second screen or a TV">Ambient</a><a class="btn ghost" href="cockpit.html" title="Fly down a canyon built from real market data">Cockpit ✈</a></nav>
 </header>
 <main class="stage" id="app" aria-busy="true">
  <section class="center" aria-labelledby="headline">
@@ -146,7 +146,7 @@ body.globe header.hq,body.globe .stage,body.globe .controls{opacity:0;pointer-ev
 <div class="controls"><p id="foot"></p><button type="button" id="replayFly">Replay flyover</button><button type="button" id="pause">Pause motion</button><label>Motion <select id="speed"><option value=".45">Calm</option><option value="1" selected>Cinematic</option><option value="1.8">Immersive</option></select></label></div>
 <nav class="globebar" id="globeBar" aria-label="Globe" hidden><button type="button" data-g="am">Americas</button><button type="button" data-g="eu">Europe &amp; Africa</button><button type="button" data-g="as">Asia</button><button type="button" class="back" data-g="">← Back to HQ</button><span>Hover or tap a glowing ring</span></nav>
 <button type="button" class="flybrief" id="flyBrief" hidden>▶ Hear today's top five</button>
-<script src="assets/merlin.js?v=20261221personal"></script>
+<script src="assets/merlin.js?v=20261221cockpit"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;

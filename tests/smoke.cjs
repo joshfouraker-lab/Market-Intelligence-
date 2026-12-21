@@ -70,6 +70,15 @@ const {spawn}=require('node:child_process');
    await v.locator(ready).first().waitFor({state:'attached',timeout:15000});await v.waitForTimeout(800);
    assert(!(await v.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),page+' has no sideways scroll at '+vp.width+'px');
    await v.close()}
+  /* the cockpit flies on a 32:9 ultrawide, a 16:9 screen and a phone, and its walls read real data */
+  for(const vp of [{width:3840,height:1080},{width:1920,height:1080},{width:390,height:844}]){
+   const v=await browser.newPage({viewport:vp});v.on('pageerror',e=>errors.push('cockpit: '+e.message));
+   await v.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await v.goto('http://127.0.0.1:8765/cockpit.html?go',{waitUntil:'domcontentloaded'});
+   await v.locator('body[data-ready]').waitFor({state:'attached',timeout:15000});await v.waitForTimeout(1200);
+   assert.notEqual(await v.locator('#zone em').innerText(),'—','cockpit names its sector');
+   assert(!(await v.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'cockpit has no sideways scroll at '+vp.width+'px');
+   await v.close()}
   /* time machine: rewinding clips data to that week, shows the ribbon, and the slider opens */
   for(const vp of [{width:1440,height:900},{width:390,height:844}]){
    const tm=await browser.newPage({viewport:vp});tm.on('pageerror',e=>errors.push('time machine: '+e.message));

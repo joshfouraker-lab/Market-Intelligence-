@@ -748,7 +748,7 @@ M.ask=(()=>{
  const pctMove=id=>{const l=L(id);return l&&l.prev?(l.v/l.prev-1)*100:null};
  const seriesLine=id=>{const s=S(id),l=s&&M.latest(s);if(!l)return'';const r=M.read(s).replace(/\b(Up|Down|Unchanged) 0(?:\.0+)?(?: ?(?:pts|bp|%|k))? from/,'Unchanged from');return`${s.label} ${s.unit==='yoy'?'ran '+M.fmtVal(s,l.v)+' year over year in':s.freq==='d'?'is '+M.fmtVal(s,l.v)+' as of':'came in at '+M.fmtVal(s,l.v)+' for'} ${M.dateLabel(s)}${r?'. '+r:''}.`};
  const out=(title,text,{facts=[],s=null,go,goLabel})=>({title,text:text.replace(/\s+/g,' ').trim(),facts:facts.filter(Boolean),s:s?S(s):null,go,goLabel});
- const PAGES=[[/\b(morning )?brief(ing)?\b/,'brief.html','Morning Brief'],[/\bhuman behavio|\bbehavio(u)?r\b|\bpsychology\b|\bbias(es)?\b/,'behavior.html','Human Behavior'],
+ const PAGES=[[/\bcock ?pit\b|\bfly\b|\bflight\b/,'cockpit.html','the Cockpit'],[/\b(morning )?brief(ing)?\b/,'brief.html','Morning Brief'],[/\bhuman behavio|\bbehavio(u)?r\b|\bpsychology\b|\bbias(es)?\b/,'behavior.html','Human Behavior'],
   [/\bfinancial policy\b|\bregulat/,'financial-policy.html','Financial Policy'],[/\bpolitic|\belection|\bcongress|\btariff/,'politics.html','Politics'],
   [/\bindustr(y|ies)\b/,'industry.html','Industry'],[/\blearn|\bdictionary\b|\blesson/,'learn.html','Learn'],
   [/\bwatch ?list\b/,'index.html#watch','Watchlist'],[/\bmy portfolio\b|\bportfolio\b/,'index.html#portfolio','Portfolio'],[/\bscreener\b|\bclassic\b|\bterminal\b/,'index.html#home','Classic terminal'],
@@ -816,7 +816,7 @@ M.command=async(q='',opts={})=>{q=typeof q==='string'?q:'';
   if(spk)spk.onclick=()=>{const v=!voiceOn();M.store.set('askVoice',v);spk.setAttribute('aria-pressed',String(v));spk.textContent=v?'🔊':'🔈';if(!v)M.voice.stop()};
   ov=el('div',{class:'hud-cmd',role:'dialog','aria-modal':'true','aria-label':'Ask MERLIN'},el('div',{class:'box'},el('div',{class:'q'},el('span',{text:'MERLIN ▸'}),inp,mic,spk,el('kbd',{text:'esc'})),status,el('div',{class:'split'},list,pv)));
   document.body.append(ov);
-  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'}]);
+  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'},{kind:'Page',label:'Cockpit · fly the market',go:'cockpit.html'}]);
   const secs=[...document.querySelectorAll('section[id] h2')].map(h=>({kind:'Section',label:h.textContent,go:'#'+h.closest('section').id}));
   const ser=(M.markets?.series||[]).filter(s=>!s.id.endsWith('_CH')).map(s=>({kind:'Data',label:s.label,s,go:PAGE_OF_GROUP[s.group]||'economy.html'}));
   const asks=(M.ASK_EXAMPLES||[]).map(t=>({kind:'Ask',label:t,ask:true}));
