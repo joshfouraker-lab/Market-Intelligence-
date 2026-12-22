@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T19:35:35.156312+00:00",
+ "generated": "2026-12-22T20:19:53.434666+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -172,14 +172,14 @@
    "hormuz": false
   },
   {
-   "title": "Israeli drone strike kills three in central Gaza",
-   "summary": "At least three separate Israeli attacks have killed five people across Gaza since dawn on Tuesday.",
-   "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss",
+   "title": "Can the war in Sudan widen into a regional conflict?",
+   "summary": "Fighting spreads across the country causing more deaths and displacement.",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/22/can-the-war-in-sudan-widen-into-a-regional-conflict?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-22T13:36:01+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
+   "published": "2026-12-22T19:40:30+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
    "score": 8,
    "tone": "bad",
    "kind": "conflict",
@@ -197,6 +197,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Top ICC official says states must act \u2018now\u2019 to protect against US sanctions",
+   "summary": "The ICC pushes to shift financial systems away from the US dollar to protect the court's work.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/top-icc-official-says-states-must-act-now-to-protect-against-us-sanctions?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T19:15:10+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 6,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -354,17 +368,17 @@
    "hormuz": false
   },
   {
-   "title": "China warns the US over threats to Cuba. What can it do?",
-   "summary": "Beijing and Havana have long been allies but a US fuel blockade on Cuba has pushed them closer together.",
-   "url": "https://www.aljazeera.com/news/2026/12/22/china-warns-the-us-over-threats-to-cuba-what-can-it-do?traffic_source=rss",
+   "title": "Israeli attacks kill five Palestinians across Gaza",
+   "summary": "Israeli fire and air strikes have killed five Palestinians, including two women, and wounded 18 others in Gaza.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-22T13:05:01+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
+   "published": "2026-12-22T17:15:14+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
    "score": 5,
    "tone": "bad",
-   "kind": "world",
+   "kind": "conflict",
    "hormuz": false
   }
  ]
