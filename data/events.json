@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T21:36:02.863307+00:00",
+ "generated": "2026-12-22T22:15:56.276306+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -130,6 +130,20 @@
    "hormuz": false
   },
   {
+   "title": "At least six killed in Zaporizhzhia by Russian attacks as Kyiv also hit",
+   "summary": "South-eastern city comes under intensifying strikes that Zelenskyy says are intended to split it in two by destroying its bridges A three-hour Russian bombardment on Zaporizhzhia has killed at least six people and injured nine, authorities ",
+   "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+   "source": "Guardian",
+   "published": "2026-12-22T21:33:45+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Hegseth summoned to answer for Iran war when Democrats take Senate control",
    "summary": "Incoming armed services committee chair calls on Pentagon chief to testify on shifting war rationales, civilian harm.",
    "url": "https://www.aljazeera.com/news/2026/12/22/top-senate-democrat-summons-hegseth-to-face-congress-in-january?traffic_source=rss",
@@ -186,15 +200,15 @@
    "hormuz": false
   },
   {
-   "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-   "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
-   "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-21T18:35:49+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 8,
+   "title": "Father tries to build a life in Spain after Israel killed his wife and son",
+   "summary": "Mohamed al-Kurdi is a father who lost his wife and son to Israel\u2019s genocidal war. He is now in Spain with his daughter.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/father-tries-to-build-a-life-in-spain-after-israel-killed-his-wife-and-son?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T21:31:52+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 7,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -312,8 +326,22 @@
    "hormuz": false
   },
   {
-   "title": "Fifth child dies of hypothermia in Gaza as UN says new Israeli government still blocking aid",
-   "summary": "Ministers in Eisenkot government have acknowledged \u2018human tragedy\u2019 but envoy says essential goods still denied The cold has killed a 12-day-old boy in Gaza, the fifth child to die from hypothermia there this winter, as a top UN official sai",
+   "title": "Are Hezbollah protests an existential fight?",
+   "summary": "\u201cHezbollah has made it existential\u201d. Tensions between Hezbollah and the Lebanese state are escalating again.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/are-hezbollah-protests-an-existential-fight?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T21:26:19+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 5,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "12-day-old boy dies in Gaza as UN says Eisenkot government still blocking aid",
+   "summary": "Ministers in new Israeli government have acknowledged \u2018human tragedy\u2019 but envoy says essential goods still denied The cold has killed a 12-day-old boy in Gaza, the fifth child to die from hypothermia there this winter, as a top UN official ",
    "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
    "source": "Guardian",
    "published": "2026-12-22T18:01:51+00:00",
