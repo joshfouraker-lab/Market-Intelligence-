@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-22T20:19:53.434666+00:00",
+ "generated": "2026-12-22T21:01:33.844073+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
+   "summary": "Donald Trump's 20-point ceasefire plan outlines a path forward for Gaza, but its implementation faces major security and governance obstacles.",
+   "url": "https://www.dw.com/en/gaza-s-board-of-peace-ceasefire-process-stalls-amid-political-deadlock/a-80278041?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-22T20:41:00+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 13,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
    "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
@@ -18,16 +32,16 @@
    "hormuz": false
   },
   {
-   "title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
-   "summary": "Donald Trump's 20-point ceasefire plan outlines a path forward for Gaza, but its implementation faces major security and governance obstacles.",
-   "url": "https://www.dw.com/en/gaza-s-board-of-peace-ceasefire-process-stalls-amid-political-deadlock/a-80278041?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-22T13:58:00+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 13,
-   "tone": "mixed",
+   "title": "What we know about Ukraine's new ballistic missile",
+   "summary": "President Zelensky claims a ballistic missile developed in the country hit a Russian target successfully for the first time.",
+   "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-22T20:04:03+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 12,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -57,20 +71,6 @@
    "score": 11,
    "tone": "mixed",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
-   "summary": "Thousands have been killed since Trump administration and Israel launched war on Iran in February US politics live \u2013 latest updates Pete Hegseth, the US defense secretary, is on a collision course with the forthcoming Democrat-controlled Co",
-   "url": "https://www.theguardian.com/us-news/2026/dec/22/pete-hegseth-testify-iran-senate",
-   "source": "Guardian",
-   "published": "2026-12-22T17:11:27+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -158,11 +158,39 @@
    "hormuz": false
   },
   {
+   "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
+   "summary": "A ceasefire between Russia and Ukraine over Christmas, New Year and Orthodox Christmas would bring three brief pauses in fighting. DW spoke to experts about why both sides need it now.",
+   "url": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-22T20:38:00+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 9,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Tehran vows \u2018painful revenge\u2019 after US strike kills three Iranians inside Iraq",
    "summary": "An Iraqi militant also died in the attack, which Iraq\u2019s prime minister called a \u2018blatant violation of international law\u2019 Iran has vowed \u201ca painful revenge\u201d and accused the US of terrorism and violating Iraqi sovereignty after America\u2019s assa",
    "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
    "source": "Guardian",
    "published": "2026-12-22T13:27:25+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+   "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
+   "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
+   "source": "CNBC",
+   "published": "2026-12-21T07:22:50+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -326,20 +354,6 @@
    "hormuz": false
   },
   {
-   "title": "Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine",
-   "summary": "Leo made the comments at the close of his weekly Sunday noon blessing, his last before he presides over the Vatican's festive Christmas celebrations at the end of the week.",
-   "url": "https://www.npr.org/2026/12/20/g-s1-160583/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine",
-   "source": "NPR",
-   "published": "2026-12-20T14:12:40+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 6,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
    "summary": "Ousted Prime Minister Benjamin Netanyahu has called for nationwide protests to bring down the newly elected Gadi Eisenkot.",
    "url": "https://www.bbc.co.uk/news/videos/c6x292zylee7o?at_medium=RSS&at_campaign=rss",
@@ -351,20 +365,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Christmas in Ukraine: Bombarded by Russia and hoping for a miracle",
-   "summary": "In spite of power outages and the biting winter winds, Ukrainians are doing their best to spread a little holiday cheer. Many find hope in celebrating holiday traditions and spending time with others.",
-   "url": "https://www.dw.com/en/christmas-in-ukraine-bombarded-by-russia-and-hoping-for-a-miracle/a-80256748?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-19T20:47:00+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
