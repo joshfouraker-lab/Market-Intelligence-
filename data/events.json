@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-22T21:01:33.844073+00:00",
+ "generated": "2026-12-22T21:36:02.863307+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+   "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
+   "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-22T21:32:03+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 13,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
    "summary": "Donald Trump's 20-point ceasefire plan outlines a path forward for Gaza, but its implementation faces major security and governance obstacles.",
@@ -14,20 +28,6 @@
    "lon": 34.4,
    "score": 13,
    "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
-   "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
-   "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-22T15:18:27+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 13,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -57,20 +57,6 @@
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
-   "summary": "New government had appeared to soften Israel\u2019s stance on supplies but top humanitarian envoy says nothing has changed The cold has killed a 12-day-old boy in Gaza, the fifth child to die from hypothermia there this winter, as a top UN offic",
-   "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
-   "source": "Guardian",
-   "published": "2026-12-22T18:01:51+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 11,
-   "tone": "mixed",
-   "kind": "politics",
    "hormuz": false
   },
   {
@@ -130,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "US approves $12bn ballistic warning system sale to Saudi Arabia",
-   "summary": "Riyadh has contended with onslaught of attacks from Yemen-based Houthis, raising questions about air defence.",
-   "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-sale-to-saudi-arabia?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T15:06:08+00:00",
-   "place": "Saudi Arabia",
-   "lat": 24,
-   "lon": 45,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Iran blames US for deadly drone strike in Iraq",
    "summary": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
    "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
@@ -153,6 +125,20 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Hegseth summoned to answer for Iran war when Democrats take Senate control",
+   "summary": "Incoming armed services committee chair calls on Pentagon chief to testify on shifting war rationales, civilian harm.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/top-senate-democrat-summons-hegseth-to-face-congress-in-january?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T20:57:23+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -177,20 +163,6 @@
    "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
    "source": "Guardian",
    "published": "2026-12-22T13:27:25+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
-   "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
-   "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
-   "source": "CNBC",
-   "published": "2026-12-21T07:22:50+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -239,34 +211,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Grieving families receive bodies of miners killed in India blast",
-   "summary": "Families have been receiving the bodies of coal miners killed in an explosion at India\u2019s Chinakuri mine on December 13.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/grieving-families-receive-bodies-of-miners-killed-in-india-blast?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T14:58:17+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Chilean police use water cannons against river pollution protesters",
-   "summary": "Chilean police use water cannons against river pollution protesters",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/chilean-police-use-water-cannons-against-river-pollution-protesters?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T14:46:32+00:00",
-   "place": "Chile",
-   "lat": -33.4,
-   "lon": -70.6,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
@@ -364,6 +308,20 @@
    "lon": 34.9,
    "score": 6,
    "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "Fifth child dies of hypothermia in Gaza as UN says new Israeli government still blocking aid",
+   "summary": "Ministers in Eisenkot government have acknowledged \u2018human tragedy\u2019 but envoy says essential goods still denied The cold has killed a 12-day-old boy in Gaza, the fifth child to die from hypothermia there this winter, as a top UN official sai",
+   "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
+   "source": "Guardian",
+   "published": "2026-12-22T18:01:51+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 5,
+   "tone": "good",
    "kind": "politics",
    "hormuz": false
   },
