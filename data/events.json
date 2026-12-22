@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:54:12.534965+00:00",
+ "generated": "2026-12-22T13:59:38.140121+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -60,17 +60,17 @@
    "hormuz": false
   },
   {
-   "title": "Famine to hit several areas of South Sudan imminently, experts warn",
-   "summary": "Famine Review Committee expects it to occur in three largely opposition-held counties of Jonglei State.",
-   "url": "https://www.aljazeera.com/news/2026/12/22/famine-to-hit-several-areas-of-south-sudan-imminently-experts-warn?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T07:43:20+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 11,
+   "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
+   "summary": "The year-end party meeting follows an active year of North Korean military demonstrations including tests of intermediate-range missiles designed to overwhelm missile defenses in South Korea and Japan.",
+   "url": "https://www.npr.org/2026/12/22/g-s1-160808/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027",
+   "source": "NPR",
+   "published": "2026-12-22T13:13:23+00:00",
+   "place": "North Korea",
+   "lat": 40,
+   "lon": 127,
+   "score": 12,
    "tone": "bad",
-   "kind": "disaster",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -102,11 +102,11 @@
    "hormuz": false
   },
   {
-   "title": "Iran blames US for Iraq strike that killed three Iranians and an Iraqi",
-   "summary": "Tehran accuses US of carrying out attack on a vehicle in Dhi Qar as Iraq's prime minister orders an investigation.",
-   "url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T10:54:11+00:00",
+   "title": "Iran blames US for deadly drone strike in Iraq",
+   "summary": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
+   "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-22T12:47:13+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -144,20 +144,6 @@
    "hormuz": false
   },
   {
-   "title": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
-   "summary": "Thousands of anti-government protesters in Israel blocked a major highway and lit bonfires on Saturday night in their largest rally yet since Prime Minister Gadi Eisenkot took office earlier this month, while authorities stepped up warnings",
-   "url": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
-   "source": "NPR",
-   "published": "2026-12-20T06:27:11+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 7,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "At least 12 dead in Ecuador after catastrophic rains fuelled by El Ni\u00f1o",
    "summary": "Coastal town of San Vicente and other regions hit by continuous downpours and flash flooding that have destroyed communities Rescuers are searching for survivors in San Vicente, a coastal town battered by heavy rains fuelled by a particular",
    "url": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino",
@@ -169,6 +155,20 @@
    "score": 7,
    "tone": "mixed",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Israeli drone strike kills three in central Gaza",
+   "summary": "This is a breaking news story.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T13:36:01+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -284,20 +284,6 @@
    "hormuz": false
   },
   {
-   "title": "Rare reporting from inside Sudan's Darfur region amid civil war",
-   "summary": "NPR's Felix Contreras speaks with AP correspondent Sam Mednick about her recent reporting from the Darfur region of Sudan.",
-   "url": "https://www.npr.org/2026/12/19/nx-s1-6081490/rare-reporting-from-inside-sudans-darfur-region-amid-civil-war",
-   "source": "NPR",
-   "published": "2026-12-19T22:27:10+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Christmas in Ukraine: Bombarded by Russia and hoping for a miracle",
    "summary": "In spite of power outages and the biting winter winds, Ukrainians are doing their best to spread a little holiday cheer. Many find hope in celebrating holiday traditions and spending time with others.",
    "url": "https://www.dw.com/en/christmas-in-ukraine-bombarded-by-russia-and-hoping-for-a-miracle/a-80256748?maca=en-rss-en-world-4025-rdf",
@@ -309,6 +295,20 @@
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "China warns the US over threats to Cuba. What can it do?",
+   "summary": "Beijing and Havana have long been allies but a US fuel blockade on Cuba has pushed them closer together.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/china-warns-the-us-over-threats-to-cuba-what-can-it-do?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T13:05:01+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 5,
+   "tone": "bad",
+   "kind": "world",
    "hormuz": false
   },
   {
