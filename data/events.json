@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:33:10.486547+00:00",
+ "generated": "2026-12-22T16:24:22.217942+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -13,6 +13,20 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+   "summary": "The strikes on bridges come as Ukraine says it has successfully launched a new domestically produced ballistic missile.",
+   "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-22T15:18:27+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 13,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -60,20 +74,6 @@
    "hormuz": false
   },
   {
-   "title": "Democrats call Pete Hegseth to testify before Congress over handling of Iran war",
-   "summary": "Thousands have been killed since Trump administration and Israel launched war on Iran in February US politics live \u2013 latest updates Pete Hegseth, the US defense secretary, has been summoned by Democrats to testify before Congress over his h",
-   "url": "https://www.theguardian.com/us-news/2026/dec/22/pete-hegseth-testify-iran-senate",
-   "source": "Guardian",
-   "published": "2026-12-22T14:51:31+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "3 people survive U.S. strike on boat in Eastern Pacific",
    "summary": "Three people survived the latest U.S. military strike on small boats in the Eastern Pacific and Caribbean. The Trump administration says similar attacks have killed at least 260 \"narcoterrorists.\"",
    "url": "https://www.npr.org/2026/12/21/nx-s1-6086968/3-people-survive-u-s-strike-on-boat-in-eastern-pacific",
@@ -102,6 +102,20 @@
    "hormuz": false
   },
   {
+   "title": "US approves $12bn ballistic warning system sale to Saudi Arabia",
+   "summary": "Riyadh has contended with onslaught of attacks from Yemen-based Houthis, raising questions about air defence.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-sale-to-saudi-arabia?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T15:06:08+00:00",
+   "place": "Saudi Arabia",
+   "lat": 24,
+   "lon": 45,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Iran blames US for deadly drone strike in Iraq",
    "summary": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
    "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
@@ -111,6 +125,20 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Tehran vows \u2018painful revenge\u2019 after US strike kills three Iranians inside Iraq",
+   "summary": "An Iraqi militant also died in the attack, which Iraq\u2019s prime minister called a \u2018blatant violation of international law\u2019 Iran has vowed \u201ca painful revenge\u201d and accused the US of terrorism and violating Iraqi sovereignty after America\u2019s assa",
+   "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+   "source": "Guardian",
+   "published": "2026-12-22T13:27:25+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
