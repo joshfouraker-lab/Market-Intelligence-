@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T11:07:31.778342+00:00",
+ "generated": "2026-12-22T12:54:12.534965+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,6 +18,20 @@
    "hormuz": false
   },
   {
+   "title": "Bodies of Iranians killed in drone strike arrive in Iran",
+   "summary": "The bodies of three Iranian nationals killed in a drone strike in southern Iraq have arrived in Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/bodies-of-iranians-killed-in-drone-strike-arrive-in-iran?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T12:12:33+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
    "summary": "Fighting intensifies around the besieged Yemeni city as UNICEF says 12.2 million children need humanitarian aid.",
    "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
@@ -29,20 +43,6 @@
    "score": 14,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
-   "summary": "San Vicente has been hit by flash floods as torrential rains associated with El Ni\u00f1o cause rivers to overflow.",
-   "url": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-21T12:47:35+00:00",
-   "place": "Ecuador",
-   "lat": -1.8,
-   "lon": -78.2,
-   "score": 13,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -71,20 +71,6 @@
    "score": 11,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
-   "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
-   "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-21T22:44:35+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -130,42 +116,14 @@
    "hormuz": false
   },
   {
-   "title": "EU and UK agree to suspend tariffs on each other\u2019s EV exports",
-   "summary": "European car industry hails two-year delay of levies required under Brexit deal as it battles Chinese rivals The EU and the UK have agreed to suspend tariffs on each other\u2019s electric vehicle exports in a change to Brexit trading conditions ",
-   "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit",
-   "source": "Guardian",
-   "published": "2026-12-21T15:07:24+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 10,
-   "tone": "bad",
-   "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Death toll rises to 19 as search for Ecuador flood victims continues",
-   "summary": "The death toll from flash floods in Ecuador has more than doubled to 19.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/death-toll-rises-to-19-as-search-for-ecuador-flood-victims-continues?traffic_source=rss",
+   "title": "India bans \u2018overseas citizens\u2019, foreigners from antigovernment protests",
+   "summary": "People holding Overseas Citizen of India cards and foreign nationals barred from participating in strikes and protests.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/india-bans-overseas-citizens-foreigners-from-antigovernment-protests?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-22T05:05:02+00:00",
-   "place": "Ecuador",
-   "lat": -1.8,
-   "lon": -78.2,
-   "score": 9,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
-   "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
-   "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
-   "source": "CNBC",
-   "published": "2026-12-21T07:22:50+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
+   "published": "2026-12-22T11:52:13+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
@@ -242,20 +200,6 @@
    "hormuz": false
   },
   {
-   "title": "Maga supporter and former Trump ally Lauren Boebert resigns early from Congress",
-   "summary": "The outgoing Colorado Republican congresswoman delivered a scripture-filled farewell speech, saying she plans to remain politically active Outgoing Colorado congresswoman Lauren Boebert resigned Monday, delivering a scripture-referencing fi",
-   "url": "https://www.theguardian.com/us-news/2026/dec/21/lauren-boebert-resigns",
-   "source": "Guardian",
-   "published": "2026-12-21T23:33:40+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "mixed",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "Greenland's PM says plan made in case he was seized by US",
    "summary": "Jens-Frederik Nielsen says a plan was put in place after the US capture of Venezuela's leader raised fears of a similar operation.",
    "url": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
@@ -278,20 +222,6 @@
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
-   "summary": "Services across the bridge have been suspended as officials inspect the structure for damage.",
-   "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-21T09:41:29+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
