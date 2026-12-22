@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T18:00:25.132104+00:00",
+ "generated": "2026-12-22T18:48:33.106872+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -43,6 +43,20 @@
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
+   "summary": "New government had appeared to soften Israel\u2019s stance on supplies but top humanitarian envoy says nothing has changed The cold has killed a 12-day-old boy in Gaza, the fifth child to die from hypothermia there this winter, as a top UN offic",
+   "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
+   "source": "Guardian",
+   "published": "2026-12-22T18:01:51+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 11,
+   "tone": "mixed",
+   "kind": "politics",
    "hormuz": false
   },
   {
@@ -183,34 +197,6 @@
    "score": 8,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Lauren Boebert debuts Cameo account hours after resigning from Congress",
-   "summary": "Former Colorado congresswoman is charging $333 for videos averaging 37 seconds Former Colorado congresswoman Lauren Boebert has started selling personalized video greetings on Cameo hours after abruptly resigning from Congress. According to",
-   "url": "https://www.theguardian.com/us-news/2026/dec/22/lauren-boebert-cameo-congress",
-   "source": "Guardian",
-   "published": "2026-12-22T16:29:28+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 7,
-   "tone": "good",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Christmas squishy gift warning after 1.3m toys barred in UK over health risks",
-   "summary": "Shoppers urged to buy from high street retailers as council seizes products containing cancer-causing chemicals Families are being urged to buy squishies, one of this year\u2019s most popular children\u2019s gifts, from reputable brands and high stre",
-   "url": "https://www.theguardian.com/lifeandstyle/2026/dec/22/christmas-squishy-gift-warning-toys-health-risks-uk",
-   "source": "Guardian",
-   "published": "2026-12-22T16:42:22+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 6,
-   "tone": "bad",
-   "kind": "economy",
    "hormuz": false
   },
   {
@@ -368,20 +354,6 @@
    "hormuz": false
   },
   {
-   "title": "Israeli attacks kill five Palestinians across Gaza",
-   "summary": "Israeli fire and air strikes have killed five Palestinians, including two women, and wounded 18 others in Gaza.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T17:15:14+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 5,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "China warns the US over threats to Cuba. What can it do?",
    "summary": "Beijing and Havana have long been allies but a US fuel blockade on Cuba has pushed them closer together.",
    "url": "https://www.aljazeera.com/news/2026/12/22/china-warns-the-us-over-threats-to-cuba-what-can-it-do?traffic_source=rss",
@@ -393,20 +365,6 @@
    "score": 5,
    "tone": "bad",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Israel tightens minister\u2019s protection as he warns of \u2018Netanyahu\u2019s intifada\u2019",
-   "summary": "Yair Golan says \u2018elected officials are under attack\u2019 after violent far-right protests and incitement by opposition politicians Israel has increased protection for the security minister, Yair Golan, after a week of violent far-right protests",
-   "url": "https://www.theguardian.com/world/2026/dec/21/israel-increases-protection-security-minister-yair-golan-violent-rightwing-protests",
-   "source": "Guardian",
-   "published": "2026-12-21T16:50:44+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 5,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   }
  ]
