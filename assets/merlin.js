@@ -72,6 +72,19 @@ const get=M.get=u=>{if(!texts.has(u))texts.set(u,fetch(u,{cache:'no-cache'}).the
 let loading=null;
 M.load=()=>loading||(loading=Promise.all([get('data/markets.json'),get('data/research.json'),M.tm.on?M.tm.brief(get):get('data/brief.json'),M.tm.on?get('data/markets-history.json'):null]).then(([mk,rs,br,hist])=>{mk=mk&&Array.isArray(mk.series)?mk:null;M.tm.raw=mk;M.tm.hist=hist;M.markets=M.tm.clipMarkets(mk,hist);M.research=M.tm.clipResearch(rs&&Array.isArray(rs.items)?rs:null);M.brief=br&&br.date?br:null;return M}));
 M.get=get;
+/* A page left open keeps the data it started with. When you come back to it, compare with the server and reload if
+   anything is newer. While it just sits open, only a new day or a new brief reloads it, so "since your last visit" stays honest. */
+M.keepFresh=()=>{if(M.tm.on||window.parent!==window)return;
+ let last=Date.now(),busy=false;
+ const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||!!document.querySelector('dialog[open]')||!!(M.voice?.ok&&M.voice.speaking());
+ const peek=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ const check=async back=>{if(busy||document.hidden||Date.now()-last<60e3)return;busy=true;last=Date.now();
+  try{await M.load();const br=await peek('data/brief.json');if(!br)return;
+   let stale=(br.date||'')+(br.updated||'')!==(M.brief?.date||'')+(M.brief?.updated||'')||new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})!==M.todayNY;
+   if(!stale&&back){const[mk,rs]=await Promise.all([peek('data/markets.json'),peek('data/research.json')]);stale=!!(mk&&mk.generated!==M.markets?.generated||rs&&rs.generated!==M.research?.generated)}
+   if(stale&&!document.hidden&&!typing())location.reload()}finally{busy=false}};
+ document.addEventListener('visibilitychange',()=>check(true));addEventListener('pageshow',e=>{if(e.persisted)check(true)});addEventListener('focus',()=>check(true));
+ setInterval(()=>check(false),5*60e3)};
 M.S=id=>M.markets?.series?.find(s=>s.id===id)||null;
 
 /* ---------- formatting ---------- */

@@ -2,6 +2,8 @@ name: JARVIS public research
 on:
   workflow_dispatch:
   schedule:
+    # before the morning brief, so the last close is in when the day starts
+    - cron: '7 9,10,11 * * 1-5'
     - cron: '7,22,37,52 12-22 * * 1-5'
     - cron: '17 11,21 * * 0,6'
 permissions:
