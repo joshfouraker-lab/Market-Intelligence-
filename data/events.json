@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:52:52.235821+00:00",
+ "generated": "2026-12-22T23:22:20.327838+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -225,6 +225,20 @@
    "score": 7,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Donald Trump greets Israeli prime minister Gadi Eisenkot with warm words",
+   "summary": "US president welcomes new leader to Mar-a-Lago, with private discussions likely to include ensuring Iran does not acquire nuclear weapon US politics: live updates Donald Trump has welcomed the Israeli prime minister, Gadi Eisenkot, to Mar-a",
+   "url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
+   "source": "Guardian",
+   "published": "2026-12-22T22:55:51+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 6,
+   "tone": "mixed",
+   "kind": "politics",
    "hormuz": false
   },
   {
