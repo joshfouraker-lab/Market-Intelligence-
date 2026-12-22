@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T22:15:56.276306+00:00",
+ "generated": "2026-12-22T22:52:52.235821+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -88,6 +88,20 @@
    "hormuz": false
   },
   {
+   "title": "US approves $12bn ballistic warning system for Saudi Arabia: What we know",
+   "summary": "The State Department said the proposed sale would advance US foreign policy and national security goals.",
+   "url": "https://www.aljazeera.com/news/2026/12/22/us-approves-12bn-ballistic-warning-system-for-saudi-arabia-what-we-know?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-22T22:36:31+00:00",
+   "place": "Saudi Arabia",
+   "lat": 24,
+   "lon": 45,
+   "score": 10,
+   "tone": "good",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
    "title": "Houthis and Yemen government trade blame after strike kills 17",
    "summary": "The Houthis say Saudi aircraft bombed a camp of civilians, but the government says a Houthi ballistic missile hit the area.",
    "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
@@ -131,7 +145,7 @@
   },
   {
    "title": "At least six killed in Zaporizhzhia by Russian attacks as Kyiv also hit",
-   "summary": "South-eastern city comes under intensifying strikes that Zelenskyy says are intended to split it in two by destroying its bridges A three-hour Russian bombardment on Zaporizhzhia has killed at least six people and injured nine, authorities ",
+   "summary": "City comes under intensifying strikes that Zelenskyy says are intended to split it in two by destroying its bridges A three-hour Russian bombardment on Zaporizhzhia has killed at least six people and injured nine, authorities have said, as ",
    "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
    "source": "Guardian",
    "published": "2026-12-22T21:33:45+00:00",
@@ -351,20 +365,6 @@
    "score": 5,
    "tone": "good",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Israeli attacks kill five Palestinians across Gaza",
-   "summary": "Israeli fire and air strikes have killed five Palestinians, including two women, and wounded 18 others in Gaza.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-22T17:15:14+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 5,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   }
  ]
