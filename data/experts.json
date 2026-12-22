@@ -1,10 +1,26 @@
 {
- "generated": "2026-12-22T18:47:45.035782+00:00",
+ "generated": "2026-12-22T19:34:47.233815+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
  ],
  "items": [
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Dealers' Treasury Market Activity and eSLR Rule Modification",
+   "summary": "Atman Mohanty, Lubomir Petrasek , Zack Saravay , and Martin Waibel The enhanced supplementary leverage ratio (eSLR) has been cited as one of the main constraints on dealers' capacity to intermediate in Treasury markets. In November 2025, federal banking agencies approved a rule modifying the eSLR standards for U.S. global systemically important banks (GSIBs) to ensure that the regulation serves\u2026",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/dealers-treasury-market-activity-and-eslr-rule-modification-20261222.html",
+   "published": "2026-12-22T19:30:00+00:00",
+   "topics": [
+    "rates",
+    "global",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-22T19:34:47.233815+00:00"
+  },
   {
    "source": "ECB",
    "kind": "Blog",
