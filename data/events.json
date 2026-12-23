@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T20:58:12.612986+00:00",
+ "generated": "2026-12-23T21:37:58.241944+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -55,6 +55,20 @@
    "lat": 56,
    "lon": 38,
    "score": 14,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia refuses to compromise ahead of Ukraine Christmas ceasefire",
+   "summary": "Russia launched a series of ballistic missiles into Ukraine ahead of the 48-hour Christmas ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/russia-refuses-to-compromise-ahead-of-ukraine-christmas-ceasefire?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T20:45:07+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 13,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -200,20 +214,6 @@
    "hormuz": false
   },
   {
-   "title": "Could Russia-Ukraine Christmas truce lead to a longer ceasefire?",
-   "summary": "A ceasefire between Russia and Ukraine over Christmas, New Year and Orthodox Christmas would bring three brief pauses in fighting. DW spoke to experts about why both sides need it now.",
-   "url": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-23T13:17:00+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 9,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Trump, Eisenkot signal new approach to war. And, what to expect from holiday travel",
    "summary": "Trump and Eisenkot say they don't plan to strike Iran any time soon. And, a major winter storm will complicate what FAA says may be the busiest Christmas travel week in decades.",
    "url": "https://www.npr.org/2026/12/23/g-s1-160904/up-first-newsletter-trump-gadi-eisenkot-american-red-cross-holiday-travel",
@@ -239,20 +239,6 @@
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "US contractor missing since 2022 is dead according to DNA provided by Taliban",
-   "summary": "Taliban had previously refused to acknowledge they were holding Mahmood Habibi captive An Afghan American contractor who was missing for more than four years is dead, the US government said on Wednesday, after the Taliban provided genetic m",
-   "url": "https://www.theguardian.com/world/2026/dec/23/missing-contractor-dead-taliban",
-   "source": "Guardian",
-   "published": "2026-12-23T17:07:29+00:00",
-   "place": "Afghanistan",
-   "lat": 34,
-   "lon": 66,
-   "score": 8,
-   "tone": "mixed",
-   "kind": "politics",
    "hormuz": false
   },
   {
@@ -337,20 +323,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Ukrainians shelter in Kyiv\u2019s metro station before Christmas ceasefire",
-   "summary": "Footage shows Ukrainians taking shelter in a Kyiv metro station during an air raid alert on Wednesday",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/ukrainians-shelter-in-kyivs-metro-station-before-christmas-ceasefire?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T15:03:08+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 6,
-   "tone": "good",
-   "kind": "conflict",
    "hormuz": false
   },
   {
