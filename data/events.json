@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T09:53:33.106189+00:00",
+ "generated": "2026-12-23T10:51:06.182769+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -19,24 +19,24 @@
   },
   {
    "title": "Russian attacks on Ukraine kill at least 10 people before Christmas truce",
-   "summary": "Ballistic missile attacks launched hours before Moscow and Kyiv due to begin first of three holiday ceasefires Russia has launched ballistic missiles at Ukraine, killing at least 10 people, according to Ukrainian authorities, hours before a",
+   "summary": "Missile and drone strikes launched hours before Moscow and Kyiv due to begin first of three holiday ceasefires Russia pounded Ukraine with missiles and drones overnight, plunging Kyiv into darkness and killing at least 10 people across the ",
    "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
    "source": "Guardian",
    "published": "2026-12-23T07:49:01+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
-   "score": 19,
+   "score": 16,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
   {
    "title": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-   "summary": "Those killed include a mother and two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+   "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
    "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-23T09:23:59+00:00",
+   "published": "2026-12-23T10:15:38+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -56,6 +56,34 @@
    "lon": 34.4,
    "score": 13,
    "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Trump reportedly warns AI chip export curbs risk \u2018large-scale trade war\u2019",
+   "summary": "U.S. President Donald Trump has reportedly warned new legislation restricting the export of advanced AI chips to China could cause a \"large-scale trade war.\"",
+   "url": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+   "source": "CNBC",
+   "published": "2026-12-23T10:32:56+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Are the US and Israel shifting strategy in the war on Iran?",
+   "summary": "Analysts say sanctions, assassinations and sabotage could become central to efforts to weaken Iran.",
+   "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T10:07:28+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 12,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -186,6 +214,20 @@
    "hormuz": false
   },
   {
+   "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
+   "summary": "A Pakistani attack in Afghanistan has killed 12 people, mostly women and children, according to the Taliban government.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T10:27:45+00:00",
+   "place": "Pakistan",
+   "lat": 30,
+   "lon": 70,
+   "score": 7,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Qatar\u2019s hedge against Hormuz, and the opportunity beyond it",
    "summary": "Buying US LNG can help Qatar diversify supplies, but long-term economic resilience requires investing beyond gas.",
    "url": "https://www.aljazeera.com/opinions/2026/12/23/qatars-hedge-against-hormuz-and-the-opportunity-beyond-it?traffic_source=rss",
@@ -214,20 +256,6 @@
    "hormuz": false
   },
   {
-   "title": "Anti-Eisenkot government protests in Israel",
-   "summary": "Thousands of Israelis are protesting for another night against Prime Minister Gadi Eisenkot\u2019s government.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/23-12-msv-eisenkot-protests-ashdod?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T01:48:47+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "As famine looms, the people of the world's youngest nation are losing hope",
    "summary": "Facing drought, conflict and aid cuts, the people of South Sudan need food. They need healthcare. It is becoming impossible to find these essential elements of life.",
    "url": "https://www.npr.org/2026/12/22/g-s1-159952/famine-healthcare-south-sudan",
@@ -253,20 +281,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "US passes bill to ban prediction market bets on death and war",
-   "summary": "Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.",
-   "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-22T02:55:57+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
