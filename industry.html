@@ -13,7 +13,7 @@
 <main id="app" aria-busy="true"></main>
 <script src="assets/merlin.js?v=20261222a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
-<script src="assets/supplymap.js?v=20261223b"></script>
+<script src="assets/supplymap.js?v=20261223c"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -50,7 +50,7 @@ const show=name=>{const x=IND.find(i=>i.name===name)||IND[0];[...pills.children]
 IND.forEach(x=>pills.append(el('button',{type:'button',class:'pill','data-k':x.name,text:x.name,onclick:()=>show(x.name)})));
 W.append(M.section('explorer','Supply chain explorer','Follow the money through an industry','Companies are representative research candidates, not verified suppliers or recommendations. Bottlenecks are hypotheses to test.',pills,title,sub,flow));
 /* supply chain world map */
-if(M.supplyMap){const sm=el('div');W.prepend(M.section('supplymap','World supply map','What is a problem, and how things get made','Start with the board. Then choose a product and follow the numbers from raw material to finished product. Routes are typical examples, not live shipments.',sm));M.supplyMap(sm)}
+if(M.supplyMap){const sm=el('div');W.prepend(M.section('supplymap','World supply map','What is a problem, and how things get made','Start with the board, then see what could be next. Below that, choose a product and follow the numbers from raw material to finished product. Routes are typical examples, not live shipments.',sm));M.supplyMap(sm)}
 const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');show((IND.find(i=>i.name.toLowerCase()===h)||IND.find(i=>i.name==='Construction')).name);
 
 /* construction spotlight */

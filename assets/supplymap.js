@@ -138,11 +138,27 @@ const CH=[
 
 /* bad news today, and what it touches */
 const SHIP=/shipping|tanker|vessel|cargo|blockade|\bports?\b|pipeline|refiner|oil (facilit|field|terminal|export)|gas (facilit|field|export)|grain (export|deal|terminal)|canal/i;
+/* what to do when it is Watch or Problem, and what tends to move next if it keeps up */
+const ACT={house:'Check how long supplier quotes are good for, and whether bids have a line for material price changes.',
+ steel:'Get steel quotes with an expiration date, order long-lead pieces early, and look for a price-escalation clause before signing fixed bids.',
+ lumber:'Re-price framing packages close to the bid date instead of reusing old numbers.',
+ copper:'Ask for lead times on panels and switchgear at bid time, and hold wire quotes to a short window.',
+ oil:'Look at fuel and delivery surcharges in open bids, and ask paving and roofing suppliers about their next price change.',
+ gas:'Check energy costs in the shop budget, and ask about brick, glass and cement prices.',
+ fert:'Landscapers and farm clients may want to price spring supplies early.',grain:'Mostly a household budget issue. Little direct effect on jobs.',
+ alum:'Confirm window, storefront and siding quotes before locking a bid.',chips:'Ask about lead times on controls, thermostats and equipment with circuit boards.'};
+const NEXT={house:'New-home and remodel bids, then builders’ willingness to start new work.',steel:'Ductwork, metal studs, pipe and rebar, then trucks and equipment, then margins on fixed-price commercial jobs.',
+ lumber:'Trusses and wall panels, then remodel bids.',copper:'Wire first, then panels, motors and HVAC equipment.',oil:'Diesel first, then delivery charges, then asphalt and shingles.',gas:'Power bills and fertilizer, then brick, glass and cement.',
+ fert:'Spring planting costs, then food.',grain:'Flour and animal feed, then groceries.',alum:'Windows and siding, then HVAC coils.',chips:'Controls and equipment lead times.'};
+const ZNEXT={hormuz:'Oil and diesel usually react first, then LNG, then fertilizer ahead of spring planting, then asphalt and shipping charges.',redsea:'Ocean freight rates first, then arrival times for imported goods.',
+ blacksea:'Wheat and corn first, then animal feed and food.',malacca:'Freight and Asian fuel prices first, then imported parts.',tstrait:'Chips first, then servers, vehicles, controls and equipment.',panama:'Gulf Coast grain and LNG freight first, then imported goods on the East Coast.'};
+
 const css=`.sboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin:14px 0}
 .srow{display:grid;grid-template-columns:auto 1fr;gap:4px 11px;text-align:left;align-content:start;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--s);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
 .srow:hover,.srow[aria-pressed=true]{border-color:var(--s)}.srow b{font-size:15.5px}.srow p{grid-column:1/-1;margin:0;font-size:13.5px;line-height:1.4;color:var(--dim)}
 .sbad{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:700;color:#06101f;background:var(--s);white-space:nowrap;justify-self:start;align-self:center}
 .sverd{font-size:19px;line-height:1.35;margin:4px 0 0}.srule{font-size:13px;color:var(--dim);margin:0 0 22px}
+.snext{margin:0 0 26px}.snext h3{font-size:20px;margin:0 0 4px}.snext .sgrid{margin-top:12px}.srisk .do{color:inherit}.srisk .do b{color:#93c5fd}
 .smap{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#030914;overflow:hidden}.smap canvas{display:block;width:100%;touch-action:pan-y}
 .smap .tip{position:absolute;pointer-events:none;max-width:270px;padding:9px 11px;border-radius:9px;background:rgba(4,9,22,.96);border:1px solid rgba(148,197,255,.35);font-size:13px;line-height:1.35;color:#e6f2ff;opacity:0;transition:opacity .12s}
 .smap .tip b{display:block;margin-bottom:3px}.smap .tip.on{opacity:1}
@@ -167,16 +183,17 @@ M.supplyMap=async(box,opts={})=>{
  const bad=items.filter(i=>i.tone==='bad'&&(i.kind==='conflict'||i.kind==='disaster'||i.kind==='trade')),txt=i=>(i.title||'')+' '+(i.summary||'');
  const zone={};for(const[k,z]of Object.entries(Z)){const s=bad.filter(i=>z.re.test(txt(i))||(k==='hormuz'&&i.hormuz));zone[k]={s,lv:!s.length?0:s.some(i=>SHIP.test(txt(i)))?2:1}}
  const gauge=c=>{const s=c.gauge&&M.S(c.gauge[0]),o=s?.obs;if(!o?.length)return null;
-  if(s.unit==='yoy')return{v:o.at(-1)[1],per:'from a year ago',as:o.at(-1)[0]};
+  if(s.unit==='yoy')return{v:o.at(-1)[1],was:o.length>3?o.at(-4)[1]:null,per:'from a year ago',as:o.at(-1)[0]};
   const last=o.at(-1),cut=new Date(Date.parse(last[0])-91*864e5).toISOString().slice(0,10),b=o.filter(x=>x[0]<=cut).at(-1)||o[0];return{v:(last[1]/b[1]-1)*100,per:'over three months',as:last[0]}};
  const judge=c=>{const g=gauge(c),zs=[...new Set([...(c.zones||[]),...c.legs.flatMap(l=>(l[3]||[]).filter(v=>Z[v]))])],cs=[...new Set(Object.values(c.n).map(n=>n.c).filter(Boolean))];
   const sup=cs.map(k=>({k,s:bad.filter(i=>i.place===k)})).filter(x=>x.s.length),gl=!g?0:g.v>=HOT?2:g.v>=WARM?1:0,hz=zs.filter(k=>zone[k].lv).sort((a,b)=>zone[b].lv-zone[a].lv);
   const lv=Math.max(gl,...zs.map(k=>zone[k].lv),sup.length?1:0),why=[];
-  if(g)why.push(`${c.gauge[1]} ${Math.abs(g.v)<.5?'flat':(g.v>0?'up ':'down ')+Math.abs(g.v).toFixed(g.v<10&&g.v>-10?1:0)+'%'} ${g.per}.`);
+  if(g)why.push(`${c.gauge[1]} ${Math.abs(g.v)<.5?'flat':(g.v>0?'up ':'down ')+Math.abs(g.v).toFixed(g.v<10&&g.v>-10?1:0)+'%'} ${g.per}${dir(g)>0?' and speeding up':dir(g)<0?', but cooling off':''}.`);
   if(hz.length)why.push(`Bad news near the ${hz.map(k=>Z[k].name.replace(/^the /i,'')).join(' and the ')}.`);
   if(sup.length)why.push(`Trouble in ${sup.map(x=>x.k).join(' and ')}, a supplier.`);
   if(!hz.length&&!sup.length&&!rewound&&ev)why.push('Nothing in today’s news on its route.');if(!g)why.push('No price gauge for this one yet.');
   return{lv,why,g,zs,hz,sup}};
+ const dir=g=>!g||g.was==null?0:g.v>=WARM&&g.v-g.was>=2?1:g.was>=WARM&&g.v-g.was<=-2?-1:0,pc=v=>`${v>0?'up':'down'} ${Math.abs(v).toFixed(Math.abs(v)<10?1:0)}%`;
  const J=new Map(CH.map(c=>[c.k,judge(c)])),riskLeg=(c,l)=>Math.max(0,...(l[3]||[]).filter(v=>Z[v]).map(v=>zone[v].lv),J.get(c.k).sup.some(x=>x.k===c.n[l[0]].c)?1:0);
  let sel=opts.start||'world';const world={k:'world',name:'World today'},chain=()=>CH.find(c=>c.k===sel);
 
@@ -187,9 +204,18 @@ M.supplyMap=async(box,opts={})=>{
  const board=el('div',{class:'sboard'},[...CH].sort((a,b)=>J.get(b.k).lv-J.get(a.k).lv).map(c=>{const j=J.get(c.k);return el('button',{type:'button',class:'srow','data-k':c.k,style:`--s:${ST[j.lv].c}`,onclick:()=>pick(c.k,true)},badge(j.lv),el('b',{text:c.name}),el('p',{text:j.why.join(' ')}))}));
  const when=ev?.generated?' News checked '+new Date(ev.generated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET.':rewound?' Rewound view: prices only, no old headlines.':' World news feed not available, so this is prices only.';
  const rule=el('p',{class:'srule',text:`Problem: price up ${HOT}% or more, or bad news about shipping or energy on its route. Watch: price up ${WARM} to ${HOT}%, or bad news near its route or a supplier. This is a keyword read of headlines, so open the story before acting on it.${when}`});
+ /* what could be next: three early signs, each with what tends to follow */
+ const early=[],row=(t,...k)=>early.push(el('div',{class:'srisk'},el('h4',{text:t}),...k.filter(Boolean).map(x=>typeof x==='string'?el('p',{text:x}):x))),lead=(b,t)=>el('p',{class:'do'},el('b',{text:b+' '}),t);
+ CH.map(c=>[c,J.get(c.k).g]).filter(([,g])=>dir(g)>0).sort((a,b)=>(b[1].v-b[1].was)-(a[1].v-a[1].was)).slice(0,2).forEach(([c,g])=>row('Speeding up: '+c.name.toLowerCase().replace(/^a /,''),`${c.gauge[1]} were ${pc(g.was)} three months earlier and are ${pc(g.v)} now, compared with a year before.`,lead('Could hit next:',NEXT[c.k]),lead('What to do:',ACT[c.k])));
+ Object.keys(Z).filter(k=>zone[k].lv).forEach(k=>{const u=CH.filter(c=>{const j=J.get(c.k);return j.hz.includes(k)&&j.g&&j.g.v<WARM});if(u.length)row('In the news, not in prices yet: '+Z[k].name,`Bad news nearby, but no jump so far in ${u.map(c=>c.gauge[1].toLowerCase()).join(' or ')}.`,lead('If it gets worse:',ZNEXT[k]))});
+ const avg=(id,a,b)=>{const o=M.S(id)?.obs;if(!o||o.length<15)return null;const x=o.slice(a,b).map(q=>q[1]);return x.reduce((p,q)=>p+q,0)/x.length},yy=id=>{const n=avg(id,-3),y=avg(id,-15,-12);return n&&y?(n/y-1)*100:null},hp=yy('PERMIT'),nr=yy('TLNRESCONS');
+ if(hp!=null)row('Work ahead: '+(hp<=-5?'home building may slow':hp>=5?'home building may pick up':'home building looks steady'),`Building permits over the latest three months are ${pc(hp)} from the same months a year ago. Permits come before the work does.`+(nr!=null?` Commercial and public construction spending is ${pc(nr)}.`:''),
+  lead('Could hit next:',hp<=-5?'Framers and foundation crews first, then electricians, plumbers and HVAC, then finish trades.':hp>=5?'Crews and lumber get tighter first, then the finish trades get busy.':'No clear shift yet.'),hp<=-5?lead('What to do:','Ask home-building clients how many signed jobs they have for spring, and how much is commercial.'):null);
+ const cool=CH.filter(c=>dir(J.get(c.k).g)<0);if(cool.length)row('Cooling off',`Still worth checking, but the increases are getting smaller: ${cool.map(c=>`${c.gauge[1].toLowerCase()} (${pc(J.get(c.k).g.was)}, now ${pc(J.get(c.k).g.v)})`).join(', ')}.`,lead('What to do:','Ask suppliers whether older, higher quotes can come down.'));
+ const nextBox=el('div',{class:'snext'},el('h3',{text:'What could be next'}),el('p',{class:'note',text:'Early signs, not predictions. Each one shows what has started to move and what usually follows.'}),el('div',{class:'sgrid'},early.length?early:el('p',{class:'note',text:'No early signs stand out right now.'})));
  const pills=el('div',{class:'pillrow',role:'group','aria-label':'Choose what to see made'},[world,...CH].map(c=>el('button',{type:'button',class:'pill','data-k':c.k,text:c.name,onclick:()=>pick(c.k)})));
  const cv=el('canvas',{role:'img'}),tip=el('div',{class:'tip','aria-hidden':'true'}),map=el('div',{class:'smap'},cv,tip),ctl=el('div',{class:'sctl'}),cap=el('p',{class:'scap'}),made=el('div'),more=el('div',{class:'sgrid'});
- box.append(verdict,board,rule,pills,map,ctl,cap,made,more);
+ box.append(verdict,board,rule,nextBox,pills,map,ctl,cap,made,more);
 
  /* land mask: white land on black sea, turned into a land-only layer */
  const land=await new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i]=30;a[i+1]=51;a[i+2]=82}g.putImageData(d,0,0);res(c)}catch(e){res(null)}};im.onerror=()=>res(null);im.src='assets/earth-land.png'});
@@ -274,7 +300,7 @@ M.supplyMap=async(box,opts={})=>{
  const render=()=>{const c=chain();[...pills.children,...board.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===sel)));showTip(null);G=null;play=!M.reduced;step=M.reduced&&c?c.steps.length-1:0;shown=-1;t0=performance.now();
   cv.setAttribute('aria-label',c?`Map of how ${low(c.name)} gets made, in ${c.steps.length} connected steps`:'World map of supply routes and trouble spots');ctl.dataset.k='';caption();draw(t0);diagram();
   if(c){const j=J.get(c.k),s=uniq([...j.hz.flatMap(k=>zone[k].s.slice(0,2)),...j.sup.flatMap(x=>x.s.slice(0,2))]);
-   more.replaceChildren(el('div',{class:'srisk'},el('h4',{},badge(j.lv),' Is it a problem?'),...j.why.map(t=>el('p',{text:t})),...s.map(story)),el('div',{class:'srisk'},el('h4',{text:'Why it matters'}),el('p',{text:c.so}),el('p',{text:c.note})))}
+   more.replaceChildren(el('div',{class:'srisk'},el('h4',{},badge(j.lv),' Is it a problem?'),...j.why.map(t=>el('p',{text:t})),j.lv?lead('What to do:',ACT[c.k]):null,...s.map(story)),el('div',{class:'srisk'},el('h4',{text:'Why it matters'}),el('p',{text:c.so}),el('p',{text:c.note})))}
   else more.replaceChildren(...Object.entries(Z).sort((a,b)=>zone[b[0]].lv-zone[a[0]].lv).map(([k,z])=>{const u=CH.filter(c=>J.get(c.k).zs.includes(k)).map(c=>low(c.name));return el('div',{class:'srisk'},el('h4',{},badge(zone[k].lv),' '+z.name),el('p',{text:z.why+(u.length?` On the route for: ${u.join(', ')}.`:'')}),...zone[k].s.slice(0,2).map(story))}));kick()};
  render();
 };
