@@ -25,6 +25,7 @@
 <body>
 <main id="app" aria-busy="true"></main>
 <script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -83,7 +84,7 @@ if(M.markets){const GR=[['Inflation',['CPIAUCSL','CPILFESL','PCEPILFE','CUSR0000
  const T=M.TONE,cell=(x,dir)=>el('div',{class:'cs t-'+x[0]},el('span',{class:'cv',text:dir+' '+T[x[0]][1]+' '+T[x[0]][0]}),el('p',{text:x[1]}));
  const body=el('div',{class:'cheat'});
  GR.forEach(([g,ids])=>{const rows=ids.map(id=>{const s=M.S(id),m=M.MEAN[id];if(!s||!m)return null;const now=M.meaning(s);
-   return el('div',{class:'crow'},el('div',{class:'cname'},el('b',{text:s.label}),now?el('span',{class:'today t-'+now.tone,text:'Today: '+now.icon+' '+now.label}):null,el('small',{text:m[2]})),cell(m[0],'Rising ▲'),cell(m[1],'Falling ▼'))}).filter(Boolean);
+   return el('div',{class:'crow'},el('div',{class:'cname'},el('b',{text:s.label}),now?el('span',{class:'today t-'+now.tone,text:'Today: '+now.icon+' '+now.label}):null,el('small',{text:m[2]}),M.pic?.range(s)),cell(m[0],'Rising ▲'),cell(m[1],'Falling ▼'))}).filter(Boolean);
   if(rows.length)body.append(el('h3',{class:'cgroup',text:g}),...rows)});
  W.append(M.section('cheat','Good or bad?','How to read the numbers','When a number rises or falls, is that good news? The answer depends on who you ask. This sheet gives the usual reading and why it matters. It uses the same rules as every chart on the site.',
   el('p',{class:'note',style:'margin-bottom:12px',text:'Rule of thumb: the economy works best in the middle. Too hot (fast inflation) and the Fed raises rates; too cold (rising unemployment) and demand dries up. “Mixed” means it helps some people and hurts others: higher rates are good for savers and bad for borrowers.'}),body))}

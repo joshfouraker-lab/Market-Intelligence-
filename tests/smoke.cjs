@@ -38,6 +38,12 @@ const {spawn}=require('node:child_process');
     assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
+  /* the data pictures draw on a desktop and a phone */
+  for(const [pg,sel] of [['industry.html','#jobsite .ptag'],['industry.html','.snext .pic svg circle'],['economy.html','#stripes .pstr button.rw'],['economy.html','#meaning .prange'],['markets.html','#regime .pic svg'],['learn.html','#cheat .prange']])for(const vp of [{width:1440,height:900},{width:390,height:844}]){
+   const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+' picture: '+e.message));
+   await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await p.goto('http://127.0.0.1:8765/'+pg,{waitUntil:'domcontentloaded'});await p.locator(sel).first().waitFor({state:'attached',timeout:15000});
+   assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' pictures fit at '+vp.width+'px');await p.close()}
   const ask=await browser.newPage({viewport:{width:1440,height:900}});ask.on('pageerror',e=>errors.push('ask: '+e.message));
   await ask.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
   await ask.goto('http://127.0.0.1:8765/markets.html',{waitUntil:'domcontentloaded'});

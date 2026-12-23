@@ -12,6 +12,7 @@
 <body>
 <main id="app" aria-busy="true"></main>
 <script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -44,12 +45,13 @@ W.append(M.section('pulse','Market pulse','Where things closed','Official closes
 M.tiles(tbox,tiles,{onActive:showRib});
 
 /* regime board */
+const scaleBox=el('div');
 const icon=s=>{const g=M.sv('svg',{viewBox:'0 0 12 12','aria-hidden':'true'});g.append(s==='supportive'?M.sv('path',{d:'M2 6.5l2.5 2.5L10 3.5',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round'}):s==='neutral'?M.sv('path',{d:'M2.5 6h7',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round'}):M.sv('path',{d:'M6 1.5L11 10.5H1Z',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linejoin':'round'}));return g};
 const LBL={supportive:'Supportive',neutral:'Neutral',caution:'Caution'};
 const board=el('div',{class:'board'},rules.map(r=>el('div',{class:'erow'},el('div',{class:'k'},r.label,el('small',{text:r.sub})),el('div',{class:'val num',text:r.value}),el('div',{},el('span',{class:'sig '+r.signal},icon(r.signal),LBL[r.signal])),el('div',{class:'rule',text:r.rule}))));
 const meter=el('div',{style:'display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:4px 0 16px','role':'img','aria-label':`${tally.supportive} supportive, ${tally.neutral} neutral, ${tally.caution} caution`},
  [['supportive','#4f9bff'],['neutral','#f5c76b'],['caution','#f0645a']].filter(([k])=>tally[k]).map(([k,c])=>el('span',{style:`flex:${tally[k]};background:${c}`})));
-W.append(M.section('regime','Market regime read','What the evidence says today','Rule-based readings of public data. Not a forecast and not a recommendation.',meter,board));
+W.append(M.section('regime','Market regime read','What the evidence says today','Rule-based readings of public data. Not a forecast and not a recommendation.',scaleBox,meter,board));if(M.pic)M.pic.scale(scaleBox,rules);
 
 /* scenarios */
 const has=k=>rules.find(r=>r.key===k);

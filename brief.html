@@ -318,6 +318,7 @@ footer a{color:var(--dim)}
 </div></footer>
 
 <script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/experts.js?v=20261218fast"></script>
 <script>
 (()=>{
@@ -544,12 +545,12 @@ function render(B){
  {const X=window.MERLIN,body=$('sowhatBody');body.replaceChildren();
   if(X?.meaning&&M){const bp=X.bigPicture(series),cards=[];
    if(bp)body.append(el('div',{class:'panel bigpic'},el('span',{class:'tag',text:bp.tag}),el('h3',{text:bp.title+'. What does that mean?'}),el('p',{text:bp.text}),el('p',{class:'say'},el('b',{text:'Bottom line: '}),bp.say),el('p',{class:'more'},'More on the ',el('a',{href:'economy.html#meaning',text:'Economy page'}),' · new to this? ',el('a',{href:'learn.html#cheat',text:'Good-or-bad cheat sheet'}))));
-   const card=(label,value,box)=>box?el('div',{class:'panel mcard'},el('span',{class:'k',text:label}),el('b',{class:'num',text:value}),box):null;
+   const card=(label,value,box,s)=>box?el('div',{class:'panel mcard'},el('span',{class:'k',text:label}),el('b',{class:'num',text:value}),s&&X.pic?X.pic.range(s):null,box):null;
    if(sp){const box=tickMeaning(sp);cards.push(card(sp.label,`${sp.value} ${sp.change||''}`.trim(),box))}
-   const pce=series('PCEPILFE');if(pce)cards.push(card(pce.label,fmtVal(pce,pce.obs.at(-1)[1]),X.meaningBox(pce)));
-   const jobs=X.changeSeries(series('PAYEMS'),'PAYEMS_CH');if(jobs){const v=jobs.obs.at(-1)[1];cards.push(card('Jobs added last month',signed(v,0,'k'),X.meaningBox(jobs)))}
-   const mort=series('MORTGAGE30US');if(mort)cards.push(card(mort.label,fmtVal(mort,mort.obs.at(-1)[1]),X.meaningBox(mort)));
-   const mat=series('WPUSI012011');if(mat)cards.push(card(mat.label+', vs a year ago',fmtVal(mat,mat.obs.at(-1)[1]),X.meaningBox(mat)));
+   const pce=series('PCEPILFE');if(pce)cards.push(card(pce.label,fmtVal(pce,pce.obs.at(-1)[1]),X.meaningBox(pce),pce));
+   const jobs=X.changeSeries(series('PAYEMS'),'PAYEMS_CH');if(jobs){const v=jobs.obs.at(-1)[1];cards.push(card('Jobs added last month',signed(v,0,'k'),X.meaningBox(jobs),jobs))}
+   const mort=series('MORTGAGE30US');if(mort)cards.push(card(mort.label,fmtVal(mort,mort.obs.at(-1)[1]),X.meaningBox(mort),mort));
+   const mat=series('WPUSI012011');if(mat)cards.push(card(mat.label+', vs a year ago',fmtVal(mat,mat.obs.at(-1)[1]),X.meaningBox(mat),mat));
    const ok=cards.filter(Boolean);if(ok.length)body.append(el('div',{class:'meangrid'},ok));
    if(body.children.length)$('sowhat').hidden=false}}
 

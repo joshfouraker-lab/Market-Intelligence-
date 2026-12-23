@@ -14,6 +14,7 @@
 <body>
 <main id="app" aria-busy="true"></main>
 <script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -51,10 +52,13 @@ M.tiles(tbox,tiles,{onActive:showRib});
 {const iK=infl==null?null:infl>=3?'hot':infl>=2.3?'above':'near',lK=unNow==null?null:unNow-un3>=.3?'rising':unNow-un3<=-.2?'falling':'steady';
 
  const mx=iK&&lK?M.MIX[iK+'|'+lK]:null;
- if(mx){const cards=['PCEPILFE','UNRATE','PAYEMS_CH','GDPC1','MORTGAGE30US','UMCSENT'].map(S).filter(Boolean).map(s=>{const x=M.meaning(s),L=M.latest(s);return x?el('div',{class:'panel mean-card'},el('span',{class:'k',text:s.label}),el('b',{class:'num',text:M.fmtVal(s,L.v)}),M.meaningBox(s)):null}).filter(Boolean);
+ if(mx){const cards=['PCEPILFE','UNRATE','PAYEMS_CH','GDPC1','MORTGAGE30US','UMCSENT'].map(S).filter(Boolean).map(s=>{const x=M.meaning(s),L=M.latest(s);return x?el('div',{class:'panel mean-card'},el('span',{class:'k',text:s.label}),el('b',{class:'num',text:M.fmtVal(s,L.v)}),M.pic?.range(s),M.meaningBox(s)):null}).filter(Boolean);
   W.append(M.section('meaning','So what?','Is this good or bad?','The headline above, explained in plain English. Every chart on this page has its own verdict too.',
    el('div',{class:'panel bigpic'},el('span',{class:'tag',text:mx[0]}),el('h3',{text:title+'. What does that mean?'}),el('p',{text:mx[1]}),el('p',{class:'say'},el('b',{text:'Bottom line: '}),mx[2]),el('p',{class:'note'},'New to this? ',el('a',{href:'learn.html#cheat',text:'Open the good-or-bad cheat sheet →'}))),
    el('div',{class:'meangrid'},cards)))}}
+
+/* ---------- two years of color ---------- */
+if(M.pic&&M.markets){const sb=el('div');W.append(M.section('stripes','Two years in color','The whole economy in one picture','Each row is one number and each block is one month. Blue is its best of the two years, red is its worst.',sb));M.pic.stripes(sb)}
 
 /* ---------- desks ---------- */
 const DESKS=[

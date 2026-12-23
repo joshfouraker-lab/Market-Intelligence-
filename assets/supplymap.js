@@ -12,7 +12,7 @@
 (()=>{
 const M=window.MERLIN;if(!M)return;const{el}=M;
 const STEP=['#a78bfa','#818cf8','#60a5fa','#38bdf8','#22d3ee','#e0f2fe'];
-const ST=[{k:'OK',c:'#34d399',i:'✓'},{k:'Watch',c:'#facc15',i:'!'},{k:'Problem',c:'#f43f5e',i:'✕'}];
+const ST=[{k:'OK',c:'#4f9bff',i:'✓'},{k:'Watch',c:'#facc15',i:'!'},{k:'Problem',c:'#f43f5e',i:'✕'}];
 const HOT=15,WARM=7,low=s=>s.toLowerCase().replace(/\bai\b/,'AI');
 /* passages ships must squeeze through */
 const Z={
@@ -212,10 +212,12 @@ M.supplyMap=async(box,opts={})=>{
  if(hp!=null)row('Work ahead: '+(hp<=-5?'home building may slow':hp>=5?'home building may pick up':'home building looks steady'),`Building permits over the latest three months are ${pc(hp)} from the same months a year ago. Permits come before the work does.`+(nr!=null?` Commercial and public construction spending is ${pc(nr)}.`:''),
   lead('Could hit next:',hp<=-5?'Framers and foundation crews first, then electricians, plumbers and HVAC, then finish trades.':hp>=5?'Crews and lumber get tighter first, then the finish trades get busy.':'No clear shift yet.'),hp<=-5?lead('What to do:','Ask home-building clients how many signed jobs they have for spring, and how much is commercial.'):null);
  const cool=CH.filter(c=>dir(J.get(c.k).g)<0);if(cool.length)row('Cooling off',`Still worth checking, but the increases are getting smaller: ${cool.map(c=>`${c.gauge[1].toLowerCase()} (${pc(J.get(c.k).g.was)}, now ${pc(J.get(c.k).g.v)})`).join(', ')}.`,lead('What to do:','Ask suppliers whether older, higher quotes can come down.'));
- const nextBox=el('div',{class:'snext'},el('h3',{text:'What could be next'}),el('p',{class:'note',text:'Early signs, not predictions. Each one shows what has started to move and what usually follows.'}),el('div',{class:'sgrid'},early.length?early:el('p',{class:'note',text:'No early signs stand out right now.'})));
+ const radar=el('div',{style:'margin-top:14px'});
+ const nextBox=el('div',{class:'snext'},el('h3',{text:'What could be next'}),el('p',{class:'note',text:'Early signs, not predictions. Each one shows what has started to move and what usually follows.'}),radar,el('div',{class:'sgrid'},early.length?early:el('p',{class:'note',text:'No early signs stand out right now.'})));
  const pills=el('div',{class:'pillrow',role:'group','aria-label':'Choose what to see made'},[world,...CH].map(c=>el('button',{type:'button',class:'pill','data-k':c.k,text:c.name,onclick:()=>pick(c.k)})));
  const cv=el('canvas',{role:'img'}),tip=el('div',{class:'tip','aria-hidden':'true'}),map=el('div',{class:'smap'},cv,tip),ctl=el('div',{class:'sctl'}),cap=el('p',{class:'scap'}),made=el('div'),more=el('div',{class:'sgrid'});
  box.append(verdict,board,rule,nextBox,pills,map,ctl,cap,made,more);
+ if(M.pic)M.pic.radar(radar,[['WPU1017','Steel'],['PCOPPUSDM','Copper'],['PALUMUSDM','Aluminum'],['WPU081','Lumber'],['WPUSI012011','All materials'],['MHHNGSP','Natural gas'],['WPU0652','Fertilizer'],['PWHEAMTUSDM','Wheat'],['CES2000000003','Crew pay'],['CPIUFDSL','Groceries'],['CPIMEDSL','Medical care'],['CUSR0000SAH1','Rent and housing'],['CSUSHPINSA','Home prices']].map(([id,name])=>({name,...M.pic.yoyOf(M.S(id))})));
 
  /* land mask: white land on black sea, turned into a land-only layer */
  const land=await new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i]=30;a[i+1]=51;a[i+2]=82}g.putImageData(d,0,0);res(c)}catch(e){res(null)}};im.onerror=()=>res(null);im.src='assets/earth-land.png'});
