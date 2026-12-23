@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:34:32.968480+00:00",
+ "generated": "2026-12-23T20:13:19.602428+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -16,6 +16,20 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
+  },
+  {
+   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+   "summary": "A security official tells Al Jazeera Iraq is unable to export oil as drone attacks escalate near the port of Basra.",
+   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T19:50:40+00:00",
+   "place": "Iraq",
+   "lat": 33.2,
+   "lon": 43.7,
+   "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": true
   },
   {
    "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
@@ -158,6 +172,20 @@
    "hormuz": false
   },
   {
+   "title": "Six killed in South Africa by lightning strike during football match",
+   "summary": "The tragedy occurred at a sports ground in Raphahlelo village, in Limpopo province, northeast of Johannesburg.",
+   "url": "https://www.aljazeera.com/sports/2026/12/23/six-killed-in-south-africa-by-lightening-strike-during-football-match?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T19:19:48+00:00",
+   "place": "South Africa",
+   "lat": -30.6,
+   "lon": 22.9,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Sudan and Ethiopia: Is a broader war looming at the Horn of Africa?",
    "summary": "Power moves on the Horn of Africa threaten to rattle the entire region. The lay of the land looks much like a complex game of chess, with the Sudan war seemingly drawing its neighbor Ethiopia into a wider conflict.",
    "url": "https://www.dw.com/en/sudan-and-ethiopia-is-a-broader-war-looming-at-the-horn-of-africa/a-80270800?maca=en-rss-en-world-4025-rdf",
@@ -228,20 +256,6 @@
    "hormuz": false
   },
   {
-   "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
-   "summary": "Beirut is gripped by mounting unrest, with roadblocks, burning tires and escalating political tensions",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T13:27:48+00:00",
-   "place": "Lebanon",
-   "lat": 33.9,
-   "lon": 35.8,
-   "score": 7,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "Dozens killed in second deadly mudslide in Peru in a week",
    "summary": "The mudslides come during increased rain and flooding linked to this year's strongest-ever El Ni\u00f1o phenomenon.",
    "url": "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss",
@@ -253,6 +267,34 @@
    "score": 7,
    "tone": "bad",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Dozens dead in second landslide to hit Peru in a week",
+   "summary": "At least 34 people were killed and more than 100 others were injured after a landslide struck southern Peru\u2019s San Gaban.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/aje-onl-nf_dozens-dead-in-second-landslide-to-hit-peru-231226?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T19:48:32+00:00",
+   "place": "Peru",
+   "lat": -9.2,
+   "lon": -75,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Q&A: Cuba\u2019s top diplomat in Washington discusses US threats",
+   "summary": "Charge d'affaires Lianys Torres Rivera says Cuba is looking for dialogue, despite blockade and military threats.",
+   "url": "https://www.aljazeera.com/news/2026/12/23/qa-cubas-top-diplomat-in-washington-discusses-us-threats?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T19:34:01+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
