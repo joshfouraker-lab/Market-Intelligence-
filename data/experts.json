@@ -1,10 +1,24 @@
 {
- "generated": "2026-12-23T11:44:42.720156+00:00",
+ "generated": "2026-12-23T12:53:53.364058+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
  ],
  "items": [
+  {
+   "source": "New York Fed",
+   "kind": "Research blog",
+   "who": "",
+   "title": "Who Pays, Who Gains: Our Top Five Posts of 2026",
+   "summary": "In 2026, the most-read posts on Liberty Street Economics shared a common theme: who bears the costs, and who reaps the rewards, in a changing U.S. economy? Two of our top posts examined the tariffs introduced in 2025-26 and found that U.S. importers and consumers, not foreign exporters, were paying about 90 percent of the cost, with the effects passing\u2026",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/who-pays-who-gains-our-top-five-posts-of-2026/",
+   "published": "2026-12-23T12:00:00+00:00",
+   "topics": [
+    "global"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-23T12:53:53.364058+00:00"
+  },
   {
    "source": "Federal Reserve",
    "kind": "FEDS Notes",
