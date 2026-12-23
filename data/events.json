@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T12:54:58.760119+00:00",
+ "generated": "2026-12-23T13:58:52.236039+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -32,11 +32,11 @@
    "hormuz": false
   },
   {
-   "title": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
+   "title": "Russian strikes kill at least 14 in Ukraine on eve of Christmas ceasefire",
    "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
    "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-23T12:40:43+00:00",
+   "published": "2026-12-23T13:37:26+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -56,6 +56,20 @@
    "lon": 34.4,
    "score": 13,
    "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Trump reportedly warns AI chip export curbs risk \u2018large-scale trade war\u2019",
+   "summary": "U.S. President Donald Trump has reportedly warned new legislation restricting the export of advanced AI chips to China could cause a \"large-scale trade war.\"",
+   "url": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
+   "source": "CNBC",
+   "published": "2026-12-23T11:06:44+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 12,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -200,6 +214,20 @@
    "hormuz": false
   },
   {
+   "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
+   "summary": "Beirut is gripped by mounting unrest, with roadblocks, burning tires and escalating political tensions",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T13:27:48+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 7,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
    "summary": "A Pakistani attack in Afghanistan has killed 12 people, mostly women and children, according to the Taliban government.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
@@ -228,9 +256,9 @@
    "hormuz": false
   },
   {
-   "title": "Can the US and China maintain their brittle truce in 2027?",
+   "title": "Can the US and China preserve their brittle truce in 2027?",
    "summary": "US Democrats are set to push for more Taiwan support and curbs on chip exports as they take control of the Congress. While Donald Trump's political capital might be waning, Xi Jinping is once again consolidating power.",
-   "url": "https://www.dw.com/en/can-the-us-and-china-maintain-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-world-4025-rdf",
+   "url": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-world-4025-rdf",
    "source": "DW",
    "published": "2026-12-23T12:09:00+00:00",
    "place": "China",
@@ -254,20 +282,6 @@
    "tone": "mixed",
    "kind": "world",
    "hormuz": true
-  },
-  {
-   "title": "US military kills two people in strike on alleged drug boat in Caribbean",
-   "summary": "Rights groups say US's continued campaign of striking alleged drug trafficking boats amounts to extrajudicial killing.",
-   "url": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T06:49:52+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
   },
   {
    "title": "As famine looms, the people of the world's youngest nation are losing hope",
