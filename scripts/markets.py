@@ -83,6 +83,12 @@ SERIES = [
     ("WPU081", "Lumber and wood prices", "trades", "yoy", "pp", "m"),
     ("WPU1017", "Steel mill products prices", "trades", "yoy", "pp", "m"),
     ("BUSLOANS", "Business loans at banks", "credit", "usd_bil", "pct", "m"),
+    # raw materials: price gauges for the world supply map
+    ("PCOPPUSDM", "Copper price", "trades", "yoy", "pp", "m"),
+    ("PALUMUSDM", "Aluminum price", "trades", "yoy", "pp", "m"),
+    ("MHHNGSP", "Natural gas price", "trades", "yoy", "pp", "m"),
+    ("PWHEAMTUSDM", "Wheat price", "trades", "yoy", "pp", "m"),
+    ("WPU0652", "Fertilizer prices", "trades", "yoy", "pp", "m"),
     # global
     ("BOPGSTB", "Trade balance", "global", "usd_mil", "abs", "m"),
     # world: the regions on the HQ globe
