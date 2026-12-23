@@ -1,22 +1,8 @@
 {
- "generated": "2026-12-23T15:33:25.544292+00:00",
+ "generated": "2026-12-23T16:24:03.203863+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
-  {
-   "title": "Deadly Russian strikes hit Ukraine ahead of Christmas ceasefire",
-   "summary": "Russia has unleashed deadly strikes on Kyiv and Zaporizhzhia, killing civilians, devastating residential areas",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/deadly-russian-strikes-hit-ukraine-ahead-of-christmas-ceasefire?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T09:22:23+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 21,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "Russian attacks on Ukraine kill at least 19 people before Christmas truce",
    "summary": "Missile and drone strikes launched hours before Moscow and Kyiv scheduled to begin first of three holiday ceasefires Russia pounded Ukraine with missiles and drones overnight and into Wednesday afternoon, plunging Kyiv into darkness and kil",
@@ -37,6 +23,20 @@
    "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "published": "2026-12-23T14:08:12+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 14,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+   "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+   "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-23T13:37:26+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -82,20 +82,6 @@
    "place": "United States",
    "lat": 39,
    "lon": -98,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Are the US and Israel shifting strategy in the war on Iran?",
-   "summary": "Analysts say sanctions, assassinations and sabotage could become central to efforts to weaken Iran.",
-   "url": "https://www.aljazeera.com/news/2026/12/23/are-the-us-and-israel-shifting-strategy-in-war-on-iran?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T10:07:28+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
@@ -214,11 +200,11 @@
    "hormuz": false
   },
   {
-   "title": "Tehran vows \u2018painful revenge\u2019 after US strike kills three Iranians inside Iraq",
-   "summary": "An Iraqi militant also died in the attack, which Iraq\u2019s prime minister called a \u2018blatant violation of international law\u2019 Iran has vowed \u201ca painful revenge\u201d and accused the US of terrorism and violating Iraqi sovereignty after America\u2019s assa",
-   "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-   "source": "Guardian",
-   "published": "2026-12-22T13:27:25+00:00",
+   "title": "Iran\u2019s strategy for a wider war and building economic resilience",
+   "summary": "Tehran is expanding the scope of military deterrence while restructuring the economy to withstand the US sanctions.",
+   "url": "https://www.aljazeera.com/opinions/2026/12/23/irans-strategy-for-a-wider-war-and-building-economic-resilience?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T15:43:05+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -281,6 +267,20 @@
    "score": 6,
    "tone": "good",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+   "summary": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
+   "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-23T13:25:05+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
    "hormuz": false
   },
   {
