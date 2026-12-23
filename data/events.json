@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T14:51:45.668183+00:00",
+ "generated": "2026-12-23T15:33:25.544292+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -130,6 +130,20 @@
    "hormuz": false
   },
   {
+   "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Ni\u00f1o bites",
+   "summary": "Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced Dozens of miners are trapped at a Bolivian goldmine after deadly flash floods, and Paraguay has declared a climate disaster as Latin ",
+   "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+   "source": "Guardian",
+   "published": "2026-12-23T14:57:51+00:00",
+   "place": "Peru",
+   "lat": -9.2,
+   "lon": -75,
+   "score": 11,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "US military kills two people in strike on alleged drug boat in Caribbean",
    "summary": "Latest attack brings number of people killed in boat strikes to at least 259 since Trump administration began targeting \u2018narco-terrorists\u2019 in 2025 The US military said it killed two people in a strike Tuesday on a small boat in the Caribbea",
    "url": "https://www.theguardian.com/us-news/2026/dec/23/us-military-caribbean-drug-boat-strike-pentagon",
@@ -253,6 +267,20 @@
    "score": 7,
    "tone": "bad",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Ukrainians shelter in Kyiv\u2019s metro station before Christmas ceasefire",
+   "summary": "Footage shows Ukrainians taking shelter in a Kyiv metro station during an air raid alert on Wednesday",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/ukrainians-shelter-in-kyivs-metro-station-before-christmas-ceasefire?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T15:03:08+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
    "hormuz": false
   },
   {
