@@ -1,10 +1,25 @@
 {
- "generated": "2026-12-23T20:12:04.054646+00:00",
+ "generated": "2026-12-23T20:57:24.789309+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)",
   "NBER Working paper: no usable items"
  ],
  "items": [
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: Cushion, Not Spree? Stock Market Wealth and Household Spending",
+   "summary": "Sinem Hac\u0131o\u011flu Hoke The recent resilience of US consumers' spending has received a lot of attention, and some discussions have focused on whether the strong stock market is supporting it. In this note, I ask whether families with more stock wealth spend more than similar families and whether their spending has picked up after recent stock market gains.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/cushion-not-spree-stock-market-wealth-and-household-spending-20261223.html",
+   "published": "2026-12-23T20:35:00+00:00",
+   "topics": [
+    "markets",
+    "behavior"
+   ],
+   "tone": "constructive",
+   "collected": "2026-12-23T20:57:24.789309+00:00"
+  },
   {
    "source": "New York Fed",
    "kind": "Research blog",
