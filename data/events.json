@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:37:58.241944+00:00",
+ "generated": "2026-12-23T22:17:28.988177+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -172,6 +172,20 @@
    "hormuz": false
   },
   {
+   "title": "Record El Nino unleashes deadly South American floods ahead of holidays",
+   "summary": "Torrential rain inundates the region, leaving 34 Bolivian miners trapped, thousands displaced across Paraguay and Peru.",
+   "url": "https://www.aljazeera.com/news/2026/12/23/record-el-nino-unleashes-deadly-south-american-floods-ahead-of-holidays?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T21:32:01+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 10,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Six killed in South Africa by lightning strike during football match",
    "summary": "The tragedy occurred at a sports ground in Raphahlelo village, in Limpopo province, northeast of Johannesburg.",
    "url": "https://www.aljazeera.com/sports/2026/12/23/six-killed-in-south-africa-by-lightening-strike-during-football-match?traffic_source=rss",
@@ -200,30 +214,16 @@
    "hormuz": false
   },
   {
-   "title": "Iran\u2019s strategy for a wider war and building economic resilience",
-   "summary": "Tehran is expanding the scope of military deterrence while restructuring the economy to withstand the US sanctions.",
-   "url": "https://www.aljazeera.com/opinions/2026/12/23/irans-strategy-for-a-wider-war-and-building-economic-resilience?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T15:43:05+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
+   "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+   "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "source": "CNBC",
+   "published": "2026-12-23T22:12:49+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
    "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Trump, Eisenkot signal new approach to war. And, what to expect from holiday travel",
-   "summary": "Trump and Eisenkot say they don't plan to strike Iran any time soon. And, a major winter storm will complicate what FAA says may be the busiest Christmas travel week in decades.",
-   "url": "https://www.npr.org/2026/12/23/g-s1-160904/up-first-newsletter-trump-gadi-eisenkot-american-red-cross-holiday-travel",
-   "source": "NPR",
-   "published": "2026-12-23T12:14:37+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -237,6 +237,20 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Is Trump planning to invade Cuba? What we know",
+   "summary": "US military drills near Guantanamo Bay raise tensions as Cuba's top envoy in Washington says Havana is 'not a threat'.",
+   "url": "https://www.aljazeera.com/news/2026/12/23/is-trump-planning-to-invade-cuba-what-we-know?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T21:33:27+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 7,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -267,6 +281,20 @@
    "score": 7,
    "tone": "bad",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "South Korean students protest ousting of Supreme Court chief justice",
+   "summary": "Thousands of South Korean students protest the government's push to oust the Supreme Court chief justice.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/south-korean-students-protest-ousting-of-supreme-court-chief-justice?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T21:43:40+00:00",
+   "place": "South Korea",
+   "lat": 36.5,
+   "lon": 127.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
    "hormuz": false
   },
   {
@@ -312,20 +340,6 @@
    "hormuz": false
   },
   {
-   "title": "People in Lebanon adapt to protests and road closures",
-   "summary": "People in Lebanon are affected by road closures as pro-Hezbollah protests enter their fourth week.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/people-in-lebanon-adapt-to-protests-and-road-closures?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T16:38:11+00:00",
-   "place": "Lebanon",
-   "lat": 33.9,
-   "lon": 35.8,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "Can the US and China preserve their brittle truce in 2027?",
    "summary": "US Democrats are set to push for more Taiwan support and curbs on chip exports as they take control of the Congress. While Donald Trump's political capital might be waning, Xi Jinping is once again consolidating power.",
    "url": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-world-4025-rdf",
@@ -351,6 +365,20 @@
    "score": 6,
    "tone": "mixed",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Iran-US conflict: Will tensions escalate again in 2027?",
+   "summary": "Tehran is preparing for a prolonged confrontation with the Trump administration as economic pressure mounts. Could the US blockade force Iran into a deal, or trigger another round of military escalation?",
+   "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-22T14:39:00+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
