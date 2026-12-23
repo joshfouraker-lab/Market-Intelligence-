@@ -13,8 +13,8 @@ body.hud :is(.card,.ccard,.tile,.panel,.story,.step,.week:not(.done),.term,.erow
  background-image:linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(var(--holo),var(--holo)),linear-gradient(180deg,rgba(94,231,255,.05),transparent 40%);
  background-size:12px 1.5px,1.5px 12px,12px 1.5px,1.5px 12px,12px 1.5px,1.5px 12px,12px 1.5px,1.5px 12px,100% 100%;
  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%,0 0;background-repeat:no-repeat;
- box-shadow:inset 0 0 0 1px rgba(94,231,255,.07),0 0 24px -12px rgba(94,231,255,.35)}
-body.hud :is(.card,.tile,.story,.deptlink,.step,.week):hover{box-shadow:inset 0 0 0 1px rgba(94,231,255,.25),0 0 34px -8px rgba(94,231,255,.45)}
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -14px 26px -18px rgba(0,0,0,.75),inset 0 0 0 1px rgba(94,231,255,.07),0 2px 3px rgba(0,0,0,.5),0 16px 30px -14px rgba(0,0,0,.9),0 0 24px -12px rgba(94,231,255,.35)}
+body.hud :is(.card,.tile,.story,.deptlink,.step,.week):hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 26px 44px -16px #000,inset 0 0 0 1px rgba(94,231,255,.25),0 0 34px -8px rgba(94,231,255,.45)}
 body.hud :is(.eyebrow){text-shadow:0 0 12px rgba(245,199,107,.45)}
 body.hud .sechead h2::before{content:'◢ ';color:var(--holo);font-size:.6em;vertical-align:.25em;text-shadow:0 0 10px var(--holo)}
 /* 3D tilt + glare toward the pointer */
@@ -199,3 +199,18 @@ body.tm-open .tm-ribbon{display:none}
 .tm-acts .go:disabled{opacity:.5;cursor:default}
 .tm-note{margin:10px 0 0;color:#7f93b5;font-size:12px;line-height:1.45}
 @media(max-width:700px){.tm-pane{right:8px;left:8px;width:auto}.tm-acts .sp{flex-basis:100%;height:0}.tm-acts .go{flex:1}.tm-ribbon b{display:none}.tm-ribbon{gap:6px;padding-left:12px}}
+
+/* story pictures: three layers that slide against each other */
+.s3d{--tx:0;--ty:0;--sy:0;position:relative;display:block;width:100%;height:100%;min-height:100%;aspect-ratio:2/1;overflow:hidden;background:#0a1124}
+.s3d img{position:absolute;left:-5%;top:-5%;width:110%;height:110%;object-fit:cover;transition:transform .28s ease-out;will-change:transform;pointer-events:none}
+.s3d .lb{transform:translate3d(calc(var(--tx)*3px),calc(var(--ty)*2px + var(--sy)*7px),0)}
+.s3d .lm{transform:translate3d(calc(var(--tx)*-6px),calc(var(--ty)*-3px + var(--sy)*-2px),0) scale(1.01)}
+.s3d .lf{transform:translate3d(calc(var(--tx)*-17px),calc(var(--ty)*-7px + var(--sy)*-9px),0) scale(1.05)}
+.s3d::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 34px 6px rgba(4,8,22,.55),inset 0 -26px 30px -16px rgba(4,8,22,.75),inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none}
+.sbadge{position:absolute;z-index:2;left:9px;bottom:8px;padding:3px 9px;border-radius:99px;font:600 12px/1.45 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#dbe6ff;background:rgba(5,10,26,.82);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.sbadge b{color:#fff}.sbadge i{font-style:normal;margin-left:4px;font-size:10px}.sbadge .u,.sbadge .d{color:#f5c76b}
+@media(prefers-reduced-motion:reduce){.s3d img{transform:none!important;transition:none}}
+.strip{display:block;height:88px;grid-column:1/-1;overflow:hidden;border-radius:11px 11px 0 0;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.strip .s3d{aspect-ratio:auto}.strip .s3d::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}.nobadge .sbadge{display:none}.strip+*{margin-top:0}
+.deptlink .strip{border-radius:9px 11px 0 0}
+.quickcard::before{z-index:3;top:100px!important}

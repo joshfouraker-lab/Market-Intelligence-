@@ -201,7 +201,7 @@ footer a{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:2800px){main .wrap:has(>section.block~section.block){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,3vw,110px);align-items:start}main .wrap>section.block[hidden]{display:none}}
 </style>
-<link rel="stylesheet" href="assets/hud.css?v=20261221fresh">
+<link rel="stylesheet" href="assets/hud.css?v=20261223s">
 <style id="deptStyle">.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
 .deptlink{display:grid;gap:4px;text-decoration:none;color:inherit;background:#0f1730;border:1px solid #24304f;border-left:3px solid var(--c);border-radius:12px;padding:14px 16px;transition:transform .18s,border-color .18s}
 .deptlink:hover{transform:translateY(-2px);border-color:var(--c)}.deptlink span{color:#a9b0cf;font-size:14px}
@@ -317,7 +317,7 @@ footer a{color:var(--dim)}
  <p>Personal research only. Check figures at the source. This is not investment advice.</p>
 </div></footer>
 
-<script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/merlin.js?v=20261223s"></script>
 <script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/experts.js?v=20261218fast"></script>
 <script>
@@ -444,6 +444,7 @@ function heroArt(){
   const v=rb.pts.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1;
   return{x0,x1,yTop,yBot,pts:rb.pts.map((p,i)=>[x0+(x1-x0)*i/(rb.pts.length-1),yBot-(p[1]-lo)/sp*(yBot-yTop),p])};
  }
+ const pano=window.MERLIN?.panorama?MERLIN.panorama('city',()=>{if(Art.paused)draw()}):()=>{};
  function draw(){
   ctx.clearRect(0,0,W,H);
   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050913');bg.addColorStop(1,'#0b1230');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
@@ -451,6 +452,7 @@ function heroArt(){
   const CI=core();FX?.back(ctx,t,CI);
   // planet horizon with city lights and network arcs
   const R=Math.max(W*1.15,900),pcx=Z.x+Z.w*.5,pcy=H+R-H*.17;
+  pano(ctx,{W,H,t,ptr:typeof ptr==='undefined'?null:ptr,cx:W<860?W*.5:pcx,gy:pcy-R+(W<860?2:6),narrow:W<860});
   const pg=ctx.createRadialGradient(pcx,pcy-R,R*.2,pcx,pcy,R);pg.addColorStop(0,'#14306b');pg.addColorStop(.25,'#0b1a3f');pg.addColorStop(1,'#050913');
   ctx.fillStyle=pg;ctx.beginPath();ctx.arc(pcx,pcy,R,0,7);ctx.fill();
   ctx.save();if(!window.MERLIN?.perf||MERLIN.perf.fancy()){ctx.shadowColor='#5aa8ff';ctx.shadowBlur=24}ctx.strokeStyle='#6fb4ffcc';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pcx,pcy,R,Math.PI*1.18,Math.PI*1.82);ctx.stroke();ctx.restore();
@@ -556,7 +558,7 @@ function render(B){
 
  // 30-second version
  const quick=$('quickList');quick.replaceChildren();
- (leads.length?leads:stories).slice(0,3).forEach((s,i)=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;quick.append(el('article',{'data-n':String(i+1),style:`--dc:${dc}`},el('p',{class:'dept',text:dn}),el('h3',{text:s.title}),el('p',{text:s.short||s.body||''})))});
+ (leads.length?leads:stories).slice(0,3).forEach((s,i)=>{const[dn,dc]=DEPTS[s.dept]||DEPTS.markets;quick.append(el('article',{class:'quickcard','data-n':String(i+1),style:`--dc:${dc}`},el('p',{class:'dept',text:dn}),el('h3',{text:s.title}),el('p',{text:s.short||s.body||''})))});
  if(!quick.children.length)$('quick').hidden=true;
 
  // tiles

@@ -7,6 +7,7 @@ on:
       - brief.html
       - merlin.html
       - markets.html
+      - sectors.html
       - economy.html
       - politics.html
       - financial-policy.html

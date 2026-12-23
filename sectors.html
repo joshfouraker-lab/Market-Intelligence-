@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERLIN | Sector tracker</title>
+<meta name="description" content="The eleven parts of the stock market as pictures: how each one moved, and which live numbers are helping or hurting it.">
+<link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
+<link rel="stylesheet" href="assets/hud.css?v=20261223s">
+<style>:root{--accent:#38bdf8}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.sec .art{position:relative;aspect-ratio:16/9}.sec .mv{position:absolute;right:10px;top:10px;z-index:3;padding:4px 12px;border-radius:99px;font:750 18px/1.35 system-ui;background:rgba(5,10,26,.86);border:2px solid var(--c);color:var(--c)}
+.sec .body{padding:14px 16px 16px;display:grid;gap:9px}.sec h3{font-size:20px;margin:0}.sec p{margin:0;font-size:14.5px;color:var(--dim)}
+.winds{display:grid;gap:6px}.wind{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;font-size:14px}.wind i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#06101f;font-weight:800;background:var(--c)}.wind b{font-weight:650}
+.lean{height:9px;border-radius:9px;background:#26314f;position:relative}.lean i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--c)}.lean::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#dbe6ff}
+.heat{display:grid;gap:4px;overflow-x:auto}.heat .r{display:grid;gap:4px;align-items:stretch}.heat span{padding:9px 6px;font-size:13.5px;text-align:center;border-radius:7px;min-width:58px}.heat .n{text-align:left;font-weight:650;background:none;min-width:112px}
+</style>
+</head>
+<body>
+<main id="app" aria-busy="true"></main>
+<script src="assets/merlin.js?v=20261223s"></script>
+<script>
+(async()=>{
+const M=MERLIN,{el,$}=M;M.nav('sectors');await M.load();
+const app=$('app'),AC='#38bdf8',UP='#4f9bff',DN='#f0645a',MID='#f5c76b';
+/* name, words that match the brief's sector names, picture words, what it is, live drivers [series, +1 if rising helps / -1 if rising hurts, plain name, why], examples */
+const X=[
+ ['Technology',/tech/i,'chip fabrication','Chips, software and computers.',[['DGS10',-1,'10-year yield','Higher yields make future profits worth less today'],['DGORDER',1,'Equipment orders','Businesses buying equipment buy technology too']],'NVDA,MSFT,AAPL,AVGO'],
+ ['Energy',/energy/i,'oilfield','Oil and gas producers, refiners and pipelines.',[['DCOILWTICO',1,'Oil','Producers earn more when oil rises'],['MHHNGSP',1,'Natural gas','Gas sales follow the gas price']],'XOM,CVX,COP,SLB'],
+ ['Financials',/financ/i,'bank funding','Banks, insurers and payment companies.',[['T10Y2Y',1,'Yield curve','Banks borrow short and lend long, so a steeper curve helps'],['BUSLOANS',1,'Business loans','More loans, more interest income'],['BAMLH0A0HYM2',-1,'Credit stress','Wider spreads warn of loan losses']],'JPM,BAC,V,PGR'],
+ ['Industrials',/industr/i,'factory manufacturing','Machinery, contractors, trucking and defense.',[['TTLCONS',1,'Construction spending','More projects need more machines and crews'],['INDPRO',1,'Factory output','Busy factories buy equipment'],['DCOILWTICO',-1,'Oil','Fuel is a big cost']],'CAT,PWR,EME,UNP'],
+ ['Materials',/material/i,'steel','Steel, copper, cement and chemicals.',[['WPU1017',1,'Steel prices','Mills earn more when steel rises'],['PCOPPUSDM',1,'Copper','Miners earn more when copper rises'],['DTWEXBGS',-1,'US dollar','A strong dollar tends to push commodity prices down']],'NUE,FCX,VMC,LIN'],
+ ['Real estate',/real estate/i,'home sales mortgage','Landlords of offices, warehouses, apartments and data centers.',[['DGS10',-1,'10-year yield','Buildings are bought with borrowed money'],['MORTGAGE30US',-1,'Mortgage rate','Higher rates slow buying']],'PLD,AMT,EQIX,SPG'],
+ ['Utilities',/utilit/i,'power grid','Electric, gas and water companies.',[['DGS10',-1,'10-year yield','Investors compare their dividends with bonds'],['MHHNGSP',-1,'Natural gas','Fuel for power plants']],'NEE,DUK,SO,AWK'],
+ ['Health care',/health/i,'hospital','Drug makers, insurers, hospitals and devices.',[['CPIMEDSL',1,'Medical prices','Providers and drug makers can charge more'],['UNRATE',-1,'Unemployment','Job loss means lost coverage']],'UNH,LLY,JNJ,HCA'],
+ ['Discretionary',/discretion/i,'consumer retail','Things people want: homes, cars, travel and shopping.',[['UMCSENT',1,'Consumer confidence','Confident shoppers spend'],['MORTGAGE30US',-1,'Mortgage rate','Higher payments leave less to spend'],['DSPIC96',1,'Real income','More buying power']],'AMZN,HD,LOW,TJX'],
+ ['Staples',/staple/i,'grocery','Things people need: food, soap and household goods.',[['CPIUFDSL',-1,'Food inflation','Higher costs push shoppers to cheaper brands'],['VIXCLS',1,'Market fear','Investors hide here when nervous']],'PG,KO,COST,WMT'],
+ ['Communication',/communic/i,'network technology','Phone companies, streaming, search and social media.',[['PCEC96',1,'Consumer spending','Advertisers follow spending'],['DGS10',-1,'10-year yield','Higher yields weigh on growth companies']],'GOOGL,META,NFLX,TMUS']];
+/* every session the morning brief recorded */
+const idx=await M.get('data/briefs/index.json'),dates=(Array.isArray(idx)?idx:idx?.dates||idx?.briefs||[]).map(d=>typeof d==='string'?d:d.date).filter(Boolean).sort().slice(-14);
+const days=(await Promise.all(dates.map(d=>M.get(`data/briefs/${d}.json`)))).filter(b=>b?.sectors?.length);if(M.brief?.sectors?.length&&!days.some(d=>d.date===M.brief.date))days.push(M.brief);
+/* label each column with the session named in the note, such as "Thursday Dec 17" */
+const sess=b=>(b.sectorNote||'').match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d+/)?.[0]||b.date.slice(5);
+const read=x=>days.map(b=>b.sectors.find(s=>x[1].test(s.n))?.v??null);
+const drive=d=>{const s=M.S(d[0]);if(!s)return null;const o=s.obs,b=o.at(-1),a=s.freq==='d'?o.at(-64)||o[0]:s.freq==='w'?o.at(-14)||o[0]:s.freq==='q'?o.at(-2):o.at(-4);if(!a)return null;const u=s.unit;if(u==='yoy'){const dy=b[1]-a[1],f=Math.abs(dy)<.3;return{d,s,h:f?0:Math.sign(dy)*d[1],t:`${M.signed(b[1],1,'%')} from a year ago, ${f?'steady':dy>0?'trending up':'trending down'}`}}const df=b[1]-a[1],pct=!/pct|yoy|level/.test(u),v=pct?(b[1]/a[1]-1)*100:df,flat=Math.abs(v)<(pct?1:.08),h=flat?0:Math.sign(v)*d[1];return{d,s,h,t:flat?'little changed':`${v>0?'up':'down'} ${pct?Math.abs(v).toFixed(1)+'%':Math.abs(v).toFixed(2)+(/pct|yoy/.test(u)?' pts':'')} in 3 months`}};
+const R=X.map(x=>{const h=read(x),w=x[4].map(drive).filter(Boolean);return{x,h,last:h.at(-1),w,net:w.length?w.reduce((a,b)=>a+b.h,0)/w.length:0}});
+const help=[...R].sort((a,b)=>b.net-a.net),best=help[0],worst=help.at(-1);
+const hero=M.heroMarkup({eyebrow:'Sector tracker',title:'Eleven neighborhoods of the stock market',lede:`The market is really eleven groups of companies. The numbers this site tracks are helping ${best.x[0].toLowerCase()} most right now, and hurting ${worst.x[0].toLowerCase()} most.`,chips:[M.chip(`${days.length} sessions recorded`,AC),M.chip('Explained by live data',MID)],cta:['#sectors','See each sector ↓']});
+app.append(hero);const sp=M.S('SP500');const art=M.hero(hero,{accent:AC,motif:'none',nodes:R.map(r=>({key:r.x[0],label:r.x[0],d:Math.sign(r.last||0)})),mood:.8});if(sp)art.ribbon({label:sp.label,series:sp,obs:M.win(sp)},null,'the whole market');
+const W=el('div',{class:'wrap'});app.append(W);
+const col=v=>v>0?UP:v<0?DN:MID,g=el('div',{class:'secs'});
+[...R].sort((a,b)=>b.net-a.net||(b.last??-99)-(a.last??-99)).forEach(r=>{const[n,,pic,what,,tk]=r.x,k=r.net;g.append(el('article',{class:'card sec'},el('span',{class:'art'},M.cardArt(pic,'markets',AC),r.last!=null?el('span',{class:'mv',style:`--c:${col(r.last)}`,text:M.signed(r.last,2,'%')}):null),
+ el('div',{class:'body'},el('h3',{text:n}),el('p',{text:what}),el('div',{class:'lean',role:'img','aria-label':`Tracked numbers ${k>0?'mostly help':k<0?'mostly hurt':'are balanced'}`},el('i',{style:`--c:${col(k)};${k>=0?'left:50%':'right:50%'};width:${Math.max(2,Math.abs(k)*50)}%`})),
+  el('div',{class:'winds'},r.w.map(w=>el('div',{class:'wind',style:`--c:${col(w.h)}`,title:w.d[3]},el('i',{text:w.h>0?'↑':w.h<0?'↓':'='}),el('span',{},el('b',{text:w.d[2]}),' '+w.t),el('span',{style:'color:var(--c);font-weight:650',text:w.h>0?'helps':w.h<0?'hurts':'neutral'})),)),
+  el('details',{},el('summary',{text:'Why, and example companies'}),...r.w.map(w=>el('p',{style:'margin-top:6px',text:`${w.d[2]}: ${w.d[3].charAt(0).toLowerCase()+w.d[3].slice(1)}.`})),el('div',{class:'links',style:'margin-top:8px'},tk.split(',').map(t=>M.ext(t,'https://www.tradingview.com/symbols/'+t+'/')))))))});
+W.append(M.section('sectors','The neighborhoods','What is helping or hurting each one','The badge is the last recorded session. The bar leans blue when the numbers behind a sector are helping and red when they are hurting.',g));
+if(days.length){const cols=`minmax(112px,1.2fr) repeat(${days.length},minmax(58px,1fr))`,mx=3,t=el('div',{class:'heat'});t.append(el('div',{class:'r',style:`grid-template-columns:${cols}`},el('span',{class:'n'}),days.map(b=>el('span',{style:'color:var(--dim)',text:sess(b)}))));
+ R.forEach(r=>t.append(el('div',{class:'r',style:`grid-template-columns:${cols}`},el('span',{class:'n',text:r.x[0]}),r.h.map(v=>v==null?el('span',{style:'background:#111a33;color:#7d8ab0',text:'n/a'}):el('span',{style:`background:rgba(${v>=0?'79,155,255':'240,100,90'},${(.18+.72*Math.min(1,Math.abs(v)/mx)).toFixed(2)});color:#fff;font-weight:650`,text:M.signed(v,1,'%')})))));
+ W.append(M.section('history','Session by session','Who has been winning lately','A new column is added each time the morning brief records sector moves. Blanks are figures the brief could not confirm.',t))}
+M.footer(['Helps and hurts are common rules of thumb applied to live FRED data, not forecasts or recommendations. Companies are examples, not picks. Your notes from the old tracker are still in the Classic terminal.']);
+app.setAttribute('aria-busy','false');
+})();
+</script>
+</body>
+</html>

@@ -6,12 +6,12 @@
 <title>MERLIN | Politics</title>
 <meta name="description" content="Government actions and what they mean for businesses: official sources, policy stories, exposure by industry and a personal bill tracker.">
 <link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
-<link rel="stylesheet" href="assets/hud.css?v=20261221fresh">
+<link rel="stylesheet" href="assets/hud.css?v=20261223s">
 <style>:root{--accent:#8b7bff}</style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/merlin.js?v=20261223s"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
 (async()=>{
@@ -34,7 +34,7 @@ const hero=M.heroMarkup({eyebrow:'Policy & business intelligence',title:'Separat
  lede:'A headline about Washington is only useful once you know three things: what actually changed, whether it is binding yet, and which businesses feel it. Start from the official source every time.',
  chips:[M.chip(brief.length?`${brief.length} policy stories today`:'Official sources first',AC),M.chip('Proposal ≠ law ≠ effective')],cta:['#method','How to read a policy headline ↓']});
 app.append(hero);
-const art=M.hero(hero,{scene:M.SCENES?.politics(Math.min(1,((M.brief?.stories||[]).filter(s=>s.dept==='policy').length)/6)),accent:AC,motif:'capitol',nodes:DESKS.map(d=>({key:d[0],label:d[0].split(/[ ,&]/)[0],d:0})),mood:.5});
+const art=M.hero(hero,{accent:AC,motif:'capitol',nodes:DESKS.map(d=>({key:d[0],label:d[0].split(/[ ,&]/)[0],d:0})),mood:.5});
 const trade=M.S('BOPGSTB');
 if(trade)art.ribbon({label:'US trade balance',series:trade,obs:M.win(trade)},null,'where tariff policy shows up');
 

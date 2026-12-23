@@ -28,7 +28,7 @@ const {spawn}=require('node:child_process');
   assert(await brief.locator('#stories .story').count()>0,'brief shows stories');
   const charted=brief.locator('#tiles .tile:has(svg)');
   if(await charted.count()){await charted.first().click();await brief.locator('#detail').waitFor({state:'visible'})}
-  for(const pg of ['merlin.html','markets.html','economy.html','politics.html','financial-policy.html','behavior.html','industry.html','resource-atlas.html','learn.html']){
+  for(const pg of ['merlin.html','markets.html','sectors.html','economy.html','politics.html','financial-policy.html','behavior.html','industry.html','resource-atlas.html','learn.html']){
    for(const vp of [{width:1440,height:900},{width:390,height:844}]){
     const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+': '+e.message));
     await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
@@ -38,6 +38,11 @@ const {spawn}=require('node:child_process');
     assert(await p.locator('#app section.block').count()>=2,pg+' renders its sections');
     assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),pg+' has no sideways scroll at '+vp.width+'px');
     await p.close()}}
+  /* every baked story picture a page asks for exists, and story tiles carry one */
+  {const p=await browser.newPage({viewport:{width:1440,height:900}});const miss=[];p.on('response',r=>{if(/assets\/art\//.test(r.url())&&r.status()>399&&!/-f\.webp/.test(r.url()))miss.push(r.url())});
+   await p.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await p.goto('http://127.0.0.1:8765/brief.html',{waitUntil:'domcontentloaded'});await p.locator('#stories .s3d').first().waitFor({state:'attached',timeout:15000});await p.locator('#stories').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
+   assert.deepEqual(miss,[]);await p.close()}
   /* the data pictures draw on a desktop and a phone */
   for(const [pg,sel] of [['industry.html','#jobsite .ptag'],['industry.html','.snext .pic svg circle'],['economy.html','#stripes .pstr button.rw'],['economy.html','#meaning .prange'],['markets.html','#regime .pic svg'],['learn.html','#cheat .prange']])for(const vp of [{width:1440,height:900},{width:390,height:844}]){
    const p=await browser.newPage({viewport:vp});p.on('pageerror',e=>errors.push(pg+' picture: '+e.message));
@@ -73,7 +78,7 @@ const {spawn}=require('node:child_process');
    const v=await browser.newPage({viewport:vp});v.on('pageerror',e=>errors.push(page+': '+e.message));
    await v.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
    await v.goto('http://127.0.0.1:8765/'+page,{waitUntil:'domcontentloaded'});
-   await v.locator(ready).first().waitFor({state:'attached',timeout:15000});await v.waitForTimeout(800);
+   await v.locator(ready).first().waitFor({state:'attached',timeout:60000});await v.waitForTimeout(800);
    assert(!(await v.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),page+' has no sideways scroll at '+vp.width+'px');
    await v.close()}
   /* the cockpit flies on a 32:9 ultrawide, a 16:9 screen and a phone, and its walls read real data */

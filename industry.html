@@ -6,12 +6,12 @@
 <title>MERLIN | Industry</title>
 <meta name="description" content="Supply chains, representative companies and possible bottlenecks across 20 industries, with a construction spotlight.">
 <link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
-<link rel="stylesheet" href="assets/hud.css?v=20261221fresh">
+<link rel="stylesheet" href="assets/hud.css?v=20261223s">
 <style>:root{--accent:#f59e0b}</style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/merlin.js?v=20261223s"></script>
 <script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script src="assets/supplymap.js?v=20261223d"></script>
@@ -31,7 +31,7 @@ const hero=M.heroMarkup({eyebrow:'Industry intelligence',title:'Explore the inve
  chips:[M.chip('20 industries',AC),M.chip('Illustrative, not recommendations')],cta:['#supplymap','See what is a problem today ↓']});
 app.append(hero);
 const G=(id,n=12)=>{const s=M.S(id)?.obs;if(!s||s.length<=n)return null;return(s.at(-1)[1]/s.at(-1-n)[1]-1)*100},C=v=>Math.max(0,Math.min(1,v));
-const art=M.hero(hero,{scene:M.SCENES?.industry(C(.4+(G('TTLCONS')??2)/10)),accent:AC,motif:'skyline',nodes:IND.slice(0,9).map(x=>({key:x.name,label:x.name,d:0})),mood:.5});
+const art=M.hero(hero,{accent:AC,motif:'skyline',nodes:IND.slice(0,9).map(x=>({key:x.name,label:x.name,d:0})),mood:.5});
 const cons=M.S('TTLCONS');if(cons)art.ribbon({label:cons.label,series:cons,obs:M.win(cons)},null,'total US construction spending');
 
 const W=el('div',{class:'wrap'});app.append(W);

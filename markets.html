@@ -6,12 +6,12 @@
 <title>MERLIN | Markets &amp; Portfolio</title>
 <meta name="description" content="Markets, risk, rates and portfolio evidence, from official data.">
 <link rel="stylesheet" href="assets/merlin.css?v=20261217warp">
-<link rel="stylesheet" href="assets/hud.css?v=20261221fresh">
+<link rel="stylesheet" href="assets/hud.css?v=20261223s">
 <style>:root{--accent:#38bdf8}</style>
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261222a"></script>
+<script src="assets/merlin.js?v=20261223s"></script>
 <script src="assets/pictures.js?v=20261223a"></script>
 <script src="assets/scenes.js?v=20261217scene"></script>
 <script>
@@ -97,13 +97,14 @@ const secBox=el('div',{class:'bars'});const secs=(M.brief?.sectors||[]).map(x=>(
 secs.forEach(x=>secBox.append(el('div',{class:'brow',tabindex:'0',title:`${x.n}: ${M.signed(x.v)}%`},el('span',{text:x.n}),el('span',{class:'track'},el('span',{class:'fill '+(x.v<0?'neg':'pos'),style:`width:${Math.max(.6,Math.abs(x.v)/smax*50)}%`})),el('b',{class:'num',text:M.signed(x.v,2,'%')}))));
 const pairs=[['Value retail','WMT,COST,DG,TJX','Luxury retail','LVMUY,HESAY,PPRUY,CFRUY'],['Food at home','KR,CPB,GIS','Dining out','MCD,CMG,DRI'],['Value footwear','SHOO,CROX','Premium footwear','DECK,ONON,NKE'],['Defensive staples','PG,CL,KO','Discretionary goods','AMZN,BBY,HD'],['Defensive utilities','NEE,DUK,SO','Cyclical industrials','CAT,DE,CMI']];
 const tv=t=>el('a',{href:`https://www.tradingview.com/symbols/${encodeURIComponent(t)}/`,target:'_blank',rel:'noopener noreferrer',text:t});
+W.append(el('p',{},el('a',{class:'cta',href:'sectors.html',text:'Open the new sector tracker →'})));
 W.append(M.section('sectors','Sector rotation','Who led, who lagged, and what consumers are choosing',M.brief?.sectorNote||'',
  el('div',{class:'two'},el('div',{class:'panel'},el('h3',{text:'Sector funds, last session'}),el('p',{class:'note',text:'Price change, not fund flows.'}),secs.length?secBox:el('p',{class:'note',text:'Sector data arrives with the Morning Brief.'})),
   el('div',{class:'panel'},el('h3',{text:'Consumer trade-down baskets'}),el('p',{class:'note',text:'Compare each pair to see whether shoppers are trading down. Stock returns reflect expectations, not actual spending.'}),el('div',{style:'display:grid;gap:12px'},pairs.map(([a,at,b,bt])=>el('div',{style:'display:grid;gap:4px'},el('b',{text:`${a} vs ${b}`,style:'font-size:14.5px'}),el('div',{class:'card',style:'border:0;background:none'},el('div',{class:'links'},at.split(',').map(tv),el('span',{class:'small',text:'vs',style:'align-self:center'}),bt.split(',').map(tv))))))))));
 
 /* tools in the classic terminal */
-const tools=[['watch','Watchlist','Track your research names and theses.'],['opportunity','Stock screener','Screen US equities with market context.'],['portfolio','My portfolio','Private allocation snapshot, stored in your browser.'],['gov','Government trading','Congressional disclosures and an anomaly scanner.'],['stockTracker','Sector stock tracker','Build a research universe by sector.'],['lab','Investment lab','Company discovery gallery and theme research.'],['dislocations','Market dislocations','Drawdowns, breadth and unusual moves.'],['institution','Institutional intelligence','13F and insider filing sources.'],['technical','Technical analysis','Interactive charting and indicators.'],['leaders','Market leaders','Institutional outlooks and research sources.'],['money','Capital radar','Cross-asset capital movement.']];
-W.append(M.section('tools','Research tools','Interactive tools','These open in the Classic terminal.',el('div',{class:'cards'},tools.map(([h,t,d],i)=>el('a',{class:'card',href:'index.html#'+h,style:'text-decoration:none'},el('span',{class:'art'},M.cardArt(t,'idea','#38bdf8',i)),el('div',{class:'body'},el('p',{class:'tag',text:'Classic terminal'}),el('h3',{text:t+' ↗'}),el('p',{text:d})))))));
+const tools=[['watch','Watchlist','Track your research names and theses.'],['opportunity','Stock screener','Screen US equities with market context.'],['portfolio','My portfolio','Private allocation snapshot, stored in your browser.'],['gov','Government trading','Congressional disclosures and an anomaly scanner.'],['lab','Investment lab','Company discovery gallery and theme research.'],['dislocations','Market dislocations','Drawdowns, breadth and unusual moves.'],['institution','Institutional intelligence','13F and insider filing sources.'],['technical','Technical analysis','Interactive charting and indicators.'],['leaders','Market leaders','Institutional outlooks and research sources.'],['money','Capital radar','Cross-asset capital movement.']];
+W.append(M.section('tools','Research tools','Interactive tools','These open in the Classic terminal, the older version of the site.',el('div',{class:'cards'},tools.map(([h,t,d],i)=>el('a',{class:'card',href:'index.html#'+h,style:'text-decoration:none'},el('span',{class:'art'},M.cardArt(t,'idea','#38bdf8',i)),el('div',{class:'body'},el('p',{class:'tag',text:'Classic terminal'}),el('h3',{text:t+' ↗'}),el('p',{text:d})))))));
 
 /* official releases */
 const rel=el('div',{class:'releases'});W.append(M.section('releases','From the regulators','Latest Federal Reserve and SEC releases','Collected automatically from official feeds.',rel));
