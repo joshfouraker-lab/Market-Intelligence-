@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T18:00:42.813830+00:00",
+ "generated": "2026-12-23T18:49:06.427121+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,11 +18,11 @@
    "hormuz": false
   },
   {
-   "title": "Deadly Russian strike on Kyiv damages residential buildings and a school",
-   "summary": "The BBC's Paul Adams is in Kyiv, where a Russian missile has damaged residential buildings and a nearby kindergarten.",
-   "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
+   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+   "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+   "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-23T14:08:12+00:00",
+   "published": "2026-12-23T18:43:15+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -32,11 +32,11 @@
    "hormuz": false
   },
   {
-   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-   "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-   "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+   "title": "Deadly Russian strike on Kyiv damages residential buildings and a school",
+   "summary": "The BBC's Paul Adams is in Kyiv, where a Russian missile has damaged residential buildings and a nearby kindergarten.",
+   "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-23T13:37:26+00:00",
+   "published": "2026-12-23T14:08:12+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -61,7 +61,7 @@
   },
   {
    "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
-   "summary": "Brent crude slips 3.6% on Wednesday morning to $90.51 a barrel, bringing five-day run of rising prices to end The price of oil has fallen after Donald Trump said there were no \u201cimmediate\u201d plans for US military action against Iran, and there",
+   "summary": "Brent crude slips about 3% to $91.01 a barrel, bringing five-day run of rising prices to end The price of oil has fallen after Donald Trump said there were no \u201cimmediate\u201d plans for US military action against Iran, and there are forecasts of",
    "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
    "source": "Guardian",
    "published": "2026-12-23T14:22:17+00:00",
@@ -200,8 +200,8 @@
    "hormuz": false
   },
   {
-   "title": "US contractor missing for more than four years is dead according to DNA provided by Taliban",
-   "summary": "Mahmood Habibi was detained in 2022 but Taliban had previously refused to acknowledge they were holding him captive An Afghan American contractor who was missing for more than four years is dead, the US government said Wednesday, after the ",
+   "title": "US contractor missing since 2022 is dead according to DNA provided by Taliban",
+   "summary": "Taliban had previously refused to acknowledge they were holding Mahmood Habibi captive An Afghan American contractor who was missing for more than four years is dead, the US government said on Wednesday, after the Taliban provided genetic m",
    "url": "https://www.theguardian.com/world/2026/dec/23/missing-contractor-dead-taliban",
    "source": "Guardian",
    "published": "2026-12-23T17:07:29+00:00",
