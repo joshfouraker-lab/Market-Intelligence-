@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T16:24:03.203863+00:00",
+ "generated": "2026-12-23T17:22:10.313929+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -8,7 +8,7 @@
    "summary": "Missile and drone strikes launched hours before Moscow and Kyiv scheduled to begin first of three holiday ceasefires Russia pounded Ukraine with missiles and drones overnight and into Wednesday afternoon, plunging Kyiv into darkness and kil",
    "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
    "source": "Guardian",
-   "published": "2026-12-23T14:07:25+00:00",
+   "published": "2026-12-23T17:06:09+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -131,7 +131,7 @@
   },
   {
    "title": "US military kills two people in strike on alleged drug boat in Caribbean",
-   "summary": "Latest attack brings number of people killed in boat strikes to at least 259 since Trump administration began targeting \u2018narco-terrorists\u2019 in 2025 The US military said it killed two people in a strike Tuesday on a small boat in the Caribbea",
+   "summary": "Latest attack brings number killed in boat strikes to at least 259 since Trump administration began campaign in 2025 The US military said it killed two people in a strike on Tuesday on a small boat in the Caribbean Sea, continuing the Trump",
    "url": "https://www.theguardian.com/us-news/2026/dec/23/us-military-caribbean-drug-boat-strike-pentagon",
    "source": "Guardian",
    "published": "2026-12-23T13:35:13+00:00",
@@ -158,20 +158,6 @@
    "hormuz": false
   },
   {
-   "title": "Houthis and Yemen government trade blame after strike kills 17",
-   "summary": "The Houthis say Saudi aircraft bombed a camp of civilians, but the government says a Houthi ballistic missile hit the area.",
-   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-22T17:11:51+00:00",
-   "place": "Red Sea",
-   "lat": 15.5,
-   "lon": 41.5,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Sudan and Ethiopia: Is a broader war looming at the Horn of Africa?",
    "summary": "Power moves on the Horn of Africa threaten to rattle the entire region. The lay of the land looks much like a complex game of chess, with the Sudan war seemingly drawing its neighbor Ethiopia into a wider conflict.",
    "url": "https://www.dw.com/en/sudan-and-ethiopia-is-a-broader-war-looming-at-the-horn-of-africa/a-80270800?maca=en-rss-en-world-4025-rdf",
@@ -180,20 +166,6 @@
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Iran blames US for deadly drone strike in Iraq",
-   "summary": "The US has not yet commented on the accusation that it struck a car in southern Iraq on Monday, killing three Iranians and an Iraqi.",
-   "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-22T12:47:13+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
    "score": 10,
    "tone": "bad",
    "kind": "conflict",
@@ -214,6 +186,34 @@
    "hormuz": false
   },
   {
+   "title": "War, upsets and upheaval: Defining geopolitical moments of 2026",
+   "summary": "From the war in Iran to electoral results around the world, here's a look back at the events that have transpired over 2026.",
+   "url": "https://www.cnbc.com/2026/12/21/top-geopolitics-moments-2026.html",
+   "source": "CNBC",
+   "published": "2026-12-21T07:22:50+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "US contractor missing for more than four years is dead according to DNA provided by Taliban",
+   "summary": "Mahmood Habibi was detained in 2022 but Taliban had previously refused to acknowledge they were holding him captive An Afghan American contractor who was missing for more than four years is dead, the US government said Wednesday, after the ",
+   "url": "https://www.theguardian.com/world/2026/dec/23/missing-contractor-dead-taliban",
+   "source": "Guardian",
+   "published": "2026-12-23T17:07:29+00:00",
+   "place": "Afghanistan",
+   "lat": 34,
+   "lon": 66,
+   "score": 8,
+   "tone": "mixed",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "Hezbollah supporters cripple traffic in Beirut with roadblock protests",
    "summary": "Beirut is gripped by mounting unrest, with roadblocks, burning tires and escalating political tensions",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/hezbollah-supporters-cripple-traffic-in-beirut-with-roadblock-protests?traffic_source=rss",
@@ -225,20 +225,6 @@
    "score": 7,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
-   "summary": "A Pakistani attack in Afghanistan has killed 12 people, mostly women and children, according to the Taliban government.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-23T10:27:45+00:00",
-   "place": "Pakistan",
-   "lat": 30,
-   "lon": 70,
-   "score": 7,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -256,6 +242,34 @@
    "hormuz": false
   },
   {
+   "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+   "summary": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
+   "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-23T16:56:28+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "People in Lebanon adapt to protests and road closures",
+   "summary": "People in Lebanon are affected by road closures as pro-Hezbollah protests enter their fourth week.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/people-in-lebanon-adapt-to-protests-and-road-closures?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T16:38:11+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "Ukrainians shelter in Kyiv\u2019s metro station before Christmas ceasefire",
    "summary": "Footage shows Ukrainians taking shelter in a Kyiv metro station during an air raid alert on Wednesday",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/ukrainians-shelter-in-kyivs-metro-station-before-christmas-ceasefire?traffic_source=rss",
@@ -267,20 +281,6 @@
    "score": 6,
    "tone": "good",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
-   "summary": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
-   "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-23T13:25:05+00:00",
-   "place": "Lebanon",
-   "lat": 33.9,
-   "lon": 35.8,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
