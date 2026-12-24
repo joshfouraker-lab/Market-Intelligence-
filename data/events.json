@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T22:43:04.517263+00:00",
+ "generated": "2026-12-24T23:25:30.607944+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -60,11 +60,11 @@
    "hormuz": false
   },
   {
-   "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+   "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
    "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
    "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-24T21:22:33+00:00",
+   "published": "2026-12-24T23:14:29+00:00",
    "place": "United States",
    "lat": 39,
    "lon": -98,
