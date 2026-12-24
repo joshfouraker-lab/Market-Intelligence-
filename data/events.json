@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T11:48:51.979593+00:00",
+ "generated": "2026-12-24T12:54:31.682609+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,20 +18,6 @@
    "hormuz": false
   },
   {
-   "title": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
-   "summary": "Trump calls the 48-hour truce a step towards peace and urges both sides to 'fully honour their commitments'.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T05:45:04+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 19,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "US-China trade \u2018truce\u2019 extended amid chip law tension | First Thing",
    "summary": "Bill aimed at blocking Beijing\u2019s access to US-manufactured AI tech risks derailing extended agreement. Plus put your tin-foil hats on for the conspiracy theories that ran amok in the US this year Good morning. The United States and China ha",
    "url": "https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia",
@@ -42,6 +28,20 @@
    "lon": 105,
    "score": 17,
    "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce \u2013 Europe live",
+   "summary": "Zelenskyy says 48-hour cessation should be extended to two weeks and \u2018it would be even better not to return to war\u2019 Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slain soldiers in an exchange with Russi",
+   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+   "source": "Guardian",
+   "published": "2026-12-24T12:42:38+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 15,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -88,20 +88,6 @@
    "hormuz": false
   },
   {
-   "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce \u2013 Europe live",
-   "summary": "Zelenskyy says 48-hour cessation should be extended to two weeks and \u2018it would be even better not to return to war\u2019 Zelenskyy calls for two-week Christmas ceasefire UK prime minister Andy Burnham has joined the leaders of four other Europea",
-   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-24T11:22:13+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 12,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "What\u2019s an FP-7, Ukraine\u2019s first locally produced ballistic missile?",
    "summary": "President Zelenskyy lauds Ukraine's FP-7 missile success as a pivotal advancement in the nation's defence capabilities.",
    "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
@@ -144,6 +130,20 @@
    "hormuz": false
   },
   {
+   "title": "Turkiye begins transfer of Russian S-400 missile systems",
+   "summary": "Ankara says the process of lifting US sanctions can take place once the transfer is completed.",
+   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T11:43:44+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
    "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
    "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
@@ -166,20 +166,6 @@
    "place": "Gaza",
    "lat": 31.4,
    "lon": 34.4,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
-   "summary": "Houthis claim attacks on 3 energy sites in Saudi Arabia after strikes hit Sanaa, al-Jawf, Taiz, Saada, Ibb, Dhale, Lahj.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T04:36:40+00:00",
-   "place": "Red Sea",
-   "lat": 15.5,
-   "lon": 41.5,
    "score": 11,
    "tone": "bad",
    "kind": "conflict",
@@ -228,16 +214,16 @@
    "hormuz": false
   },
   {
-   "title": "Ukraine and European allies call for 48-hour truce to extend into January",
-   "summary": "Kyiv, along with several nations including the UK and France, propose a current ceasefire is extended for two weeks - if not longer.",
-   "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+   "title": "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
+   "summary": "Authorities say a two-day Christmas ceasefire between Russia and Ukraine appears to be holding.",
+   "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-24T10:53:36+00:00",
+   "published": "2026-12-24T12:22:55+00:00",
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
    "score": 9,
-   "tone": "good",
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
