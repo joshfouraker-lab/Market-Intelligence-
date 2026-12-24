@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T16:20:13.094600+00:00",
+ "generated": "2026-12-24T17:06:31.359672+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -60,6 +60,20 @@
    "hormuz": false
   },
   {
+   "title": "Zelenskyy and European leaders call for ceasefire extension as Ukraine and Russia accuse each other of violations",
+   "summary": "Proposal for extension of 48-hour Christmas truces comes as each side says the other has carried out military attacks The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with R",
+   "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+   "source": "Guardian",
+   "published": "2026-12-24T13:52:43+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 12,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
    "summary": "Brent crude slips about 3% to $91.01 a barrel, bringing five-day run of rising prices to end The price of oil has fallen after Donald Trump said there were no \u201cimmediate\u201d plans for US military action against Iran, and there are forecasts of",
    "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
@@ -93,20 +107,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
    "source": "Al Jazeera",
    "published": "2026-12-24T11:43:44+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-   "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
-   "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-   "source": "NPR",
-   "published": "2026-12-24T11:30:18+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
