@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T19:56:43.420748+00:00",
+ "generated": "2026-12-24T20:40:43.678386+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -223,20 +223,6 @@
    "lat": 39,
    "lon": -98,
    "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Drone strikes hit vehicles in former Kataib Hezbollah stronghold in Iraq",
-   "summary": "Iraqi gov't reports 'explosion' in Jurf al-Sakhar while security sources say Kataib Hezbollah members killed.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T19:36:19+00:00",
-   "place": "Iraq",
-   "lat": 33.2,
-   "lon": 43.7,
-   "score": 8,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
