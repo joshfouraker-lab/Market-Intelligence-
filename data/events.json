@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:31:27.710252+00:00",
+ "generated": "2026-12-24T16:20:13.094600+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -56,20 +56,6 @@
    "lon": 34.4,
    "score": 13,
    "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "What\u2019s an FP-7, Ukraine\u2019s first locally produced ballistic missile?",
-   "summary": "President Zelenskyy lauds Ukraine's FP-7 missile success as a pivotal advancement in the nation's defence capabilities.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T08:25:13+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 12,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -172,6 +158,20 @@
    "hormuz": false
   },
   {
+   "title": "Two Indian crew missing after tankers struck off Oman coast",
+   "summary": "Iran's military officials say at least three tankers struck naval mines in the Strait of Hormuz on Thursday.",
+   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T16:04:11+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": true
+  },
+  {
    "title": "Ukraine and European allies call for 48-hour truce to extend into January",
    "summary": "Kyiv, along with several nations including the UK and France, propose a current ceasefire is extended for two weeks - if not longer.",
    "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
@@ -191,6 +191,20 @@
    "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "published": "2026-12-24T12:22:55+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Nobel Peace Prize laureate discusses Christmas in Ukraine amid ongoing war",
+   "summary": "NPR's Leila Fadel speaks with Nobel Peace Prize laureate Oleksandra Matviichuk about how Ukrainians are marking another Christmas under Russia's full-scale invasion.",
+   "url": "https://www.npr.org/2026/12/24/nx-s1-6089999/nobel-peace-prize-laureate-discusses-christmas-in-ukraine-amid-ongoing-war",
+   "source": "NPR",
+   "published": "2026-12-24T09:46:00+00:00",
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
