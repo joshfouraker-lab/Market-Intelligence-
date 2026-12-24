@@ -1,28 +1,14 @@
 {
- "generated": "2026-12-24T13:59:12.859236+00:00",
+ "generated": "2026-12-24T14:49:39.276733+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
-   "title": "Deadly strike on Kyiv damages homes and school ahead of ceasefire",
-   "summary": "The BBC's Paul Adams is in Kyiv, where a Russian missile has damaged residential buildings and a nearby kindergarten.",
-   "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-23T14:08:12+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 20,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Russia has violated Christmas ceasefire but most parts are \u2018calm\u2019, says Zelenskyy \u2013 Europe live",
+   "title": "Russia has violated Christmas ceasefire but most parts are \u2018calm\u2019, says Zelenskyy \u2013 as it happened",
    "summary": "Ukrainian leader says there have been no missile attacks but accuses Moscow of artillery shelling and munitions dropped from drones Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slain soldiers in an exc",
    "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
    "source": "Guardian",
-   "published": "2026-12-24T13:34:11+00:00",
+   "published": "2026-12-24T14:06:53+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -32,17 +18,17 @@
    "hormuz": false
   },
   {
-   "title": "US-China trade \u2018truce\u2019 extended amid chip law tension | First Thing",
-   "summary": "Bill aimed at blocking Beijing\u2019s access to US-manufactured AI tech risks derailing extended agreement. Plus put your tin-foil hats on for the conspiracy theories that ran amok in the US this year Don\u2019t already get First Thing in your inbox?",
-   "url": "https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia",
-   "source": "Guardian",
-   "published": "2026-12-24T10:41:57+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 17,
-   "tone": "good",
-   "kind": "conflict",
+   "title": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
+   "summary": "The 40-year-old campaigned against sanctions though he was more critical of Zimbabwe's president of late.",
+   "url": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T12:35:23+00:00",
+   "place": "South Africa",
+   "lat": -30.6,
+   "lon": 22.9,
+   "score": 13,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -214,6 +200,20 @@
    "hormuz": false
   },
   {
+   "title": "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
+   "summary": "Authorities say a two-day Christmas ceasefire between Russia and Ukraine appears to be holding.",
+   "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T12:22:55+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
    "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
    "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
@@ -253,6 +253,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "US and China agree to extend trade truce by six months",
+   "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
+   "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T14:25:11+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
    "hormuz": false
   },
   {
