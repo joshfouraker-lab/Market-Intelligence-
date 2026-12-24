@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T21:20:57.457998+00:00",
+ "generated": "2026-12-24T21:57:22.175951+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -55,6 +55,34 @@
    "lat": 31.4,
    "lon": 34.4,
    "score": 13,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+   "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+   "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T21:22:33+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 12,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
+   "summary": "A family tells the BBC's Paul Adams how the Christmas truce brings little reprieve for the war-weary city of Sumy.",
+   "url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T19:53:56+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 12,
    "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
@@ -172,20 +200,6 @@
    "hormuz": true
   },
   {
-   "title": "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
-   "summary": "Authorities say a two-day Christmas ceasefire between Russia and Ukraine appears to be holding.",
-   "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-24T12:22:55+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Nobel Peace Prize laureate discusses Christmas in Ukraine amid ongoing war",
    "summary": "NPR's Leila Fadel speaks with Nobel Peace Prize laureate Oleksandra Matviichuk about how Ukrainians are marking another Christmas under Russia's full-scale invasion.",
    "url": "https://www.npr.org/2026/12/24/nx-s1-6089999/nobel-peace-prize-laureate-discusses-christmas-in-ukraine-amid-ongoing-war",
@@ -214,20 +228,6 @@
    "hormuz": false
   },
   {
-   "title": "Trump, Eisenkot signal new approach to war. And, what to expect from holiday travel",
-   "summary": "Trump and Eisenkot say they don't plan to strike Iran any time soon. And, a major winter storm will complicate what FAA says may be the busiest Christmas travel week in decades.",
-   "url": "https://www.npr.org/2026/12/23/g-s1-160904/up-first-newsletter-trump-gadi-eisenkot-american-red-cross-holiday-travel",
-   "source": "NPR",
-   "published": "2026-12-23T12:14:37+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
    "summary": "Rosebank oil field in the North Sea has become a test of how governments balance the economy and climate change.",
    "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
@@ -242,16 +242,16 @@
    "hormuz": false
   },
   {
-   "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
-   "summary": "Zelenskyy and EU call for short pauses to become long-term peace.",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T20:19:29+00:00",
+   "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+   "summary": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
+   "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T20:56:02+00:00",
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
    "score": 6,
-   "tone": "good",
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
