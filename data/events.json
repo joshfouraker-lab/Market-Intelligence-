@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T19:12:23.125695+00:00",
+ "generated": "2026-12-24T19:56:43.420748+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -102,11 +102,11 @@
    "hormuz": false
   },
   {
-   "title": "Turkiye begins transfer of Russian S-400 missile systems",
-   "summary": "Ankara says the process of lifting US sanctions can take place once the transfer is completed.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/turkiye-begins-transfer-of-russian-s-400-missile-systems?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T11:43:44+00:00",
+   "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
+   "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+   "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
+   "source": "NPR",
+   "published": "2026-12-24T11:30:18+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -228,6 +228,20 @@
    "hormuz": false
   },
   {
+   "title": "Drone strikes hit vehicles in former Kataib Hezbollah stronghold in Iraq",
+   "summary": "Iraqi gov't reports 'explosion' in Jurf al-Sakhar while security sources say Kataib Hezbollah members killed.",
+   "url": "https://www.aljazeera.com/news/2026/12/24/drone-strikes-hit-vehicles-in-former-kataib-hezbollah-stronghold-in-iraq?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T19:36:19+00:00",
+   "place": "Iraq",
+   "lat": 33.2,
+   "lon": 43.7,
+   "score": 8,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
    "summary": "Rosebank oil field in the North Sea has become a test of how governments balance the economy and climate change.",
    "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
@@ -239,6 +253,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Three killed, several injured in Damascus taxi explosion",
+   "summary": "At least three people were killed and seven others injured when a taxi exploded near a security checkpoint.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/three-killed-several-injured-in-damascus-taxi-explosion?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T19:28:18+00:00",
+   "place": "Syria",
+   "lat": 35,
+   "lon": 38.5,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
