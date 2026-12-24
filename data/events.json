@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T20:40:43.678386+00:00",
+ "generated": "2026-12-24T21:20:57.457998+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -239,6 +239,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Could temporary ceasefires lead to lasting peace in Ukraine?",
+   "summary": "Zelenskyy and EU call for short pauses to become long-term peace.",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/24/could-temporary-ceasefires-lead-to-lasting-peace-in-ukraine?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T20:19:29+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
    "hormuz": false
   },
   {
