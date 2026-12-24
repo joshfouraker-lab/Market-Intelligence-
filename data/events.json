@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:54:31.682609+00:00",
+ "generated": "2026-12-24T13:59:12.859236+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,8 +18,22 @@
    "hormuz": false
   },
   {
+   "title": "Russia has violated Christmas ceasefire but most parts are \u2018calm\u2019, says Zelenskyy \u2013 Europe live",
+   "summary": "Ukrainian leader says there have been no missile attacks but accuses Moscow of artillery shelling and munitions dropped from drones Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slain soldiers in an exc",
+   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+   "source": "Guardian",
+   "published": "2026-12-24T13:34:11+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 19,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "US-China trade \u2018truce\u2019 extended amid chip law tension | First Thing",
-   "summary": "Bill aimed at blocking Beijing\u2019s access to US-manufactured AI tech risks derailing extended agreement. Plus put your tin-foil hats on for the conspiracy theories that ran amok in the US this year Good morning. The United States and China ha",
+   "summary": "Bill aimed at blocking Beijing\u2019s access to US-manufactured AI tech risks derailing extended agreement. Plus put your tin-foil hats on for the conspiracy theories that ran amok in the US this year Don\u2019t already get First Thing in your inbox?",
    "url": "https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia",
    "source": "Guardian",
    "published": "2026-12-24T10:41:57+00:00",
@@ -28,20 +42,6 @@
    "lon": 105,
    "score": 17,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce \u2013 Europe live",
-   "summary": "Zelenskyy says 48-hour cessation should be extended to two weeks and \u2018it would be even better not to return to war\u2019 Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slain soldiers in an exchange with Russi",
-   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-24T12:42:38+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 15,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -56,20 +56,6 @@
    "lon": 105,
    "score": 13,
    "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "US and China agree to extend trade truce for another six months",
-   "summary": "Busan agreement, which keeps tariff rate low and eases export restrictions, now to expire in July 2027 The United States and China have agreed to extend a trade truce for another six months, the Trump administration announced on Wednesday, ",
-   "url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce",
-   "source": "Guardian",
-   "published": "2026-12-23T22:48:12+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 13,
-   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -214,16 +200,30 @@
    "hormuz": false
   },
   {
-   "title": "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
-   "summary": "Authorities say a two-day Christmas ceasefire between Russia and Ukraine appears to be holding.",
-   "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
+   "title": "Ukraine and European allies call for 48-hour truce to extend into January",
+   "summary": "Kyiv, along with several nations including the UK and France, propose a current ceasefire is extended for two weeks - if not longer.",
+   "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-24T12:22:55+00:00",
+   "published": "2026-12-24T13:27:00+00:00",
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
    "score": 9,
-   "tone": "mixed",
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+   "summary": "The U.S. and China agreed to extend their trade truce through July 10, as President Donald Trump weighs legislation tightening AI chip export controls.",
+   "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "source": "CNBC",
+   "published": "2026-12-23T22:12:49+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 9,
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -270,20 +270,6 @@
    "hormuz": false
   },
   {
-   "title": "Chilean police clash with protestors over copper mine spill",
-   "summary": "Chilean police used water cannons against protesters demonstrating outside Anglo American\u2019s offices in Santiago.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/chilean-police-clash-with-protestors-over-copper-mine-spill?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T06:55:16+00:00",
-   "place": "Chile",
-   "lat": -33.4,
-   "lon": -70.6,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
    "summary": "Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
    "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
@@ -295,34 +281,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "As famine looms, the people of the world's youngest nation are losing hope",
-   "summary": "Facing drought, conflict and aid cuts, the people of South Sudan need food. They need healthcare. It is becoming impossible to find these essential elements of life.",
-   "url": "https://www.npr.org/2026/12/22/g-s1-159952/famine-healthcare-south-sudan",
-   "source": "NPR",
-   "published": "2026-12-22T14:43:21+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 6,
-   "tone": "mixed",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Iran-US conflict: Will tensions escalate again in 2027?",
-   "summary": "Tehran is preparing for a prolonged confrontation with the Trump administration as economic pressure mounts. Could the US blockade force Iran into a deal, or trigger another round of military escalation?",
-   "url": "https://www.dw.com/en/iran-us-conflict-will-tensions-escalate-again-in-2027/a-80277524?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-22T14:39:00+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
