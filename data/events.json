@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T10:55:40.583656+00:00",
+ "generated": "2026-12-24T11:48:51.979593+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -32,20 +32,6 @@
    "hormuz": false
   },
   {
-   "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
-   "summary": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
-   "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-24T08:44:03+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 18,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "US-China trade \u2018truce\u2019 extended amid chip law tension | First Thing",
    "summary": "Bill aimed at blocking Beijing\u2019s access to US-manufactured AI tech risks derailing extended agreement. Plus put your tin-foil hats on for the conspiracy theories that ran amok in the US this year Good morning. The United States and China ha",
    "url": "https://www.theguardian.com/us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia",
@@ -55,20 +41,6 @@
    "lat": 35,
    "lon": 105,
    "score": 17,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce \u2013 Europe live",
-   "summary": "Zelenskyy says 48-hour cessation should be extended to two weeks and \u2018it would be even better not to return to war\u2019 Zelenskyy calls for two-week Christmas ceasefire The Kremlin said no other agreements have been made after Ukraine called fo",
-   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-24T10:37:20+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 13,
    "tone": "good",
    "kind": "conflict",
    "hormuz": false
@@ -116,6 +88,20 @@
    "hormuz": false
   },
   {
+   "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce \u2013 Europe live",
+   "summary": "Zelenskyy says 48-hour cessation should be extended to two weeks and \u2018it would be even better not to return to war\u2019 Zelenskyy calls for two-week Christmas ceasefire UK prime minister Andy Burnham has joined the leaders of four other Europea",
+   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
+   "source": "Guardian",
+   "published": "2026-12-24T11:22:13+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 12,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "What\u2019s an FP-7, Ukraine\u2019s first locally produced ballistic missile?",
    "summary": "President Zelenskyy lauds Ukraine's FP-7 missile success as a pivotal advancement in the nation's defence capabilities.",
    "url": "https://www.aljazeera.com/news/2026/12/24/whats-an-fp-7-ukraines-first-indigenously-produced-ballistic-missile?traffic_source=rss",
@@ -158,15 +144,15 @@
    "hormuz": false
   },
   {
-   "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
-   "summary": "The year-end party meeting follows an active year of North Korean military demonstrations including tests of intermediate-range missiles designed to overwhelm missile defenses in South Korea and Japan.",
-   "url": "https://www.npr.org/2026/12/22/g-s1-160808/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027",
+   "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
+   "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+   "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
    "source": "NPR",
-   "published": "2026-12-22T13:13:23+00:00",
-   "place": "North Korea",
-   "lat": 40,
-   "lon": 127,
-   "score": 12,
+   "published": "2026-12-24T11:30:18+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -242,16 +228,16 @@
    "hormuz": false
   },
   {
-   "title": "Why I find little comfort in the Christmas truce in Ukraine",
-   "summary": "Even on days when the fighting stops, we cannot escape the memories of war or the fear of what comes next.",
-   "url": "https://www.aljazeera.com/opinions/2026/12/24/why-i-find-little-comfort-in-the-christmas-truce-in-ukraine?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T06:46:27+00:00",
+   "title": "Ukraine and European allies call for 48-hour truce to extend into January",
+   "summary": "Kyiv, along with several nations including the UK and France, propose a current ceasefire is extended for two weeks - if not longer.",
+   "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-24T10:53:36+00:00",
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
    "score": 9,
-   "tone": "mixed",
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
