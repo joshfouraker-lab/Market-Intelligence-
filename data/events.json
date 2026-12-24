@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T17:43:48.753093+00:00",
+ "generated": "2026-12-24T18:21:08.405689+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -116,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "Israeli strikes kill three in Gaza as children\u2019s hospital generator fails",
-   "summary": "A Palestinian man and his wife were killed and their children injured in an Israeli strike, medical sources say.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T10:46:42+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Ni\u00f1o bites",
    "summary": "Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced Dozens of miners are trapped at a Bolivian goldmine after deadly flash floods, and Paraguay has declared a climate disaster as Latin ",
    "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
@@ -153,6 +139,20 @@
    "lat": 39,
    "lon": -98,
    "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Yemen\u2019s children take on the burden of feeding families as war rages",
+   "summary": "Yemen's war and economic struggles drive children into labour markets, becoming lifelines for their families.",
+   "url": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T17:38:04+00:00",
+   "place": "Yemen",
+   "lat": 15.5,
+   "lon": 48,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
