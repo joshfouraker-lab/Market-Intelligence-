@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:21:08.405689+00:00",
+ "generated": "2026-12-24T19:12:23.125695+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -239,6 +239,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Hezbollah pauses protests for Christmas as Lebanon\u2019s PM condemns rioters",
+   "summary": "Prime Minister Nawaf Salam calls for stricter action against violent protesters after Christmas tree torched.",
+   "url": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-24T18:38:02+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
    "hormuz": false
   },
   {
