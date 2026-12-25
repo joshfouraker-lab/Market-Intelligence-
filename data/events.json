@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T10:46:47.499210+00:00",
+ "generated": "2026-12-25T11:42:18.050611+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -15,6 +15,20 @@
    "score": 19,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "What\u2019s behind Russian workers\u2019 deaths at Bangladesh\u2019s nuclear power plant?",
+   "summary": "Police say 51 Russians, including three this month, associated with $13bn Rooppur nuclear project have died since 2017.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/whats-behind-russian-workers-deaths-at-bangladeshs-nuclear-power-plant?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T11:17:31+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 16,
+   "tone": "bad",
+   "kind": "world",
    "hormuz": false
   },
   {
@@ -140,20 +154,6 @@
    "lon": 38,
    "score": 11,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-   "summary": "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
-   "url": "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-   "source": "NPR",
-   "published": "2026-12-24T11:30:18+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 11,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
