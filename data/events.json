@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T20:09:12.220928+00:00",
+ "generated": "2026-12-25T20:54:48.267398+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -26,20 +26,6 @@
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
-   "score": 13,
-   "tone": "bad",
-   "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
-   "summary": "The 40-year-old campaigned against sanctions though he was more critical of Zimbabwe's president of late.",
-   "url": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-24T12:35:23+00:00",
-   "place": "South Africa",
-   "lat": -30.6,
-   "lon": 22.9,
    "score": 13,
    "tone": "bad",
    "kind": "trade",
@@ -200,6 +186,20 @@
    "hormuz": false
   },
   {
+   "title": "As Trump again threatens Iran, what are the war\u2019s prospects in 2027?",
+   "summary": "A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T20:12:52+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 8,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "DR Congo floods kill at least 115 in Kinshasa",
    "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
    "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
@@ -225,6 +225,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
+   "summary": "Christmas brought a brief US-brokered pause in fighting in Ukraine\u2019s major cities.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T20:18:38+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -256,20 +270,6 @@
    "hormuz": false
   },
   {
-   "title": "Iran: Victims without justice one year after protests",
-   "summary": "A year ago, Iranians rose up against the regime in mass protests which escalated into nationwide unrest and triggered a brutal government response.",
-   "url": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-25T13:20:00+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "\u2018We pray to stop war\u2019: Gaza\u2019s Christians mark Christmas amid uncertainty",
    "summary": "Gaza's small Christian community prays for normal life as dozens gather at Holy Family Church amid Israeli attacks.",
    "url": "https://www.aljazeera.com/news/2026/12/25/we-pray-to-stop-war-gazas-christians-mark-christmas-amid-uncertainty?traffic_source=rss",
@@ -280,34 +280,6 @@
    "lon": 34.4,
    "score": 6,
    "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
-   "summary": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
-   "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-24T20:56:02+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "US and China agree to extend trade truce by six months",
-   "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
-   "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-24T14:25:11+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 6,
-   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
