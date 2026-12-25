@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T23:25:30.607944+00:00",
+ "generated": "2026-12-25T09:50:13.726610+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -15,6 +15,20 @@
    "score": 19,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Cars swept away by flash floods in DR Congo amid deadly torrential rains",
+   "summary": "At least 115 people have been killed by flash floods in DR Congo\u2019s capital, Kinshasa.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/cars-swept-away-by-flash-floods-in-dr-congo-amid-deadly-torrential-rains?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T03:45:37+00:00",
+   "place": "Congo",
+   "lat": -2.9,
+   "lon": 23.7,
+   "score": 15,
+   "tone": "bad",
+   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -60,11 +74,11 @@
    "hormuz": false
   },
   {
-   "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
+   "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
    "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
    "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-24T23:14:29+00:00",
+   "published": "2026-12-25T01:21:15+00:00",
    "place": "United States",
    "lat": 39,
    "lon": -98,
@@ -116,11 +130,25 @@
    "hormuz": false
   },
   {
+   "title": "A Christmas of grief for Venezuela families six months after earthquake",
+   "summary": "Six months after deadly earthquakes, Venezuelan families returned to the ruins on Christmas Eve to remember loved ones.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/a-christmas-of-grief-for-venezuela-families-six-months-after-earthquake?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T08:46:24+00:00",
+   "place": "Venezuela",
+   "lat": 7,
+   "lon": -66,
+   "score": 11,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
    "summary": "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with Russia ",
    "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
    "source": "Guardian",
-   "published": "2026-12-24T13:52:43+00:00",
+   "published": "2026-12-25T02:59:32+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -172,32 +200,18 @@
    "hormuz": false
   },
   {
-   "title": "Yemen\u2019s children take on the burden of feeding families as war rages",
-   "summary": "Yemen's war and economic struggles drive children into labour markets, becoming lifelines for their families.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/yemens-children-take-on-the-burden-of-feeding-families-as-war-rages?traffic_source=rss",
+   "title": "Floods kill at least 115 in DR Congo\u2019s capital, affecting 5,600 households",
+   "summary": "Poor drainage exacerbates risks in Kinshasa, where rapid urbanisation leaves residents vulnerable to flash flooding.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-24T17:38:04+00:00",
-   "place": "Yemen",
-   "lat": 15.5,
-   "lon": 48,
+   "published": "2026-12-25T03:31:33+00:00",
+   "place": "Congo",
+   "lat": -2.9,
+   "lon": 23.7,
    "score": 9,
    "tone": "bad",
-   "kind": "conflict",
+   "kind": "disaster",
    "hormuz": false
-  },
-  {
-   "title": "Two Indian crew missing after tankers struck off Oman coast",
-   "summary": "Iran's military officials say at least three tankers struck naval mines in the Strait of Hormuz on Thursday.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/two-indian-crew-missing-after-tankers-struck-off-oman-coast?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T16:04:11+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": true
   },
   {
    "title": "Nobel Peace Prize laureate discusses Christmas in Ukraine amid ongoing war",
@@ -242,6 +256,20 @@
    "hormuz": false
   },
   {
+   "title": "Khartoum\u2019s Christians look to church for hope after years of Sudan war",
+   "summary": "Scattered congregations make it hard for Christians returning to Sudan's capital to worship together again.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T05:28:55+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
    "summary": "Troops near Sumy tell the BBC they won't hesitate to act if Russian forces appear to be preparing to attack.",
    "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss",
@@ -253,34 +281,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Three killed, several injured in Damascus taxi explosion",
-   "summary": "At least three people were killed and seven others injured when a taxi exploded near a security checkpoint.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/three-killed-several-injured-in-damascus-taxi-explosion?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T19:28:18+00:00",
-   "place": "Syria",
-   "lat": 35,
-   "lon": 38.5,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Hezbollah pauses protests for Christmas as Lebanon\u2019s PM condemns rioters",
-   "summary": "Prime Minister Nawaf Salam calls for stricter action against violent protesters after Christmas tree torched.",
-   "url": "https://www.aljazeera.com/news/2026/12/24/hezbollah-pauses-protests-for-christmas-as-lebanons-pm-condemns-rioters?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T18:38:02+00:00",
-   "place": "Lebanon",
-   "lat": 33.9,
-   "lon": 35.8,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
@@ -309,20 +309,6 @@
    "score": 5,
    "tone": "mixed",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "12-day-old boy dies in Gaza as UN says Eisenkot government still blocking aid",
-   "summary": "Ministers in new Israeli government have acknowledged \u2018human tragedy\u2019 but envoy says essential goods still denied Cold weather inflicts more misery on Gaza - in pictures The cold has killed a 12-day-old boy in Gaza, the fifth child to die f",
-   "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children",
-   "source": "Guardian",
-   "published": "2026-12-22T18:01:51+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 5,
-   "tone": "good",
-   "kind": "politics",
    "hormuz": false
   }
  ]
