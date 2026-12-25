@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T18:06:13.569403+00:00",
+ "generated": "2026-12-25T18:48:50.786358+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -15,6 +15,20 @@
    "score": 16,
    "tone": "bad",
    "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "How is Iran exporting oil despite the US naval blockade?",
+   "summary": "US asserts naval blockade halts Iran's crude exports, while Tehran explores unofficial routes and diversifies exports.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T18:18:20+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 13,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -99,20 +113,6 @@
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "A Christmas of grief for Venezuela families six months after earthquake",
-   "summary": "Six months after deadly earthquakes, Venezuelan families returned to the ruins on Christmas Eve to remember loved ones.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/a-christmas-of-grief-for-venezuela-families-six-months-after-earthquake?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T08:46:24+00:00",
-   "place": "Venezuela",
-   "lat": 7,
-   "lon": -66,
-   "score": 11,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -312,16 +312,16 @@
    "hormuz": false
   },
   {
-   "title": "Can the US and China preserve their brittle truce in 2027?",
-   "summary": "US Democrats are set to push for more Taiwan support and curbs on chip exports as they take control of the Congress. While Donald Trump's political capital might be waning, Xi Jinping is once again consolidating power.",
-   "url": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-23T12:09:00+00:00",
+   "title": "China warns of global economic chaos over US chip law",
+   "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+   "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-25T14:01:20+00:00",
    "place": "China",
    "lat": 35,
    "lon": 105,
-   "score": 6,
-   "tone": "good",
+   "score": 5,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
