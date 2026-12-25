@@ -1,22 +1,8 @@
 {
- "generated": "2026-12-25T14:32:40.358345+00:00",
+ "generated": "2026-12-25T15:16:49.111749+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
-  {
-   "title": "Russia has violated Christmas ceasefire but most parts are \u2018calm\u2019, says Zelenskyy \u2013 as it happened",
-   "summary": "Ukrainian leader says there have been no missile attacks but accuses Moscow of artillery shelling and munitions dropped from drones Zelenskyy calls for two-week Christmas ceasefire Ukraine received the bodies of 251 slain soldiers in an exc",
-   "url": "https://www.theguardian.com/world/live/2026/dec/24/europe-ukraine-russia-christmas-ceasefire-zelenskyy-putin-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-24T14:06:53+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 19,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "What\u2019s behind Russian workers\u2019 deaths at Bangladesh\u2019s nuclear power plant?",
    "summary": "Police say 51 Russians, including three this month, associated with $13bn Rooppur nuclear project have died since 2017.",
@@ -56,6 +42,20 @@
    "lon": 38,
    "score": 12,
    "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russian attacks kill two in Ukraine amid claims of Christmas truce violations",
+   "summary": "Moscow and Kyiv accuse each other of breaches but first of three ceasefires over holiday period largely holding Russian attacks on Ukraine have killed two people and wounded eight more as Moscow and Kyiv continue to accuse each other of vio",
+   "url": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+   "source": "Guardian",
+   "published": "2026-12-25T11:58:39+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 12,
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
@@ -211,6 +211,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Pope Leo laments \u2018darkness of wars\u2019 and warns of AI risks in Christmas message",
+   "summary": "Pontiff decries civilian suffering in Sudan and Gaza and \u2018grave violations of international humanitarian law\u2019 Pope Leo has lamented the \u201cdarkness of wars\u201d during his traditional Christmas message while reiterating warnings over the risks as",
+   "url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
+   "source": "Guardian",
+   "published": "2026-12-25T14:57:53+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
    "hormuz": false
   },
   {
