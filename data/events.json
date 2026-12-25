@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T22:13:12.655062+00:00",
+ "generated": "2026-12-25T22:53:31.959292+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -22,7 +22,7 @@
    "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
    "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-25T21:14:34+00:00",
+   "published": "2026-12-25T22:23:34+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -144,6 +144,20 @@
    "hormuz": false
   },
   {
+   "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+   "summary": "Iran's spokesman threatens US-linked AI infrastructure across the Gulf as it warns against renewed military action.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T22:13:39+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Israeli strikes leave widespread destruction across Gaza",
    "summary": "Israeli strikes leave widespread destruction across Gaza",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/israeli-strikes-leave-widespread-destruction-across-gaza?traffic_source=rss",
@@ -182,20 +196,6 @@
    "lon": 105,
    "score": 9,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "As Trump again threatens Iran, what are the war\u2019s prospects in 2027?",
-   "summary": "A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T20:12:52+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 8,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -278,20 +278,6 @@
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "\u2018We pray to stop war\u2019: Gaza\u2019s Christians mark Christmas amid uncertainty",
-   "summary": "Gaza's small Christian community prays for normal life as dozens gather at Holy Family Church amid Israeli attacks.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/we-pray-to-stop-war-gazas-christians-mark-christmas-amid-uncertainty?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T11:32:57+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
