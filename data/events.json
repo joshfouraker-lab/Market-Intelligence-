@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:42:18.050611+00:00",
+ "generated": "2026-12-25T12:51:04.676220+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -46,20 +46,6 @@
    "hormuz": false
   },
   {
-   "title": "U.S. and China agree to extend their trade truce for 6 months",
-   "summary": "The world's two largest economies agreed to keep tariff rates low and ease export restrictions, such as on China's rare earth elements that are essential to the manufacturing of products ranging from electric vehicles to fighter jets and mi",
-   "url": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
-   "source": "NPR",
-   "published": "2026-12-24T06:33:05+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Gaza's Board of Peace ceasefire process stalls amid political deadlock",
    "summary": "Donald Trump's 20-point ceasefire plan outlines a path forward for Gaza, but its implementation faces major security and governance obstacles.",
    "url": "https://www.dw.com/en/gaza-s-board-of-peace-ceasefire-process-stalls-amid-political-deadlock/a-80278041?maca=en-rss-en-world-4025-rdf",
@@ -70,6 +56,20 @@
    "lon": 34.4,
    "score": 13,
    "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+   "summary": "Both sides accused each other of violations but neither reported major strikes on the second of three short ceasefires.",
+   "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-25T12:09:52+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 12,
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -144,20 +144,6 @@
    "hormuz": false
   },
   {
-   "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-   "summary": "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with Russia ",
-   "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
-   "source": "Guardian",
-   "published": "2026-12-25T02:59:32+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 11,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Ni\u00f1o bites",
    "summary": "Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced Dozens of miners are trapped at a Bolivian goldmine after deadly flash floods, and Paraguay has declared a climate disaster as Latin ",
    "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
@@ -228,11 +214,11 @@
    "hormuz": false
   },
   {
-   "title": "Israel finds its military most likely killed captive soldier in Gaza",
-   "summary": "Sergeant Tamir Nimrodi was killed on October 9, 2023, during indiscriminate bombing of Gaza by Israeli forces.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza?traffic_source=rss",
+   "title": "\u2018We pray to stop war\u2019: Gaza\u2019s Christians mark Christmas amid uncertainty",
+   "summary": "Gaza's small Christian community prays for normal life as dozens gather at Holy Family Church amid Israeli attacks.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/we-pray-to-stop-war-gazas-christians-mark-christmas-amid-uncertainty?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-25T09:54:06+00:00",
+   "published": "2026-12-25T11:32:57+00:00",
    "place": "Gaza",
    "lat": 31.4,
    "lon": 34.4,
@@ -242,14 +228,14 @@
    "hormuz": false
   },
   {
-   "title": "Khartoum\u2019s Christians look to church for hope after years of Sudan war",
-   "summary": "Scattered congregations make it hard for Christians returning to Sudan's capital to worship together again.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/khartoums-christians-look-to-church-for-hope-after-years-of-sudan-war?traffic_source=rss",
+   "title": "Israel finds its military most likely killed captive soldier in Gaza",
+   "summary": "Sergeant Tamir Nimrodi was killed on October 9, 2023, during indiscriminate bombing of Gaza by Israeli forces.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-25T05:28:55+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
+   "published": "2026-12-25T09:54:06+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
@@ -275,6 +261,20 @@
    "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "published": "2026-12-24T14:25:11+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Can the US and China preserve their brittle truce in 2027?",
+   "summary": "US Democrats are set to push for more Taiwan support and curbs on chip exports as they take control of the Congress. While Donald Trump's political capital might be waning, Xi Jinping is once again consolidating power.",
+   "url": "https://www.dw.com/en/can-the-us-and-china-preserve-their-brittle-truce-in-2027/a-80284283?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-23T12:09:00+00:00",
    "place": "China",
    "lat": 35,
    "lon": 105,
