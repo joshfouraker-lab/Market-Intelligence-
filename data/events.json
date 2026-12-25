@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-25T20:54:48.267398+00:00",
+ "generated": "2026-12-25T21:36:25.703851+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
-   "title": "What\u2019s behind Russian workers\u2019 deaths at Bangladesh\u2019s nuclear power plant?",
-   "summary": "Police say 51 Russians, including three this month, associated with $13bn Rooppur nuclear project have died since 2017.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/whats-behind-russian-workers-deaths-at-bangladeshs-nuclear-power-plant?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T11:17:31+00:00",
+   "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+   "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
+   "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-25T21:14:34+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
-   "score": 16,
-   "tone": "bad",
-   "kind": "world",
+   "score": 15,
+   "tone": "mixed",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -29,20 +29,6 @@
    "score": 13,
    "tone": "bad",
    "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
-   "summary": "Both sides accused each other of violations but neither reported major strikes on the first of three short ceasefires.",
-   "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-25T13:03:48+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 12,
-   "tone": "good",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -98,6 +84,20 @@
    "lon": -98,
    "score": 12,
    "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+   "summary": "Proposal for two-week Christmas ceasefire comes as Kyiv and Moscow accuse each other of violating initial truce The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with Russia ",
+   "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+   "source": "Guardian",
+   "published": "2026-12-25T02:59:32+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -194,6 +194,20 @@
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
+   "score": 8,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Air strike hits Yemen fuel port as Houthis claim gains in Taiz",
+   "summary": "Houthi media report two dead in the Ras Isa attack as thousands of families flee fighting in southwestern Yemen.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T17:51:58+00:00",
+   "place": "Red Sea",
+   "lat": 15.5,
+   "lon": 41.5,
    "score": 8,
    "tone": "bad",
    "kind": "conflict",
