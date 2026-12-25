@@ -1,42 +1,42 @@
 {
- "date": "2026-12-24",
- "updated": "6:37 AM ET",
- "marketsAsOf": "Figures are from the last close, Wednesday, Dec 23. Futures in the stories are from early this morning. Fed rate set Dec 9.",
+ "date": "2026-12-25",
+ "updated": "6:36 AM ET",
+ "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a short session that ended at 1:00 PM ET. US markets are closed today for Christmas. Fed rate set Dec 9.",
  "ticks": [
   {
    "n": "S&P 500",
-   "v": "7,378.44",
-   "c": "+0.82%",
+   "v": "7,430.93",
+   "c": "+0.71%",
    "d": 1
   },
   {
    "n": "Dow",
-   "v": "50,106.46",
-   "c": "+0.65%",
+   "v": "50,539.15",
+   "c": "+0.86%",
    "d": 1
   },
   {
    "n": "Nasdaq",
-   "v": "25,028.96",
-   "c": "+1.14%",
+   "v": "25,187.15",
+   "c": "+0.63%",
    "d": 1
   },
   {
    "n": "Russell 2000",
-   "v": "2,688.78",
-   "c": "+0.45%",
+   "v": "2,701.40",
+   "c": "+0.47%",
    "d": 1
   },
   {
    "n": "10-year yield",
    "v": "5.03%",
-   "c": "up from 5.02%",
+   "c": "little changed",
    "d": 0
   },
   {
    "n": "VIX",
-   "v": "15.68",
-   "c": "down from 17.35",
+   "v": "14.82",
+   "c": "down from 15.68",
    "d": 0
   },
   {
@@ -48,28 +48,52 @@
  ],
  "sectors": [
   {
-   "n": "Industrials",
-   "v": 1.29
-  },
-  {
-   "n": "Technology",
-   "v": 1.23
+   "n": "Communication Services",
+   "v": 1.21
   },
   {
    "n": "Real Estate",
-   "v": 0.9
+   "v": 1.19
+  },
+  {
+   "n": "Financials",
+   "v": 1.04
+  },
+  {
+   "n": "Health Care",
+   "v": 0.96
   },
   {
    "n": "Energy",
-   "v": 0.16
+   "v": 0.88
+  },
+  {
+   "n": "Materials",
+   "v": 0.85
+  },
+  {
+   "n": "Utilities",
+   "v": 0.78
+  },
+  {
+   "n": "Consumer Staples",
+   "v": 0.72
+  },
+  {
+   "n": "Industrials",
+   "v": 0.65
+  },
+  {
+   "n": "Consumer Discretionary",
+   "v": 0.52
+  },
+  {
+   "n": "Technology",
+   "v": 0.45
   }
  ],
- "sectorNote": "Sector funds on Wednesday, Dec 23, per The Fed Up Report, which says all 11 rose. Exact figures for communication services, consumer discretionary, consumer staples, financials, health care, materials and utilities could not be confirmed and are missing.",
+ "sectorNote": "All 11 sectors on Thursday, Dec 24, per Portfolio Terminal. Another closing report showed slightly different figures for communication services and technology.",
  "sp5": [
-  {
-   "n": "Thu Dec 17",
-   "v": 3.19
-  },
   {
    "n": "Fri Dec 18",
    "v": 1.46
@@ -85,182 +109,181 @@
   {
    "n": "Wed Dec 23",
    "v": 0.82
+  },
+  {
+   "n": "Thu Dec 24",
+   "v": 0.71
   }
  ],
  "stories": [
   {
    "dept": "markets",
    "art": "market",
-   "title": "Stocks rebound and the Dow retakes 50,000",
-   "body": "The S&P 500 rose 0.82% on Wednesday to 7,378.44, more than making up Tuesday's loss. The Dow gained 0.65% to 50,106.46 and the Nasdaq added 1.14%. Early this morning Dow futures were up about 0.26% and S&P 500 futures about 0.17%.",
-   "why": "All 11 S&P 500 sector funds finished higher, so the gain was broad. Trading is light before a holiday, which can make moves look bigger than they are.",
-   "source": "vistapglobal.com; futures from FXStreet, sectors from The Fed Up Report",
-   "url": "https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/",
-   "date": "2026-12-23",
+   "title": "Stocks rise again in a short Christmas Eve session",
+   "body": "The S&P 500 gained 0.71% on Thursday to 7,430.93, and the Dow rose 0.86% to 50,539.15. The Nasdaq added 0.63%. For the week the S&P 500 was up 1.78%, and all 11 sectors finished Thursday higher.",
+   "why": "The index is now 4.96% below its October 6 record of 7,818.93. US markets are closed today and reopen Monday.",
+   "source": "Portfolio Terminal",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-24-2026",
+   "date": "2026-12-24",
    "lead": true,
-   "short": "The S&P 500 rose 0.82% to 7,378.44 and the Dow closed at 50,106. Futures were slightly higher early today."
-  },
-  {
-   "dept": "economy",
-   "art": "shop",
-   "title": "Core inflation moved up to 3.4% in November",
-   "body": "The Fed's preferred price measure rose 3.8% from a year earlier, a little above the 3.7% forecast. Core inflation, which leaves out food and energy, came in at 3.4% against a 3.3% forecast. Traders now put the chance of another quarter-point rate increase in January at 85%.",
-   "why": "The Fed aims for 2% inflation, and this report moved away from that goal. Rates on credit cards, business loans and other short-term borrowing tend to follow the Fed.",
-   "source": "FXStreet",
-   "url": "https://www.fxstreet.com/news/dow-jones-futures-advance-as-chipmakers-rally-despite-fed-rate-hike-odds-202612240900",
-   "date": "2026-12-23",
-   "lead": true,
-   "short": "Core prices rose 3.4% from a year ago, and traders see an 85% chance of a January rate increase."
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "New home sales fell to a 562,000 yearly pace",
-   "body": "Sales of new homes ran at a 562,000 annual rate in November, compared with 632,000 in October and 757,000 a year earlier. There were 471,000 new homes for sale, enough to last 10.1 months at that pace. The median price was $411,800.",
-   "why": "A large stock of unsold homes gives builders less reason to start new ones, which reaches framing, plumbing and electrical crews next. The monthly drop is within the survey's margin of error, but the 25.8% yearly drop is not.",
-   "source": "US Census Bureau",
-   "url": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
-   "date": "2026-12-23",
-   "lead": true,
-   "short": "Sales were down 25.8% from a year ago, and unsold homes now equal 10.1 months of supply."
+   "short": "The S&P 500 rose 0.71% to 7,430.93 and the Dow closed at 50,539. Markets are closed today."
   },
   {
    "dept": "policy",
    "art": "dome",
-   "title": "US says China trade truce runs to July 10",
-   "body": "Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer said Wednesday that the truce will last six more months, through July 10, 2027. It had been due to expire January 10. China had not immediately confirmed it. The president is still weighing the chip export bill and said it could spark a new trade war.",
-   "why": "The truce holds off a return to much higher tariffs on imported goods and keeps rare earth minerals flowing. China has promised countermeasures if the chip bill becomes law, so the calm is not guaranteed.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/economy/policy/article/us-china-agree-to-extend-trade-truce-for-another-6-months-trump-says-224801779.html",
-   "date": "2026-12-23",
+   "title": "President says he will sign the chip export bill",
+   "body": "The president told NBC News on Thursday that he will sign the bill limiting sales of advanced AI chips to China, though he said it could cause problems. The House passed it 331-0 and the Senate passed it unanimously. China's Commerce Ministry has promised countermeasures.",
+   "why": "The six-month trade truce announced Wednesday does not cover export controls, according to a senior US official. Reuters reports that Beijing is weighing new limits on rare earth minerals, which go into electronics, motors and vehicles.",
+   "source": "Tech Times",
+   "url": "https://www.techtimes.com/articles/332988/20261225/trump-will-sign-ai-chip-export-law-china-truce-extension-leaves-curbs-outside-deal.htm",
+   "date": "2026-12-25",
    "lead": true,
-   "short": "The truce was due to expire January 10. The president has not decided on the chip export bill."
+   "short": "He had been undecided. China has promised countermeasures, and the new trade truce does not cover export controls."
   },
   {
    "dept": "economy",
-   "art": "market",
-   "title": "The economy grew at a 4.3% rate last summer",
-   "body": "The government's third estimate kept July-to-September growth at a 4.3% annual rate. That is up from 2.2% in the spring quarter. The first look at the final quarter of 2026 is due January 28.",
-   "why": "Growth this strong gives the Fed less reason to hold back on rates. It also describes a period that ended nearly three months ago, before the recent drop in consumer confidence.",
-   "source": "Bureau of Economic Analysis",
-   "url": "https://www.bea.gov/news/glance",
-   "date": "2026-12-23"
+   "art": "shop",
+   "title": "Mortgage rates moved back up to 7.21%",
+   "body": "The average 30-year fixed mortgage rate rose to 7.21% this week from 7.15% a week earlier, according to Freddie Mac. A year ago it was 6.18%. On a $300,000 loan, that yearly difference works out to about $205 more a month before taxes and insurance.",
+   "why": "Higher monthly payments shrink the number of people who can afford to buy. That reaches builders and remodelers as well as families.",
+   "source": "Freddie Mac data via FRED; the monthly cost is our own calculation",
+   "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+   "date": "2026-12-24",
+   "lead": true,
+   "short": "The average 30-year rate is up from 7.15% last week and 6.18% a year ago."
   },
   {
-   "dept": "markets",
-   "art": "market",
-   "title": "Nvidia recovered most of Tuesday's drop",
-   "body": "Nvidia rose 4.37% on Wednesday, after losing 4.60% the day before. A key index of chip makers gained 1.74%, well short of its 4.57% fall on Tuesday.",
-   "why": "Chip stocks are swinging on Washington news as much as on business results. A percentage gain also starts from a lower price, so matching a loss takes a slightly bigger rise.",
-   "source": "The Fed Up Report",
-   "url": "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-wednesday-e8d",
+   "dept": "trades",
+   "art": "trades",
+   "title": "Most contractors still can't fill craft jobs",
+   "body": "In a 2026 industry survey, 87% of construction firms had openings for hourly craft workers. Of those, 88% said the jobs were as hard or harder to fill than a year earlier. Nearly three in four firms, 73%, expected to add workers over the next 12 months.",
+   "why": "Worker shortages were the leading cause of project delays in the survey. Skilled tradespeople keep bargaining power on pay even while home building is slow.",
+   "source": "BPM, citing the AGC and NCCER workforce survey",
+   "url": "https://bpm.com/insights/construction-outlook-2027",
+   "date": "2026-12-23",
+   "lead": true,
+   "short": "In a 2026 survey, 87% of firms had craft openings, and shortages were the top cause of delays."
+  },
+  {
+   "dept": "policy",
+   "art": "shop",
+   "title": "The first new farm bill since 2018 is now law",
+   "body": "The president signed a five-year farm bill on Wednesday. It permanently allows year-round sales of gasoline with up to 15% ethanol, and most gasoline today has 10%. It also funds rural water systems and broadband, expands disaster relief for farmers and restores country-of-origin labels on beef.",
+   "why": "Drivers may see the higher-ethanol fuel at more stations, and rural water and broadband money can turn into construction work.",
+   "source": "OPB; the 2018 detail is from AgWeb",
+   "url": "https://www.opb.org/article/2026/12/23/a-5-year-farm-bill-to-expand-ethanol-in-gasoline-and-delay-snap-changes-becomes-law/",
    "date": "2026-12-23"
   },
   {
    "dept": "trades",
    "art": "steel",
-   "title": "Construction jobs grew in 53% of metro areas",
-   "body": "Construction employment rose in 190 of 360 metro areas between November 2025 and November 2026, according to Associated General Contractors. Columbus, Ohio, led in both the number and the percentage of jobs added. The Atlanta area was among those with the worst losses.",
-   "why": "National job totals hide how local this industry is. Close to half of metro areas had flat or falling construction employment over the year.",
-   "source": "Associated General Contractors of America",
-   "url": "https://news.agc.org/economics/construction-employment-expands-in-53-percent-of-metro-areas-association-readies-release-of-2027-outlook/",
-   "date": "2026-12-22"
-  },
-  {
-   "dept": "policy",
-   "art": "shop",
-   "title": "Fewer contractors will get a 1099 this winter",
-   "body": "Businesses generally need to file Form 1099-NEC only if they paid a contractor $2,000 or more in 2026. The old cutoff was $600. Forms are due February 1, 2027, and some states, including Mississippi and Wisconsin, kept the $600 level.",
-   "why": "Small businesses have less paperwork, but the income is still taxable. Contractors must report all of their earnings even if no form arrives.",
-   "source": "Stacker, via KEYT",
-   "url": "https://keyt.com/stacker-small-business/2026/12/18/6-changes-small-business-owners-face-on-jan-1-2027/",
-   "date": "2026-12-18"
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "Ages 60 to 63 can put $37,250 in a 401(k)",
-   "body": "The basic 401(k) limit rises to $25,500 for 2027, from $24,500. People 50 and older can add $8,500, for a total of $34,000. Those aged 60 to 63 can add $11,750 instead, for a total of $37,250.",
-   "why": "The larger allowance lasts only four years for each saver. Payroll elections often need to be updated for the new year to reach the higher limits.",
-   "source": "TheStreet",
-   "url": "https://www.thestreet.com/retirement/aarp-flags-vital-2027-401k-medicare-changes-with-costly-catch",
-   "date": "2026-11-17"
+   "title": "Data centers are masking weakness in other building",
+   "body": "Data center construction spending in July was up 57% from a year earlier. All other private nonresidential spending was down 7.3%, and factory construction was down 22%. About one in six members of Associated Builders and Contractors has a data center project under contract, a record.",
+   "why": "Industry totals can look healthy while many local contractors see less work. Much of the growth depends on one type of project.",
+   "source": "BPM, citing AGC and ABC",
+   "url": "https://bpm.com/insights/construction-outlook-2027",
+   "date": "2026-12-23"
   },
   {
    "dept": "benefits",
    "art": "health",
-   "title": "Medicare's drug spending cap rises to $2,400",
-   "body": "The most a person with Medicare Part D pays out of pocket for covered drugs goes up to $2,400 in 2027, from $2,100. The standard deductible rises to $700 from $615. Lower negotiated prices start January 1 for 15 more drugs, including Ozempic and Wegovy.",
-   "why": "People with costly prescriptions could pay up to $300 more before the cap protects them. Drugs bought with a discount card do not count toward it.",
-   "source": "TheStreet",
-   "url": "https://www.thestreet.com/retirement/aarp-flags-vital-2027-401k-medicare-changes-with-costly-catch",
-   "date": "2026-11-17"
+   "title": "Health savings account limits go up January 1",
+   "body": "People with coverage only for themselves can put up to $4,500 into a health savings account for 2027, up from $4,400. The family limit rises to $9,000 from $8,750. The IRS set these limits in the spring, and they apply from New Year's Day.",
+   "why": "Money in these accounts goes in, grows and comes out tax-free when it is spent on qualified medical costs. Payroll amounts may need updating to use the full limit.",
+   "source": "SHRM",
+   "url": "https://www.shrm.org/topics-tools/news/benefits-compensation/irs-unveils-2027-hsa-hdhp-limits",
+   "date": "2026-05-29"
   },
   {
    "dept": "economy",
-   "art": "shop",
-   "title": "Paychecks grew, but spending grew faster",
-   "body": "Personal income rose 0.3% in November, slower than October's 0.8% gain. Consumer spending rose 0.4%. Households saved 4.2% of their after-tax income.",
-   "why": "Spending is holding up even though surveys show people feel worse. When spending outpaces income, it is usually paid for with less saving or more borrowing.",
-   "source": "Bureau of Economic Analysis",
-   "url": "https://www.bea.gov/news/glance",
-   "date": "2026-12-23"
-  },
-  {
-   "dept": "trades",
    "art": "trades",
-   "title": "Northeast new home sales are down by nearly half",
-   "body": "New homes in the Northeast sold at a 29,000 annual rate in November, compared with 55,000 a year earlier. That was still up from a 15,000 pace in October. The region includes Pennsylvania, while the Census Bureau counts Delaware in the South.",
-   "why": "The Northeast is a small market for new homes, so its monthly figures jump around. The yearly decline is large enough to stand out from that noise.",
-   "source": "US Census Bureau",
-   "url": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
+   "title": "Layoffs remain unusually low",
+   "body": "New claims for unemployment benefits held at 181,000 in the week ending December 19, below the 190,000 economists expected. The four-week average fell to 184,500, the lowest since 1969. Even so, employers cut 6,000 jobs overall in November while the unemployment rate dipped to 4.0%.",
+   "why": "Few people are losing jobs, but few new jobs are being added either. That is steady for people who have work and harder for people looking for it.",
+   "source": "Stock Analysis",
+   "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/",
    "date": "2026-12-23"
   },
   {
    "dept": "markets",
    "art": "market",
-   "title": "Oil gave back Tuesday's jump",
-   "body": "US crude fell about 3.5% on Wednesday to around $81 a barrel. The president said there was no immediate plan to strike Iran, and a government report showed stockpiles up by 0.8 million barrels. Energy was the weakest of the sector funds that could be confirmed, up 0.16%.",
-   "why": "Lower oil eases pressure on gasoline, diesel and heating costs. Prices have reversed sharply twice in two days, so neither move says much about the trend.",
-   "source": "The Fed Up Report",
-   "url": "https://daveweisberger.substack.com/p/the-fed-up-report-closing-recap-wednesday-e8d",
-   "date": "2026-12-23"
+   "title": "Chip stocks lagged as big tech lifted the market",
+   "body": "Microsoft rose 1.40% and Apple gained 0.95%, adding the most to the S&P 500 on Thursday. Micron, AMD, Broadcom, Intel and Applied Materials all fell. Technology was the weakest sector, up 0.45%.",
+   "why": "A few very large companies can carry an index even when a well-known group is falling. Chip makers have the most at stake in the export bill.",
+   "source": "Portfolio Terminal",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-24-2026",
+   "date": "2026-12-24"
   },
   {
    "dept": "policy",
    "art": "dome",
-   "title": "Sixteen states raise their minimum wage January 1",
-   "body": "Sixteen states have increases taking effect on New Year's Day, affecting more than 6.6 million workers, according to the Economic Policy Institute. Most of the raises are tied to inflation. Local rules can set higher rates.",
-   "why": "Pay changes for hourly workers and for the small businesses that employ them. The federal minimum is not part of these increases.",
-   "source": "Stacker, via KEYT",
-   "url": "https://keyt.com/stacker-small-business/2026/12/18/6-changes-small-business-owners-face-on-jan-1-2027/",
-   "date": "2026-12-18"
+   "title": "States get two more years before sharing SNAP costs",
+   "body": "The farm bill delays by two years a rule that would make states pay part of food assistance benefits if their payment error rate is 6% or higher. The federal government now pays the full cost of benefits. The rule came from the 2025 tax and spending law.",
+   "why": "States have more time to reduce payment mistakes before the cost reaches their budgets. A separate executive order requires them to audit eligibility for up to 10% of their rolls.",
+   "source": "OPB",
+   "url": "https://www.opb.org/article/2026/12/23/a-5-year-farm-bill-to-expand-ethanol-in-gasoline-and-delay-snap-changes-becomes-law/",
+   "date": "2026-12-23"
+  },
+  {
+   "dept": "trades",
+   "art": "steel",
+   "title": "Lumber price gains have cooled since summer",
+   "body": "Producer prices for lumber and wood products were 3.3% higher in November than a year earlier. That compares with a 10.1% yearly gain in July. Construction materials overall were still up 12.9%.",
+   "why": "Wood is no longer the main source of cost pressure on a building job. Metals are a bigger factor, with steel mill products up 38.9% over the year.",
+   "source": "Bureau of Labor Statistics data via FRED",
+   "url": "https://fred.stlouisfed.org/series/WPU081",
+   "date": "2026-12-25"
   },
   {
    "dept": "benefits",
-   "art": "sail",
-   "title": "Employers can add to children's Trump Accounts",
-   "body": "Employers can put up to $2,500 per employee each year into these retirement accounts for children under 18, free of federal income tax. The employer needs a written program that says who qualifies and how much it will pay. Contributions have been allowed since July 4, 2026.",
-   "why": "This is a newer workplace benefit that some families may not know to look for. It is optional, so it depends on the employer.",
-   "source": "Stacker, via KEYT",
-   "url": "https://keyt.com/stacker-small-business/2026/12/18/6-changes-small-business-owners-face-on-jan-1-2027/",
-   "date": "2026-12-18"
+   "art": "health",
+   "title": "High-deductible plans can cost more out of pocket",
+   "body": "For 2027, a plan must have a deductible of at least $1,750 for one person or $3,500 for a family to pair with a health savings account. The most such a plan can require people to pay out of pocket rises to $8,700 for one person and $17,400 for a family. This year those caps are $8,500 and $17,000.",
+   "why": "These are legal limits, and many plans set lower caps. The plan's own summary shows what a household would really pay in a bad year.",
+   "source": "SHRM",
+   "url": "https://www.shrm.org/topics-tools/news/benefits-compensation/irs-unveils-2027-hsa-hdhp-limits",
+   "date": "2026-05-29"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Trading was thin, but most stocks rose",
+   "body": "About 10.42 billion shares changed hands on Thursday, compared with a recent average of 18.6 billion. On the New York Stock Exchange, nearly four stocks rose for each one that fell. The VIX, a measure of expected market swings, ended at 14.82.",
+   "why": "Broad gains are a healthier sign than gains in a few names. Light holiday trading makes any single day less telling, though.",
+   "source": "The Spokesman-Review; VIX from Portfolio Terminal",
+   "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+   "date": "2026-12-24"
+  },
+  {
+   "dept": "policy",
+   "art": "shop",
+   "title": "Full write-off covers some new production buildings",
+   "body": "A tax rule lets businesses deduct the full cost of qualified production property in the first year. It covers property placed in service after July 4, 2025 and before January 1, 2031. IRS Notice 2026-16 explains how it works.",
+   "why": "The write-off can make new manufacturing space cheaper to build after tax. So far it has not stopped factory construction spending from falling.",
+   "source": "BPM",
+   "url": "https://bpm.com/insights/construction-outlook-2027",
+   "date": "2026-12-23"
+  },
+  {
+   "dept": "benefits",
+   "art": "health",
+   "title": "Employers can set aside $2,250 for medical costs",
+   "body": "Some employers offer a small health reimbursement account to workers who don't join the company's main health plan. The most an employer can put into this type of account rises to $2,250 for 2027, from $2,200. It is formally called an excepted-benefit HRA.",
+   "why": "The benefit is optional and easy to miss during enrollment. Benefits paperwork or the human resources office can confirm whether it is offered.",
+   "source": "SHRM",
+   "url": "https://www.shrm.org/topics-tools/news/benefits-compensation/irs-unveils-2027-hsa-hdhp-limits",
+   "date": "2026-05-29"
   }
  ],
  "talk": {
-  "q": "Core inflation rose to 3.4% in November, and traders now see an 85% chance that the Fed raises rates again in January.",
-  "why": "Another increase would keep pressure on credit card, home equity and business loan rates. The same conditions usually help savings accounts and money market funds pay more."
+  "q": "The US-China trade truce now runs to July 10, but it does not cover the chip export bill that the president says he will sign.",
+  "why": "China has promised to respond if the bill becomes law. New limits on rare earth minerals could affect the cost and supply of electronics, motors and vehicles even while the truce holds."
  },
  "learn": {
-  "t": "Concept of the day: annual rate",
-  "b": "Many reports take one month or one quarter and show what a full year would look like at that pace. New homes selling at a 562,000 annual rate means roughly 47,000 in November after adjusting for the season, not 562,000 homes sold. The same goes for 4.3% growth: the economy did not grow 4.3% in three months. It makes periods easier to compare, but it also magnifies one unusual month."
+  "t": "Concept of the day: Santa Claus rally",
+  "b": "This is the name for a pattern in which stocks have often risen over the last five trading days of December and the first two of January. This year that window opened Thursday, December 24. The Stock Trader's Almanac tracks it. It describes what has tended to happen in the past, not a rule, and seven days say little about the year ahead."
  },
  "calendar": [
-  {
-   "date": "2026-12-24",
-   "what": "US stock markets close early",
-   "note": "1:00 PM ET, for Christmas Eve"
-  },
   {
    "date": "2026-12-25",
    "what": "US markets closed for Christmas",
@@ -273,14 +296,19 @@
   },
   {
    "date": "2026-12-31",
-   "what": "Last day for 2026 paycheck contributions",
-   "note": "401(k), 403(b) and governmental 457 plans"
+   "what": "Last day for several 2026 money moves",
+   "note": "Paycheck contributions to a 401(k), and stock sales that count as 2026 tax losses"
   },
   {
    "date": "2027-01-01",
    "what": "US markets closed for New Year's Day",
-   "note": "New 401(k) limits, Medicare drug costs and many state minimum wages take effect"
+   "note": "New HSA and 401(k) limits take effect"
+  },
+  {
+   "date": "2027-01-08",
+   "what": "December jobs report",
+   "note": "The next major look at hiring and unemployment"
   }
  ],
- "gaps": "Seven of the 11 sector figures for Wednesday could not be confirmed; one closing report compared Wednesday with Monday, so its daily changes were not used; China's own confirmation of the truce and any signature on the chip export bill or H.R. 11373 were not found."
+ "gaps": "Closing reports put the 10-year yield at 5.03% or 5.04%; no signature was found on the chip export bill or on H.R. 11373, the retirement and IRS bill; the exact date of a December PennDOT report on Philadelphia-area projects could not be confirmed, so it was left out."
 }
