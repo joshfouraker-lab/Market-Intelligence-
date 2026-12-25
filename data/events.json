@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T09:50:13.726610+00:00",
+ "generated": "2026-12-25T10:46:47.499210+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -15,20 +15,6 @@
    "score": 19,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Cars swept away by flash floods in DR Congo amid deadly torrential rains",
-   "summary": "At least 115 people have been killed by flash floods in DR Congo\u2019s capital, Kinshasa.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/25/cars-swept-away-by-flash-floods-in-dr-congo-amid-deadly-torrential-rains?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T03:45:37+00:00",
-   "place": "Congo",
-   "lat": -2.9,
-   "lon": 23.7,
-   "score": 15,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -200,20 +186,6 @@
    "hormuz": false
   },
   {
-   "title": "Floods kill at least 115 in DR Congo\u2019s capital, affecting 5,600 households",
-   "summary": "Poor drainage exacerbates risks in Kinshasa, where rapid urbanisation leaves residents vulnerable to flash flooding.",
-   "url": "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-25T03:31:33+00:00",
-   "place": "Congo",
-   "lat": -2.9,
-   "lon": 23.7,
-   "score": 9,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
    "title": "Nobel Peace Prize laureate discusses Christmas in Ukraine amid ongoing war",
    "summary": "NPR's Leila Fadel speaks with Nobel Peace Prize laureate Oleksandra Matviichuk about how Ukrainians are marking another Christmas under Russia's full-scale invasion.",
    "url": "https://www.npr.org/2026/12/24/nx-s1-6089999/nobel-peace-prize-laureate-discusses-christmas-in-ukraine-amid-ongoing-war",
@@ -253,6 +225,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Israel finds its military most likely killed captive soldier in Gaza",
+   "summary": "Sergeant Tamir Nimrodi was killed on October 9, 2023, during indiscriminate bombing of Gaza by Israeli forces.",
+   "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T09:54:06+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
