@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T12:51:04.676220+00:00",
+ "generated": "2026-12-25T13:40:51.929990+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -64,7 +64,7 @@
    "summary": "Both sides accused each other of violations but neither reported major strikes on the second of three short ceasefires.",
    "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-25T12:09:52+00:00",
+   "published": "2026-12-25T13:03:48+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -211,6 +211,20 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "Iran: Victims without justice one year after protests",
+   "summary": "A year ago, Iranians rose up against the regime in mass protests which escalated into nationwide unrest and triggered a brutal government response.",
+   "url": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-25T13:20:00+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
    "hormuz": false
   },
   {
