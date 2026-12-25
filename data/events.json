@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:16:49.111749+00:00",
+ "generated": "2026-12-25T15:58:08.293229+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -215,7 +215,7 @@
   },
   {
    "title": "Pope Leo laments \u2018darkness of wars\u2019 and warns of AI risks in Christmas message",
-   "summary": "Pontiff decries civilian suffering in Sudan and Gaza and \u2018grave violations of international humanitarian law\u2019 Pope Leo has lamented the \u201cdarkness of wars\u201d during his traditional Christmas message while reiterating warnings over the risks as",
+   "summary": "Pontiff decries civilian suffering in Ukraine, Sudan and Gaza and \u2018grave violations of international humanitarian law\u2019 Pope Leo has lamented the \u201cdarkness of wars\u201d while reiterating warnings over the risks associated with artificial intelli",
    "url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
    "source": "Guardian",
    "published": "2026-12-25T14:57:53+00:00",
@@ -224,6 +224,20 @@
    "lon": 34.4,
    "score": 6,
    "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Why are tensions high between the US and Cuba right now?",
+   "summary": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
+   "url": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-25T14:55:53+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 6,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
