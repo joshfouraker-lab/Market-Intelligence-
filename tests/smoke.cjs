@@ -64,6 +64,8 @@ const {spawn}=require('node:child_process');
    await hq.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert(await hq.locator('#queue .att').count()>=3,'HQ ranks what needs attention');
    assert.equal(await hq.locator('#dock a').count(),8,'HQ docks every department');
+   await hq.waitForFunction(()=>window.__hall!==undefined,null,{timeout:60000});
+   assert.equal(await hq.locator('#tags .tag').count(),8,'the hall has a platform for every department');
    assert(!(await hq.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'HQ has no sideways scroll at '+vp.width+'px');
    await hq.close()}
   {const amb=await browser.newPage({viewport:{width:1920,height:1080}});amb.on('pageerror',e=>errors.push('ambient: '+e.message));
