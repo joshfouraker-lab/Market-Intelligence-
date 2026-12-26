@@ -126,7 +126,7 @@ body:not(.idle) .hint{opacity:1}
 </head>
 <body>
 <div id="view" aria-hidden="true">
- <iframe id="scene" src="hq-orbit.html" title="MERLIN HQ scene" tabindex="-1"></iframe>
+ <iframe id="scene" src="immersive.html" title="MERLIN HQ scene" tabindex="-1"></iframe>
  <canvas id="gl"></canvas>
  <canvas id="fx"></canvas>
  <div id="calls"></div>
@@ -153,7 +153,7 @@ body:not(.idle) .hint{opacity:1}
 (async()=>{
 const M=MERLIN,{el,$}=M;
 const TAU=Math.PI*2,D2R=Math.PI/180,Q=new URLSearchParams(location.search);
-/* The HQ scene is reused as is: load hq-orbit.html (the earlier HQ) in a frame, hide everything but its sky canvas,
+/* The HQ scene is reused as is: load immersive.html in a frame, hide everything but its sky canvas,
    and give its core zone the whole window. The HQ remembers "since you were last here"; ambient mode
    must not count as a visit, so that memory is put back once the scene has started. */
 const KEYS=['merlin.hq','merlin.flown'],keep=KEYS.map(k=>{try{return localStorage.getItem(k)}catch{return null}});

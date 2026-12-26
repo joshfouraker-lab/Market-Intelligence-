@@ -17,7 +17,6 @@ on:
       - learn.html
       - assets/**
       - immersive.html
-      - hq-orbit.html
       - ambient.html
       - ambient-ai.html
       - ambient-world.html
