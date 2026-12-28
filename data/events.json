@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T22:13:10.269064+00:00",
+ "generated": "2026-12-28T22:57:35.858199+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -32,6 +32,20 @@
    "hormuz": false
   },
   {
+   "title": "Protest rallies planned across Australia and calls to end Aukus after US strikes on Cuba",
+   "summary": "Greens leader David Shoebridge condemns \u2018criminal\u2019 attack as protests set for Sydney, Melbourne, Brisbane and Perth US attacks Cuba \u2013 live updates Why has the US attacked Cuba? Get our breaking news email , free app or daily news podcast Pr",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+   "source": "Guardian",
+   "published": "2026-12-28T20:02:43+00:00",
+   "place": "Australia",
+   "lat": -25,
+   "lon": 134,
+   "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
    "summary": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
    "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
@@ -41,6 +55,34 @@
    "lat": 15.5,
    "lon": 41.5,
    "score": 14,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "\u2018We do not want to see another war\u2019: Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba",
+   "summary": "PM refuses to \u2018condemn\u2019 US military attack on Havana shipyard but says \u2018we don\u2019t want to see the consequences of war that have an impact right around the world\u2019 Get our breaking news email , free app or daily news podcast Australia has oppo",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
+   "source": "Guardian",
+   "published": "2026-12-28T22:24:45+00:00",
+   "place": "Australia",
+   "lat": -25,
+   "lon": 134,
+   "score": 13,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "75,000 Palestinians killed in Israel\u2019s genocidal war on Gaza",
+   "summary": "The killing of Anwar Abu Rayala brings the death toll in Israel\u2019s war on Gaza to 75,000 Palestinians since October 2023.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T21:59:32+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 13,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -83,34 +125,6 @@
    "lat": 21.5,
    "lon": -79,
    "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Indian students detained during protest against US strike on Cuba",
-   "summary": "Indian police detained students in New Delhi as they protested the US attack on Cuba.",
-   "url": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T15:04:43+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Pro-Cuba rallies planned across Australia and calls to end Aukus after US strikes on Havana",
-   "summary": "Greens leader David Shoebridge condemns \u2018criminal\u2019 attack as protests set for Sydney, Melbourne, Brisbane and Perth US attacks Cuba \u2013 live updates Why has the US attacked Cuba? Get our breaking news email , free app or daily news podcast Ra",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
-   "source": "Guardian",
-   "published": "2026-12-28T20:02:43+00:00",
-   "place": "Australia",
-   "lat": -25,
-   "lon": 134,
-   "score": 11,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -238,6 +252,20 @@
    "lon": 53.7,
    "score": 8,
    "tone": "good",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "One person killed and others injured in California Sikh temple shooting",
+   "summary": "Police say one suspect arrested after shooting at busy temple in French Camp on Sunday A shooting at a Sikh temple in central California has left one man dead and five others in the hospital, authorities said. The shooting was reported at t",
+   "url": "https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
+   "source": "Guardian",
+   "published": "2026-12-28T22:39:27+00:00",
+   "place": "France",
+   "lat": 46.5,
+   "lon": 2.5,
+   "score": 6,
+   "tone": "bad",
    "kind": "world",
    "hormuz": false
   },
