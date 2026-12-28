@@ -1,10 +1,38 @@
 {
- "generated": "2026-12-27T21:46:03.677114+00:00",
+ "generated": "2026-12-28T10:00:11.581971+00:00",
  "errors": [
-  "St. Louis Fed Research blog: collection failed (TimeoutError)",
-  "NBER Working paper: no usable items"
+  "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
  "items": [
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "Olivier Coibion, Yuriy Gorodnichenko, Kiyea Jin, Michael Weber",
+   "title": "The Missing Covariance: Perceived Consumption Risk and Household Portfolio Choice",
+   "summary": "In standard portfolio-choice models, the perceived covariance between asset returns and consumption growth is key to investment decisions, but this perceived covariance is typically unobservable. We elicit it directly from 10,485 U.S. respondents, who report a joint probability distribution over future deposit rates and their own spending growth, together with how they would allocate funds across assets. Households\u2019 perceived covariance\u2026",
+   "url": "https://www.nber.org/papers/w36176#fromrss",
+   "published": "2026-12-28T10:00:11.581971+00:00",
+   "topics": [
+    "behavior",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-28T10:00:11.581971+00:00"
+  },
+  {
+   "source": "NBER",
+   "kind": "Working paper",
+   "who": "Jess Benhabib, Alberto Bisin, Mi Luo",
+   "title": "Wealth Dynamics Without Stationarity: U.S. Inequality and the Racial Gap",
+   "summary": "We estimate a macroeconomic model of wealth dynamics \u2013 driven by stochastic earnings, differential savings, and capital income risk \u2013 without imposing any stationarity assumption. Taking the 1962 U.S. wealth distribution as the initial condition, we match the model\u2019s transitional dynamics to the observed 1962-2022 path from the SCF+. The estimated model fits the sharp rise in top wealth shares\u2026",
+   "url": "https://www.nber.org/papers/w36200#fromrss",
+   "published": "2026-12-28T10:00:11.581971+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-28T10:00:11.581971+00:00"
+  },
   {
    "source": "Federal Reserve",
    "kind": "FEDS Notes",
