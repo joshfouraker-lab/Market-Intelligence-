@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T12:56:14.693448+00:00",
+ "generated": "2026-12-28T14:04:16.606007+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -27,20 +27,6 @@
    "lat": 56,
    "lon": 38,
    "score": 18,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Deadlock, denial and disowning war: how international law was undermined in 2026",
-   "summary": "Armed conflicts rose around the world, a new nuclear arms race geared up, and the US joined Israel\u2019s war on Iran This was the year we watched the chaos that ensues when those given responsibility to uphold international law decide instead t",
-   "url": "https://www.theguardian.com/news/2026/dec/27/deadlock-denial-disowning-war-international-law-2026",
-   "source": "Guardian",
-   "published": "2026-12-27T06:00:43+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 17,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -172,6 +158,20 @@
    "hormuz": false
   },
   {
+   "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
+   "summary": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped",
+   "source": "NPR",
+   "published": "2026-12-28T09:49:18+00:00",
+   "place": "Taiwan",
+   "lat": 23.7,
+   "lon": 121,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Monday briefing: \u2018It doesn\u2019t feel like a ceasefire\u2019 \u2013 the reality of daily life in Gaza",
    "summary": "In today\u2019s newsletter: Behind the headlines about Israel\u2019s three-year military offensive are ordinary people trying to survive. Here, one resident tells their story Good morning. Israel\u2019s three-year military campaign has made daily life in ",
    "url": "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza",
@@ -182,6 +182,20 @@
    "lon": 34.4,
    "score": 9,
    "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
+   "summary": "Officials said arms store was among targets in Bekaa region, one day after killing of Hezbollah\u2019s military commander Israel has launched a wave of airstrikes in Lebanon\u2019s eastern Bekaa region, a Hezbollah stronghold, in a further escalation",
+   "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
+   "source": "Guardian",
+   "published": "2026-12-27T18:18:58+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 9,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
