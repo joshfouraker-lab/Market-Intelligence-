@@ -1,22 +1,8 @@
 {
- "generated": "2026-12-28T14:04:16.606007+00:00",
+ "generated": "2026-12-28T14:53:58.238358+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
-  {
-   "title": "US launches \u2018precision strike\u2019 against Cuba, Trump says",
-   "summary": "Washington previously imposed an oil blockade and sanctions, devastating Cuba\u2019s health systems and public services US attacks Cuba \u2013 latest updates Donald Trump has said the \u2060US \u200bmilitary launched a precision strike on Cuba to \u201celiminate\u201d t",
-   "url": "https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration",
-   "source": "Guardian",
-   "published": "2026-12-28T10:49:45+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 19,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
    "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
@@ -27,6 +13,20 @@
    "lat": 56,
    "lon": 38,
    "score": 18,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba?",
+   "summary": "Trump warned Cuba repeatedly in 2026, calling it a 'failed state' and hinting at military action throughout the year.",
+   "url": "https://www.aljazeera.com/news/2026/12/28/how-months-of-oil-blockades-rhetoric-preceded-the-us-strikes-on-cuba?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T14:33:25+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 17,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -102,20 +102,6 @@
    "hormuz": false
   },
   {
-   "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-   "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world\u2019s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is ",
-   "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
-   "source": "Guardian",
-   "published": "2026-12-28T09:56:40+00:00",
-   "place": "Peru",
-   "lat": -9.2,
-   "lon": -75,
-   "score": 10,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
    "title": "Funeral held for Hezbollah commander killed in Israeli strike",
    "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
@@ -125,6 +111,34 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Can Sudan\u2019s war finally end in 2027?",
+   "summary": "Military calculations, foreign involvement and the struggle over post-war power will shape Sudan\u2019s search for peace.",
+   "url": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T14:37:38+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Death toll in Israel\u2019s genocidal war on Gaza rises to 75,000",
+   "summary": "Israel continues to attack the strip despite the 'ceasefire' as fuel shortages shut off generators at two hospitals.",
+   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T11:53:44+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -214,6 +228,20 @@
    "hormuz": false
   },
   {
+   "title": "Protesters demolish party office of ousted Bangladeshi PM Sheikh Hasina",
+   "summary": "Protesters used an excavator to demolish an Awami League office in Bangladesh\u2019s capital, Dhaka.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/protesters-demolish-party-office-of-ousted-bangladeshi-pm-sheikh-hasina?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T14:11:25+00:00",
+   "place": "Bangladesh",
+   "lat": 23.7,
+   "lon": 90.3,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "US family killed in crash while driving wrongfully accused son home from jail",
    "summary": "Two parents and two brothers in Lopez family died in New York on Wednesday after a box truck struck their car A community in Brooklyn, New York , is mourning the loss of four family members who were killed in car crash after picking up a so",
    "url": "https://www.theguardian.com/us-news/2026/dec/27/new-york-family-killed-car-crash-son-released-jail",
@@ -239,20 +267,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
-   "summary": "The funeral comes after Israel's military assassinated Hezbollah's top military commander in an air strike to the south of Beirut.",
-   "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-27T16:40:24+00:00",
-   "place": "Lebanon",
-   "lat": 33.9,
-   "lon": 35.8,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
