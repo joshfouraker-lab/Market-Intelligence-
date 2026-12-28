@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T10:56:20.558005+00:00",
+ "generated": "2026-12-28T11:51:35.802590+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -41,6 +41,20 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 17,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
+   "summary": "Greens leader David Shoebridge condemns \u2018criminal\u2019 attack as protests set for Sydney, Melbourne, Brisbane and Perth Get our breaking news email , free app or daily news podcast Rallies in support of Cuba are planned in several Australian ci",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+   "source": "Guardian",
+   "published": "2026-12-28T11:06:54+00:00",
+   "place": "Australia",
+   "lat": -25,
+   "lon": 134,
+   "score": 16,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -116,6 +130,34 @@
    "hormuz": false
   },
   {
+   "title": "Trump doubles down on aggressive foreign policy with strikes that dare Cuba to respond",
+   "summary": "Havana has signalled it will defy the US as Trump\u2019s language lays the groundwork for a broader intervention US attacks Cuba \u2013 latest updates Donald Trump is ready for a war with Cuba, saying the US is \u201clocked and loaded\u201d after strikes on th",
+   "url": "https://www.theguardian.com/world/2026/dec/28/donald-trump-aggressive-foreign-policy-strikes-dare-cuba-respond",
+   "source": "Guardian",
+   "published": "2026-12-28T11:09:04+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Kremlin condemns US strike on Cuba, calling it \u2018unprovoked\u2019",
+   "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba \u2018unprecedented\u2019.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T11:00:17+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "As Yemen\u2019s war escalates, consumers cut spending and businesses suffer",
    "summary": "Yemen's purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
    "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
@@ -124,20 +166,6 @@
    "place": "Yemen",
    "lat": 15.5,
    "lon": 48,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
-   "summary": "After US strikes on Havana, we break down the island's people, economy, leadership and long feud with Washington.",
-   "url": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T09:50:18+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
@@ -211,20 +239,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Iran: Victims without justice one year after protests",
-   "summary": "A year ago, Iranians rose up against the regime in mass protests which escalated into nationwide unrest and triggered a brutal government response.",
-   "url": "https://www.dw.com/en/iran-victims-without-justice-one-year-after-protests/a-80295560?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-26T07:40:00+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
