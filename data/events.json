@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T19:12:09.252284+00:00",
+ "generated": "2026-12-28T19:59:13.567229+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -41,20 +41,6 @@
    "lat": 21.5,
    "lon": -79,
    "score": 17,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
-   "summary": "Greens leader David Shoebridge condemns \u2018criminal\u2019 attack as protests set for Sydney, Melbourne, Brisbane and Perth Get our breaking news email , free app or daily news podcast Rallies in support of Cuba are planned in several Australian ci",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
-   "source": "Guardian",
-   "published": "2026-12-28T12:18:18+00:00",
-   "place": "Australia",
-   "lat": -25,
-   "lon": 134,
-   "score": 16,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -111,6 +97,20 @@
    "lat": 22,
    "lon": 79,
    "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
+   "summary": "Greens leader David Shoebridge condemns \u2018criminal\u2019 attack as protests set for Sydney, Melbourne, Brisbane and Perth US attacks Cuba \u2013 live updates Why has the US attacked Cuba? Get our breaking news email , free app or daily news podcast Ra",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+   "source": "Guardian",
+   "published": "2026-12-28T12:18:18+00:00",
+   "place": "Australia",
+   "lat": -25,
+   "lon": 134,
+   "score": 11,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
