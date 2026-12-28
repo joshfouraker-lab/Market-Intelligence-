@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T16:35:47.133744+00:00",
+ "generated": "2026-12-28T17:24:01.006909+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -144,6 +144,20 @@
    "hormuz": false
   },
   {
+   "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
+   "summary": "Al Jazeera\u2019s Malik Traina visits a cafe where tourists are flocking for a front-row seat of the Strait of Hormuz.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T16:45:53+00:00",
+   "place": "Strait of Hormuz",
+   "lat": 26.6,
+   "lon": 56.3,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "world",
+   "hormuz": true
+  },
+  {
    "title": "Can Sudan\u2019s war finally end in 2027?",
    "summary": "Military calculations, foreign involvement and the struggle over post-war power will shape Sudan\u2019s search for peace.",
    "url": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
@@ -152,34 +166,6 @@
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Death toll in Israel\u2019s genocidal war on Gaza rises to 75,000",
-   "summary": "Israel continues to attack the strip despite the 'ceasefire' as fuel shortages shut off generators at two hospitals.",
-   "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T11:53:44+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Kremlin condemns US strike on Cuba, calling it \u2018unprovoked\u2019",
-   "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba \u2018unprecedented\u2019.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T11:00:17+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
@@ -267,6 +253,20 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+   "summary": "Gaza photographer captures wedding joy, but some of her photographs later become tributes to husbands killed during war.",
+   "url": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T16:53:12+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 5,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
