@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:53:58.238358+00:00",
+ "generated": "2026-12-28T15:49:57.907973+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,7 +18,7 @@
    "hormuz": false
   },
   {
-   "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba?",
+   "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba",
    "summary": "Trump warned Cuba repeatedly in 2026, calling it a 'failed state' and hinting at military action throughout the year.",
    "url": "https://www.aljazeera.com/news/2026/12/28/how-months-of-oil-blockades-rhetoric-preceded-the-us-strikes-on-cuba?traffic_source=rss",
    "source": "Al Jazeera",
@@ -83,6 +83,20 @@
    "lat": 21.5,
    "lon": -79,
    "score": 13,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Indian students detained during protest against US strike on Cuba",
+   "summary": "Indian police detained students in New Delhi as they protested the US attack on Cuba.",
+   "url": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T15:04:43+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 12,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -158,20 +172,6 @@
    "hormuz": false
   },
   {
-   "title": "As Yemen\u2019s war escalates, consumers cut spending and businesses suffer",
-   "summary": "Yemen's purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
-   "url": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T10:15:52+00:00",
-   "place": "Yemen",
-   "lat": 15.5,
-   "lon": 48,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack",
    "summary": "Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.",
    "url": "https://www.npr.org/2026/12/28/nx-s1-6085695/poll-americans-support-for-u-s-involvement-in-china-taiwan-conflict-has-dropped",
@@ -239,20 +239,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "US family killed in crash while driving wrongfully accused son home from jail",
-   "summary": "Two parents and two brothers in Lopez family died in New York on Wednesday after a box truck struck their car A community in Brooklyn, New York , is mourning the loss of four family members who were killed in car crash after picking up a so",
-   "url": "https://www.theguardian.com/us-news/2026/dec/27/new-york-family-killed-car-crash-son-released-jail",
-   "source": "Guardian",
-   "published": "2026-12-27T22:50:23+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
    "hormuz": false
   },
   {
