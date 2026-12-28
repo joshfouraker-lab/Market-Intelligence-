@@ -1,7 +1,7 @@
 {
- "date": "2026-12-27",
- "updated": "6:36 AM ET",
- "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a short session that ended at 1:00 PM ET. US markets are closed for the weekend and reopen Monday, Dec 28. Fed rate set Dec 9.",
+ "date": "2026-12-28",
+ "updated": "6:50 AM ET",
+ "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a short session. US markets reopen today at 9:30 AM ET after the holiday weekend. Fed rate set Dec 9.",
  "ticks": [
   {
    "n": "S&P 500",
@@ -92,7 +92,7 @@
    "v": 0.45
   }
  ],
- "sectorNote": "All 11 sectors on Thursday, Dec 24, carried over from Friday's brief (source: Portfolio Terminal). The page did not show sector figures when checked again today.",
+ "sectorNote": "All 11 sectors on Thursday, Dec 24, the last session (source: Portfolio Terminal).",
  "sp5": [
   {
    "n": "Fri Dec 18",
@@ -117,181 +117,161 @@
  ],
  "stories": [
   {
+   "dept": "markets",
+   "art": "market",
+   "title": "Stock futures slip after US strikes on Cuba",
+   "body": "The president said the US launched strikes to eliminate Cuba's drone and missile program, hitting a military facility and a naval shipyard at the Port of Havana. Cuba had not officially confirmed the strikes when AP reported early Monday. S&P 500 futures were down 0.6% and Dow futures were down 0.3%. Nasdaq 100 futures were off about 1%.",
+   "why": "This is the first trading day after the holiday, and trading is often thin in the last week of the year. Futures show the early mood, but they can change before the 9:30 AM ET open.",
+   "source": "AP via WECT; the Nasdaq figure is from FinScans",
+   "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
+   "date": "2026-12-28",
+   "lead": true,
+   "short": "S&P 500 futures were down 0.6% early Monday. Cuba had not officially confirmed the strikes."
+  },
+  {
+   "dept": "policy",
+   "art": "dome",
+   "title": "Chip bill will become law without a signature",
+   "body": "The president said Sunday that he will not sign the Export Controls Modernization Act, but will let it become law anyway. He had said on December 24 that he would sign it. The bill bars export licenses to China for top chips such as Nvidia's Blackwell line, while older H200 chips could still be sold with 15 days' notice to Congress.",
+   "why": "The limits take effect with or without his name, so the change is mostly political. AI-related shares fell in Asia on Monday, and Beijing has warned that it may retaliate.",
+   "source": "ABC News; market reaction from AP and Beijing's warning from FinScans",
+   "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+   "date": "2026-12-27",
+   "lead": true,
+   "short": "The president reversed his plan to sign it, but says he will let the China chip limits become law."
+  },
+  {
    "dept": "economy",
    "art": "market",
-   "title": "Iran says a mine set a tanker on fire in Hormuz",
-   "body": "Iran's navy said an oil tanker caught fire after hitting a sea mine in the Strait of Hormuz, Al Jazeera reported on Saturday. The report came while markets were closed for the weekend, so there is no price reaction yet. Brent crude had eased about 3% to $91.01 a barrel on Wednesday after the president said he had no immediate plans to strike Iran.",
-   "why": "Trouble in the strait set off this year's oil shock, which pushed crude above $100 a barrel. Fuel costs feed into gasoline, freight and building materials, so oil is the first thing to watch when trading resumes.",
-   "source": "Al Jazeera; the oil price is from The Guardian and the background is from CNN",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz",
-   "date": "2026-12-26",
+   "title": "Oil holds near $91 despite Cuba and tanker attacks",
+   "body": "Brent crude was at $90.63 a barrel shortly after 6 AM ET on Monday, down 17 cents. It jumped about $1 on news of the Cuba strike, then gave the gain back. Iran's military said Saturday that four tankers caught fire after hitting mines near the Strait of Hormuz, and a UK agency reported another tanker hit by a projectile off Oman on Sunday.",
+   "why": "Cuba imports more oil than it sells, so analysts see little effect on supply. The strait matters far more, because about a fifth of the world's oil passed through it before the conflict.",
+   "source": "Reuters via AOL",
+   "url": "https://www.aol.com/articles/oil-falls-us-push-direct-022222000.html",
+   "date": "2026-12-28",
    "lead": true,
-   "short": "The report came with markets closed, so oil prices have not reacted yet. Brent was near $91 on Wednesday."
+   "short": "Brent rose about $1 on the Cuba news, then fell back. Traders are watching the Strait of Hormuz."
+  },
+  {
+   "dept": "trades",
+   "art": "trades",
+   "title": "Cabinet tariffs are set to double on Friday",
+   "body": "The tariff on imported kitchen cabinets and vanities is scheduled to go from 25% to 50% on January 1. Upholstered wooden furniture goes from 25% to 30%. The National Association of Home Builders and nine other groups have asked for a delay, but no decision had been reported as of December 19.",
+   "why": "Kitchens and bathrooms are among the most common remodeling jobs. The same increase was postponed for a year last December 31, so a late change is possible.",
+   "source": "Top Agent Magazine",
+   "url": "https://topagentmagazine.com/january-2027-cabinet-tariffs-builder-delay-request/",
+   "date": "2026-12-19",
+   "lead": true,
+   "short": "The rate on imported cabinets and vanities goes from 25% to 50% unless the White House delays it."
+  },
+  {
+   "dept": "benefits",
+   "art": "health",
+   "title": "A new rule could let small firms share a health plan",
+   "body": "The Labor Department has proposed letting small employers and some self-employed people join health plans run by groups such as chambers of commerce. It estimates that about 2 million workers and family members could enroll, including 191,000 who are uninsured. The White House says premiums would fall 16%. Critics say these plans can skip some consumer protections and could raise prices for people who stay in the marketplace.",
+   "why": "Small firms often pay more for coverage because they have fewer workers to spread the risk. This is only a proposal, with 60 days for public comment once it is formally published.",
+   "source": "The Hill via Yahoo News; the comment period is from the American Hospital Association",
+   "url": "https://www.yahoo.com/news/politics/articles/white-house-says-proposed-health-211303740.html",
+   "date": "2026-12-21"
+  },
+  {
+   "dept": "economy",
+   "art": "dome",
+   "title": "The Fed's December minutes come out Wednesday",
+   "body": "The Federal Reserve will release notes from its December 8 and 9 meeting on Wednesday at 2:00 PM ET. Officials raised rates by a quarter point at that meeting. The next decision is due January 27.",
+   "why": "The minutes can show how divided officials were and how ready they are to raise rates again. That affects what people pay on credit cards and business loans, and what they earn on savings.",
+   "source": "Kagels Trading calendar; the rate move is from FinScans",
+   "url": "https://kagels-trading.com/blog/economic-calendar/",
+   "date": "2026-12-27"
+  },
+  {
+   "dept": "trades",
+   "art": "shop",
+   "title": "Pennsylvania funds repairs at hundreds of schools",
+   "body": "A state board approved $201.4 million for 349 school repair projects in early December. Many are mechanical or roofing jobs. They include a $3 million boiler plant project for Greater Latrobe, $2.55 million for chillers at Philadelphia schools and $2 million for roofs in Central Bucks.",
+   "why": "This is replacement work that does not depend on new building. It can mean steady jobs for heating, cooling, plumbing and roofing crews across the state.",
+   "source": "Pennsylvania Commonwealth Financing Authority",
+   "url": "https://dced.pa.gov/download/cfa-approved-projects-2026-12-07/?wpdmdl=126866",
+   "date": "2026-12-08"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Asian shares fall while Europe edges up",
+   "body": "South Korea's Kospi dropped 2.1% on Monday and Hong Kong's Hang Seng lost 1.4%. Tokyo's Nikkei 225 slipped 0.5%. Germany's DAX rose 0.3% in early trading, while London was closed for a holiday.",
+   "why": "The weakness was concentrated in AI-related shares because of the coming US chip limits. That is a separate worry from Cuba, and it could also weigh on US chip stocks.",
+   "source": "AP via WECT",
+   "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
+   "date": "2026-12-28"
   },
   {
    "dept": "benefits",
    "art": "sail",
-   "title": "Social Security checks rise 3.6% in January",
-   "body": "The 2027 cost-of-living raise is 3.6%, up from 2.8% in 2026. The average retired worker's monthly benefit goes from about $2,095 to about $2,170. Most people see the change in January payments, while about 7.3 million people on SSI get theirs starting December 31.",
-   "why": "The raise roughly matches inflation, which was 3.7% in November. People who work while collecting early can also earn more, $25,560 in 2027, before any benefits are held back.",
-   "source": "Quartz; the inflation rate is from FRED data",
-   "url": "https://qz.com/social-security-in-2027-raise-medicare-costs-and-other-changes-to-your-check",
-   "date": "2026-12-02",
-   "lead": true,
-   "short": "The average retired worker's benefit goes up about $75, to roughly $2,170 a month."
+   "title": "Banks could count IRA balances toward better deals",
+   "body": "The Labor Department has proposed an exemption that would let more banks and brokerages offer relationship pricing. They could consider the balances or fees in a person's individual retirement account when deciding who qualifies.",
+   "why": "Relationship programs often give lower fees or better rates to people who keep more money in one place. A perk is only worth it if the account's own costs and choices are good too.",
+   "source": "US Department of Labor",
+   "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261223",
+   "date": "2026-12-23"
+  },
+  {
+   "dept": "economy",
+   "art": "shop",
+   "title": "Job openings rose, but payrolls slipped in November",
+   "body": "Employers had 7.74 million open jobs in October, up from 7.19 million in August. Total payrolls slipped by 6,000 in November, to about 159.2 million. The unemployment rate still eased to 4.0%, from 4.1% in October.",
+   "why": "More openings without more workers on payrolls suggests that employers are slow to fill jobs, though one month is not a trend. November openings are due January 5, and the December jobs report follows on January 8.",
+   "source": "Labor Department data via FRED; the payroll change is our own calculation",
+   "url": "https://fred.stlouisfed.org/series/JTSJOL",
+   "date": "2026-12-28"
   },
   {
    "dept": "policy",
    "art": "dome",
-   "title": "Friday is the reported deadline for the chip bill",
-   "body": "The president has until January 1 to act on the chip export bill, according to a Reuters report cited by Chip Dispatch. He said on December 24 that he would sign it, but no signature had been reported as of early Sunday. The bill blocks sales of Nvidia's Blackwell chips to China, while older H200 chips could still be licensed after 15 days' notice to Congress.",
-   "why": "China has threatened to respond if the bill becomes law. Nvidia's latest outlook already assumed no data center computing sales to China, which may soften the direct effect on the company.",
-   "source": "Chip Dispatch",
-   "url": "https://chipdispatch.com/articles/trump-pledges-to-sign-chip-export-bill",
-   "date": "2026-12-27",
-   "lead": true,
-   "short": "The president says he will sign it. No signature had been reported as of early Sunday."
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Delaware backs its first new school projects in 3 years",
-   "body": "The state education department approved school construction requests for the first time in three years. They include a $61 million middle school for Woodbridge, $76 million of work at Milford High School and $14.9 million for Christina schools. The state would pay about 77% of the Woodbridge project, and local voters must approve the rest.",
-   "why": "School jobs can bring steady work for mechanical, electrical and plumbing crews. Woodbridge still depends on a local vote, so approval does not mean construction starts soon.",
-   "source": "News USA Today, Delaware Desk",
-   "url": "https://news-usa.today/delaware-approves-school-construction-funds-for-first-time-in-three-years-multiple-projects/",
-   "date": "2026-12-03",
-   "lead": true,
-   "short": "The list includes a $61 million Woodbridge middle school and $76 million of work at Milford High."
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Wall Street's fear gauge fell 42% in seven sessions",
-   "body": "The VIX, which tracks how much movement investors expect in stocks, closed at 14.82 on Thursday. It was at 25.40 on December 15. The S&P 500 rose 7.8% over the same stretch.",
-   "why": "Investors are paying much less for protection than they were two weeks ago. That shows calm, but it also means unexpected news could move prices more sharply.",
-   "source": "Portfolio Terminal and FRED data; the percent changes are our own calculation",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-24-2026",
-   "date": "2026-12-24"
-  },
-  {
-   "dept": "benefits",
-   "art": "health",
-   "title": "Medicare Part B will cost $209.40 a month",
-   "body": "The standard Part B premium rises by $6.50 a month in January, and the yearly deductible goes up $9 to $292. Individuals with income above $112,000 and couples above $224,000 pay more. The hospital deductible under Part A rises $40 to $1,776.",
-   "why": "For most retirees the premium comes straight out of the Social Security check. The increase is smaller than in 2026, when the premium rose nearly 10%.",
-   "source": "Yahoo News, citing Medicare's announcement",
-   "url": "https://www.yahoo.com/news/us/article/medicare-premiums-are-rising-in-2027-what-youll-pay-and-how-much-of-your-social-security-raise-youll-keep-125312462.html",
-   "date": "2026-11-18"
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "Pennsylvania's corporate tax rate drops on Friday",
-   "body": "Pennsylvania's corporate net income tax falls from 7.49% to 6.99% on January 1. The state's yearly fee on electric and plug-in hybrid vehicles also starts adjusting for inflation that day.",
-   "why": "The half-point cut is worth $500 on each $100,000 of taxable profit. It applies to businesses taxed as corporations, so many small firms that pay tax through their owners' personal returns will not see it.",
-   "source": "FOX 29 Philadelphia; the dollar example is our own calculation",
-   "url": "https://www.fox29.com/news/new-laws-pennsylvania-new-jersey-delaware-2027-heres-what-changes",
-   "date": "2026-12-10"
+   "title": "The SEC drops a 20-year-old stock trading rule",
+   "body": "The Securities and Exchange Commission has ended the rule that generally kept trades from going through at a worse price than one shown on another exchange. It says markets have changed so much since 2005 that the rule is no longer needed. The change takes effect 180 days after it is published in the Federal Register.",
+   "why": "The agency does not expect everyday investors to see much difference in the prices they get. The bigger effects are likely to be on exchanges and large trades.",
+   "source": "Securities and Exchange Commission",
+   "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+   "date": "2026-12-18"
   },
   {
    "dept": "trades",
    "art": "steel",
-   "title": "Commercial building costs are up 6.4% in a year",
-   "body": "Mortenson, a large US builder, says the cost of non-residential construction rose 1.93% in the fourth quarter and 6.40% over 12 months. Materials rose faster than labor and trade work, at 8.4% against 5.0%. Some structural steel now takes nine to 12 months to arrive on its projects.",
-   "why": "Long waits for steel and electrical equipment can delay a job as much as price can. The index covers eight cities, none of them in the Mid-Atlantic, so local costs may differ.",
-   "source": "Mortenson Construction Cost Index",
-   "url": "https://www.mortenson.com/news-insights/construction-cost-index-q4-2026",
-   "date": "2026-12-15"
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Stocks are still about 5% below October's record",
-   "body": "The S&P 500 gained 1.78% last week and closed at 7,430.93. That is 4.96% below its record close of 7,818.93 on October 6. The index is up 8.55% so far this year.",
-   "why": "It would take a gain of about 5.2% to get back to the record. Four trading days remain in 2026.",
-   "source": "Portfolio Terminal; the gain needed is our own calculation",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-24-2026",
-   "date": "2026-12-24"
-  },
-  {
-   "dept": "economy",
-   "art": "shop",
-   "title": "Food and housing costs are climbing faster",
-   "body": "Food prices were 3.4% higher in November than a year earlier, up from a 2.5% yearly rise in September. Housing costs rose 3.7%, compared with 3.2% in September. The data has no October reading.",
-   "why": "Groceries and rent take a large share of most household budgets. Faster increases there can be felt even when the overall inflation rate is steady.",
-   "source": "BLS consumer price data via FRED",
-   "url": "https://fred.stlouisfed.org/series/CPIUFDSL",
-   "date": "2026-12-26"
-  },
-  {
-   "dept": "policy",
-   "art": "trades",
-   "title": "A new independent contractor rule starts January 22",
-   "body": "A Labor Department rule that simplifies how workers are classified takes effect on January 22, according to the law firm Fisher Phillips. It covers whether someone counts as an employee or an independent contractor under federal law. The minimum wage on federal contracts also rises on January 6.",
-   "why": "Classification decides who gets overtime and minimum wage protection. State tests can be stricter, so a federal change does not settle the question for every small business.",
-   "source": "Fisher Phillips",
-   "url": "https://www.fisherphillips.com/en/insights/insights/employer-cheat-sheet-for-workplace-laws-taking-effect-january-1-2027",
-   "date": "2026-12-11"
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Home building permits are down 14% from last year",
-   "body": "Builders took out permits at a yearly pace of 1.214 million homes in November. That is down from 1.297 million in October and 1.414 million in November 2025. Permits have now fallen for four months in a row.",
-   "why": "Permits come before construction, so they hint at how busy framing, plumbing and electrical crews will be in the spring. Mortgage rates above 7% are holding back demand.",
-   "source": "Census Bureau data via FRED; the percent change is our own calculation",
-   "url": "https://fred.stlouisfed.org/series/PERMIT",
-   "date": "2026-12-26"
-  },
-  {
-   "dept": "economy",
-   "art": "market",
-   "title": "Orders for long-lasting goods slipped in November",
-   "body": "New orders for durable goods, such as machinery, vehicles and aircraft, came to $340.6 billion in November. That was 1.6% lower than in October but 5.0% higher than a year earlier. The figures are not adjusted for inflation.",
-   "why": "Businesses tend to order big items when they feel confident. Aircraft orders can swing the total, so one weaker month is not a trend.",
-   "source": "Census Bureau data via FRED; the percent changes are our own calculation",
-   "url": "https://fred.stlouisfed.org/series/DGORDER",
-   "date": "2026-12-26"
+   "title": "One supplier says house materials rose 6.5% this year",
+   "body": "RoMac Building Supply in Florida prices the materials for a typical house each month. Its December total was $53,668, up 0.4% from November and the first increase since July. Roof trusses rose 3.7%, rebar rose 2.0%, and PVC trim fell 13.6%.",
+   "why": "The total is still below its July peak of $55,287, so the pressure has eased. This is one regional supplier, and prices in the Mid-Atlantic may differ.",
+   "source": "RoMac Building Supply",
+   "url": "https://www.romacfl.com/post/december-2026-commodity-report-building-costs-rise-as-2027-approaches",
+   "date": "2026-12-21"
   },
   {
    "dept": "benefits",
    "art": "health",
-   "title": "Medicaid work rules begin January 1",
-   "body": "Adults aged 19 to 64 covered through the Medicaid expansion must log at least 80 hours a month of work or other qualifying activity. The rule applies in Pennsylvania, Delaware and New Jersey from January 1. In those states, no one can lose coverage only for missing the requirement through June 30, 2027.",
-   "why": "The first six months work as a grace period. People with uneven hours, such as seasonal workers, may need to keep better records.",
-   "source": "FOX 29 Philadelphia",
-   "url": "https://www.fox29.com/news/new-laws-pennsylvania-new-jersey-delaware-2027-heres-what-changes",
-   "date": "2026-12-10"
+   "title": "Family health coverage at work costs about $28,300",
+   "body": "The average employer family plan rose 5% this year to about $28,300, according to the health research group KFF. Workers pay $7,471 of that, which is 9% more than in 2025.",
+   "why": "The worker's share grew faster than the full premium. That share comes out of paychecks, so it can quietly cancel part of a raise.",
+   "source": "KFF figures reported by The Hill via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/white-house-says-proposed-health-211303740.html",
+   "date": "2026-12-21"
   },
   {
-   "dept": "markets",
-   "art": "market",
-   "title": "Higher rates reshaped markets in 2026",
-   "body": "At the start of the year, the Federal Reserve expected to cut interest rates once more. Instead, an oil shock tied to the Iran conflict lifted inflation, and the Fed raised rates in September and December. Gold went from a peak above $5,500 an ounce in January to about $3,600 in late December.",
-   "why": "The year is a reminder that forecasts can be overtaken by events. Borrowers face higher costs than expected, while savers earn more on cash.",
-   "source": "CNN, republished by Houston Style Magazine",
-   "url": "https://stylemagazine.com/news/2026/dec/23/wall-street-2026/",
-   "date": "2026-12-23"
-  },
-  {
-   "dept": "policy",
-   "art": "shop",
-   "title": "Delaware's privacy law will cover more small firms",
-   "body": "From January 1, Delaware's data privacy law applies to businesses that handle data on at least 10,000 consumers. The old threshold was 35,000. A separate law, also starting that day, spells out when a business must tell the attorney general about a data breach.",
-   "why": "A busy online shop or local chain can reach 10,000 customer records fairly quickly. Residents gain privacy rights with more of the companies they deal with.",
-   "source": "FOX 29 Philadelphia",
-   "url": "https://www.fox29.com/news/new-laws-pennsylvania-new-jersey-delaware-2027-heres-what-changes",
-   "date": "2026-12-10"
+   "dept": "trades",
+   "art": "trades",
+   "title": "Forecasters see construction growing in 2027",
+   "body": "ConstructConnect expects total US construction starts to rise 6.9% in 2027. A July forecast from the American Institute of Architects had nonresidential building spending up 3.0% next year, after a 0.3% dip in 2026. A chief economist for contractors called the data center outlook close to a coin flip.",
+   "why": "Data centers have held up much of the industry's growth, so a change there would be felt widely. The architects' economist also said mortgage rates near 6% are needed to steady home sales.",
+   "source": "BuildWCG summary of ConstructConnect, AIA and AGC forecasts",
+   "url": "https://www.buildwcg.com/blog-posts/construction-outlook-2027-constructconnect-aia-agc-economists-2026",
+   "date": "2026-11-20"
   }
  ],
  "talk": {
-  "q": "The average retiree's Social Security benefit rises by about $75 a month in January. After the $6.50 increase in the Medicare Part B premium, about $68.50 of that is left.",
-  "why": "The headline raise is 3.6%, but the premium usually comes out before the money arrives. The amount left over is the more useful number for a household budget."
+  "q": "Stock futures fell after the US strikes on Cuba, but oil barely moved. Brent crude jumped about $1 on the news and then gave it all back.",
+  "why": "Cuba buys more oil than it sells, so the strikes do not threaten supply. For gasoline and freight costs, the tanker attacks near the Strait of Hormuz matter more."
  },
  "learn": {
-  "t": "Concept of the day: the VIX",
-  "b": "The VIX measures how much movement investors expect in the S&P 500 over the next 30 days, based on option prices. It is stated as a yearly percentage. Dividing it by 16 gives a rough daily figure, so a VIX near 15 points to typical moves of a little under 1% a day. It says how big the swings might be, not which direction they will go."
+  "t": "Concept of the day: stock futures",
+  "b": "A stock futures contract is an agreement to buy or sell an index, such as the S&P 500, at a set price on a later date. Futures trade nearly around the clock on weekdays, so they react to news while the stock market is closed. That makes them a quick read on the morning mood. They are not a promise, and stocks often finish the day somewhere quite different."
  },
  "calendar": [
   {
@@ -306,24 +286,29 @@
   },
   {
    "date": "2026-12-30",
-   "what": "Chicago business activity for December",
-   "note": "Chicago PMI at 9:45 AM ET, then weekly oil inventories at 10:30 AM ET"
+   "what": "Minutes from the Fed's December meeting",
+   "note": "2:00 PM ET, after Chicago business activity at 9:45 AM ET"
   },
   {
    "date": "2026-12-31",
    "what": "Jobless claims; last trading day of 2026",
-   "note": "Claims at 8:30 AM ET. Higher SSI payments also begin"
+   "note": "Claims at 8:30 AM ET"
   },
   {
    "date": "2027-01-01",
    "what": "US markets closed for New Year's Day",
-   "note": "Reported deadline for the president to act on the chip export bill"
+   "note": "Cabinet and vanity tariffs are scheduled to rise to 50%"
+  },
+  {
+   "date": "2027-01-05",
+   "what": "Job openings for November",
+   "note": "10:00 AM ET"
   },
   {
    "date": "2027-01-08",
    "what": "December jobs report",
-   "note": "The next major look at hiring and unemployment"
+   "note": "8:30 AM ET"
   }
  ],
- "gaps": "No signature was confirmed on the chip export bill or on H.R. 11373, the retirement and IRS bill; the tanker report rests on Iran's navy; the 2027 IRS mileage rate does not appear to be out yet; stock futures do not trade on Sunday morning, so none are shown; the January 8 jobs report date is carried over from yesterday's brief."
+ "gaps": "Cuba had not officially confirmed the strikes in the reports read this morning; no decision was found on delaying the cabinet tariffs, and no signature was confirmed on H.R. 11373, the retirement and IRS bill; AP listed Brent at $88.23, lower than the Reuters price used here; the 2027 IRS mileage rate does not appear to be out yet; auction, home price and Chicago report times are carried over from yesterday's brief."
 }
