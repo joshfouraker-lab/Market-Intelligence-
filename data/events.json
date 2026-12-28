@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-28T18:13:16.813523+00:00",
+ "generated": "2026-12-28T19:12:09.252284+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+   "summary": "Russian president tells Finnish counterpart a cruise missile crossed into Finland last week in 'unintentional' incident.",
+   "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-28T18:15:48+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 18,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
    "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
@@ -239,20 +253,6 @@
    "score": 8,
    "tone": "good",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Protesters demolish party office of ousted Bangladeshi PM Sheikh Hasina",
-   "summary": "Protesters used an excavator to demolish an Awami League office in Bangladesh\u2019s capital, Dhaka.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/protesters-demolish-party-office-of-ousted-bangladeshi-pm-sheikh-hasina?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T14:11:25+00:00",
-   "place": "Bangladesh",
-   "lat": 23.7,
-   "lon": 90.3,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
