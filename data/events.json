@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T18:01:23.832335+00:00",
+ "generated": "2026-12-29T18:50:35.883505+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
@@ -29,20 +29,6 @@
    "lat": 31.4,
    "lon": 34.4,
    "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "US doubles down on claim Cuba attack was \u2018to protect American homeland\u2019 as UN chief, Russia and China condemn strikes \u2013 live",
-   "summary": "US envoy to the UN claims Cuba presented \u2018growing offensive military threat\u2019 as UN chief says Trump\u2019s use of military force violates international law Divided and evasive: allies\u2019 response fails credibility test again Are you Cuban? Tell us",
-   "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
-   "source": "Guardian",
-   "published": "2026-12-29T17:50:37+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 12,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -188,20 +174,6 @@
    "hormuz": true
   },
   {
-   "title": "Britain cannot support US strike on Cuba, Foreign Secretary says",
-   "summary": "Britain cannot support US strike on Cuba, Foreign Secretary says",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T11:23:03+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Pro-Cuba rallies held across Australia to denounce US military strikes",
    "summary": "Hundreds gather in Sydney on Tuesday night chanting \u2018no war on Cuba\u2019, as Anthony Albanese criticises US action Get our breaking news email , free app or daily news podcast As in cities around the globe, Australia hosted rallies across the c",
    "url": "https://www.theguardian.com/australia-news/2026/dec/29/pro-cuba-rallies-held-across-australia-to-denounce-us-military-strikes",
@@ -290,7 +262,7 @@
    "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
    "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-29T17:09:57+00:00",
+   "published": "2026-12-29T18:33:55+00:00",
    "place": "United States",
    "lat": 39,
    "lon": -98,
