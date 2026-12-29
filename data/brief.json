@@ -1,42 +1,42 @@
 {
- "date": "2026-12-28",
- "updated": "6:50 AM ET",
- "marketsAsOf": "Figures are from the last close, Thursday, Dec 24, a short session. US markets reopen today at 9:30 AM ET after the holiday weekend. Fed rate set Dec 9.",
+ "date": "2026-12-29",
+ "updated": "6:45 AM ET",
+ "marketsAsOf": "Figures are from the close on Monday, Dec 28. Fed rate set Dec 9.",
  "ticks": [
   {
    "n": "S&P 500",
-   "v": "7,430.93",
-   "c": "+0.71%",
-   "d": 1
+   "v": "7,418.97",
+   "c": "-0.16%",
+   "d": -1
   },
   {
    "n": "Dow",
-   "v": "50,539.15",
-   "c": "+0.86%",
-   "d": 1
+   "v": "50,481.92",
+   "c": "-0.11%",
+   "d": -1
   },
   {
    "n": "Nasdaq",
-   "v": "25,187.15",
-   "c": "+0.63%",
-   "d": 1
+   "v": "25,090.63",
+   "c": "-0.38%",
+   "d": -1
   },
   {
    "n": "Russell 2000",
-   "v": "2,701.40",
-   "c": "+0.47%",
-   "d": 1
+   "v": "2,692.19",
+   "c": "-0.34%",
+   "d": -1
   },
   {
    "n": "10-year yield",
-   "v": "5.03%",
+   "v": "5.04%",
    "c": "little changed",
    "d": 0
   },
   {
    "n": "VIX",
-   "v": "14.82",
-   "c": "down from 15.68",
+   "v": "15.43",
+   "c": "up from 14.82",
    "d": 0
   },
   {
@@ -48,56 +48,52 @@
  ],
  "sectors": [
   {
-   "n": "Communication Services",
-   "v": 1.21
-  },
-  {
-   "n": "Real Estate",
-   "v": 1.19
-  },
-  {
-   "n": "Financials",
-   "v": 1.04
-  },
-  {
-   "n": "Health Care",
-   "v": 0.96
-  },
-  {
    "n": "Energy",
-   "v": 0.88
-  },
-  {
-   "n": "Materials",
-   "v": 0.85
-  },
-  {
-   "n": "Utilities",
-   "v": 0.78
+   "v": 0.35
   },
   {
    "n": "Consumer Staples",
-   "v": 0.72
+   "v": 0.31
+  },
+  {
+   "n": "Materials",
+   "v": 0.28
+  },
+  {
+   "n": "Real Estate",
+   "v": 0.02
   },
   {
    "n": "Industrials",
-   "v": 0.65
+   "v": 0.0
   },
   {
-   "n": "Consumer Discretionary",
-   "v": 0.52
+   "n": "Health Care",
+   "v": -0.07
   },
   {
    "n": "Technology",
-   "v": 0.45
+   "v": -0.13
+  },
+  {
+   "n": "Utilities",
+   "v": -0.14
+  },
+  {
+   "n": "Financials",
+   "v": -0.21
+  },
+  {
+   "n": "Consumer Discretionary",
+   "v": -0.42
+  },
+  {
+   "n": "Communication Services",
+   "v": -0.87
   }
  ],
- "sectorNote": "All 11 sectors on Thursday, Dec 24, the last session (source: Portfolio Terminal).",
+ "sectorNote": "All 11 sectors on Monday, Dec 28 (source: Portfolio Terminal).",
  "sp5": [
-  {
-   "n": "Fri Dec 18",
-   "v": 1.46
-  },
   {
    "n": "Mon Dec 21",
    "v": 0.66
@@ -113,56 +109,150 @@
   {
    "n": "Thu Dec 24",
    "v": 0.71
+  },
+  {
+   "n": "Mon Dec 28",
+   "v": -0.16
   }
  ],
  "stories": [
   {
    "dept": "markets",
    "art": "market",
-   "title": "Stock futures slip after US strikes on Cuba",
-   "body": "The president said the US launched strikes to eliminate Cuba's drone and missile program, hitting a military facility and a naval shipyard at the Port of Havana. Cuba had not officially confirmed the strikes when AP reported early Monday. S&P 500 futures were down 0.6% and Dow futures were down 0.3%. Nasdaq 100 futures were off about 1%.",
-   "why": "This is the first trading day after the holiday, and trading is often thin in the last week of the year. Futures show the early mood, but they can change before the 9:30 AM ET open.",
-   "source": "AP via WECT; the Nasdaq figure is from FinScans",
-   "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
+   "title": "Stocks slip only slightly after the Cuba strikes",
+   "body": "The S&P 500 fell 0.16% on Monday, the first session after US strikes on Cuba. The Dow lost 0.11% and the Nasdaq lost 0.38%. S&P 500 futures were down another 0.07% shortly after 5 AM ET today.",
+   "why": "Futures had pointed to a drop of about 0.6% early Monday, so the actual loss was much smaller. Cuba's leader has vowed not to surrender and the president has left the door open to more strikes, so the news could still move markets.",
+   "source": "Portfolio Terminal; futures from Benzinga, Cuba news from The Guardian",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-28-2026",
    "date": "2026-12-28",
    "lead": true,
-   "short": "S&P 500 futures were down 0.6% early Monday. Cuba had not officially confirmed the strikes."
+   "short": "The S&P 500 lost 0.16% on Monday, far less than early futures had suggested."
+  },
+  {
+   "dept": "benefits",
+   "art": "sail",
+   "title": "A federal match for retirement savings starts Friday",
+   "body": "The Saver's Match begins with the 2027 tax year. It adds 50 cents for each dollar saved, on up to $2,000 a year, so the most a person can get is $1,000. The full match goes to single filers with income up to $20,500 and joint filers up to $41,000. It shrinks above that and ends at $35,500 for single filers and $71,000 for joint filers.",
+   "why": "It replaces the Saver's Credit for most retirement contributions. The money is deposited into a retirement account instead of lowering a tax bill. Students and people claimed as dependents do not qualify.",
+   "source": "WKMG ClickOrlando",
+   "url": "https://www.clickorlando.com/money/2026/12/29/the-government-will-match-retirement-savings-in-2027-here-are-the-rules/",
+   "date": "2026-12-29",
+   "lead": true,
+   "short": "Lower-income savers can get up to $1,000 a year added to a retirement account, starting with 2027."
+  },
+  {
+   "dept": "economy",
+   "art": "shop",
+   "title": "The goods trade gap hit a record in November",
+   "body": "The US imported $162.7 billion more in goods than it exported in November. That is the widest monthly gap in records going back to 1989, and up from $149.7 billion in October. Exports fell 3.0%, while imports rose 1.8% as purchases of capital goods jumped 5.2%.",
+   "why": "A wider gap can subtract from the government's measure of economic growth. Capital goods are things like machinery and computers, so part of the rise reflects business investment.",
+   "source": "Census Bureau data reported by Stock Analysis",
+   "url": "https://stockanalysis.com/news/us-goods-trade-deficit-november-2026/",
+   "date": "2026-12-28",
+   "lead": true,
+   "short": "Imports of goods beat exports by $162.7 billion, the widest gap since records began in 1989."
   },
   {
    "dept": "policy",
    "art": "dome",
-   "title": "Chip bill will become law without a signature",
-   "body": "The president said Sunday that he will not sign the Export Controls Modernization Act, but will let it become law anyway. He had said on December 24 that he would sign it. The bill bars export licenses to China for top chips such as Nvidia's Blackwell line, while older H200 chips could still be sold with 15 days' notice to Congress.",
-   "why": "The limits take effect with or without his name, so the change is mostly political. AI-related shares fell in Asia on Monday, and Beijing has warned that it may retaliate.",
-   "source": "ABC News; market reaction from AP and Beijing's warning from FinScans",
-   "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
-   "date": "2026-12-27",
+   "title": "The IRS sets the 2027 mileage rate at 76.5 cents",
+   "body": "The standard rate for business driving will be 76.5 cents a mile starting January 1. That is half a cent more than the current rate, and up from 72.5 cents in the first half of 2026. The medical rate drops one cent to 22.5 cents, and the charity rate stays at 14 cents.",
+   "why": "Self-employed people can use this rate to deduct business driving without tracking every vehicle cost. For 2026 returns, miles driven before and after July 1 still use two different rates.",
+   "source": "CPA trade news site, citing IRS Notice 2027-2",
+   "url": "https://www.cpapracticeadvisor.com/2026/12/28/irs-raises-business-standard-mileage-rate-for-2027/196849/",
+   "date": "2026-12-28",
    "lead": true,
-   "short": "The president reversed his plan to sign it, but says he will let the China chip limits become law."
+   "short": "Business driving is worth half a cent more per mile from January 1. The medical rate falls a cent."
+  },
+  {
+   "dept": "trades",
+   "art": "trades",
+   "title": "Nor'easter damages homes and power lines in our region",
+   "body": "A storm on Monday brought down trees and power lines across the Philadelphia area. PECO had restored power to more than 102,000 customers as of 8 PM. A large tree crashed through the roof of a home in Odessa, Delaware, and roads were closed in parts of Pennsylvania's Delaware and Montgomery counties.",
+   "why": "Storms like this usually bring a burst of urgent work for roofing, tree, electrical and water cleanup crews. Dated photos of damage taken before repairs can help with an insurance claim.",
+   "source": "6abc Philadelphia",
+   "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
+   "date": "2026-12-29"
+  },
+  {
+   "dept": "policy",
+   "art": "steel",
+   "title": "Canadian car and steel tariffs could hit 50% Friday",
+   "body": "In August the president threatened to raise tariffs to 50% on Canadian cars, trucks, auto parts and steel, starting January 1. No formal order had been issued as of December 27. Talks on a lower-tariff quota for autos and parts have made progress, but talks on steel have stalled.",
+   "why": "The threat covers about $20 billion of goods. If it goes ahead, it could raise costs for vehicles and for shops that buy Canadian steel.",
+   "source": "CEO Economy",
+   "url": "https://ceoeconomy.com/article/trump-faces-jan-1-deadline-to-slap-50-tariffs-on-canadian-autos-parts",
+   "date": "2026-12-27"
   },
   {
    "dept": "economy",
    "art": "market",
-   "title": "Oil holds near $91 despite Cuba and tanker attacks",
-   "body": "Brent crude was at $90.63 a barrel shortly after 6 AM ET on Monday, down 17 cents. It jumped about $1 on news of the Cuba strike, then gave the gain back. Iran's military said Saturday that four tankers caught fire after hitting mines near the Strait of Hormuz, and a UK agency reported another tanker hit by a projectile off Oman on Sunday.",
-   "why": "Cuba imports more oil than it sells, so analysts see little effect on supply. The strait matters far more, because about a fifth of the world's oil passed through it before the conflict.",
-   "source": "Reuters via AOL",
-   "url": "https://www.aol.com/articles/oil-falls-us-push-direct-022222000.html",
-   "date": "2026-12-28",
-   "lead": true,
-   "short": "Brent rose about $1 on the Cuba news, then fell back. Traders are watching the Strait of Hormuz."
+   "title": "Oil rises as a gas carrier is hit near Hormuz",
+   "body": "Brent crude was up 1.07% to about $88.93 a barrel early today, and US crude was up 1.49% to about $81.08. A Qatari gas carrier, the Bu Samra, was struck by unidentified objects in the Strait of Hormuz. Its owner reported no crew injuries.",
+   "why": "Dozens of vessels have been attacked in and around the strait since December 14, according to CNBC. Continued risk there can feed into gasoline, diesel and shipping costs.",
+   "source": "Prices from Benzinga; ship news from Al Jazeera",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64471016/stock-market-today-dow-jones-sp-500-futures-fall-as-trump-faces-backlash-on-cuba-attacks-ionq-and-skhy-in-focus",
+   "date": "2026-12-29"
+  },
+  {
+   "dept": "policy",
+   "art": "dome",
+   "title": "New rule on when two firms share duty for a worker",
+   "body": "The Labor Department has finalized a test for when a second company is also responsible for a worker's wages. It weighs four things: who hires and fires, who controls the schedule and conditions, who sets the pay, and who keeps the employment records. The rule takes effect 60 days after publication, which was scheduled for today.",
+   "why": "It matters most where workers come through a staffing agency, a subcontractor or a franchise. A company found to be a joint employer can owe unpaid wages and overtime.",
+   "source": "HR Dive",
+   "url": "https://www.hrdive.com/news/dol-finalizes-rule-restricting-joint-employment-liability/886782/",
+   "date": "2026-12-28"
   },
   {
    "dept": "trades",
    "art": "trades",
    "title": "Cabinet tariffs are set to double on Friday",
-   "body": "The tariff on imported kitchen cabinets and vanities is scheduled to go from 25% to 50% on January 1. Upholstered wooden furniture goes from 25% to 30%. The National Association of Home Builders and nine other groups have asked for a delay, but no decision had been reported as of December 19.",
+   "body": "The tariff on imported kitchen cabinets and vanities is scheduled to go from 25% to 50% on January 1. Upholstered wooden furniture goes from 25% to 30%. The National Association of Home Builders and nine other groups have asked for a delay. We found no report of a decision as of this morning.",
    "why": "Kitchens and bathrooms are among the most common remodeling jobs. The same increase was postponed for a year last December 31, so a late change is possible.",
    "source": "Top Agent Magazine",
    "url": "https://topagentmagazine.com/january-2027-cabinet-tariffs-builder-delay-request/",
-   "date": "2026-12-19",
-   "lead": true,
-   "short": "The rate on imported cabinets and vanities goes from 25% to 50% unless the White House delays it."
+   "date": "2026-12-19"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Traders see an 83% chance of a January rate hike",
+   "body": "Futures prices tracked by CME put the odds of a Federal Reserve increase at the January meeting at 82.7% early today. The 10-year Treasury yield was 5.09%, up from about 5.04% at Monday's close. The 2-year yield was 4.89%.",
+   "why": "Higher yields raise the cost of mortgages and business loans, while helping people who hold cash. Wednesday's Fed minutes could shift those odds.",
+   "source": "Benzinga; Monday's yield from Portfolio Terminal",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64471016/stock-market-today-dow-jones-sp-500-futures-fall-as-trump-faces-backlash-on-cuba-attacks-ionq-and-skhy-in-focus",
+   "date": "2026-12-29"
+  },
+  {
+   "dept": "trades",
+   "art": "steel",
+   "title": "Nonresidential building has grown seven months in a row",
+   "body": "Spending on nonresidential construction ran at a yearly rate of $1.338 trillion in October. It has risen every month since March, for a total gain of 5.4%. Home building spending also rose in October, but it was still 6.1% below a year earlier.",
+   "why": "Commercial, factory and public projects are carrying the industry while housing is weak. These figures are not adjusted for prices, so part of the gain is higher costs.",
+   "source": "Census Bureau data via FRED; the percentages are our own calculation",
+   "url": "https://fred.stlouisfed.org/series/TLNRESCONS",
+   "date": "2026-12-29"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Big tech names did most of the damage Monday",
+   "body": "Alphabet, Apple, Tesla, Microsoft and Meta were the biggest drags on the S&P 500. Tesla fell 1.95% and Meta fell 1.06%. Chip names went the other way, with Lam Research up 3.84% and Broadcom up 1.44%.",
+   "why": "The 49 largest companies make up about 62% of the index and caused roughly 90% of Monday's drop. An index fund leans more on a few giants than its 500 names suggest.",
+   "source": "Portfolio Terminal",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-28-2026",
+   "date": "2026-12-28"
+  },
+  {
+   "dept": "benefits",
+   "art": "sail",
+   "title": "Draft standards set for a federal IRA website",
+   "body": "The Treasury has published draft rules for the low-cost accounts it would highlight on TrumpIRA.gov. To earn the top listing, yearly fund costs and required account fees must each be 0.15% or less, with no minimum balance. The site would also connect workers to the Saver's Match. Public comments are due February 16.",
+   "why": "Small fee differences add up over decades of saving. The report gave no exact launch date, and providers can apply only after the rules are final.",
+   "source": "MLQ.ai",
+   "url": "https://mlq.ai/news/treasury-unveils-trumpiragov-rules-015-fee-cap-and-1000-match/",
+   "date": "2026-12-16"
   },
   {
    "dept": "benefits",
@@ -175,16 +265,6 @@
    "date": "2026-12-21"
   },
   {
-   "dept": "economy",
-   "art": "dome",
-   "title": "The Fed's December minutes come out Wednesday",
-   "body": "The Federal Reserve will release notes from its December 8 and 9 meeting on Wednesday at 2:00 PM ET. Officials raised rates by a quarter point at that meeting. The next decision is due January 27.",
-   "why": "The minutes can show how divided officials were and how ready they are to raise rates again. That affects what people pay on credit cards and business loans, and what they earn on savings.",
-   "source": "Kagels Trading calendar; the rate move is from FinScans",
-   "url": "https://kagels-trading.com/blog/economic-calendar/",
-   "date": "2026-12-27"
-  },
-  {
    "dept": "trades",
    "art": "shop",
    "title": "Pennsylvania funds repairs at hundreds of schools",
@@ -193,92 +273,17 @@
    "source": "Pennsylvania Commonwealth Financing Authority",
    "url": "https://dced.pa.gov/download/cfa-approved-projects-2026-12-07/?wpdmdl=126866",
    "date": "2026-12-08"
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Asian shares fall while Europe edges up",
-   "body": "South Korea's Kospi dropped 2.1% on Monday and Hong Kong's Hang Seng lost 1.4%. Tokyo's Nikkei 225 slipped 0.5%. Germany's DAX rose 0.3% in early trading, while London was closed for a holiday.",
-   "why": "The weakness was concentrated in AI-related shares because of the coming US chip limits. That is a separate worry from Cuba, and it could also weigh on US chip stocks.",
-   "source": "AP via WECT",
-   "url": "https://www.wect.com/2026/12/28/world-shares-are-mixed-us-futures-slip-after-us-launches-strikes-cuba/",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "Banks could count IRA balances toward better deals",
-   "body": "The Labor Department has proposed an exemption that would let more banks and brokerages offer relationship pricing. They could consider the balances or fees in a person's individual retirement account when deciding who qualifies.",
-   "why": "Relationship programs often give lower fees or better rates to people who keep more money in one place. A perk is only worth it if the account's own costs and choices are good too.",
-   "source": "US Department of Labor",
-   "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20261223",
-   "date": "2026-12-23"
-  },
-  {
-   "dept": "economy",
-   "art": "shop",
-   "title": "Job openings rose, but payrolls slipped in November",
-   "body": "Employers had 7.74 million open jobs in October, up from 7.19 million in August. Total payrolls slipped by 6,000 in November, to about 159.2 million. The unemployment rate still eased to 4.0%, from 4.1% in October.",
-   "why": "More openings without more workers on payrolls suggests that employers are slow to fill jobs, though one month is not a trend. November openings are due January 5, and the December jobs report follows on January 8.",
-   "source": "Labor Department data via FRED; the payroll change is our own calculation",
-   "url": "https://fred.stlouisfed.org/series/JTSJOL",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "The SEC drops a 20-year-old stock trading rule",
-   "body": "The Securities and Exchange Commission has ended the rule that generally kept trades from going through at a worse price than one shown on another exchange. It says markets have changed so much since 2005 that the rule is no longer needed. The change takes effect 180 days after it is published in the Federal Register.",
-   "why": "The agency does not expect everyday investors to see much difference in the prices they get. The bigger effects are likely to be on exchanges and large trades.",
-   "source": "Securities and Exchange Commission",
-   "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
-   "date": "2026-12-18"
-  },
-  {
-   "dept": "trades",
-   "art": "steel",
-   "title": "One supplier says house materials rose 6.5% this year",
-   "body": "RoMac Building Supply in Florida prices the materials for a typical house each month. Its December total was $53,668, up 0.4% from November and the first increase since July. Roof trusses rose 3.7%, rebar rose 2.0%, and PVC trim fell 13.6%.",
-   "why": "The total is still below its July peak of $55,287, so the pressure has eased. This is one regional supplier, and prices in the Mid-Atlantic may differ.",
-   "source": "RoMac Building Supply",
-   "url": "https://www.romacfl.com/post/december-2026-commodity-report-building-costs-rise-as-2027-approaches",
-   "date": "2026-12-21"
-  },
-  {
-   "dept": "benefits",
-   "art": "health",
-   "title": "Family health coverage at work costs about $28,300",
-   "body": "The average employer family plan rose 5% this year to about $28,300, according to the health research group KFF. Workers pay $7,471 of that, which is 9% more than in 2025.",
-   "why": "The worker's share grew faster than the full premium. That share comes out of paychecks, so it can quietly cancel part of a raise.",
-   "source": "KFF figures reported by The Hill via Yahoo News",
-   "url": "https://www.yahoo.com/news/politics/articles/white-house-says-proposed-health-211303740.html",
-   "date": "2026-12-21"
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Forecasters see construction growing in 2027",
-   "body": "ConstructConnect expects total US construction starts to rise 6.9% in 2027. A July forecast from the American Institute of Architects had nonresidential building spending up 3.0% next year, after a 0.3% dip in 2026. A chief economist for contractors called the data center outlook close to a coin flip.",
-   "why": "Data centers have held up much of the industry's growth, so a change there would be felt widely. The architects' economist also said mortgage rates near 6% are needed to steady home sales.",
-   "source": "BuildWCG summary of ConstructConnect, AIA and AGC forecasts",
-   "url": "https://www.buildwcg.com/blog-posts/construction-outlook-2027-constructconnect-aia-agc-economists-2026",
-   "date": "2026-11-20"
   }
  ],
  "talk": {
-  "q": "Stock futures fell after the US strikes on Cuba, but oil barely moved. Brent crude jumped about $1 on the news and then gave it all back.",
-  "why": "Cuba buys more oil than it sells, so the strikes do not threaten supply. For gasoline and freight costs, the tanker attacks near the Strait of Hormuz matter more."
+  "q": "A new federal match for retirement savings starts with 2027. A single filer with income up to $20,500, or a couple up to $41,000, can get 50 cents for each dollar saved, up to $1,000 per person.",
+  "why": "The match goes into a retirement account, so it can keep growing. It shrinks as income rises and ends at $35,500 for single filers and $71,000 for couples."
  },
  "learn": {
-  "t": "Concept of the day: stock futures",
-  "b": "A stock futures contract is an agreement to buy or sell an index, such as the S&P 500, at a set price on a later date. Futures trade nearly around the clock on weekdays, so they react to news while the stock market is closed. That makes them a quick read on the morning mood. They are not a promise, and stocks often finish the day somewhere quite different."
+  "t": "Concept of the day: trade deficit",
+  "b": "A trade deficit means a country buys more from other countries than it sells to them. The monthly goods figure counts physical products only, so it leaves out services such as travel and software, where the US usually sells more than it buys. A bigger deficit is not automatically bad. It can mean weak exports, but it can also mean that businesses and households are spending more."
  },
  "calendar": [
-  {
-   "date": "2026-12-28",
-   "what": "US markets reopen; November goods trade",
-   "note": "Trade figures at 8:30 AM ET, then 2-year and 5-year note auctions at 1:00 PM ET"
-  },
   {
    "date": "2026-12-29",
    "what": "October home prices",
@@ -297,7 +302,7 @@
   {
    "date": "2027-01-01",
    "what": "US markets closed for New Year's Day",
-   "note": "Cabinet and vanity tariffs are scheduled to rise to 50%"
+   "note": "Saver's Match and new mileage rate begin; cabinet tariffs are scheduled to rise to 50%"
   },
   {
    "date": "2027-01-05",
@@ -305,10 +310,15 @@
    "note": "10:00 AM ET"
   },
   {
+   "date": "2027-01-07",
+   "what": "Full November trade report",
+   "note": "Adds services to the goods figures released Monday"
+  },
+  {
    "date": "2027-01-08",
    "what": "December jobs report",
    "note": "8:30 AM ET"
   }
  ],
- "gaps": "Cuba had not officially confirmed the strikes in the reports read this morning; no decision was found on delaying the cabinet tariffs, and no signature was confirmed on H.R. 11373, the retirement and IRS bill; AP listed Brent at $88.23, lower than the Reuters price used here; the 2027 IRS mileage rate does not appear to be out yet; auction, home price and Chicago report times are carried over from yesterday's brief."
+ "gaps": "No decision was found on the cabinet tariffs or the Canadian tariffs, both set for Friday; the ship and Cuba details come from news feed summaries, not full articles; one market report lists consumer confidence for today, but the December reading came out last week, so it is left off the calendar; auction, Chicago report, jobless claims, job openings and jobs report times are carried over from yesterday's brief."
 }
