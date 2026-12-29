@@ -1,24 +1,10 @@
 {
- "generated": "2026-12-29T18:50:35.883505+00:00",
+ "generated": "2026-12-29T19:37:44.142259+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
  ],
  "items": [
-  {
-   "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
-   "summary": "Prime minister says UK \u2018can\u2019t support\u2019 Trump\u2019s military strikes and is focusing on de-escalation and diplomacy US attack on Cuba \u2013 live updates Andy Burnham has said the UK \u201ccan\u2019t support\u201d Donald Trump\u2019s military strikes on Cuba while stopp",
-   "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-   "source": "Guardian",
-   "published": "2026-12-29T14:57:07+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
    "summary": "The Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza's Health Ministry said Monday. Israel says that it's targeting Hamas and other militants who pose a threat and responding to ceasefire violations.",
@@ -90,11 +76,39 @@
    "hormuz": false
   },
   {
+   "title": "Three killed as nor\u2019easter hits US east coast while powerful storms target west",
+   "summary": "Fallen trees cause deaths in storm-hit Virginia and New York, and people in multiple states without power States along both coasts of the US are dealing with more severe weather as a nor\u2019easter hit the east and powerful storms target the we",
+   "url": "https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths",
+   "source": "Guardian",
+   "published": "2026-12-29T18:57:36+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 10,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action \u2013 report",
    "summary": "An analytics firm said 61 new accounts placed bets worth $17,000 on US strike, raising concerns about insider trading Dozens of newly created accounts placed bets on the prediction market platform Polymarket ahead of the US strike on Cuba e",
    "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
    "source": "Guardian",
    "published": "2026-12-29T17:22:00+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
+   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+   "source": "NPR",
+   "published": "2026-12-29T10:00:00+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -141,6 +155,20 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Burnham says UK \u2018can\u2019t support\u2019 Trump\u2019s strikes on Cuba as ministers urge de-escalation",
+   "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger \u2018vindictive\u2019 response US attack on Cuba \u2013 live updates Could Trump\u2019s attack backfire? What you need to know The UK \u201ccan\u2019t support\u201d Donald Trump\u2019s milita",
+   "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+   "source": "Guardian",
+   "published": "2026-12-29T18:57:39+00:00",
+   "place": "United Kingdom",
+   "lat": 53,
+   "lon": -1.5,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -269,20 +297,6 @@
    "score": 7,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan",
-   "summary": "Former government officials used modelling tools to calculate the human toll of a methane air pollution rollback A new analysis finds that the Environmental Protection Agency (EPA) plan to kill Biden-era methane air pollution limits would c",
-   "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths",
-   "source": "Guardian",
-   "published": "2026-12-29T11:00:51+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
