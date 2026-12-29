@@ -1,14 +1,16 @@
 {
- "generated": "2026-12-29T15:33:57.098321+00:00",
+ "generated": "2026-12-29T16:23:56.691880+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
- "errors": [],
+ "errors": [
+  "DW: no big events"
+ ],
  "items": [
   {
    "title": "UN chief condemns US strikes on Cuba and warns of \u2018real\u2019 risk of escalation \u2013 live",
    "summary": "UN secretary general Antonio Guterres says Trump\u2019s use of military force against Cuba is \u2018a violation of international law\u2019 Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of the attacks Within hours of M",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T15:22:26+00:00",
+   "published": "2026-12-29T16:03:52+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -41,6 +43,20 @@
    "lat": 31.4,
    "lon": 34.4,
    "score": 13,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Finland boosts air defences after shooting down Russian missile",
+   "summary": "NATO member Finland buys $85m advanced drone detection radar after intercepting Russian missile.",
+   "url": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T15:53:32+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 12,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -99,20 +115,6 @@
    "score": 12,
    "tone": "bad",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Israel hits east Lebanon after strike kills Hezbollah leader",
-   "summary": "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate. The attacks come a day after an Israeli strike killed a senior Hezbollah commander near Beirut.",
-   "url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-27T10:53:00+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 11,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -284,34 +286,6 @@
    "hormuz": false
   },
   {
-   "title": "Seven killed as ethnic violence flares in India\u2019s Manipur",
-   "summary": "Former Manipur chief minister demands action after deadly ambush amid ongoing ethnic strife in the state.",
-   "url": "https://www.aljazeera.com/news/2026/12/29/seven-killed-as-ethnic-violence-flares-in-indias-manipur?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T09:17:09+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "At least three killed as powerful storm batters US east coast",
-   "summary": "Three people died when trees fell amid the storm, which also disrupted travel and knocked out power to hundreds of thousands of homes and businesses At least three people were killed on Monday in a powerful storm that hit the eastern seaboa",
-   "url": "https://www.theguardian.com/us-news/2026/dec/28/us-weather-storm-rain-snow",
-   "source": "Guardian",
-   "published": "2026-12-29T03:38:53+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
    "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
    "summary": "King \u2013 starring Shah Rukh Khan \u2013 has fight sequence removed that showed women dressed as goddess Durga Controversy has hit the latest Bollywood blockbuster starring the Indian cinema idol Shah Rukh Khan, barely a week after its global premi",
    "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
@@ -326,25 +300,25 @@
    "hormuz": false
   },
   {
+   "title": "Eisenkot promises \u2018firm action\u2019 after more violent protests by Netanyahu supporters",
+   "summary": "Demonstrators clashed with police after ex-leader told them to keep protesting till new Israeli government falls Israel\u2019s new prime minister, Gadi Eisenkot, has pledged \u201cfirm action against those who resort to violence, injure people and en",
+   "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
+   "source": "Guardian",
+   "published": "2026-12-27T17:13:32+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
    "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
    "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
    "source": "CNBC",
    "published": "2026-12-29T12:03:33+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 5,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Iran officials denounce US attack on Cuba, warn of \u2018urgent threat\u2019 to peace",
-   "summary": "Top officials accuse Washington of flouting international law and declare solidarity with Cuba after Havana strikes.",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T09:43:25+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
