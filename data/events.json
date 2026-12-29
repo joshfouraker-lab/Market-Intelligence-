@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T21:41:26.038863+00:00",
+ "generated": "2026-12-29T22:19:30.947297+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
@@ -15,20 +15,6 @@
    "lat": 21.5,
    "lon": -79,
    "score": 15,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-   "summary": "The Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza's Health Ministry said Monday. Israel says that it's targeting Hamas and other militants who pose a threat and responding to ceasefire violations.",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
-   "source": "NPR",
-   "published": "2026-12-29T06:57:28+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 13,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -59,34 +45,6 @@
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-   "summary": "Russia's President Vladimir Putin said the missile crossed into Finland last week due to a \"technical malfunction\" in a rare admission for the usually defiant Russian leader.",
-   "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
-   "source": "NPR",
-   "published": "2026-12-29T06:29:50+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "\u2018Extremely dangerous\u2019 drug cocktail known as Happy Water seized for first time in Australia",
-   "summary": "Happy Water has led to hospitalisations and deaths overseas, while batch found by federal police had high dose of MDMA Get our breaking news email , free app or daily news podcast A highly dangerous synthetic drug cocktail popular in south-",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
-   "source": "Guardian",
-   "published": "2026-12-29T04:57:00+00:00",
-   "place": "Australia",
-   "lat": -25,
-   "lon": 134,
-   "score": 12,
-   "tone": "bad",
-   "kind": "world",
    "hormuz": false
   },
   {
@@ -155,6 +113,20 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "UN Condemns U.S. Strikes while Miami cheers",
+   "summary": "International criticism of the U.S. strikes on Cuba is growing, while reactions from Havana and Miami reflect sharply differing views of Washington's actions.",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+   "source": "NPR",
+   "published": "2026-12-29T22:11:00+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -286,6 +258,20 @@
    "hormuz": false
   },
   {
+   "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+   "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-29T22:06:58+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 7,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "What Trump\u2019s Cuba strike could mean for China\u2019s Taiwan plans",
    "summary": "Trump reportedly warned lawmakers over the holidays that a Chinese attack on Taiwan is \"inevitable\" now that an export controls bill has passed.",
    "url": "https://www.cnbc.com/2026/12/29/trump-cuba-china-taiwan.html",
@@ -300,17 +286,17 @@
    "hormuz": false
   },
   {
-   "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
-   "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
-   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-29T18:33:55+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 7,
+   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
+   "summary": "A 10-year-old Palestinian girl, Rawan al-Marnakh, has been killed by Israeli gunfire in northern Gaza.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T16:39:01+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
    "tone": "bad",
-   "kind": "disaster",
+   "kind": "world",
    "hormuz": false
   },
   {
