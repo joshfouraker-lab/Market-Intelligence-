@@ -1,14 +1,28 @@
 {
- "generated": "2026-12-29T14:49:10.133349+00:00",
+ "generated": "2026-12-29T15:33:57.098321+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
-   "title": "US attack on Cuba draws global condemnation as Trump threatens further strikes \u2013 live",
-   "summary": "UK and China among nations to criticise US use of military force against Cuba Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of the attacks Within hours of Monday\u2019s attack on the naval shipyard in Havana",
+   "title": "UN chief condemns US strikes on Cuba and warns of \u2018real\u2019 risk of escalation \u2013 live",
+   "summary": "UN secretary general Antonio Guterres says Trump\u2019s use of military force against Cuba is \u2018a violation of international law\u2019 Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of the attacks Within hours of M",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T14:35:04+00:00",
+   "published": "2026-12-29T15:22:26+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 13,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
+   "summary": "Prime minister says UK \u2018can\u2019t support\u2019 Trump\u2019s military strikes and is focusing on de-escalation and diplomacy US attack on Cuba \u2013 live updates Andy Burnham has said the UK \u201ccan\u2019t support\u201d Donald Trump\u2019s military strikes on Cuba while stopp",
+   "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+   "source": "Guardian",
+   "published": "2026-12-29T14:57:07+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -102,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
-   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
-   "source": "NPR",
-   "published": "2026-12-29T10:00:00+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
    "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
    "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
@@ -170,20 +170,6 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
-  },
-  {
-   "title": "Andy Burnham says UK cannot support US strikes against Cuba",
-   "summary": "Prime minister says Britain is focusing on de-escalation and diplomacy and is in touch with the US and partners US attack on Cuba \u2013 live updates Andy Burnham has said the UK \u201ccan\u2019t support\u201d Donald Trump\u2019s military strikes on Cuba and has se",
-   "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-   "source": "Guardian",
-   "published": "2026-12-29T12:12:57+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
   },
   {
    "title": "Britain cannot support US strike on Cuba, Foreign Secretary says",
