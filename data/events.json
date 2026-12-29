@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-29T13:58:59.314494+00:00",
+ "generated": "2026-12-29T14:49:10.133349+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
    "title": "US attack on Cuba draws global condemnation as Trump threatens further strikes \u2013 live",
-   "summary": "UK and China among nations to criticise US use of military force against Cuba Explainer: what next for Cuba\u2019s government? Podcast: how far will Trump go? Are you Cuban? Tell us about the impact of the attacks Within hours of Monday\u2019s attack",
+   "summary": "UK and China among nations to criticise US use of military force against Cuba Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of the attacks Within hours of Monday\u2019s attack on the naval shipyard in Havana",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T13:50:00+00:00",
+   "published": "2026-12-29T14:35:04+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -323,20 +323,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "One person killed and others injured in California Sikh temple shooting",
-   "summary": "Police say one suspect arrested after shooting at busy temple in French Camp on Sunday A shooting at a Sikh temple in central California has left one man dead and five others in the hospital, authorities said. The shooting was reported at t",
-   "url": "https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
-   "source": "Guardian",
-   "published": "2026-12-29T00:34:30+00:00",
-   "place": "France",
-   "lat": 46.5,
-   "lon": 2.5,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
    "hormuz": false
   },
   {
