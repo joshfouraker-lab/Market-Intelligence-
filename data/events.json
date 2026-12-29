@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T17:22:55.075901+00:00",
+ "generated": "2026-12-29T18:01:23.832335+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
@@ -35,10 +35,10 @@
   },
   {
    "title": "US doubles down on claim Cuba attack was \u2018to protect American homeland\u2019 as UN chief, Russia and China condemn strikes \u2013 live",
-   "summary": "US envoy to the UN claims Cuba presented \u2018growing offensive military threat\u2019 as UN chief says Trump\u2019s use of military force violates international law Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of th",
+   "summary": "US envoy to the UN claims Cuba presented \u2018growing offensive military threat\u2019 as UN chief says Trump\u2019s use of military force violates international law Divided and evasive: allies\u2019 response fails credibility test again Are you Cuban? Tell us",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T16:53:44+00:00",
+   "published": "2026-12-29T17:50:37+00:00",
    "place": "China",
    "lat": 35,
    "lon": 105,
@@ -104,11 +104,11 @@
    "hormuz": false
   },
   {
-   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
-   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
-   "source": "NPR",
-   "published": "2026-12-29T10:00:00+00:00",
+   "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action \u2013 report",
+   "summary": "An analytics firm said 61 new accounts placed bets worth $17,000 on US strike, raising concerns about insider trading Dozens of newly created accounts placed bets on the prediction market platform Polymarket ahead of the US strike on Cuba e",
+   "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
+   "source": "Guardian",
+   "published": "2026-12-29T17:22:00+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -155,6 +155,20 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim",
+   "summary": "Death toll still rising since Gadi Eisenkot took power, with about 85 killed in airstrikes and shootings since 10 December More than 75,000 Palestinians have been killed in Gaza since 2023, with about 85 people dying in airstrikes, bombardm",
+   "url": "https://www.theguardian.com/world/2026/dec/29/death-toll-rising-gaza-despite-change-israel-change-of-government",
+   "source": "Guardian",
+   "published": "2026-12-29T16:58:14+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 9,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -286,20 +300,6 @@
    "hormuz": false
   },
   {
-   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
-   "summary": "A 10-year-old Palestinian girl, Rawan al-Marnakh, has been killed by Israeli gunfire in northern Gaza.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T16:39:01+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
    "title": "Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan",
    "summary": "Former government officials used modelling tools to calculate the human toll of a methane air pollution rollback A new analysis finds that the Environmental Protection Agency (EPA) plan to kill Biden-era methane air pollution limits would c",
    "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths",
@@ -322,20 +322,6 @@
    "place": "India",
    "lat": 22,
    "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
-   "summary": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
-   "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-27T09:13:58+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
    "score": 6,
    "tone": "bad",
    "kind": "politics",
