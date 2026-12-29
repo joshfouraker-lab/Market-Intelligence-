@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T11:47:49.035528+00:00",
+ "generated": "2026-12-29T12:54:08.241144+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -36,7 +36,7 @@
    "summary": "British foreign secretary says he has seen no evidence to \u2018justify this military action in terms of international law\u2019 Explainer: what next for Cuba\u2019s government? Podcast: how far will Trump go? Are you Cuban? Tell us about the impact of th",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T11:31:14+00:00",
+   "published": "2026-12-29T12:33:22+00:00",
    "place": "United Kingdom",
    "lat": 53,
    "lon": -1.5,
@@ -60,7 +60,7 @@
    "hormuz": false
   },
   {
-   "title": "Gaza tents flooded as officials warn storm poses \u2018extreme danger\u2019",
+   "title": "Gaza tents flood as officials warn storm poses \u2018extreme danger\u2019",
    "summary": "Gaza's Winter Emergency Committee warns that 230,000 families are at risk of flooding as storm brings more rain.",
    "url": "https://www.aljazeera.com/news/2026/12/29/gaza-tents-flooded-as-officials-warn-storm-poses-extreme-danger?traffic_source=rss",
    "source": "Al Jazeera",
@@ -200,11 +200,25 @@
    "hormuz": false
   },
   {
-   "title": "UK \u2018can\u2019t support\u2019 US strikes against Cuba, Ed Miliband says",
-   "summary": "Foreign secretary says he has not seen evidence to \u2018justify this military action in international law\u2019 US attack on Cuba \u2013 live updates Ed Miliband says the UK government \u201ccan\u2019t support\u201d Donald Trump\u2019s strike against Cuba and it has not see",
+   "title": "Andy Burnham says UK cannot support US strikes against Cuba",
+   "summary": "Prime minister says Britain is focusing on de-escalation and diplomacy and is in touch with the US and partners US attack on Cuba \u2013 live updates Andy Burnham has said the UK \u201ccan\u2019t support\u201d Donald Trump\u2019s military strikes on Cuba and has se",
    "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
    "source": "Guardian",
-   "published": "2026-12-29T09:05:45+00:00",
+   "published": "2026-12-29T12:12:57+00:00",
+   "place": "United Kingdom",
+   "lat": 53,
+   "lon": -1.5,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Britain cannot support US strike on Cuba, Foreign Secretary says",
+   "summary": "Britain cannot support US strike on Cuba, Foreign Secretary says",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T11:23:03+00:00",
    "place": "United Kingdom",
    "lat": 53,
    "lon": -1.5,
@@ -396,11 +410,11 @@
    "hormuz": false
   },
   {
-   "title": "Iran officials denounce US attack on Cuba, warn of \u2018urgent threat\u2019 to peace",
-   "summary": "Top officials accuse Washington of flouting international law and declare solidarity with Cuba after Havana strikes.",
-   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T09:43:25+00:00",
+   "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+   "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+   "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+   "source": "CNBC",
+   "published": "2026-12-29T12:03:33+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
