@@ -1,24 +1,10 @@
 {
- "generated": "2026-12-29T16:23:56.691880+00:00",
+ "generated": "2026-12-29T17:22:55.075901+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
  ],
  "items": [
-  {
-   "title": "UN chief condemns US strikes on Cuba and warns of \u2018real\u2019 risk of escalation \u2013 live",
-   "summary": "UN secretary general Antonio Guterres says Trump\u2019s use of military force against Cuba is \u2018a violation of international law\u2019 Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of the attacks Within hours of M",
-   "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
-   "source": "Guardian",
-   "published": "2026-12-29T16:03:52+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 13,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
    "summary": "Prime minister says UK \u2018can\u2019t support\u2019 Trump\u2019s military strikes and is focusing on de-escalation and diplomacy US attack on Cuba \u2013 live updates Andy Burnham has said the UK \u201ccan\u2019t support\u201d Donald Trump\u2019s military strikes on Cuba while stopp",
@@ -48,6 +34,20 @@
    "hormuz": false
   },
   {
+   "title": "US doubles down on claim Cuba attack was \u2018to protect American homeland\u2019 as UN chief, Russia and China condemn strikes \u2013 live",
+   "summary": "US envoy to the UN claims Cuba presented \u2018growing offensive military threat\u2019 as UN chief says Trump\u2019s use of military force violates international law Explainer: what next for Cuba\u2019s government? Are you Cuban? Tell us about the impact of th",
+   "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
+   "source": "Guardian",
+   "published": "2026-12-29T16:53:44+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Finland boosts air defences after shooting down Russian missile",
    "summary": "NATO member Finland buys $85m advanced drone detection radar after intercepting Russian missile.",
    "url": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
@@ -59,20 +59,6 @@
    "score": 12,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Gaza tents flood as officials warn storm poses \u2018extreme danger\u2019",
-   "summary": "Gaza's Winter Emergency Committee warns that 230,000 families are at risk of flooding as storm brings more rain.",
-   "url": "https://www.aljazeera.com/news/2026/12/29/gaza-tents-flooded-as-officials-warn-storm-poses-extreme-danger?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T10:59:24+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 12,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -115,6 +101,20 @@
    "score": 12,
    "tone": "bad",
    "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
+   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+   "source": "NPR",
+   "published": "2026-12-29T10:00:00+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -230,16 +230,16 @@
    "hormuz": false
   },
   {
-   "title": "Putin admits Russian cruise missile entered Finnish airspace",
-   "summary": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
-   "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+   "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+   "summary": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology.",
+   "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-28T20:03:17+00:00",
+   "published": "2026-12-29T16:44:33+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
    "score": 8,
-   "tone": "bad",
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
@@ -272,6 +272,34 @@
    "hormuz": false
   },
   {
+   "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+   "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-29T17:09:57+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 7,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
+   "summary": "A 10-year-old Palestinian girl, Rawan al-Marnakh, has been killed by Israeli gunfire in northern Gaza.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T16:39:01+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
    "title": "Experts predict about 8,350 US deaths and $129bn in damages from Trump methane plan",
    "summary": "Former government officials used modelling tools to calculate the human toll of a methane air pollution rollback A new analysis finds that the Environmental Protection Agency (EPA) plan to kill Biden-era methane air pollution limits would c",
    "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-methane-epa-deaths",
@@ -300,11 +328,11 @@
    "hormuz": false
   },
   {
-   "title": "Eisenkot promises \u2018firm action\u2019 after more violent protests by Netanyahu supporters",
-   "summary": "Demonstrators clashed with police after ex-leader told them to keep protesting till new Israeli government falls Israel\u2019s new prime minister, Gadi Eisenkot, has pledged \u201cfirm action against those who resort to violence, injure people and en",
-   "url": "https://www.theguardian.com/world/2026/dec/27/protest-eisenkot-government-israel-violent",
-   "source": "Guardian",
-   "published": "2026-12-27T17:13:32+00:00",
+   "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+   "summary": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
+   "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-27T09:13:58+00:00",
    "place": "Israel",
    "lat": 31.5,
    "lon": 34.9,
