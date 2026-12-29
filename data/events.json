@@ -1,10 +1,24 @@
 {
- "generated": "2026-12-29T19:37:44.142259+00:00",
+ "generated": "2026-12-29T20:21:43.741653+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
  ],
  "items": [
+  {
+   "title": "\u2018Hands off Cuba\u2019: Protests continue over US air strikes",
+   "summary": "From Japan to Canada, protesters have rallied against US air strikes on Cuba.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T20:01:36+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
    "summary": "The Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza's Health Ministry said Monday. Israel says that it's targeting Hamas and other militants who pose a threat and responding to ceasefire violations.",
@@ -104,20 +118,6 @@
    "hormuz": false
   },
   {
-   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
-   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
-   "source": "NPR",
-   "published": "2026-12-29T10:00:00+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
    "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
    "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
@@ -161,7 +161,7 @@
   },
   {
    "title": "Burnham says UK \u2018can\u2019t support\u2019 Trump\u2019s strikes on Cuba as ministers urge de-escalation",
-   "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger \u2018vindictive\u2019 response US attack on Cuba \u2013 live updates Could Trump\u2019s attack backfire? What you need to know The UK \u201ccan\u2019t support\u201d Donald Trump\u2019s milita",
+   "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger \u2018vindictive\u2019 response US attack on Cuba \u2013 live updates Could Trump\u2019s attack backfire? What you need to know Burnham avoids risk of retaliation by pullin",
    "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
    "source": "Guardian",
    "published": "2026-12-29T18:57:39+00:00",
