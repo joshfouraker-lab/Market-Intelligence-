@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T09:54:27.465306+00:00",
+ "generated": "2026-12-29T10:54:40.144990+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -33,10 +33,10 @@
   },
   {
    "title": "UK \u2018can\u2019t support\u2019 US attack on Cuba as Trump threatens further strikes \u2013 live",
-   "summary": "British foreign secretary says he has seen no evidence to \u2018justify this military action in terms of international law\u2019 Full report: Cuba\u2019s leader says country will not surrender Explainer: what next for Cuba\u2019s government? Podcast: how far w",
+   "summary": "British foreign secretary says he has seen no evidence to \u2018justify this military action in terms of international law\u2019 Explainer: what next for Cuba\u2019s government? Podcast: how far will Trump go? Are you Cuban? Tell us about the impact of th",
    "url": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
    "source": "Guardian",
-   "published": "2026-12-29T09:36:58+00:00",
+   "published": "2026-12-29T10:27:06+00:00",
    "place": "United Kingdom",
    "lat": 53,
    "lon": -1.5,
@@ -60,15 +60,15 @@
    "hormuz": false
   },
   {
-   "title": "Albanese says Australia doesn\u2019t support Donald Trump\u2019s strikes on Cuba: \u2018We do not want to see another war\u2019",
-   "summary": "PM refuses to \u2018condemn\u2019 US military attack on Havana shipyard but says \u2018we don\u2019t want to see the consequences of war that have an impact right around the world\u2019 Get our breaking news email , free app or daily news podcast Australia has oppo",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
-   "source": "Guardian",
-   "published": "2026-12-28T22:24:45+00:00",
-   "place": "Australia",
-   "lat": -25,
-   "lon": 134,
-   "score": 13,
+   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+   "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+   "source": "CNBC",
+   "published": "2026-12-29T10:23:53+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 12,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -116,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-   "summary": "U.S. strikes on Cuba disrupted flights on Monday. Travel insurance might not help recoup costs for impacted travelers.",
-   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-   "source": "CNBC",
-   "published": "2026-12-28T19:49:20+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Israel hits east Lebanon after strike kills Hezbollah leader",
    "summary": "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate. The attacks come a day after an Israeli strike killed a senior Hezbollah commander near Beirut.",
    "url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-world-4025-rdf",
@@ -144,11 +130,11 @@
    "hormuz": false
   },
   {
-   "title": "Photos: Protests erupt worldwide in solidarity with Cuba against US strikes",
-   "summary": "Demonstrators worldwide gather outside US embassies, waving Cuban flags and condemning Washington's military actions.",
-   "url": "https://www.aljazeera.com/gallery/2026/12/29/photos-global-protests-erupt-against-us-strikes-in-solidarity-with-cuba?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T07:05:12+00:00",
+   "title": "Why well-timed Polymarket trades on Cuban strikes raise suspicion of insider trading",
+   "summary": "New Polymarket accounts bet on U.S. attack on Cuba hours before the missiles hit, and then withdraw profits \"into the wind,\" analyst says",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6094138/why-well-timed-polymarket-trades-on-cuban-strikes-raise-suspicion-of-insider-trading",
+   "source": "NPR",
+   "published": "2026-12-29T10:00:00+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -254,34 +240,6 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
-  },
-  {
-   "title": "Morocco\u2019s Israel ties face public opposition over Gaza war",
-   "summary": "Zineb Bentahila\u2019s appointment as Morocco\u2019s first ambassador to Israel renews opposition to normalisation amid Gaza war.",
-   "url": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-29T00:11:14+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "British couple imprisoned in Iran plead for international help",
-   "summary": "Craig and Lindsay Foreman, on hunger strike in Evin Prison, urge governments and global bodies to help free them.",
-   "url": "https://www.aljazeera.com/news/2026/12/28/british-couple-imprisoned-in-iran-plead-for-international-help?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-28T23:34:13+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
   },
   {
    "title": "Monday briefing: \u2018It doesn\u2019t feel like a ceasefire\u2019 \u2013 the reality of daily life in Gaza",
@@ -396,20 +354,6 @@
    "hormuz": false
   },
   {
-   "title": "US family killed in crash while driving wrongfully accused son home from jail",
-   "summary": "New York officials reveal man\u2019s brother, also killed alongside their parents, had reportedly impersonated him in rape case A community in Brooklyn, New York , is mourning after a car crash killed a man who had been wrongfully accused of rap",
-   "url": "https://www.theguardian.com/us-news/2026/dec/27/new-york-family-killed-car-crash-son-released-jail",
-   "source": "Guardian",
-   "published": "2026-12-28T21:47:30+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
    "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
    "summary": "King \u2013 starring Shah Rukh Khan \u2013 has fight sequence removed that showed women dressed as goddess Durga Controversy has hit the latest Bollywood blockbuster starring the Indian cinema idol Shah Rukh Khan, barely a week after its global premi",
    "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
@@ -421,6 +365,20 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "Iran officials denounce US attack on Cuba, warn of \u2018urgent threat\u2019 to peace",
+   "summary": "Top officials accuse Washington of flouting international law and declare solidarity with Cuba after Havana strikes.",
+   "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-29T09:43:25+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 5,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   }
  ]
