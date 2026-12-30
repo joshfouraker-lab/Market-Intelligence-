@@ -1,10 +1,24 @@
 {
- "generated": "2026-12-30T10:49:28.357124+00:00",
+ "generated": "2026-12-30T11:44:12.215594+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
  ],
  "items": [
+  {
+   "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+   "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-30T11:29:11+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 16,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
    "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
@@ -15,20 +29,6 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 14,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Trump claims Rubio held \u2018good talks\u2019 with Cuba as world warns against fresh strikes \u2013 live updates",
-   "summary": "US president gave no more details of talks as he hosted Latin American leaders and suggested Cuba\u2019s weapons could have come from Iran US isolated as UN security council members condemn attack on Cuba \u2018Very basic and pretty old\u2019: images of a",
-   "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-30T10:32:14+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 12,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -90,6 +90,20 @@
    "hormuz": false
   },
   {
+   "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
+   "summary": "The U.S. Ambassador to the U.N., Mike Waltz, said President Trump acted \"to protect the American homeland from a growing offensive military threat.\" But even major U.S. allies showed skepticism.",
+   "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+   "source": "NPR",
+   "published": "2026-12-29T11:20:54+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
    "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
    "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
@@ -132,18 +146,18 @@
    "hormuz": false
   },
   {
-   "title": "UK house price growth flatlined in 2026 as Iran war drove up borrowing costs",
-   "summary": "Average price of home was \u00a3270,693 in December, a drop of 0.4% from month earlier, Nationwide says Business live \u2013 latest updates House price growth flatlined in 2026, in the weakest performance for the UK housing market since January 2024,",
-   "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs",
-   "source": "Guardian",
-   "published": "2026-12-30T08:50:31+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
+   "title": "Why Iran has warned South Korea over naval operations near Hormuz",
+   "summary": "Iran warns that South Korea will face 'consequences' for expanding naval operations to areas nearer its shores.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T10:49:17+00:00",
+   "place": "Strait of Hormuz",
+   "lat": 26.6,
+   "lon": 56.3,
    "score": 9,
    "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
+   "kind": "world",
+   "hormuz": true
   },
   {
    "title": "UN Condemns U.S. Strikes while Miami cheers",
@@ -230,20 +244,6 @@
    "hormuz": false
   },
   {
-   "title": "Sudan\u2019s year of war in numbers: Drones, displacement and hunger",
-   "summary": "Drones cause the most confirmed civilian deaths in 2026 as food costs nearly quadruple and 33.7 million people need aid.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T05:46:39+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 8,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
    "summary": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology.",
    "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
@@ -300,20 +300,6 @@
    "hormuz": false
   },
   {
-   "title": "Japan and South Korea\u2019s stock markets surged in 2026 thanks to AI boom \u2013 business live",
-   "summary": "Nikkei and Kospi indices both post double-digit gains, after their final trading day of 2026 In London, the stock market is ending the year on the front foot. The FTSE 100 index of blue-chip shares is up 29 points, or 0.26%, at 10,974 point",
-   "url": "https://www.theguardian.com/business/live/2026/dec/30/uk-house-price-growth-interest-rates-stock-markets-latest-news-updates",
-   "source": "Guardian",
-   "published": "2026-12-30T10:00:22+00:00",
-   "place": "South Korea",
-   "lat": 36.5,
-   "lon": 127.8,
-   "score": 6,
-   "tone": "mixed",
-   "kind": "economy",
-   "hormuz": false
-  },
-  {
    "title": "Scene cut from Bollywood blockbuster after protests from Hindu nationalists",
    "summary": "King \u2013 starring Shah Rukh Khan \u2013 has fight sequence removed that showed women dressed as goddess Durga Controversy has hit the latest Bollywood blockbuster starring the Indian cinema idol Shah Rukh Khan, barely a week after its global premi",
    "url": "https://www.theguardian.com/film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
@@ -325,6 +311,20 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+   "summary": "From oil and jet fuel to Nvidia, gold and government bonds, eight charts show how the Iran war and the AI boom reshaped global markets in 2026.",
+   "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+   "source": "CNBC",
+   "published": "2026-12-29T12:03:33+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 5,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   }
  ]

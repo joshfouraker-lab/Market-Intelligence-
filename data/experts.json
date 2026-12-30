@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T10:48:40.513731+00:00",
+ "generated": "2026-12-30T11:43:25.294855+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
@@ -1916,20 +1916,6 @@
     "markets",
     "global",
     "banks"
-   ],
-   "tone": "neutral",
-   "collected": "2026-12-17T20:17:11.448240+00:00"
-  },
-  {
-   "source": "New York Fed",
-   "kind": "Research blog",
-   "who": "",
-   "title": "Businesses Are Using AI to Transform Work, Not Cut Jobs",
-   "summary": "The ongoing advancement and adoption of artificial intelligence continues to raise concerns about widespread job losses. Over the past three years, our regional business surveys have asked firms about their AI adoption and its effects on their workforces. This year, we found that AI use among regional businesses has continued to rise sharply, with more than 60 percent of service\u2026",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/businesses-are-using-ai-to-transform-work-not-cut-jobs/",
-   "published": "2026-09-01T11:00:00+00:00",
-   "topics": [
-    "jobs"
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
