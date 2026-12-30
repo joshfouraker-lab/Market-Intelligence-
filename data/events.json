@@ -1,16 +1,28 @@
 {
- "generated": "2026-12-30T12:52:58.399047+00:00",
+ "generated": "2026-12-30T13:45:28.403450+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
- "errors": [
-  "DW: no big events"
- ],
+ "errors": [],
  "items": [
+  {
+   "title": "Ukraine hit by huge missile and drone attack on eve of new year ceasefire",
+   "summary": "Kyiv says Moscow targeted energy, heating and water infrastructure in attack involving more than 50 missiles and 350 drones Russia has launched a massive missile and drone attack on Ukraine, on the eve of the second of three short ceasefire",
+   "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+   "source": "Guardian",
+   "published": "2026-12-30T12:12:35+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 31,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
    "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
    "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-30T11:29:11+00:00",
+   "published": "2026-12-30T13:14:06+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -80,7 +92,7 @@
    "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
    "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
    "source": "CNBC",
-   "published": "2026-12-30T12:00:01+00:00",
+   "published": "2026-12-30T13:12:43+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -114,34 +126,6 @@
    "lon": 105,
    "score": 10,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-   "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world\u2019s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is ",
-   "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
-   "source": "Guardian",
-   "published": "2026-12-28T09:56:40+00:00",
-   "place": "Peru",
-   "lat": -9.2,
-   "lon": -75,
-   "score": 10,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-   "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-27T17:51:10+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 10,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -283,20 +267,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Between blueberries and a \u2018ceasefire\u2019: A year of fighting for life in Gaza",
-   "summary": "Gaza correspondent Maram Humaid writes on trying to return to normal in Gaza, even when the reality is anything but that",
-   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T07:24:08+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 6,
-   "tone": "good",
-   "kind": "conflict",
    "hormuz": false
   },
   {
