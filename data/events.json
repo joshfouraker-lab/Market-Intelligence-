@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T20:58:26.082802+00:00",
+ "generated": "2026-12-30T21:39:58.979920+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -18,20 +18,6 @@
    "hormuz": false
   },
   {
-   "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-   "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
-   "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-30T17:46:28+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 16,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
    "summary": "Russian strikes damaged at least three high-rise buildings and a kindergarten in Kyiv.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
@@ -41,6 +27,20 @@
    "lat": 56,
    "lon": 38,
    "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+   "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-30T21:03:27+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 14,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -144,20 +144,6 @@
    "hormuz": false
   },
   {
-   "title": "Trump\u2019s tariffs have been \u2018abject failure\u2019 in achieving any goals: Experts",
-   "summary": "After nearly two years of tariffs, none of the stated goals of more manufacturing, jobs and tax revenue have come true.",
-   "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T14:26:40+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
-   "kind": "trade",
-   "hormuz": false
-  },
-  {
    "title": "African states condemn US strikes on Cuba",
    "summary": "African governments have called for de-escalation following the US strikes on Havana. From supporting liberation movements to providing healthcare, Cuba's longstanding ties with Africa continue to shape the continent.",
    "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
@@ -212,6 +198,20 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
+  },
+  {
+   "title": "Will the US strike on Cuba bolster China\u2019s claim on Taiwan?",
+   "summary": "Trump seems to have thrown his weight behind Beijing on the issue.",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T21:00:10+00:00",
+   "place": "Taiwan",
+   "lat": 23.7,
+   "lon": 121,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
   },
   {
    "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
