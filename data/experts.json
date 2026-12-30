@@ -1,9 +1,25 @@
 {
- "generated": "2026-12-30T19:27:39.626845+00:00",
+ "generated": "2026-12-30T20:16:54.714525+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
  "items": [
+  {
+   "source": "Federal Reserve",
+   "kind": "FEDS Notes",
+   "who": "",
+   "title": "FEDS Note: From steady buyers to amplifiers: Long-term investors and sovereign-bond stress",
+   "summary": "Sirio Aramonte , Juan M. Londono , and Viktors Stebunovs Liquidity imbalances in sovereign-bond markets can amplify yield volatility. Understanding how amplification operates matters for policymakers because the appropriate response may differ based on the underlying mechanisms.",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/from-steady-buyers-to-amplifiers-long-term-investors-and-sovereign-bond-stress-20261230.html",
+   "published": "2026-12-30T19:50:00+00:00",
+   "topics": [
+    "rates",
+    "markets",
+    "behavior"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-30T20:16:54.714525+00:00"
+  },
   {
    "source": "NBER",
    "kind": "Working paper",
