@@ -146,9 +146,9 @@ body:not(.idle) .hint{opacity:1}
  <section class="panel commsP"><h2><span><i></i>Comms</span><small>MRLN TWR</small></h2><div class="screen"><ol id="comms" aria-live="off"></ol></div></section>
  <section class="panel stripsP"><h2><span><i></i>Strip bay</span><small id="stripNote"></small></h2><div class="screen" style="background:#0d1320"><div id="strips"></div></div></section>
 </main>
-<nav class="ctl" aria-label="Ambient controls"><a href="ambient-world.html">World board</a><a href="ambient-ai.html">AI core</a><a href="ambient-room.html">Living world</a><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<nav class="ctl" aria-label="Ambient controls"><a href="ambient-world.html">World board</a><a href="ambient-ai.html">AI core</a><a href="ambient-room.html">Living world</a><button type="button" id="tourBtn" aria-pressed="true">Earth tour on</button><button type="button" id="fs">⛶ Full screen</button><a href="orbit.html">Exit to HQ</a></nav>
 <p class="hint">F full screen · V next view · T tour on/off · 0 HQ · 1 Americas · 2 Europe · 3 Asia · H back to HQ</p>
-<script src="assets/merlin.js?v=20261223s"></script>
+<script src="assets/merlin.js?v=20261230a"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -527,7 +527,7 @@ const toggleFs=()=>{if(!canFs)return;document.fullscreenElement?document.exitFul
 if(!canFs)fsBtn.hidden=true;fsBtn.onclick=toggleFs;
 document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'⛶ Leave full screen':'⛶ Full screen'});
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
- if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='immersive.html';else if(k==='v')location.href='ambient-world.html';else if(k==='t')tb.click();else if(ready&&['0','1','2','3'].includes(k))jump(ORDER[+k])});
+ if(k==='f'){e.preventDefault();toggleFs()}else if(k==='h')location.href='orbit.html';else if(k==='v')location.href='ambient-world.html';else if(k==='t')tb.click();else if(ready&&['0','1','2','3'].includes(k))jump(ORDER[+k])});
 // fresh data every hour: the daily jobs update the JSON files during the day
 setTimeout(()=>location.reload(),60*60e3);
 })();

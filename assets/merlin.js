@@ -57,7 +57,7 @@ M.PAGES=[['brief.html','Morning Brief','brief'],['markets.html','Markets & Portf
 M.nav=active=>{
  const nav=el('nav',{'aria-label':'MERLIN departments'},M.PAGES.map(([href,label,key])=>el('a',{href,class:key==='brief'?'brief':null,'aria-current':key===active?'page':null,text:label})));
  const prog=el('div',{class:'mprogress'});
- const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'hq',href:'immersive.html','aria-label':'Fly back to MERLIN HQ',title:'Back to HQ',text:'◂ HQ'}),el('a',{class:'mark',href:'merlin.html','aria-label':'MERLIN command center',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
+ const bar=el('header',{class:'mbar'},el('div',{class:'wrap row1'},el('a',{class:'hq',href:'orbit.html','aria-label':'Fly back to MERLIN HQ',title:'Back to HQ',text:'◂ HQ'}),el('a',{class:'mark',href:'merlin.html','aria-label':'MERLIN command center',text:'M.E.R.L.I.N.'}),nav,el('a',{class:'classic',href:'index.html#home',text:'Classic terminal'})),prog);
  document.body.prepend(bar);M.hud();
  addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))})`},{passive:true});
  const cur=nav.querySelector('[aria-current]');if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-24;
@@ -716,7 +716,7 @@ M.ask=(()=>{
   [/\bfinancial policy\b|\bregulat/,'financial-policy.html','Financial Policy'],[/\bpolitic|\belection|\bcongress|\btariff/,'politics.html','Politics'],
   [/\bindustr(y|ies)\b/,'industry.html','Industry'],[/\blearn|\bdictionary\b|\blesson/,'learn.html','Learn'],
   [/\bwatch ?list\b/,'index.html#watch','Watchlist'],[/\bmy portfolio\b|\bportfolio\b/,'index.html#portfolio','Portfolio'],[/\bscreener\b|\bclassic\b|\bterminal\b/,'index.html#home','Classic terminal'],
-  [/\b(hq|headquarters|home|entrance)\b/,'immersive.html','HQ'],[/\bcommand center\b|\bstation\b/,'merlin.html','Command center'],
+  [/\b(hq|headquarters|home|entrance)\b/,'orbit.html','HQ'],[/\bcommand center\b|\bstation\b/,'merlin.html','Command center'],
   [/\bsectors?\b/,'sectors.html','Sector tracker'],[/\batlas\b|\bresources?\b/,'resource-atlas.html','Resource atlas'],[/\beconomy\b/,'economy.html','Economy'],[/\bmarkets?\b/,'markets.html','Markets']];
  const nav=q=>{if(/\b(is|are|was|when)\b.*\b(open|closed?)\b/.test(q))return null;if(!/\b(go|open|take me|show me|jump|navigate|bring up|pull up)\b/.test(q))return null;const p=PAGES.find(([re])=>re.test(q));return p?out('Opening '+p[2],`Taking you to ${p[2]}.`,{go:p[1],goLabel:p[2]}):null};
  const I=[];const on=(re,fn)=>I.push([re,fn]);
@@ -780,7 +780,7 @@ M.command=async(q='',opts={})=>{q=typeof q==='string'?q:'';
   if(spk)spk.onclick=()=>{const v=!voiceOn();M.store.set('askVoice',v);spk.setAttribute('aria-pressed',String(v));spk.textContent=v?'🔊':'🔈';if(!v)M.voice.stop()};
   ov=el('div',{class:'hud-cmd',role:'dialog','aria-modal':'true','aria-label':'Ask MERLIN'},el('div',{class:'box'},el('div',{class:'q'},el('span',{text:'MERLIN ▸'}),inp,mic,spk,el('kbd',{text:'esc'})),status,el('div',{class:'split'},list,pv)));
   document.body.append(ov);
-  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'immersive.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'},{kind:'Page',label:'Cockpit · fly the market',go:'cockpit.html'}]);
+  const pages=M.PAGES.map(([h,l])=>({kind:'Page',label:l,go:h})).concat([{kind:'Page',label:'MERLIN command center',go:'merlin.html'},{kind:'Page',label:'HQ entrance',go:'orbit.html'},{kind:'Page',label:'Classic terminal',go:'index.html#home'},{kind:'Page',label:'Resource atlas',go:'resource-atlas.html'},{kind:'Page',label:'Cockpit · fly the market',go:'cockpit.html'}]);
   const secs=[...document.querySelectorAll('section[id] h2')].map(h=>({kind:'Section',label:h.textContent,go:'#'+h.closest('section').id}));
   const ser=(M.markets?.series||[]).filter(s=>!s.id.endsWith('_CH')).map(s=>({kind:'Data',label:s.label,s,go:PAGE_OF_GROUP[s.group]||'economy.html'}));
   const asks=(M.ASK_EXAMPLES||[]).map(t=>({kind:'Ask',label:t,ask:true}));
@@ -1034,7 +1034,7 @@ M.hint=()=>M.coarse?'tap a tile for its chart':'hover a tile to light up its cha
    starts loading it (Chrome/Edge render it ahead; others fetch it), so the click opens it at once.
    HQ, ambient and the classic terminal are only fetched, not run ahead, since they save visit state. */
 (()=>{if(navigator.connection?.saveData)return;const s=document.createElement('script');
- const self=['immersive.html','ambient.html','index.html'];
+ const self=['orbit.html','immersive.html','ambient.html','index.html'];
  if(HTMLScriptElement.supports?.('speculationrules')){s.type='speculationrules';
   s.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'*.html'},{not:{or:self.map(h=>({href_matches:h+'*'}))}},{not:{selector_matches:'[target],[download]'}}]},eagerness:M.coarse?'conservative':'moderate'}],
    prefetch:[{where:{or:self.map(h=>({href_matches:h+'*'}))},eagerness:M.coarse?'conservative':'moderate'}]});document.head.append(s);return}

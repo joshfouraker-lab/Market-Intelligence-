@@ -74,7 +74,7 @@ header.top .sp{flex:1}
 <body>
 <canvas id="cv" aria-label="First-person flight down a canyon built from market data"></canvas>
 <header class="top">
- <a href="immersive.html" title="Back to HQ (H)">◂ HQ</a>
+ <a href="orbit.html" title="Back to HQ (H)">◂ HQ</a>
  <b>COCKPIT</b>
  <span id="zone">SECTOR <em>—</em></span>
  <span class="sp"></span>
@@ -106,7 +106,7 @@ header.top .sp{flex:1}
   <div class="cd" id="cd"></div>
  </div>
 </div>
-<script src="assets/merlin.js?v=20261223s"></script>
+<script src="assets/merlin.js?v=20261230a"></script>
 <script>
 (async()=>{
 const M=MERLIN,TAU=Math.PI*2,$=id=>document.getElementById(id);
@@ -300,7 +300,7 @@ function readout(){const z=cz+8,k=runAt(z),r=run(k),zoneEl=$('zone');
 const keys=new Set();
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d',' '].includes(k)){keys.add(k);lastIn=performance.now();e.preventDefault();if(!started)launch()}
- else if(k==='h')location.href='immersive.html';else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+ else if(k==='h')location.href='orbit.html';else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
  else if(k==='p')paused=!paused});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>keys.clear());

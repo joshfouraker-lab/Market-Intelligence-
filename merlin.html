@@ -65,7 +65,7 @@
 </head>
 <body>
 <main id="app" aria-busy="true"></main>
-<script src="assets/merlin.js?v=20261223s"></script>
+<script src="assets/merlin.js?v=20261230a"></script>
 <script>
 (async()=>{
 const M=MERLIN,{el,$}=M;
@@ -180,7 +180,7 @@ const live={brief:M.brief?(briefCur?'Ready today':'Latest: '+M.fmtDay(M.brief.da
  industry:S('TTLCONS')?'Construction '+M.fmtVal(S('TTLCONS'),M.latest(S('TTLCONS')).v):'20 supply chains',learn:(()=>{const d=M.store.get('academy',{});return Object.keys(d).length+' of 12 weeks complete'})()};
 const DESC={brief:'Three-minute read with key takeaways.',markets:'Regime board, yield curve, risk radar.',economy:'Eight desks of official data.',politics:'Policy stories, sources, bill tracker.',fp:'Retirement, tax and benefits rules.',behavior:'Crowd mood, biases, why people act.',industry:'Supply chains and construction spotlight.',learn:'Lessons, dictionary, 12-week plan.'};
 const MOT={brief:'markets',markets:'markets',economy:'economy',politics:'policy',fp:'benefits',behavior:'constellation',industry:'trades',learn:'constellation'};
-W.append(M.section('departments','Departments','Every station, live',el('a',{class:'linkpill',href:'immersive.html',text:'HQ entrance →'}),el('div',{class:'depgrid'},DEPS.map(([h,l,k])=>el('a',{class:'dep card',href:h},el('span',{class:'art'},M.cardArt(l+'dep',MOT[k],AC,0)),el('div',{class:'body'},el('span',{class:'live',text:live[k]||''}),el('h3',{text:l+' →'}),el('p',{text:DESC[k]})))))));
+W.append(M.section('departments','Departments','Every station, live',el('a',{class:'linkpill',href:'orbit.html',text:'HQ entrance →'}),el('div',{class:'depgrid'},DEPS.map(([h,l,k])=>el('a',{class:'dep card',href:h},el('span',{class:'art'},M.cardArt(l+'dep',MOT[k],AC,0)),el('div',{class:'body'},el('span',{class:'live',text:live[k]||''}),el('h3',{text:l+' →'}),el('p',{text:DESC[k]})))))));
 
 /* releases */
 const rel=el('div',{class:'releases'});W.append(M.section('releases','Incoming','Latest official releases','Fed, SEC, BEA and BLS, collected automatically.',rel));if(!M.releases(rel,{limit:6}))rel.closest('section').hidden=true;

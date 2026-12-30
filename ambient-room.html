@@ -30,9 +30,9 @@ body.flat #c{display:none}body.flat .bg{position:fixed;inset:0;width:100%;height
 <body>
 <canvas id="c" role="img" aria-label="A 3D island showing the parts of the economy"></canvas><div class="shade"></div>
 <div class="brand">MERLIN · LIVING WORLD<b id="clock"></b></div>
-<nav class="ctl" aria-label="Ambient views"><button type="button" id="pp">Pause</button><a href="ambient-ai.html">AI core</a><a href="ambient-world.html">World board</a><a href="ambient-room.html" aria-current="page">Living world</a><a href="ambient.html?view=tower">Tower</a><button type="button" id="fs">⛶ Full screen</button><a href="immersive.html">Exit to HQ</a></nav>
+<nav class="ctl" aria-label="Ambient views"><button type="button" id="pp">Pause</button><a href="ambient-ai.html">AI core</a><a href="ambient-world.html">World board</a><a href="ambient-room.html" aria-current="page">Living world</a><a href="ambient.html?view=tower">Tower</a><button type="button" id="fs">⛶ Full screen</button><a href="orbit.html">Exit to HQ</a></nav>
 <section class="card" id="card" aria-live="off"></section><div class="rail" id="rail" role="group" aria-label="Places to visit"></div><div id="veil">Building the world…</div>
-<script src="assets/merlin.js?v=20261223s"></script>
+<script src="assets/merlin.js?v=20261230a"></script>
 <script type="module">
 import P,{T,G,M as MT,box,cyl,sph,at,bar,mat,glowMat,block,rng} from './assets/props3d.js';
 const M=MERLIN,{el,$}=M,Q=new URLSearchParams(location.search),TAU=Math.PI*2;try{localStorage.setItem('merlin.ambView','room:world')}catch{}
@@ -77,7 +77,7 @@ setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('en-US',{ho
 
 /* ---- renderer ---- */
 let rd=null;try{rd=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){}
-let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),4000)};addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',e=>{wake();if(e.key==='v'||e.key==='V')location.href='ambient.html?view=tower';if(e.key==='h'||e.key==='H')location.href='immersive.html';if(e.key==='f'||e.key==='F')$('fs').click();if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key===' '&&e.target===document.body){e.preventDefault();$('pp').click()}});wake();
+let idle=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),4000)};addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',e=>{wake();if(e.key==='v'||e.key==='V')location.href='ambient.html?view=tower';if(e.key==='h'||e.key==='H')location.href='orbit.html';if(e.key==='f'||e.key==='F')$('fs').click();if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key===' '&&e.target===document.body){e.preventDefault();$('pp').click()}});wake();
 $('pp').textContent=play?'Pause':'Play';$('pp').onclick=()=>{play=!play;$('pp').textContent=play?'Pause':'Play'};$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 let lock=null;const keep=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});keep();document.addEventListener('visibilitychange',()=>{if(!document.hidden)keep()});
 const tickRail=()=>{const b=rail.children[cur]?.querySelector('i');[...rail.querySelectorAll('i')].forEach(x=>{if(x!==b)x.style.width='0'});if(b)b.style.width=Math.min(100,tCur/HOLD*100)+'%'};
