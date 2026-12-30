@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T14:38:06.486507+00:00",
+ "generated": "2026-12-30T15:25:45.217377+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -130,6 +130,20 @@
    "hormuz": false
   },
   {
+   "title": "Germany questions legality of US strikes on Cuba",
+   "summary": "Germany has said the US strikes on Cuba have no basis in international law.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T15:02:12+00:00",
+   "place": "Germany",
+   "lat": 51,
+   "lon": 10,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Trump\u2019s tariffs have been \u2018abject failure\u2019 in achieving any goals: Experts",
    "summary": "After nearly two years of tariffs, none of the stated goals of more manufacturing, jobs and tax revenue have come true.",
    "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
@@ -156,6 +170,20 @@
    "tone": "mixed",
    "kind": "world",
    "hormuz": true
+  },
+  {
+   "title": "Russia and Ukraine begin prisoner swap, escalate attacks before ceasefire",
+   "summary": "Russian attacks cause power cuts in Kyiv, nine other regions, hours before a New Year ceasefire is set to take effect.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T09:10:03+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
   },
   {
    "title": "UN Condemns U.S. Strikes while Miami cheers",
