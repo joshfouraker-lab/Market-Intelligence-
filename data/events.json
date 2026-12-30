@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:39:58.979920+00:00",
+ "generated": "2026-12-30T22:25:37.151761+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -40,20 +40,6 @@
    "place": "Russia",
    "lat": 56,
    "lon": 38,
-   "score": 14,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Ukrainians hope for respite ahead of new year ceasefire",
-   "summary": "Russia and Ukraine have traded deadly strikes before a two-day ceasefire comes into effect to mark the new year.",
-   "url": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-30T18:33:47+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
    "score": 14,
    "tone": "bad",
    "kind": "conflict",
@@ -198,6 +184,20 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
+  },
+  {
+   "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
+   "summary": "Sudan's foreign minister has accused Ethiopia of allowing its territory to be used for attacks.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T21:48:32+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
   },
   {
    "title": "Will the US strike on Cuba bolster China\u2019s claim on Taiwan?",
