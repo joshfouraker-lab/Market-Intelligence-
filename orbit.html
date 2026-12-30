@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MERLIN | Orbit</title>
+<meta name="claude:search" content="A morning dashboard that opens above Earth at night, filled from daily data files. Four floating glass tiles show a problem, a watch item, what is next and a good sign. Tapping a room flies to a city, moving sector platforms, a globe with pins or a sunrise. Like mission control seen from orbit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#040a18;--ink:#f2f6ff;--mute:#b4c1dc;--glass:#0d1b36f7;--line:#ffffff24;--gold:#ffd27a;--problem:#ff6f66;--watch:#ffab4a;--good:#58d69a;--next:#7cc4ff;--noise:#a3aec6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}h1:focus{outline:0}
+.s-problem{--c:var(--problem)}.s-watch{--c:var(--watch)}.s-good{--c:var(--good)}.s-next{--c:var(--next)}.s-noise{--c:var(--noise)}
+.tag{display:flex;align-items:center;gap:7px;color:var(--c);font-weight:600;font-size:14px}.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#veil{position:fixed;inset:0;background:#9cc4ef;opacity:0;pointer-events:none;transition:opacity .42s ease}#veil.on{opacity:.9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+
+<style>
+header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(18px,4vw,48px) 0}
+header b{font:700 19px "Red Hat Display",sans-serif}header button{min-height:44px;background:none;border:0;color:var(--mute);font-size:14px;padding:0 0 0 14px}
+main{position:relative;z-index:2;max-width:1180px;margin:auto;padding:0 clamp(18px,4vw,48px) 128px}
+.room[hidden]{display:none!important}
+#home{min-height:calc(100svh - 184px);display:flex;flex-direction:column}
+.room h1{font-size:clamp(33px,5vw,52px);max-width:16ch;text-shadow:0 2px 24px #040a18}
+.room h1+p{color:#dbe5f8;margin-top:10px;max-width:44ch;text-shadow:0 1px 12px #040a18,0 0 3px #040a18}
+.gap{flex:1;min-height:clamp(130px,23svh,380px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:block;text-align:left;border:1px solid var(--line);border-top-color:#ffffff59;border-radius:20px;padding:14px 15px 15px;background:linear-gradient(165deg,#1b3156eb,#0a1630f0);box-shadow:0 22px 34px -16px #000d,0 3px 0 #ffffff0d inset;animation:lift 9s ease-in-out infinite}
+.tile:nth-child(2){animation-delay:-3s}.tile:nth-child(3){animation-delay:-6.5s}.tile:nth-child(4){animation-delay:-4.6s}
+.still .tile{animation-play-state:paused}
+@keyframes lift{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+.tile .big{display:block;font-size:clamp(29px,3.6vw,42px);margin:7px 0 4px;font-variant-numeric:tabular-nums}
+.tile span:last-child{display:block;font-size:14.5px;line-height:1.35;color:#d3def3}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.tile{padding:18px 20px 20px}}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<header><b>Merlin</b><button id="motion" type="button" aria-pressed="false">Pause motion</button></header>
+<main>
+<section class="room" id="home">
+ <h1 tabindex="-1">Reading the overnight data</h1>
+ <p id="hsub"></p>
+ <div class="gap"></div>
+ <div class="tiles" id="tiles"></div>
+ <p class="fine" id="stamp"></p>
+</section>
+
+<style>
+.view{height:clamp(250px,42svh,470px)}
+.panel{background:var(--glass);border:1px solid var(--line);border-top-color:#ffffff59;border-radius:22px;padding:20px;box-shadow:0 24px 44px -20px #000}
+.panel+.panel,.cols{margin-top:16px}.panel h2{font-size:22px;margin-bottom:6px}
+.cols{display:grid;gap:16px}.cols .panel{margin:0}@media(min-width:820px){.cols{grid-template-columns:1.5fr 1fr}.panel{padding:26px}}
+.rows{list-style:none;margin:0;padding:0}.rows li{padding:14px 0;border-top:1px solid var(--line)}.rows li:first-child{border:0}
+.rows h3{font-size:18px;line-height:1.2;margin:3px 0 4px}.rows p{color:var(--mute);font-size:15px}
+.bar{display:grid;grid-template-columns:7.2em 1fr 4.2em;gap:10px;align-items:center;padding:6px 0;font-size:15px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.bar i{position:relative;height:12px}.bar i::before{content:"";position:absolute;left:var(--l);width:var(--w);height:100%;border-radius:4px;background:var(--c)}.bar i::after{content:"";position:absolute;left:var(--z);top:-7px;bottom:-7px;width:1px;background:#ffffff55}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.nums .big{display:block;font-size:26px}.nums span{color:var(--mute);font-size:14px}
+.pick{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
+.time li{display:grid;grid-template-columns:5.6em 1fr;gap:12px}.time b{color:var(--next);font-size:15px}
+.cols.even{align-items:start}@media(min-width:820px){.cols.even{grid-template-columns:1fr 1fr}}
+.mut{color:var(--mute);font-size:15px}.sec{font-size:26px;margin:30px 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.links a{display:flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #ffd27a88;border-radius:14px;background:var(--glass);font-weight:600;text-decoration:none}
+.stories{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}@media(min-width:1000px){#lead{grid-template-columns:repeat(4,minmax(0,1fr))}}.stories+.panel{margin-top:16px}
+.story{background:var(--glass);border:1px solid var(--line);border-top-color:#ffffff59;border-radius:22px;overflow:hidden;box-shadow:0 24px 44px -20px #000}
+.pic{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:#101d3a}.pic img{position:absolute;left:50%;top:50%;width:116%;max-width:none;transform:translate(-50%,-50%) translate3d(0,calc(var(--s,0)*var(--k)),0)}
+.pic img:nth-child(1){--k:-3px;width:112%}.pic img:nth-child(2){--k:7px}.pic img:nth-child(3){--k:17px}
+.story>div{padding:16px 18px 18px}.story h3{font-size:20px;margin:5px 0 7px}.story p{color:#d3def3;font-size:15.5px}.story details{margin-top:10px}.story details p{margin-top:8px}.story small,.rows small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold);font-weight:600;font-size:15px}details ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px}
+.sig{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;align-items:center}.sig svg{width:92px;height:44px}.sig p{grid-column:1/-1}
+svg.sp{overflow:visible}svg.sp path{fill:none;stroke:var(--c);stroke-width:2.2;vector-effect:non-scaling-stroke}dialog svg.sp{width:100%;height:80px;margin:14px 0 2px}.s-gold{--c:var(--gold)}.time h3{margin-top:0}
+</style>
+<section class="room" id="today" hidden>
+ <h1 tabindex="-1" id="th">Today</h1><p id="ts"></p><div class="view"></div>
+ <div class="stories" id="lead"></div>
+ <div class="panel"><h2>Remember this one</h2><p id="talk"></p></div>
+ <h2 class="sec">More from this morning</h2><div class="stories" id="more"></div>
+ <p class="links"><a href="brief.html">Read the full Morning Brief</a></p>
+</section>
+<section class="room" id="markets" hidden>
+ <h1 tabindex="-1" id="mh">Markets</h1><p>Each platform rides up or down with its last session.</p><div class="view"></div>
+ <div class="cols"><div class="panel"><h2>Every sector, last session</h2><div id="bars"></div><p class="fine" id="mnote"></p></div>
+ <div class="panel"><h2>Where things closed</h2><div class="nums" id="nums"></div><p class="fine" id="mas"></p></div></div>
+ <p class="links"><a href="markets.html">Full Markets page</a><a href="sectors.html">Sector detail</a></p>
+</section>
+<section class="room" id="world" hidden>
+ <h1 tabindex="-1" id="wh">What's a problem, and what isn't</h1><p>That's the economy's score. Tap a place below and the world turns to it.</p><div class="view"></div>
+ <div class="cols even"><div class="panel"><h2>Around the world</h2><ul class="rows" id="places"></ul><p class="fine">Biggest headlines by place, sorted automatically by keyword.</p></div>
+ <div class="panel"><h2>The economy's check-up</h2><ul class="rows" id="sigs"></ul><details><summary>How Merlin decides</summary><ul id="rules"></ul></details></div></div>
+ <p class="links"><a href="economy.html">Full Economy page</a><a href="politics.html">Politics</a></p>
+</section>
+<section class="room" id="next" hidden>
+ <h1 tabindex="-1" id="nh">What's coming</h1><p id="ns"></p><div class="view"></div>
+ <div class="cols even"><div class="panel"><h2>Dates to know</h2><ul class="rows time" id="time"></ul></div>
+ <div class="panel"><h2>Early signs</h2><p class="mut">Numbers that tend to move before the rest of the economy does.</p><ul class="rows" id="early"></ul></div></div>
+ <h2 class="sec">For the trades</h2><div class="stories" id="trades"></div>
+ <p class="links"><a href="industry.html">Industry page</a><a href="learn.html">Learning Hub</a></p>
+</section>
+</main>
+
+<style>
+nav{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;background:#0b1730f5;border:1px solid #ffffff30;border-radius:26px;padding:4px 6px;box-shadow:0 18px 40px #000b}
+nav button{border:0;background:none;min-height:54px;border-radius:20px;font-weight:600;font-size:14px;line-height:1.15;padding:4px;color:#d3def3}
+nav button[aria-current]{background:#ffffff1c;color:#fff}
+nav .orb{width:72px;height:72px;min-height:0;margin:-24px auto -4px;border-radius:50%;padding:0;font:700 31px "Red Hat Display",sans-serif;color:#fff;background:radial-gradient(circle at 34% 26%,#d8edff 0 3%,#5c9be8 14%,#1c4a9c 46%,#071a45 78%);box-shadow:0 0 0 3px #0b1730,0 0 0 6px var(--mood,var(--watch)),0 0 30px color-mix(in srgb,var(--mood,var(--watch)) 53%,transparent)}
+nav .orb[aria-current]{background:radial-gradient(circle at 34% 26%,#d8edff 0 3%,#5c9be8 14%,#1c4a9c 46%,#071a45 78%)}
+dialog{border:1px solid #ffffff3d;border-radius:26px;background:#0e1d3b;color:var(--ink);padding:24px;width:min(520px,calc(100% - 24px));margin:auto auto 100px;box-shadow:0 30px 80px #000}
+dialog::backdrop{background:#02061199}dialog .big{font-size:58px;display:block;margin:10px 0 6px}dialog h2{font-size:23px;margin-bottom:10px}dialog p+p{margin-top:10px;color:var(--mute)}
+dialog div{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}dialog button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:none;padding:0 20px;font-weight:600}dialog .go{background:var(--gold);color:#241700;border:0}
+@media(min-width:820px){dialog{margin:auto}}
+#labels{position:fixed;inset:0;z-index:1;pointer-events:none}#labels span{position:absolute;left:0;top:0;text-align:center;font-size:13px;line-height:1.2;white-space:nowrap;text-shadow:0 0 6px #040a18,0 0 2px #040a18}#labels b{display:block;font-size:15px;color:var(--c)}
+</style>
+<nav aria-label="Rooms"><button data-go="today">Today</button><button data-go="markets">Markets</button><button class="orb" data-go="home" aria-label="Merlin home">M</button><button data-go="world">World &amp; Risk</button><button data-go="next">What's Next</button></nav>
+<dialog id="dlg" aria-labelledby="dh"><span class="tag" id="dt"></span><span class="big" id="dn"></span><h2 id="dh"></h2><p id="dp"></p><p id="dq"></p><span id="ds"></span><div><button class="go" id="dgo"></button><button id="dx">Close</button></div></dialog>
+<div id="veil"></div>
+<script type="module">
+const $=i=>document.getElementById(i);
+
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),U=u=>/^https:\/\//i.test(u||'')?E(u):'';
+const rm=matchMedia('(prefers-reduced-motion:reduce)');let still=rm.matches,room='home',spin=0,look=null,go=()=>{},draw=()=>{};
+let T=[],S=[],R=[],G=[],MK={},stampKey='',rebuild=()=>{};
+const pc=v=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2)+'%',cl=v=>v>=0?'good':'problem';
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o||{weekday:'short',month:'short',day:'numeric'});
+const ny=o=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',...o}).format(new Date());
+const today=()=>ny({year:'numeric',month:'2-digit',day:'2-digit'}),mins=()=>{const[h,m]=ny({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':');return h*60+ +m};
+const clock=t=>{const m=/(\d{1,2}):(\d\d) ([AP])M/.exec(t||'');return m&&{t:m[0],m:(m[1]%12+(m[3]==='P'?12:0))*60+ +m[2]}};
+const obs=id=>MK[id]?.obs||[],last=id=>obs(id).at(-1)?.[1],prev=id=>obs(id).at(-2)?.[1];
+const when=id=>{const o=obs(id).at(-1);return!o?'':MK[id].freq==='m'?day(o[0],{month:'long',year:'numeric'}):MK[id].freq==='q'?'Quarter starting '+day(o[0],{month:'long',year:'numeric'}):day(o[0])};
+const spark=(id,n=40)=>{const v=obs(id).slice(-n).map(o=>o[1]);if(v.length<3)return'';const a=Math.min(...v),b=Math.max(...v);return`<svg class="sp" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${v.map((y,i)=>(i?'L':'M')+(i/(v.length-1)*100).toFixed(1)+' '+(37-(y-a)/((b-a)||1)*34).toFixed(1)).join('')}"/></svg>`};
+const lv=(v,a,b)=>v>=b?'problem':v>=a?'watch':'good',NAME={problem:'Problem',watch:'Watch',good:'Good sign'};
+/* each check: id, name, headline if it is the problem, level, big number, meaning by level, why it matters, rule */
+const CHECK=[
+['CPIAUCSL','Inflation','Prices are the problem right now',v=>lv(v,2.5,3.5),v=>v.toFixed(1)+'%',{problem:"Prices are rising well above the Fed's 2% goal.",watch:"Prices are rising a bit faster than the Fed's 2% goal.",good:"Price increases are close to the Fed's 2% goal."},'High inflation keeps pressure on interest rates, so mortgages, equipment loans and credit lines cost more.','Inflation: watch from 2.5%, problem from 3.5%'],
+['JOBS','Jobs added','Hiring is the problem right now',v=>v<0?'problem':v<100?'watch':'good',v=>(v<0?'−':'+')+Math.abs(Math.round(v))+'k',{problem:'The economy lost jobs last month.',watch:'Hiring is positive but slow.',good:'Employers are hiring at a healthy pace.'},'Roughly 100,000 or more new jobs a month keeps unemployment steady.','Jobs added: watch under 100k, problem below zero'],
+['WPUSI012011','Construction materials','Material costs are the problem right now',v=>lv(v,4,8),v=>(v>0?'+':'')+v.toFixed(1)+'%',{problem:'Materials cost much more than a year ago.',watch:'Materials cost noticeably more than a year ago.',good:'Material prices are fairly steady.'},'Rising materials squeeze margins on fixed-price bids. Escalation clauses help protect contractors.','Construction materials: watch from 4%, problem from 8%'],
+['BAMLH0A0HYM2','Risky-debt spread','Credit stress is the problem right now',v=>lv(v,5,7),v=>v.toFixed(2)+'%',{problem:'Lenders are demanding far more to take risk.',watch:'Lenders are getting more cautious.',good:'Lenders look comfortable. Credit is flowing normally.'},'When this spread widens, bank credit for small businesses usually tightens too.','Risky-debt spread: watch from 5%, problem from 7%'],
+['VIXCLS','Market fear (VIX)','Market fear is the problem right now',v=>lv(v,20,30),v=>v.toFixed(1),{problem:'Investors expect big swings.',watch:'Investors are more nervous than usual.',good:'Investors expect fairly calm markets.'},'Fear spikes often pass, but they can shake retirement balances along the way.','VIX: watch from 20, problem from 30'],
+['UNRATE','Unemployment','Unemployment is the problem right now',v=>lv(v,4.6,5.5),v=>v.toFixed(1)+'%',{problem:'Unemployment is high.',watch:'Unemployment is higher than in recent years.',good:'Most people who want work have it.'},'Rising unemployment slows spending across the economy.','Unemployment: watch from 4.6%, problem from 5.5%'],
+['MORTGAGE30US','30-year mortgage','Borrowing costs are the problem right now',v=>lv(v,6,8),v=>v.toFixed(2)+'%',{problem:'Home loans are very expensive.',watch:'Home loans are expensive enough to slow buying and building.',good:'Home loans are relatively affordable.'},'This directly drives demand for home builders and the trades.','Mortgage rate: watch from 6%, problem from 8%']];
+const EARLY=[['PERMIT','Building permits',['Builders plan to start more homes.','Builders plan to start fewer homes.']],['JTS2300JOL','Construction job openings',['Contractors want more workers.','Contractors are looking for fewer workers.']],['WPU1017','Steel prices, yearly change',['Steel is climbing faster. Watch bids that use it.','Steel price growth is cooling.']],['DGORDER','Big-ticket factory orders',['Businesses are ordering more equipment.','Businesses are ordering less equipment.']],['T10Y3M','Long minus short rates',['The gap is widening, which is the more normal shape.','The gap is narrowing. Below zero has often come before recessions.']]];
+const ART=[[/chip|nvidia|micron/i,'chips'],[/data cent|cyber|software/i,'datacenter'],[/tanker|hormuz/i,'tanker'],[/\boil\b|crude/i,'oil'],[/gasoline|diesel|car|vehicle|truck/i,'transport'],[/steel|prevailing/i,'steel'],[/lumber|framing/i,'framing'],[/home price|mortgage|home seller|home sale/i,'sale'],[/homebuild|housing|home/i,'house'],[/electric|power|energy/i,'power'],[/401|retire|ira\b|roth|saver/i,'nest'],[/medicare|medicaid|health|screening|cancer/i,'health'],[/\birs\b|tax/i,'rules'],[/payroll|wage|jobs|hiring/i,'hiring'],[/tariff|trade|export/i,'port'],[/\bfed\b|rate (hike|cut)|treasury|yield/i,'fed'],[/inflation|grocer|food/i,'grocery'],[/court|judge|ruling/i,'court'],[/congress|senate|law|bill|act\b/i,'capitol'],[/fell|slip|drop|sank|cross|slide/i,'marketdown'],[/stock|s&p|nasdaq|market/i,'marketup']],FALL={markets:'marketup',trades:'jobsite',economy:'city',benefits:'benefits',policy:'capitol'},DEPT={markets:'Markets',trades:'The trades',economy:'Economy',benefits:'Benefits',policy:'Policy'};
+const pic=x=>{const t=x.dept==='markets'&&/stocks? (slip|fell|drop|slid|sank)|death cross/i.test(x.title)?'marketdown':(ART.find(a=>a[0].test(x.title))||[])[1]||FALL[x.dept]||'world';return`<span class="pic">${['b','m','f'].map(l=>`<img alt="" loading="lazy" src="assets/art/${t}-0-${l}.webp">`).join('')}</span>`};
+const story=x=>`<article class="story">${pic(x)}<div><span class="tag s-gold">${E(DEPT[x.dept]||'News')}</span><h3>${E(x.title)}</h3><p>${E(x.short||x.body)}</p><details><summary>Why it matters</summary>${x.short?`<p>${E(x.body)}</p>`:''}<p>${E(x.why)}</p><small>${U(x.url)?`<a href="${U(x.url)}" target="_blank" rel="noopener">${E(x.source||'Source')}</a>`:E(x.source)}${x.date?' · '+day(x.date):''}</small></details></div></article>`;
+const SHORT={'Health Care':'Health care','Consumer Staples':'Staples','Consumer Discretionary':'Discretionary','Communication Services':'Comms','Real Estate':'Real estate'};
+const paint=(mk,br,ev)=>{
+MK={};(mk?.series||[]).forEach(s=>MK[s.id]=s);br=br||{};const td=today();
+const p=obs('PAYEMS');if(p.length>2)MK.JOBS={freq:'m',obs:p.slice(1).map((o,i)=>[o[0],o[1]-p[i][1]])};
+const sg=CHECK.filter(c=>last(c[0])!=null).map(c=>{const v=last(c[0]),l=c[3](v);return{id:c[0],n:c[1],h:c[2],l,big:c[4](v),m:c[5][l],w:c[6]}});
+const by=l=>sg.filter(x=>x.l===l),bad=by('problem')[0],ok=by('good')[0];
+const cal=(br.calendar||[]).filter(c=>c.date>td||c.date===td&&!(clock(c.note)&&clock(c.note).m+180<mins())).sort((a,b)=>a.date<b.date?-1:1);
+const ct=(c,k,tag)=>{const t=clock(c.note),n=c.date===td;return{c:k,tag,big:n?(t?t.t:'Today'):day(c.date,{month:'short',day:'numeric'}),s:c.what,h:c.what,p:day(c.date,{weekday:'long',month:'long',day:'numeric'})+'. '+(c.note||''),q:'',go:'next',gl:"Open What's Next"}};
+const st=(x,k)=>({c:k,tag:NAME[k],big:x.big,s:x.n+(k==='problem'?', too high for comfort':''),h:x.m,p:x.w,q:'Latest reading: '+when(x.id)+'.',id:x.id,go:'world',gl:'Open World & Risk'});
+T=[];if(bad){const t=st(bad,'problem');t.s=bad.n+'. '+bad.m;T.push(t)}
+const w2=by('watch')[0];if(cal[0])T.push(ct(cal[0],'watch',cal[0].date===td?'Watch today':'Watch'));else if(w2)T.push(st(w2,'watch'));
+if(cal[1])T.push(ct(cal[1],'next',"What's next"));if(ok){const t=st(ok,'good');t.s=ok.n+'. '+(ok.id==='BAMLH0A0HYM2'?'Credit is flowing normally.':ok.m);T.push(t)}
+$('tiles').innerHTML=T.map((t,i)=>`<button class="tile s-${t.c}" data-t="${i}"><span class="tag">${t.tag}</span><span class="big">${E(t.big)}</span><span>${E(t.s)}</span></button>`).join('');
+const ss=br.stories||[],ld=ss.filter(x=>x.lead),h=mins()/60;
+$('home').querySelector('h1').textContent=bad?bad.h:sg.length?'Nothing is flashing red right now':'Merlin could not load its numbers';
+$('hsub').textContent=(h<12?'Good morning. ':h<17?'Good afternoon. ':'Good evening. ')+(ld[0]?ld[0].title+'.':'');
+$('stamp').textContent=(br.date?'Brief from '+day(br.date)+(br.date<td?', the latest one available':'')+'. ':'')+(mk?.generated?'Official data collected '+new Date(mk.generated).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})+'. ':'')+'For your own research, not investment advice.';
+$('th').textContent=ld[0]?.title||"Today's brief isn't in yet";$('ts').textContent=ld[0]?.short||'';
+$('lead').innerHTML=ld.map(story).join('');$('more').innerHTML=ss.filter(x=>!x.lead&&x.dept!=='trades').map(story).join('');$('trades').innerHTML=ss.filter(x=>x.dept==='trades').map(story).join('');
+$('talk').textContent=br.talk?br.talk.q+' '+br.talk.why:'';$('talk').parentNode.hidden=!br.talk;
+S=(br.sectors||[]).map(x=>[SHORT[x.n]||x.n,+x.v]).sort((a,b)=>b[1]-a[1]);
+const up=S.filter(x=>x[1]>0).length,n=S.length;$('mh').textContent=!n?'Markets':up===n?'Every sector rose':!up?'Every sector fell':up>n/2?`${S.at(-1)[0]} lagged as most sectors rose`:`${S[0][0]} led while most sectors fell`;
+const hi=Math.max(0,...S.map(x=>x[1])),lo=Math.min(0,...S.map(x=>x[1])),sp=(hi-lo)||1,z=-lo/sp*100;
+$('bars').innerHTML=S.map(([n,v])=>{const w=Math.abs(v)/sp*100;return`<div class="bar s-${cl(v)}"><span>${E(n)}</span><i style="--z:${z}%;--w:${w}%;--l:${v<0?z-w:z}%"></i><b>${pc(v)}</b></div>`}).join('');
+$('mnote').textContent=br.sectorNote||'';$('mas').textContent=br.marketsAsOf||'';
+$('nums').innerHTML=(br.ticks||[]).map(t=>`<div><span>${E(t.n)}</span><b class="big">${E(t.v)}</b><span>${E(String(t.c).replace(/^-/,'−'))}</span></div>`).join('');
+const seen=new Map();(ev?.items||[]).filter(e=>e.score>=8&&isFinite(e.lat)&&isFinite(e.lon)).sort((a,b)=>b.score-a.score).forEach(e=>{if(!seen.has(e.place))seen.set(e.place,e)});R=[...seen.values()].slice(0,8);
+$('places').innerHTML=R.map((e,i)=>`<li><button class="pick" data-r="${i}"><span class="tag s-gold">${E(e.place)}</span><h3>${E(e.title)}</h3></button>${U(e.url)?`<small><a href="${U(e.url)}" target="_blank" rel="noopener">Read at ${E(e.source)}</a></small>`:''}</li>`).join('')||'<li>No world headlines loaded.</li>';
+const rank={problem:0,watch:1,good:2};$('sigs').innerHTML=[...sg].sort((a,b)=>rank[a.l]-rank[b.l]).map(x=>`<li class="sig s-${x.l}"><div><span class="tag">${NAME[x.l]}</span><h3>${E(x.n)}: ${E(x.big)}</h3></div>${spark(x.id)}<p>${E(x.m)} ${E(x.w)}</p></li>`).join('');
+$('wh').textContent=sg.length?`${by('problem').length} problem${by('problem').length===1?'':'s'}, ${by('watch').length} to watch, ${by('good').length} fine`:"What's a problem, and what isn't";
+$('rules').innerHTML=CHECK.map(c=>`<li>${E(c[7])}</li>`).join('');
+$('nh').textContent=cal[0]?(cal[0].date===td?'Today: ':'Next: ')+cal[0].what:"What's coming";$('ns').textContent=cal[0]?.note||'';
+$('time').innerHTML=cal.map(c=>`<li><b>${c.date===td?'Today':day(c.date)}</b><div><h3>${E(c.what)}</h3><p>${E(c.note)}</p></div></li>`).join('')||'<li>No dates in the latest brief.</li>';
+$('early').innerHTML=EARLY.filter(e=>prev(e[0])!=null).map(e=>{const a=prev(e[0]),b=last(e[0]),s=MK[e[0]],d=s.unit==='yoy'||s.unit==='pct'?0:(b/a-1)*100,u=b>a,big=d?pc(d).replace(/(\.\d)\d%/,'$1%')+' in a month':(b>0&&s.unit==='yoy'?'+':'')+b.toFixed(s.unit==='yoy'?1:2)+(s.unit==='yoy'?'%':' points');return`<li class="sig s-next"><div><span class="tag">${b===a?'Flat':u?'Rising':'Falling'}</span><h3>${e[1]}: ${big}</h3></div>${spark(e[0])}<p>${b===a?'No change from the last reading.':e[2][u?0:1]}</p><small>${when(e[0])}</small></li>`}).join('');
+const pb=by('problem').length,md=pb>3?['problem','several problems']:pb?['watch','mixed']:['good','calm'],ob=document.querySelector('.orb');ob.style.setProperty('--mood',`var(--${md[0]})`);ob.setAttribute('aria-label','Merlin home. Economy looks '+md[1]);
+rebuild();if(still)draw()};
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const load=async()=>{const[m,b,e]=await Promise.all(['data/markets.json','data/brief.json','data/events.json'].map(get));const k=[m?.generated,b?.date,b?.updated,e?.generated,today()].join();if(k===stampKey||stampKey&&(!m||!b||$('dlg').open||document.querySelector('.story details[open]')))return;stampKey=k;paint(m,b,e)};
+/* scene */
+const first=load();
+try{
+const THREE=await import('./assets/vendor/three.module.min.js');
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),D=Math.PI/180;
+const ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();sc.background=new THREE.Color('#040a18');const cam=new THREE.PerspectiveCamera(35,1,.1,200);
+const space=new THREE.Group(),city=new THREE.Group(),mkt=new THREE.Group();sc.add(space,city,mkt);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+{const p=[],c=[];for(let i=0;i<1500;i++){p.push((rnd()-.5)*110,(rnd()-.5)*70,-40-rnd()*20);const b=.25+rnd()**4*.75;c.push(b*.85,b*.93,b)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+sc.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.7,sizeAttenuation:false,vertexColors:true})))}
+const tl=new THREE.TextureLoader(),tex=u=>{const t=tl.load(u,()=>draw());t.anisotropy=8;return t};
+const sun={value:V(1,.2,-.4).normalize()};
+const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.ShaderMaterial({uniforms:{n:{value:tex('assets/orbit/night.jpg')},d:{value:tex('assets/orbit/day.jpg')},sun},
+vertexShader:`varying vec2 u;varying vec3 N,P;void main(){u=uv;N=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);P=p.xyz;gl_Position=projectionMatrix*p;}`,
+fragmentShader:`uniform sampler2D n,d;uniform vec3 sun;varying vec2 u;varying vec3 N,P;void main(){vec3 E=normalize(-P);vec3 m=normalize(N);float s=dot(m,sun);float day=smoothstep(-.12,.3,s);
+vec3 D=texture2D(d,u).rgb;vec3 L=texture2D(n,u).rgb;float l=max(0.,max(L.r,L.g)-.17);
+vec3 night=D*vec3(.20,.30,.50)*(.45+.65*max(dot(m,E),0.))+vec3(.012,.03,.075)+vec3(1.,.74,.40)*pow(l*1.35,1.15)*2.3;
+vec3 col=mix(night,D*vec3(1.25,1.2,1.15)*(.25+max(s,0.)),day);col+=vec3(1.,.45,.15)*exp(-pow((s-.03)*11.,2.))*.06;
+float f=pow(1.-max(dot(m,E),0.),2.6);col+=vec3(.25,.56,1.)*f*(.5+.9*smoothstep(-.6,.6,s));gl_FragColor=vec4(col,1.);}`}));
+const tilt=new THREE.Group();tilt.add(earth);space.add(tilt);
+const air=new THREE.Mesh(new THREE.SphereGeometry(1.13,96,64),new THREE.ShaderMaterial({uniforms:{sun},side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+vertexShader:`varying vec3 N,P;void main(){N=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);P=p.xyz;gl_Position=projectionMatrix*p;}`,
+fragmentShader:`uniform vec3 sun;varying vec3 N,P;void main(){vec3 m=normalize(N);float k=max(dot(m,normalize(P)),0.);float s=smoothstep(-.7,.8,dot(m,sun));float a=pow(k/.47,3.4)*.6;a=min(a,1.);gl_FragColor=vec4(mix(vec3(.16,.42,1.),vec3(.72,.86,1.),s),a*(.35+.8*s));}`}));space.add(air);
+const glow=(st)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);st.forEach(([o,k])=>g.addColorStop(o,k));x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)};
+const sunS=new THREE.Sprite(new THREE.SpriteMaterial({map:glow([[0,'#fff'],[.07,'#fff3d8'],[.16,'rgba(255,205,130,.55)'],[.45,'rgba(255,150,70,.13)'],[1,'rgba(255,120,50,0)']]),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));space.add(sunS);
+const C={problem:'#ff6f66',watch:'#ffab4a',good:'#58d69a',noise:'#a3aec6'};
+const at=(la,lo,r=1)=>V(Math.cos(la*D)*Math.cos(lo*D)*r,Math.sin(la*D)*r,-Math.cos(la*D)*Math.sin(lo*D)*r);
+const pins=new THREE.Group();earth.add(pins);
+const pinUp=()=>{pins.clear();G=R.map(e=>{const m=new THREE.MeshBasicMaterial({color:'#ffd27a'}),a=at(e.lat,e.lon,1.09),s=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.09,6),m),b=new THREE.Mesh(new THREE.SphereGeometry(.022,16,12),m);s.position.copy(at(e.lat,e.lon,1.045));s.quaternion.setFromUnitVectors(V(0,1,0),a.clone().normalize());b.position.copy(a);pins.add(s,b);return{m,b}})};
+
+/* city */
+{const wt=(b,w)=>{const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');x.fillStyle=b;x.fillRect(0,0,64,128);for(let r=0;r<16;r++)for(let q=0;q<8;q++){const k=rnd();if(k<.42){x.fillStyle=['#ffd89a','#ffc36a','#fff0cf','#9fc8ff'][k*9.5|0];x.globalAlpha=w*(.5+rnd()*.5);x.fillRect(q*8+2,r*8+2,4,5);x.globalAlpha=1}}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const A=wt('#15294d',1),B=wt('#0a1730',.6),roof=new THREE.MeshBasicMaterial({color:'#28487c'});const up=new THREE.Group();
+const box=(x,z,w,h,cap)=>{const f=(t,k)=>{const q=t.clone();q.repeat.set(Math.max(1,Math.round(w*1.6)),Math.max(1,Math.round(h*.9)));q.offset.set((rnd()*8|0)/8,(rnd()*16|0)/16);q.needsUpdate=true;const v=Math.max(.35,1+z*.035);return new THREE.MeshBasicMaterial({map:q,color:new THREE.Color(v,v,v)})};const a=f(A),b=f(B);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),[a,b,roof,roof,a,b]);m.position.set(x,h/2,z);m.rotation.y=.35;up.add(m);
+if(cap){const p=new THREE.Mesh(new THREE.ConeGeometry(w*.7,w*1.5,4),roof);p.rotation.y=.35+Math.PI/4;p.position.set(x,h+w*.75,z);up.add(p);const l=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1),roof);l.position.set(x,h+w*1.5+.4,z);up.add(l)}};
+for(let i=0;i<78;i++){const x=(rnd()-.5)*24,z=-rnd()*9,h=.5+rnd()*2.6*Math.exp(-(x*x)/40)+(-z)*.13;box(x,z,.55+rnd()*.5,h,0)}
+box(-1.05,-1.2,.9,4.3,1);box(.35,-2.6,1.05,5.3,0);box(1.45,-.9,.8,3.6,1);box(-2.6,-2,.95,3.5,0);box(3.1,-1.8,.9,4.1,0);box(-4.6,-1.5,1,3.1,1);box(5,-1.4,1,3.3,0);
+const down=up.clone();down.scale.y=-1;down.traverse(o=>{if(o.isMesh){o.material=[].concat(o.material).map(m=>{const q=m.clone();q.side=THREE.BackSide;return q});if(o.material.length===1)o.material=o.material[0]}});
+const water=new THREE.Mesh(new THREE.PlaneGeometry(80,40),new THREE.MeshBasicMaterial({color:'#06122a',transparent:true,opacity:.66}));water.rotation.x=-Math.PI/2;water.position.y=.01;
+const haze=new THREE.Sprite(new THREE.SpriteMaterial({map:glow([[0,'rgba(120,165,235,.75)'],[.4,'rgba(60,105,190,.35)'],[1,'rgba(20,50,120,0)']]),depthWrite:false}));haze.scale.set(38,17,1);haze.position.set(0,1.5,-16);
+city.add(haze,down,water,up)}
+
+/* sector platforms */
+const plats=[];let N=0;
+const build=()=>{const n=innerWidth/innerHeight>1?11:5;if(n===N||!S.length)return;N=n;mkt.clear();plats.length=0;$('labels').innerHTML='';
+const L=n===11?S.slice(0,11):[S[0],S[1],S[S.length>>1],S.at(-2),S.at(-1)],gap=n===11?.84:.56,kk=1.25/Math.max(.6,...S.map(x=>Math.abs(x[1])));
+const zero=new THREE.Mesh(new THREE.BoxGeometry(gap*(n+.2),.008,.9),new THREE.MeshBasicMaterial({color:'#8fb4e8',transparent:true,opacity:.28}));mkt.add(zero);
+L.forEach(([nm,v],i)=>{const x=(i-(n-1)/2)*gap,w=gap*.68,k=v>=0?C.good:C.problem,g=new THREE.Group();
+for(const s of[-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(.012,2.7,.012),new THREE.MeshBasicMaterial({color:'#6f93c9',transparent:true,opacity:.4}));r.position.set(x+s*w*.56,.2,-w*.3);mkt.add(r)}
+const top=new THREE.MeshBasicMaterial({color:'#dcebff'}),f=new THREE.MeshBasicMaterial({color:k}),sd=new THREE.MeshBasicMaterial({color:new THREE.Color(k).multiplyScalar(.45)});
+g.add(new THREE.Mesh(new THREE.BoxGeometry(w,.09,w),[sd,sd,top,sd,f,sd]));
+const beam=new THREE.Mesh(new THREE.BoxGeometry(w*.5,1,w*.5),new THREE.MeshBasicMaterial({color:k,transparent:true,opacity:.22,depthWrite:false}));mkt.add(beam);
+g.position.x=x;mkt.add(g);const e=document.createElement('span');e.className='s-'+cl(v);const b=document.createElement('b');b.textContent=pc(v);e.append(b,nm);$('labels').append(e);plats.push({g,beam,v:v*kk,e,x,y:0})})};
+
+rebuild=()=>{N=0;build();pinUp()};let W=1,H=1;const cur={x:0,y:0,r:1,la:20,lo:-60,s:V(1,.2,-.4)};
+const goal=()=>{const p=W/H<1,q=look||null;
+if(room==='world')return{x:p?0:2.4,y:p?.75:.25,r:p?1.12:1.75,la:q?q[0]*.75:26,lo:q?q[1]:-20,s:V(.95,.35,-.25)};
+if(room==='next')return{x:0,y:p?-3.05:-4.6,r:p?4:5.6,la:38,lo:-60,s:V(.12,.5,-.86)};
+return{x:p?.25:1.9,y:p?-.15:-.25,r:p?1.62:2.25,la:30,lo:-84+Math.sin(spin*.05)*14,s:V(.9,.42,-.34)}};
+const size=()=>{W=innerWidth;H=innerHeight;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();build();draw()};
+const vv=V(0,0,0);
+draw=(k=1)=>{const g=goal();for(const a of['x','y','r','la','lo'])cur[a]+=(g[a]-cur[a])*k;cur.s.lerp(g.s,k);sun.value.copy(cur.s).normalize();
+const sp=room!=='today'&&room!=='markets';space.visible=sp;city.visible=room==='today';mkt.visible=room==='markets';$('labels').hidden=room!=='markets';$('labels').style.display=room==='markets'?'':'none';pins.visible=room==='world';
+const sy=Math.min(scrollY,H)/H;
+if(sp){cam.position.set(0,-sy*.9,10);cam.rotation.set(0,0,0);tilt.position.set(cur.x,cur.y,0);tilt.scale.setScalar(cur.r);tilt.rotation.x=cur.la*D;earth.rotation.y=(-90-cur.lo)*D;air.position.copy(tilt.position);air.scale.setScalar(cur.r);
+const a=Math.atan2(sun.value.y,sun.value.x),nx=room==='next';sunS.position.set(cur.x+Math.cos(a)*cur.r*1.0,cur.y+Math.sin(a)*cur.r*1.0,nx?.2:-.6);sunS.scale.setScalar(nx?5:3.4)}
+else if(room==='today'){const p=W/H<1;cam.position.set(Math.sin(spin*.07)*.9,1.9-sy*.6,p?19:17);cam.lookAt(0,p?3.1:3,-2)}
+else{const p=W/H<1;cam.position.set(p?0:0,.95-sy,p?10.6:11);cam.lookAt(0,p?.1:.12,0);cam.updateMatrixWorld();plats.forEach((o,i)=>{o.y+=(o.v-o.y)*Math.min(1,k*1.2);const y=o.y*(p?.78:.88)+(still?0:Math.sin(spin*.7+i*1.3)*.025);o.g.position.y=y;o.beam.scale.y=Math.max(.001,Math.abs(y));o.beam.position.set(o.x,y/2,0);vv.set(o.x,y,.3).project(cam);const yy=(-vv.y*.5+.5)*H+(o.v<0?16:-50);o.e.style.transform=`translate(${(vv.x*.5+.5)*W}px,${yy}px) translateX(-50%)`})}
+ren.render(sc,cam)};
+let lt=0;const loop=t=>{const dt=Math.min(.05,(t-lt)/1000);lt=t;if(!still&&!document.hidden){spin+=dt;draw(1-Math.exp(-dt*2.2))}requestAnimationFrame(loop)};
+addEventListener('resize',size);addEventListener('scroll',()=>still&&draw(),{passive:true});size();await first;rebuild();requestAnimationFrame(loop);
+go=()=>{plats.forEach(p=>p.y=0);if(room==='home'||room==='next'||room==='world'){cur.r*=.8}if(still)draw()};
+}catch(e){console.error(e);$('gl').style.background='radial-gradient(circle at 60% 60%,#1c4a9c,#040a18 55%)'}
+
+const rooms=['home','today','markets','world','next'];
+const show=(r,f)=>{room=r;look=null;for(const i of rooms)$(i).hidden=i!==r;document.querySelectorAll('nav button').forEach(b=>b.dataset.go===r?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0);go();if(f)$(r).querySelector('h1').focus({preventScroll:true})};
+const route=first=>{const h=location.hash.slice(1),r=rooms.includes(h)?h:'home';if(first===true||still)return show(r,first!==true);if(r===room)return;$('veil').classList.add('on');setTimeout(()=>{show(r,true);$('veil').classList.remove('on')},430)};
+const to=r=>{if(location.hash.slice(1)===r)route();else location.hash=r};
+addEventListener('hashchange',route);route(true);
+const setM=()=>{document.body.classList.toggle('still',still);$('motion').textContent=still?'Play motion':'Pause motion';$('motion').setAttribute('aria-pressed',still);draw()};
+$('motion').onclick=()=>{still=!still;setM()};setM();
+let dest='home';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go)to(b.dataset.go);
+if(b.dataset.t){const t=T[b.dataset.t];$('dlg').className='s-'+t.c;$('dt').textContent=t.tag;$('dn').textContent=t.big;$('dh').textContent=t.h;$('dp').textContent=t.p;$('dq').textContent=t.q;$('ds').innerHTML=t.id?spark(t.id,60):'';$('dgo').textContent=t.gl;dest=t.go;$('dlg').showModal()}
+if(b.dataset.r){const i=+b.dataset.r,r=R[i];look=[r.lat,r.lon];G.forEach((g,j)=>{g.m.color.set(j===i?'#ffffff':'#ffd27a');g.b.scale.setScalar(j===i?1.8:1)});scrollTo({top:0,behavior:still?'auto':'smooth'});if(still)draw()}});
+$('dx').onclick=()=>$('dlg').close();$('dgo').onclick=()=>{$('dlg').close();to(dest)};
+const slide=()=>{if(still)return;const h=innerHeight;document.querySelectorAll('.room:not([hidden]) .pic').forEach(p=>{const b=p.getBoundingClientRect();if(b.bottom>-50&&b.top<h+50)p.style.setProperty('--s',((b.top+b.height/2-h/2)/h).toFixed(3))})};addEventListener('scroll',slide,{passive:true});
+/* preview copies live outside the site: point page links at it */
+if(!/github\.io$|^localhost$|^127\./.test(location.hostname))document.querySelectorAll('.links a').forEach(a=>{a.href='https://joshfouraker-lab.github.io/Market-Intelligence-/'+a.getAttribute('href');a.target='_blank';a.rel='noopener'});
+setInterval(()=>document.hidden||load(),3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+</script></body></html>

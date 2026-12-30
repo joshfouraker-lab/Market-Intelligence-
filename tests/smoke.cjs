@@ -113,6 +113,12 @@ const {spawn}=require('node:child_process');
    await tm.waitForFunction(()=>document.getElementById('app').getAttribute('aria-busy')==='false',null,{timeout:15000});
    assert.equal(await tm.locator('.tm-ribbon').count(),0,'back to today clears the rewind');
    await tm.close()}
+  /* Orbit: every room fills from the data files on a desktop and a phone */
+  for(const vp of [{width:1440,height:900},{width:390,height:844}])for(const [room,sel] of [['home','#tiles .tile'],['today','#lead .story'],['markets','#bars .bar'],['world','#sigs li'],['next','#early li']]){
+   const o=await browser.newPage({viewport:vp});o.on('pageerror',e=>errors.push('orbit '+room+': '+e.message));
+   await o.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
+   await o.goto('http://127.0.0.1:8765/orbit.html#'+room,{waitUntil:'domcontentloaded'});await o.locator(sel).first().waitFor({state:'visible',timeout:15000});
+   assert(!(await o.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'orbit has no sideways scroll at '+vp.width+'px');await o.close()}
   assert.deepEqual(errors,[]);
   console.log('Local navigation and JavaScript smoke checks passed. External feeds intentionally blocked; live data not tested.');
  }finally{if(browser)await browser.close();server.kill()}
