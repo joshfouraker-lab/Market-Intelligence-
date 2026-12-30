@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-30T22:25:37.151761+00:00",
+ "generated": "2026-12-30T23:10:50.031793+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
-   "title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace",
-   "summary": "Attacks came as US president said fresh call with Russian counterpart had left him with \u2018strong feeling\u2019 that Moscow wanted to end war Russia has launched a massive missile and drone attack on Ukraine, on the eve of the second of three shor",
+   "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
+   "summary": "Russian attacks came as Trump said call with Putin had left him with \u2018strong feeling\u2019 that Moscow wanted to end war Russia has launched a huge missile and drone attack on Ukraine, shortly before the second of three short ceasefires marking ",
    "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
    "source": "Guardian",
    "published": "2026-12-30T16:02:46+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 26,
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 32,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -89,7 +89,7 @@
   },
   {
    "title": "Cuban president vows never to surrender as world leaders condemn Trump\u2019s airstrikes",
-   "summary": "Miguel D\u00edaz-Canel says attack on Havana was \u2018ridiculous\u2019 because his country poses no threat to the US Cuba crisis \u2013 latest updates Cuba\u2019s leaders have vowed never to \u201ckneel before the empire\u201d and poured scorn on the Trump administration\u2019s ",
+   "summary": "Miguel D\u00edaz-Canel says attack on Havana was \u2018ridiculous\u2019 because his country poses no threat to the US The Castros who could be key to how Cuba crisis plays out Cuba\u2019s leaders have vowed never to \u201ckneel before the empire\u201d and poured scorn o",
    "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
    "source": "Guardian",
    "published": "2026-12-30T19:22:49+00:00",
@@ -112,20 +112,6 @@
    "lon": 105,
    "score": 10,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Germany questions legality of US strikes on Cuba",
-   "summary": "Germany has said the US strikes on Cuba have no basis in international law.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T15:02:12+00:00",
-   "place": "Germany",
-   "lat": 51,
-   "lon": 10,
-   "score": 9,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -225,6 +211,20 @@
    "score": 6,
    "tone": "mixed",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "New Ukraine peace talks possible in January, Kremlin says",
+   "summary": "President Vladimir Putin called President Trump to tell him he wants a 'comprehensive' settlement, not just a pause.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T20:26:15+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 6,
+   "tone": "good",
+   "kind": "politics",
    "hormuz": false
   },
   {
