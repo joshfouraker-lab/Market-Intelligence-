@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T17:46:48.808177+00:00",
+ "generated": "2026-12-30T18:24:06.073912+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -22,7 +22,7 @@
    "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
    "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-30T16:25:19+00:00",
+   "published": "2026-12-30T17:46:28+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -214,20 +214,6 @@
    "hormuz": false
   },
   {
-   "title": "Man charged with murder after his mother found dead at south London home",
-   "summary": "Joseph Carew is accused of killing Melanie Carew at her home in Dulwich Village A man has appeared in court charged with the murder of his mother after she was found dead in south London. Joseph Carew, 43, is accused of killing 69-year-old ",
-   "url": "https://www.theguardian.com/uk-news/2026/dec/30/man-charged-murder-of-mother-body-found-south-london-home",
-   "source": "Guardian",
-   "published": "2026-12-30T17:39:51+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
    "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
    "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
    "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
@@ -238,20 +224,6 @@
    "lon": 8.7,
    "score": 6,
    "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
-   "summary": "Prosecutors say they discovered video material produced by the man intended to promote al-Qaeda.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T11:51:06+00:00",
-   "place": "UAE",
-   "lat": 24,
-   "lon": 54,
-   "score": 6,
-   "tone": "mixed",
    "kind": "world",
    "hormuz": false
   },
