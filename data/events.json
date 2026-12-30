@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T11:44:12.215594+00:00",
+ "generated": "2026-12-30T12:52:58.399047+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [
   "DW: no big events"
@@ -76,6 +76,20 @@
    "hormuz": false
   },
   {
+   "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
+   "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
+   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
+   "source": "CNBC",
+   "published": "2026-12-30T12:00:01+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
    "summary": "Flooding at 16 displacement sites affects more than 3,100 people as crews struggle with shortages of pumps and fuel.",
    "url": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
@@ -87,20 +101,6 @@
    "score": 11,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "U.S. defends Cuba strikes during U.N. Security Council emergency meeting",
-   "summary": "The U.S. Ambassador to the U.N., Mike Waltz, said President Trump acted \"to protect the American homeland from a growing offensive military threat.\" But even major U.S. allies showed skepticism.",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
-   "source": "NPR",
-   "published": "2026-12-29T11:20:54+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -188,20 +188,6 @@
    "hormuz": false
   },
   {
-   "title": "Why US strike on Cuba won't play out like its attack on Venezuela",
-   "summary": "The US military action in Havana comes almost a year after the country seized Venezuela's leader, Nicol\u00e1s Maduro.",
-   "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-29T18:35:25+00:00",
-   "place": "Venezuela",
-   "lat": 7,
-   "lon": -66,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
    "summary": "Dozens of vessels were attacked in and around Hormuz from Dec. 14. Iran says direct talks hinge on Washington meeting its demands.",
    "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
@@ -214,20 +200,6 @@
    "tone": "bad",
    "kind": "conflict",
    "hormuz": true
-  },
-  {
-   "title": "Monday briefing: \u2018It doesn\u2019t feel like a ceasefire\u2019 \u2013 the reality of daily life in Gaza",
-   "summary": "In today\u2019s newsletter: Behind the headlines about Israel\u2019s three-year military offensive are ordinary people trying to survive. Here, one resident tells their story Good morning. Israel\u2019s three-year military campaign has made daily life in ",
-   "url": "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza",
-   "source": "Guardian",
-   "published": "2026-12-28T06:40:12+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
   },
   {
    "title": "Turkiye says Russian-made S-400 missile systems have left the country",
@@ -272,31 +244,59 @@
    "hormuz": false
   },
   {
-   "title": "Iran's nuclear activities are 'stronger than before,' atomic energy chief says",
-   "summary": "The head of the Atomic Energy Organization of Iran said his country has no plans on allowing in international inspectors.",
-   "url": "https://www.cnbc.com/2026/12/27/irans-nuclear-activities-stronger-than-before-atomic-energy-chief.html",
-   "source": "CNBC",
-   "published": "2026-12-27T13:42:06+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
-   "score": 8,
-   "tone": "good",
+   "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+   "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
+   "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-30T11:56:25+00:00",
+   "place": "Nigeria",
+   "lat": 9.1,
+   "lon": 8.7,
+   "score": 6,
+   "tone": "bad",
    "kind": "world",
    "hormuz": false
   },
   {
-   "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
-   "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
-   "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+   "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
+   "summary": "Prosecutors say they discovered video material produced by the man intended to promote al-Qaeda.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T11:51:06+00:00",
+   "place": "UAE",
+   "lat": 24,
+   "lon": 54,
+   "score": 6,
+   "tone": "mixed",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Resident investigated after eight killed in German building collapse",
+   "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+   "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-30T02:28:36+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 7,
+   "published": "2026-12-30T11:30:30+00:00",
+   "place": "Germany",
+   "lat": 51,
+   "lon": 10,
+   "score": 6,
    "tone": "bad",
-   "kind": "disaster",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Between blueberries and a \u2018ceasefire\u2019: A year of fighting for life in Gaza",
+   "summary": "Gaza correspondent Maram Humaid writes on trying to return to normal in Gaza, even when the reality is anything but that",
+   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T07:24:08+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
+   "tone": "good",
+   "kind": "conflict",
    "hormuz": false
   },
   {
