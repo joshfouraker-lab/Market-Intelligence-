@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-30T15:25:45.217377+00:00",
+ "generated": "2026-12-30T16:22:33.697178+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
-   "title": "Ukraine hit by huge missile and drone attack on eve of new year ceasefire",
-   "summary": "Kyiv says Moscow targeted energy, heating and water infrastructure in attack involving more than 50 missiles and 350 drones Russia has launched a massive missile and drone attack on Ukraine, on the eve of the second of three short ceasefire",
+   "title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace",
+   "summary": "Attacks came as US president said fresh call with Russian counterpart had left him with \u2018strong feeling\u2019 that Moscow wanted to end war Russia has launched a massive missile and drone attack on Ukraine, on the eve of the second of three shor",
    "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
    "source": "Guardian",
-   "published": "2026-12-30T12:12:35+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
-   "score": 31,
+   "published": "2026-12-30T16:02:46+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 26,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -27,6 +27,20 @@
    "lat": 56,
    "lon": 38,
    "score": 16,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+   "summary": "Russian strikes damaged at least three high-rise buildings and a kindergarten in Kyiv.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T15:31:35+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 15,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -102,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
-   "summary": "Flooding at 16 displacement sites affects more than 3,100 people as crews struggle with shortages of pumps and fuel.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T09:16:55+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 11,
-   "tone": "bad",
-   "kind": "disaster",
-   "hormuz": false
-  },
-  {
    "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
    "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
    "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
@@ -172,20 +172,6 @@
    "hormuz": true
   },
   {
-   "title": "Russia and Ukraine begin prisoner swap, escalate attacks before ceasefire",
-   "summary": "Russian attacks cause power cuts in Kyiv, nine other regions, hours before a New Year ceasefire is set to take effect.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T09:10:03+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "UN Condemns U.S. Strikes while Miami cheers",
    "summary": "International criticism of the U.S. strikes on Cuba is growing, while reactions from Havana and Miami reflect sharply differing views of Washington's actions.",
    "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
@@ -239,20 +225,6 @@
    "score": 8,
    "tone": "bad",
    "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-   "summary": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology.",
-   "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-29T16:44:33+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 8,
-   "tone": "mixed",
-   "kind": "conflict",
    "hormuz": false
   },
   {
