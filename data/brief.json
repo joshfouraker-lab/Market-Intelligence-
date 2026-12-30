@@ -1,42 +1,42 @@
 {
- "date": "2026-12-29",
- "updated": "6:45 AM ET",
- "marketsAsOf": "Figures are from the close on Monday, Dec 28. Fed rate set Dec 9.",
+ "date": "2026-12-30",
+ "updated": "6:37 AM ET",
+ "marketsAsOf": "Figures are from the close on Tuesday, Dec 29. Fed rate set Dec 9.",
  "ticks": [
   {
    "n": "S&P 500",
-   "v": "7,418.97",
-   "c": "-0.16%",
-   "d": -1
-  },
-  {
-   "n": "Dow",
-   "v": "50,481.92",
-   "c": "-0.11%",
-   "d": -1
-  },
-  {
-   "n": "Nasdaq",
-   "v": "25,090.63",
-   "c": "-0.38%",
-   "d": -1
-  },
-  {
-   "n": "Russell 2000",
-   "v": "2,692.19",
+   "v": "7,393.40",
    "c": "-0.34%",
    "d": -1
   },
   {
+   "n": "Dow",
+   "v": "50,455.94",
+   "c": "-0.05%",
+   "d": -1
+  },
+  {
+   "n": "Nasdaq",
+   "v": "24,936.33",
+   "c": "-0.61%",
+   "d": -1
+  },
+  {
+   "n": "Russell 2000",
+   "v": "2,686.33",
+   "c": "-0.22%",
+   "d": -1
+  },
+  {
    "n": "10-year yield",
-   "v": "5.04%",
-   "c": "little changed",
+   "v": "5.06%",
+   "c": "up about 0.03",
    "d": 0
   },
   {
    "n": "VIX",
-   "v": "15.43",
-   "c": "up from 14.82",
+   "v": "15.55",
+   "c": "up from 15.43",
    "d": 0
   },
   {
@@ -49,55 +49,51 @@
  "sectors": [
   {
    "n": "Energy",
-   "v": 0.35
-  },
-  {
-   "n": "Consumer Staples",
-   "v": 0.31
+   "v": 1.3
   },
   {
    "n": "Materials",
-   "v": 0.28
-  },
-  {
-   "n": "Real Estate",
-   "v": 0.02
-  },
-  {
-   "n": "Industrials",
-   "v": 0.0
+   "v": 0.22
   },
   {
    "n": "Health Care",
-   "v": -0.07
-  },
-  {
-   "n": "Technology",
-   "v": -0.13
-  },
-  {
-   "n": "Utilities",
-   "v": -0.14
+   "v": 0.2
   },
   {
    "n": "Financials",
-   "v": -0.21
+   "v": -0.02
+  },
+  {
+   "n": "Consumer Staples",
+   "v": -0.06
   },
   {
    "n": "Consumer Discretionary",
-   "v": -0.42
+   "v": -0.08
+  },
+  {
+   "n": "Utilities",
+   "v": -0.09
+  },
+  {
+   "n": "Industrials",
+   "v": -0.31
+  },
+  {
+   "n": "Technology",
+   "v": -0.62
+  },
+  {
+   "n": "Real Estate",
+   "v": -0.69
   },
   {
    "n": "Communication Services",
-   "v": -0.87
+   "v": -0.84
   }
  ],
- "sectorNote": "All 11 sectors on Monday, Dec 28 (source: Portfolio Terminal).",
+ "sectorNote": "All 11 sectors on Tuesday, Dec 29 (source: Portfolio Terminal).",
  "sp5": [
-  {
-   "n": "Mon Dec 21",
-   "v": 0.66
-  },
   {
    "n": "Tue Dec 22",
    "v": -0.42
@@ -113,196 +109,205 @@
   {
    "n": "Mon Dec 28",
    "v": -0.16
+  },
+  {
+   "n": "Tue Dec 29",
+   "v": -0.34
   }
  ],
  "stories": [
   {
    "dept": "markets",
    "art": "market",
-   "title": "Stocks slip only slightly after the Cuba strikes",
-   "body": "The S&P 500 fell 0.16% on Monday, the first session after US strikes on Cuba. The Dow lost 0.11% and the Nasdaq lost 0.38%. S&P 500 futures were down another 0.07% shortly after 5 AM ET today.",
-   "why": "Futures had pointed to a drop of about 0.6% early Monday, so the actual loss was much smaller. Cuba's leader has vowed not to surrender and the president has left the door open to more strikes, so the news could still move markets.",
-   "source": "Portfolio Terminal; futures from Benzinga, Cuba news from The Guardian",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-28-2026",
-   "date": "2026-12-28",
-   "lead": true,
-   "short": "The S&P 500 lost 0.16% on Monday, far less than early futures had suggested."
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "A federal match for retirement savings starts Friday",
-   "body": "The Saver's Match begins with the 2027 tax year. It adds 50 cents for each dollar saved, on up to $2,000 a year, so the most a person can get is $1,000. The full match goes to single filers with income up to $20,500 and joint filers up to $41,000. It shrinks above that and ends at $35,500 for single filers and $71,000 for joint filers.",
-   "why": "It replaces the Saver's Credit for most retirement contributions. The money is deposited into a retirement account instead of lowering a tax bill. Students and people claimed as dependents do not qualify.",
-   "source": "WKMG ClickOrlando",
-   "url": "https://www.clickorlando.com/money/2026/12/29/the-government-will-match-retirement-savings-in-2027-here-are-the-rules/",
+   "title": "Stocks slip again as traders wait for the Fed",
+   "body": "The S&P 500 fell 0.34% on Tuesday, its second small loss in a row. The Nasdaq lost 0.61% and the Dow lost 0.05%. Early today, S&P 500 futures were up just 0.03%. Minutes from the Fed's December 8-9 meeting come out at 2:00 PM ET.",
+   "why": "The Fed raised its rate by a quarter point at that meeting. The minutes can show how much support there was for going further. Trading is often thin in the last days of the year, which can make moves look bigger.",
+   "source": "Portfolio Terminal; futures from Benzinga, meeting details from PreMarket Daily",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-29-2026",
    "date": "2026-12-29",
    "lead": true,
-   "short": "Lower-income savers can get up to $1,000 a year added to a retirement account, starting with 2027."
+   "short": "The S&P 500 lost 0.34% on Tuesday. The Fed's December minutes come out at 2:00 PM ET today."
   },
   {
    "dept": "economy",
    "art": "shop",
-   "title": "The goods trade gap hit a record in November",
-   "body": "The US imported $162.7 billion more in goods than it exported in November. That is the widest monthly gap in records going back to 1989, and up from $149.7 billion in October. Exports fell 3.0%, while imports rose 1.8% as purchases of capital goods jumped 5.2%.",
-   "why": "A wider gap can subtract from the government's measure of economic growth. Capital goods are things like machinery and computers, so part of the rise reflects business investment.",
-   "source": "Census Bureau data reported by Stock Analysis",
-   "url": "https://stockanalysis.com/news/us-goods-trade-deficit-november-2026/",
-   "date": "2026-12-28",
+   "title": "Home prices are still losing ground to inflation",
+   "body": "National home prices were 1.9% higher in October than a year earlier, down from 2.1% in September. Consumer prices rose about 3.7%, so homes lost value after inflation for the 17th month in a row. Chicago led with a 6.5% gain, while Seattle fell 2.8%.",
+   "why": "Slower price growth helps buyers a little, but the 30-year mortgage rate was still 7.21% last week. For owners, home equity is growing more slowly than the cost of living.",
+   "source": "S&P Cotality Case-Shiller Index; mortgage rate from Freddie Mac via FRED",
+   "url": "https://press.spglobal.com/2026-12-29-S-P-Cotality-Case-Shiller-Index-Reports-Annual-Gain-in-October-2026",
+   "date": "2026-12-29",
    "lead": true,
-   "short": "Imports of goods beat exports by $162.7 billion, the widest gap since records began in 1989."
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "The IRS sets the 2027 mileage rate at 76.5 cents",
-   "body": "The standard rate for business driving will be 76.5 cents a mile starting January 1. That is half a cent more than the current rate, and up from 72.5 cents in the first half of 2026. The medical rate drops one cent to 22.5 cents, and the charity rate stays at 14 cents.",
-   "why": "Self-employed people can use this rate to deduct business driving without tracking every vehicle cost. For 2026 returns, miles driven before and after July 1 still use two different rates.",
-   "source": "CPA trade news site, citing IRS Notice 2027-2",
-   "url": "https://www.cpapracticeadvisor.com/2026/12/28/irs-raises-business-standard-mileage-rate-for-2027/196849/",
-   "date": "2026-12-28",
-   "lead": true,
-   "short": "Business driving is worth half a cent more per mile from January 1. The medical rate falls a cent."
+   "short": "Prices rose 1.9% in the year to October, about half the rate of inflation."
   },
   {
    "dept": "trades",
    "art": "trades",
-   "title": "Nor'easter damages homes and power lines in our region",
-   "body": "A storm on Monday brought down trees and power lines across the Philadelphia area. PECO had restored power to more than 102,000 customers as of 8 PM. A large tree crashed through the roof of a home in Odessa, Delaware, and roads were closed in parts of Pennsylvania's Delaware and Montgomery counties.",
-   "why": "Storms like this usually bring a burst of urgent work for roofing, tree, electrical and water cleanup crews. Dated photos of damage taken before repairs can help with an insurance claim.",
-   "source": "6abc Philadelphia",
-   "url": "https://6abc.com/post/noreaster-leaves-damage-flooding-power-outages-philadelphia-pa-nj-del/20203382/",
-   "date": "2026-12-29"
+   "title": "Pennsylvania will license electricians statewide",
+   "body": "A new law, Act 108, creates a statewide electrical licensing board and sets qualifications for the trade. It took effect December 21 with some exceptions. The main licensing and enforcement rules do not begin until October 2028.",
+   "why": "Electrical contractors have almost two years before the main rules apply. Homeowners would eventually have one state license to look for when hiring.",
+   "source": "FOX43 via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-coming-pennsylvania-2027-heres-195214758.html",
+   "date": "2026-12-06",
+   "lead": true,
+   "short": "A new state board will set the rules for electricians. The main requirements start in October 2028."
+  },
+  {
+   "dept": "policy",
+   "art": "dome",
+   "title": "The IRS expects fewer tax refunds in 2027",
+   "body": "The IRS projects that about 113.0 million returns will bring a refund in 2027, down from 113.9 million in 2026. That is a drop of roughly 898,000, or 0.8%. The agency gave no single reason. Newsweek points to changes in paycheck withholding after the 2025 tax law as one possible factor.",
+   "why": "It does not mean refunds will be smaller or that more people will owe. People with several jobs, freelance work or investment income are more likely to see a change, and the IRS has an online withholding estimator.",
+   "source": "Newsweek via AOL",
+   "url": "https://www.aol.com/articles/irs-predicts-fewer-tax-refunds-103102000.html",
+   "date": "2026-12-23",
+   "lead": true,
+   "short": "About 898,000 fewer returns are expected to bring a refund, a drop of 0.8%."
   },
   {
    "dept": "policy",
    "art": "steel",
-   "title": "Canadian car and steel tariffs could hit 50% Friday",
-   "body": "In August the president threatened to raise tariffs to 50% on Canadian cars, trucks, auto parts and steel, starting January 1. No formal order had been issued as of December 27. Talks on a lower-tariff quota for autos and parts have made progress, but talks on steel have stalled.",
-   "why": "The threat covers about $20 billion of goods. If it goes ahead, it could raise costs for vehicles and for shops that buy Canadian steel.",
-   "source": "CEO Economy",
-   "url": "https://ceoeconomy.com/article/trump-faces-jan-1-deadline-to-slap-50-tariffs-on-canadian-autos-parts",
-   "date": "2026-12-27"
+   "title": "Still no order on 50% Canadian car tariffs",
+   "body": "The tariff on Canadian vehicles and auto parts could double from 25% to 50% on Friday. No order had been issued as of Monday. The US ambassador to Canada said on December 17 that he hoped for a short extension.",
+   "why": "Because of exemptions for US-made content, one analysis put the current effective rate on Canadian vehicles near 7%. Toyota and Honda build most of the cars made in Canada, so the effect would reach beyond the Detroit brands.",
+   "source": "The Boston Report",
+   "url": "https://thebostonreport.com/2026/12/29/canada-auto-tariffs-automakers-friday-deadline",
+   "date": "2026-12-29"
+  },
+  {
+   "dept": "trades",
+   "art": "trades",
+   "title": "Homebuilding lost jobs while other building grew",
+   "body": "Construction added 93,000 jobs over the year through November. Nonresidential specialty trade contractors accounted for 80,600 of them, while residential construction lost 35,300. Single-family home starts fell to a yearly pace of 786,000 in November, the lowest since May 2020.",
+   "why": "Data centers and other large projects are pulling in workers while housing is slow. In September, 47% of home builders still reported labor shortages, so crews are not easy to find even in a weak market.",
+   "source": "Daily Caller, citing Labor Department and home builder association data",
+   "url": "https://dailycaller.com/2026/12/29/ai-boom-props-up-construction-hiring-as-homebuilding-sheds-jobs",
+   "date": "2026-12-29"
   },
   {
    "dept": "economy",
    "art": "market",
-   "title": "Oil rises as a gas carrier is hit near Hormuz",
-   "body": "Brent crude was up 1.07% to about $88.93 a barrel early today, and US crude was up 1.49% to about $81.08. A Qatari gas carrier, the Bu Samra, was struck by unidentified objects in the Strait of Hormuz. Its owner reported no crew injuries.",
-   "why": "Dozens of vessels have been attacked in and around the strait since December 14, according to CNBC. Continued risk there can feed into gasoline, diesel and shipping costs.",
-   "source": "Prices from Benzinga; ship news from Al Jazeera",
-   "url": "https://www.benzinga.com/markets/equities/26/12/64471016/stock-market-today-dow-jones-sp-500-futures-fall-as-trump-faces-backlash-on-cuba-attacks-ionq-and-skhy-in-focus",
-   "date": "2026-12-29"
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "New rule on when two firms share duty for a worker",
-   "body": "The Labor Department has finalized a test for when a second company is also responsible for a worker's wages. It weighs four things: who hires and fires, who controls the schedule and conditions, who sets the pay, and who keeps the employment records. The rule takes effect 60 days after publication, which was scheduled for today.",
-   "why": "It matters most where workers come through a staffing agency, a subcontractor or a franchise. A company found to be a joint employer can owe unpaid wages and overtime.",
-   "source": "HR Dive",
-   "url": "https://www.hrdive.com/news/dol-finalizes-rule-restricting-joint-employment-liability/886782/",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Cabinet tariffs are set to double on Friday",
-   "body": "The tariff on imported kitchen cabinets and vanities is scheduled to go from 25% to 50% on January 1. Upholstered wooden furniture goes from 25% to 30%. The National Association of Home Builders and nine other groups have asked for a delay. We found no report of a decision as of this morning.",
-   "why": "Kitchens and bathrooms are among the most common remodeling jobs. The same increase was postponed for a year last December 31, so a late change is possible.",
-   "source": "Top Agent Magazine",
-   "url": "https://topagentmagazine.com/january-2027-cabinet-tariffs-builder-delay-request/",
-   "date": "2026-12-19"
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Traders see an 83% chance of a January rate hike",
-   "body": "Futures prices tracked by CME put the odds of a Federal Reserve increase at the January meeting at 82.7% early today. The 10-year Treasury yield was 5.09%, up from about 5.04% at Monday's close. The 2-year yield was 4.89%.",
-   "why": "Higher yields raise the cost of mortgages and business loans, while helping people who hold cash. Wednesday's Fed minutes could shift those odds.",
-   "source": "Benzinga; Monday's yield from Portfolio Terminal",
-   "url": "https://www.benzinga.com/markets/equities/26/12/64471016/stock-market-today-dow-jones-sp-500-futures-fall-as-trump-faces-backlash-on-cuba-attacks-ionq-and-skhy-in-focus",
-   "date": "2026-12-29"
-  },
-  {
-   "dept": "trades",
-   "art": "steel",
-   "title": "Nonresidential building has grown seven months in a row",
-   "body": "Spending on nonresidential construction ran at a yearly rate of $1.338 trillion in October. It has risen every month since March, for a total gain of 5.4%. Home building spending also rose in October, but it was still 6.1% below a year earlier.",
-   "why": "Commercial, factory and public projects are carrying the industry while housing is weak. These figures are not adjusted for prices, so part of the gain is higher costs.",
-   "source": "Census Bureau data via FRED; the percentages are our own calculation",
-   "url": "https://fred.stlouisfed.org/series/TLNRESCONS",
-   "date": "2026-12-29"
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Big tech names did most of the damage Monday",
-   "body": "Alphabet, Apple, Tesla, Microsoft and Meta were the biggest drags on the S&P 500. Tesla fell 1.95% and Meta fell 1.06%. Chip names went the other way, with Lam Research up 3.84% and Broadcom up 1.44%.",
-   "why": "The 49 largest companies make up about 62% of the index and caused roughly 90% of Monday's drop. An index fund leans more on a few giants than its 500 names suggest.",
-   "source": "Portfolio Terminal",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-28-2026",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "Draft standards set for a federal IRA website",
-   "body": "The Treasury has published draft rules for the low-cost accounts it would highlight on TrumpIRA.gov. To earn the top listing, yearly fund costs and required account fees must each be 0.15% or less, with no minimum balance. The site would also connect workers to the Saver's Match. Public comments are due February 16.",
-   "why": "Small fee differences add up over decades of saving. The report gave no exact launch date, and providers can apply only after the rules are final.",
-   "source": "MLQ.ai",
-   "url": "https://mlq.ai/news/treasury-unveils-trumpiragov-rules-015-fee-cap-and-1000-match/",
-   "date": "2026-12-16"
+   "title": "Oil gives back some of its recent gains",
+   "body": "Brent crude was down 1.36% to about $85.99 a barrel early today. US crude was down 1.32% to about $77.88. Weekly US oil inventories are due at 10:30 AM ET.",
+   "why": "Oil still carries risk from attacks on ships near the Strait of Hormuz. Lower crude prices can ease gasoline and diesel costs if they last.",
+   "source": "Benzinga",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64497806/stock-market-today-dow-jones-sp-500-futures-trade-mixed-after-flashing-death-cross-panw-pola-dcgo-in-focus",
+   "date": "2026-12-30"
   },
   {
    "dept": "benefits",
    "art": "health",
-   "title": "A new rule could let small firms share a health plan",
-   "body": "The Labor Department has proposed letting small employers and some self-employed people join health plans run by groups such as chambers of commerce. It estimates that about 2 million workers and family members could enroll, including 191,000 who are uninsured. The White House says premiums would fall 16%. Critics say these plans can skip some consumer protections and could raise prices for people who stay in the marketplace.",
-   "why": "Small firms often pay more for coverage because they have fewer workers to spread the risk. This is only a proposal, with 60 days for public comment once it is formally published.",
-   "source": "The Hill via Yahoo News; the comment period is from the American Hospital Association",
-   "url": "https://www.yahoo.com/news/politics/articles/white-house-says-proposed-health-211303740.html",
-   "date": "2026-12-21"
+   "title": "Medicare Advantage members can switch from Friday",
+   "body": "People already in a Medicare Advantage plan can make one change between January 1 and March 31. The window does not let someone move from Original Medicare into an Advantage plan. The regular fall enrollment period ended December 7.",
+   "why": "New plan costs and drug lists start on January 1, so problems often show up at the first refill or visit. This window is a second chance to fix a poor fit.",
+   "source": "BabyBoomer.org",
+   "url": "https://babyboomer.org/news/medicare-january-1-2027-checklist/",
+   "date": "2026-12-10"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Traders see an 85% chance of a January rate hike",
+   "body": "Futures prices tracked by CME put the odds of a Fed increase in January at 85% early today, up from about 83% a day earlier. The 10-year Treasury yield was 5.07% and the 2-year yield was 4.86%.",
+   "why": "Yields above 5% keep mortgages and business loans expensive. They also mean savers can earn more on cash and new bonds.",
+   "source": "Benzinga",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64497806/stock-market-today-dow-jones-sp-500-futures-trade-mixed-after-flashing-death-cross-panw-pola-dcgo-in-focus",
+   "date": "2026-12-30"
+  },
+  {
+   "dept": "benefits",
+   "art": "health",
+   "title": "Pennsylvania delays the bite of Medicaid work rules",
+   "body": "From January 1, certain adults aged 19 to 64 must show 80 hours a month of work, school, volunteering or similar activity to keep Medicaid. Pennsylvania has a transition period through June 30. During that time no one loses coverage only for missing the new requirement.",
+   "why": "Some people will also have to renew every six months instead of once a year. Keeping records of hours from the start should make later renewals easier.",
+   "source": "FOX43 via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-coming-pennsylvania-2027-heres-195214758.html",
+   "date": "2026-12-06"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "Chip stocks fell while security software rose",
+   "body": "Micron dropped 4.54% on Tuesday, Broadcom 1.52% and Nvidia 1.23%. Worries about tighter US limits on chip exports to China weighed on the group. Palo Alto Networks rose 1.52% and CrowdStrike rose 1.48% on a day when Google said a hacker had stolen code from its Gemini AI models.",
+   "why": "The 49 largest companies caused about 90% of the S&P 500's drop. The chip export bill is due to become law on Friday without the president's signature.",
+   "source": "Portfolio Terminal; news from PreMarket Daily, bill date from Benzinga",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-29-2026",
+   "date": "2026-12-29"
   },
   {
    "dept": "trades",
+   "art": "steel",
+   "title": "Prevailing wage now reaches some off-site shop work",
+   "body": "Pennsylvania's Act 101 extends prevailing wage rules to certain construction materials made off site for publicly funded projects. Shops doing heating, cooling or duct work for state public works must pay the set minimum rates, even when the work is done away from the job site. It took effect the week of December 21.",
+   "why": "Fabrication shops that supply public jobs may need to update their bids and payroll records. It also narrows the cost gap between shop work and work done on site.",
+   "source": "The Philadelphia Inquirer; Act 101 details from FOX43",
+   "url": "https://www.inquirer.com/business/small-business/small-business-ai-prevailing-wage-taxes-20261223.html",
+   "date": "2026-12-23"
+  },
+  {
+   "dept": "economy",
    "art": "shop",
-   "title": "Pennsylvania funds repairs at hundreds of schools",
-   "body": "A state board approved $201.4 million for 349 school repair projects in early December. Many are mechanical or roofing jobs. They include a $3 million boiler plant project for Greater Latrobe, $2.55 million for chillers at Philadelphia schools and $2 million for roofs in Central Bucks.",
-   "why": "This is replacement work that does not depend on new building. It can mean steady jobs for heating, cooling, plumbing and roofing crews across the state.",
-   "source": "Pennsylvania Commonwealth Financing Authority",
-   "url": "https://dced.pa.gov/download/cfa-approved-projects-2026-12-07/?wpdmdl=126866",
-   "date": "2026-12-08"
+   "title": "Payroll costs rise in New Jersey and Delaware",
+   "body": "New Jersey's minimum wage goes from $15.92 to $16.48 for 2027. In Delaware, employers will pay unemployment insurance tax on the first $16,500 of each worker's wages, up from $14,500.",
+   "why": "These changes raise the cost of each worker a little, and small firms feel it most early in the year. New Jersey workers at the minimum get a raise of about 3.5%.",
+   "source": "The Philadelphia Inquirer; the raise percentage is our own calculation",
+   "url": "https://www.inquirer.com/business/small-business/small-business-ai-prevailing-wage-taxes-20261223.html",
+   "date": "2026-12-23"
+  },
+  {
+   "dept": "markets",
+   "art": "market",
+   "title": "The S&P 500 just formed a 'death cross'",
+   "body": "The index's average price over the last 50 days has slipped just below its average over the last 200 days, about 7,394 against 7,399. Chart watchers call this a death cross. The Dow shows the same pattern.",
+   "why": "The name sounds worse than the facts. It describes prices that have already softened, and the S&P 500 is about 5.4% below its October 6 record close.",
+   "source": "Benzinga; distance from the record from PreMarket Daily",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64497806/stock-market-today-dow-jones-sp-500-futures-trade-mixed-after-flashing-death-cross-panw-pola-dcgo-in-focus",
+   "date": "2026-12-30"
+  },
+  {
+   "dept": "policy",
+   "art": "dome",
+   "title": "Pennsylvania home sellers must disclose more on floods",
+   "body": "Act 74 expands what sellers must tell buyers about flood history, flood insurance and hazard areas. It took effect December 21. The state has 18 months to update its official disclosure form. A separate law limits rental application fees to amounts reasonably tied to processing costs.",
+   "why": "Flood damage is usually not covered by a standard home policy, so earlier warning can change what a buyer budgets for insurance and repairs.",
+   "source": "FOX43 via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-coming-pennsylvania-2027-heres-195214758.html",
+   "date": "2026-12-06"
+  },
+  {
+   "dept": "benefits",
+   "art": "health",
+   "title": "Colon cancer screening coverage starts at 45 in PA",
+   "body": "Pennsylvania's Act 72 lowers the age for covered colorectal cancer screenings from 50 to 45. It also removes certain out-of-pocket costs. The law took effect December 21, but the change reaches each health plan at a different time, depending on when the policy is filed, issued or renewed.",
+   "why": "People aged 45 to 49 may now have a screening covered that was not before. The plan's renewal date is the detail to check.",
+   "source": "FOX43 via Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-coming-pennsylvania-2027-heres-195214758.html",
+   "date": "2026-12-06"
   }
  ],
  "talk": {
-  "q": "A new federal match for retirement savings starts with 2027. A single filer with income up to $20,500, or a couple up to $41,000, can get 50 cents for each dollar saved, up to $1,000 per person.",
-  "why": "The match goes into a retirement account, so it can keep growing. It shrinks as income rises and ends at $35,500 for single filers and $71,000 for couples."
+  "q": "Home prices rose 1.9% in the year to October while consumer prices rose about 3.7%. After inflation, the typical US home has been losing value for 17 months in a row.",
+  "why": "A rising price tag can hide a loss in buying power. The same check works for savings and pay: compare the growth rate with inflation, not with zero."
  },
  "learn": {
-  "t": "Concept of the day: trade deficit",
-  "b": "A trade deficit means a country buys more from other countries than it sells to them. The monthly goods figure counts physical products only, so it leaves out services such as travel and software, where the US usually sells more than it buys. A bigger deficit is not automatically bad. It can mean weak exports, but it can also mean that businesses and households are spending more."
+  "t": "Concept of the day: moving average",
+  "b": "A moving average is the average price over a set number of recent days, updated every day. It smooths out daily jumps so the direction is easier to see. A 50-day average reacts faster than a 200-day average, so the two lines cross when a trend changes. Because both use past prices, a crossing confirms what has already happened and does not predict what comes next."
  },
  "calendar": [
   {
-   "date": "2026-12-29",
-   "what": "October home prices",
-   "note": "Case-Shiller index at 9:00 AM ET, then a 7-year note auction at 1:00 PM ET"
-  },
-  {
    "date": "2026-12-30",
    "what": "Minutes from the Fed's December meeting",
-   "note": "2:00 PM ET, after Chicago business activity at 9:45 AM ET"
+   "note": "2:00 PM ET, after Chicago business activity at 9:45 AM and oil inventories at 10:30 AM"
   },
   {
    "date": "2026-12-31",
    "what": "Jobless claims; last trading day of 2026",
-   "note": "Claims at 8:30 AM ET"
+   "note": "Claims at 8:30 AM ET. Also the last day for 2026 paycheck contributions to a 401(k)"
   },
   {
    "date": "2027-01-01",
    "what": "US markets closed for New Year's Day",
-   "note": "Saver's Match and new mileage rate begin; cabinet tariffs are scheduled to rise to 50%"
+   "note": "Cabinet tariffs are scheduled to rise to 50%; the Saver's Match and new mileage rate begin"
   },
   {
    "date": "2027-01-05",
@@ -320,5 +325,5 @@
    "note": "8:30 AM ET"
   }
  ],
- "gaps": "No decision was found on the cabinet tariffs or the Canadian tariffs, both set for Friday; the ship and Cuba details come from news feed summaries, not full articles; one market report lists consumer confidence for today, but the December reading came out last week, so it is left off the calendar; auction, Chicago report, jobless claims, job openings and jobs report times are carried over from yesterday's brief."
+ "gaps": "No decision was found on the cabinet tariffs or the Canadian tariffs, both set for Friday; the Pennsylvania law details come from news summaries, not the acts themselves; calendar entries from December 31 onward are carried over from earlier briefs."
 }
