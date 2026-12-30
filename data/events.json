@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T13:45:28.403450+00:00",
+ "generated": "2026-12-30T14:38:06.486507+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -92,7 +92,7 @@
    "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
    "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
    "source": "CNBC",
-   "published": "2026-12-30T13:12:43+00:00",
+   "published": "2026-12-30T13:48:53+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
@@ -127,6 +127,20 @@
    "score": 10,
    "tone": "good",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Trump\u2019s tariffs have been \u2018abject failure\u2019 in achieving any goals: Experts",
+   "summary": "After nearly two years of tariffs, none of the stated goals of more manufacturing, jobs and tax revenue have come true.",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T14:26:40+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 9,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -186,17 +200,17 @@
    "hormuz": true
   },
   {
-   "title": "Turkiye says Russian-made S-400 missile systems have left the country",
-   "summary": "Ankara is transferring ownership of Russian S-400 defence systems as it plans to buy F-35 fighter jets from the US.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+   "title": "\u2018Houthis of the Caribbean\u2019: Could Cuba threaten shipping as the US claims?",
+   "summary": "Experts say Cuba likely possesses some capability to disrupt shipping lanes but lacks the will to do so.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-30T08:06:36+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
+   "published": "2026-12-30T13:51:50+00:00",
+   "place": "Red Sea",
+   "lat": 15.5,
+   "lon": 41.5,
    "score": 8,
    "tone": "bad",
-   "kind": "conflict",
+   "kind": "trade",
    "hormuz": false
   },
   {
