@@ -86,7 +86,7 @@ const {spawn}=require('node:child_process');
    const v=await browser.newPage({viewport:vp});v.on('pageerror',e=>errors.push('cockpit: '+e.message));
    await v.route('**/*',route=>{const u=new URL(route.request().url());return u.hostname==='127.0.0.1'?route.continue():route.abort()});
    await v.goto('http://127.0.0.1:8765/cockpit.html?go',{waitUntil:'domcontentloaded'});
-   await v.locator('body[data-ready]').waitFor({state:'attached',timeout:15000});await v.waitForTimeout(1200);
+   await v.locator('body[data-ready]').waitFor({state:'attached',timeout:15000});await v.waitForFunction(()=>document.querySelector('#zone em')?.innerText.trim()!=='—',null,{timeout:20000}).catch(()=>{});
    assert.notEqual(await v.locator('#zone em').innerText(),'—','cockpit names its sector');
    assert(!(await v.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'cockpit has no sideways scroll at '+vp.width+'px');
    await v.close()}
