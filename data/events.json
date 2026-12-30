@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T16:22:33.697178+00:00",
+ "generated": "2026-12-30T17:07:02.430019+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -22,7 +22,7 @@
    "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
    "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-30T13:14:06+00:00",
+   "published": "2026-12-30T16:25:19+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -57,34 +57,6 @@
    "score": 14,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Amsterdam protesters condemn US military strikes on Cuba",
-   "summary": "Amsterdam became the latest city to see protests against US military intervention in Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-30T10:15:46+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 12,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Three killed as nor\u2019easter hits US east coast while powerful storms threaten west",
-   "summary": "Fallen trees cause deaths in storm-hit Virginia and New York, as California braces for \u2018significant\u2019 flooding States along both coasts of the US are dealing with more severe weather as a nor\u2019easter hit the east and powerful storms target th",
-   "url": "https://www.theguardian.com/us-news/2026/dec/29/east-coast-severe-storm-weather-deaths",
-   "source": "Guardian",
-   "published": "2026-12-29T23:41:23+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 12,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -126,6 +98,20 @@
    "lon": 105,
    "score": 10,
    "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+   "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+   "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-29T01:41:10+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 10,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
