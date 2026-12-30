@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T18:24:06.073912+00:00",
+ "generated": "2026-12-30T19:28:51.926323+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -46,6 +46,20 @@
    "hormuz": false
   },
   {
+   "title": "Ukrainians hope for respite ahead of new year ceasefire",
+   "summary": "Russia and Ukraine have traded deadly strikes before a two-day ceasefire comes into effect to mark the new year.",
+   "url": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-30T18:33:47+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 14,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
    "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
    "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
@@ -74,15 +88,15 @@
    "hormuz": false
   },
   {
-   "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
-   "summary": "JD Vance's 2028 presidential election polling lead has narrowed amid the Iran war, GOP midterm losses and divisions within Donald Trump's MAGA movement.",
-   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
-   "source": "CNBC",
-   "published": "2026-12-30T13:48:53+00:00",
+   "title": "Cuban president vows never to surrender as world leaders condemn Trump\u2019s airstrike",
+   "summary": "Miguel D\u00edaz-Canel says attack on Havana was \u2018ridiculous\u2019 because his country poses no threat to the US Cuba crisis \u2013 latest updates Cuba\u2019s leaders have vowed never to \u201ckneel before the empire\u201d and poured scorn on the Trump administration\u2019s ",
+   "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
+   "source": "Guardian",
+   "published": "2026-12-30T19:22:49+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
-   "score": 11,
+   "score": 10,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -98,20 +112,6 @@
    "lon": 105,
    "score": 10,
    "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-   "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
-   "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-29T01:41:10+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 10,
-   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -141,6 +141,20 @@
    "score": 9,
    "tone": "bad",
    "kind": "trade",
+   "hormuz": false
+  },
+  {
+   "title": "African states condemn US strikes on Cuba",
+   "summary": "African governments have called for de-escalation following the US strikes on Havana. From supporting liberation movements to providing healthcare, Cuba's longstanding ties with Africa continue to shape the continent.",
+   "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-30T13:29:00+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -200,20 +214,6 @@
    "hormuz": false
   },
   {
-   "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
-   "summary": "President Donald Trump announced the Jan. 1 deadline in a Truth Social post in August amid a lack of progress in trade talks between the countries.",
-   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
-   "source": "CNBC",
-   "published": "2026-12-28T13:00:41+00:00",
-   "place": "Canada",
-   "lat": 56,
-   "lon": -106,
-   "score": 8,
-   "tone": "bad",
-   "kind": "trade",
-   "hormuz": false
-  },
-  {
    "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
    "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
    "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
@@ -253,6 +253,20 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
+   "hormuz": false
+  },
+  {
+   "title": "How Trump is wielding Venezuela's oil to push for regime change in Cuba",
+   "summary": "Havana's crude imports this year have cratered with the exception of some Russian supplies entering the island nation in March, according to the Kpler data.",
+   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+   "source": "CNBC",
+   "published": "2026-12-30T16:35:48+00:00",
+   "place": "Venezuela",
+   "lat": 7,
+   "lon": -66,
+   "score": 5,
+   "tone": "good",
+   "kind": "trade",
    "hormuz": false
   },
   {
