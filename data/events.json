@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T20:17:42.682545+00:00",
+ "generated": "2026-12-30T20:58:26.082802+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -83,6 +83,20 @@
    "lat": 21.5,
    "lon": -79,
    "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
+   "summary": "President Abelardo de la Espriella has blamed Cuba for supporting groups allegedly behind a series of attacks.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-30T20:41:40+00:00",
+   "place": "Colombia",
+   "lat": 4.6,
+   "lon": -74,
+   "score": 10,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -200,17 +214,17 @@
    "hormuz": true
   },
   {
-   "title": "\u2018Houthis of the Caribbean\u2019: Could Cuba threaten shipping as the US claims?",
-   "summary": "Experts say Cuba likely possesses some capability to disrupt shipping lanes but lacks the will to do so.",
-   "url": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
+   "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+   "summary": "The Israeli military said it targeted an arms shipment for Hezbollah, but the Lebanese army said no weapons were found.",
+   "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2026-12-30T13:51:50+00:00",
-   "place": "Red Sea",
-   "lat": 15.5,
-   "lon": 41.5,
-   "score": 8,
-   "tone": "bad",
-   "kind": "trade",
+   "published": "2026-12-30T20:40:36+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 6,
+   "tone": "mixed",
+   "kind": "conflict",
    "hormuz": false
   },
   {
