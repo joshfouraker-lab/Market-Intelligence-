@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T20:12:31.357307+00:00",
+ "generated": "2026-12-31T20:56:11.015230+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -16,6 +16,20 @@
    "tone": "mixed",
    "kind": "conflict",
    "hormuz": true
+  },
+  {
+   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+   "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day. The mayor of Ukraine's Kharkiv city said a drone attack had killed a 16-year-old boy an",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T20:15:31+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 14,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
   },
   {
    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
@@ -46,20 +60,6 @@
    "hormuz": false
   },
   {
-   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-   "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
-   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T20:05:30+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 11,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
    "summary": "With conflict nearing fifth anniversary there is little evidence that the end is in sight despite Trump\u2019s claims Ukrainians prepared to mark a fifth New Year\u2019s Day in the midst of conflict with widespread power outages and the prospect of y",
    "url": "https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
@@ -83,6 +83,20 @@
    "lat": 31.5,
    "lon": 34.9,
    "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Colombian president warns of \u2018intensified offensive\u2019 after new drone attack",
+   "summary": "President Abelardo de la Espriella said two soldiers were killed by an armed faction linked to FARC splinter group.",
+   "url": "https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T20:34:16+00:00",
+   "place": "Colombia",
+   "lat": 4.6,
+   "lon": -74,
+   "score": 10,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -158,20 +172,6 @@
    "hormuz": false
   },
   {
-   "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
-   "summary": "Russia reports a reduction in fighting along the front line, but efforts to end the war remain stalled.",
-   "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T16:05:31+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "After US airstrikes, an uneasy calm in Havana",
    "summary": "The markets are open, cafes are busy, and Havana appears calm. But after US airstrikes, fear hangs over Cuba's capital. Will Trump strike again, or can diplomacy prevent further escalation?",
    "url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-rdf",
@@ -210,6 +210,20 @@
    "lon": -79,
    "score": 9,
    "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
+   "summary": "Ukraine's military says three people killed while Russia reports a reduction in fighting along the front line.",
+   "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T16:05:31+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 8,
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
@@ -309,20 +323,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Protests rock Indian city over \u2018AI-generated exam paper\u2019",
-   "summary": "Hundreds of aspiring teachers are protesting in India's Prayagraj over allegations of AI-generated question papers.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T13:28:29+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
