@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T13:46:21.264447+00:00",
+ "generated": "2026-12-31T14:36:42.465852+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
@@ -2002,22 +2002,6 @@
    "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/jackson-hole-exploring-the-financial-frontier/",
    "published": "2026-09-03T11:00:00+00:00",
    "topics": [
-    "banks"
-   ],
-   "tone": "neutral",
-   "collected": "2026-12-17T20:17:11.448240+00:00"
-  },
-  {
-   "source": "New York Fed",
-   "kind": "Research blog",
-   "who": "",
-   "title": "Are Central Banks Moving Out of Dollar Assets?",
-   "summary": "The dollar\u2019s share of global official foreign exchange reserves fell from 64 percent in 2015 to 56 percent in 2025. This downward trajectory is sometimes read as evidence that the dollar\u2019s role in international financial markets is eroding. However, aggregate statistics obscure the composition of changes occurring at the country level. In this post, we show that the aggregate decline\u2026",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/are-central-banks-moving-out-of-dollar-assets/",
-   "published": "2026-09-02T14:00:00+00:00",
-   "topics": [
-    "markets",
-    "global",
     "banks"
    ],
    "tone": "neutral",

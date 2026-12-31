@@ -1,22 +1,8 @@
 {
- "generated": "2026-12-31T13:47:34.248661+00:00",
+ "generated": "2026-12-31T14:37:30.162802+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
-  {
-   "title": "Al Jazeera mourns cameraman Eltayib Hassan killed in Sudan strike",
-   "summary": "Al Jazeera mourns cameraman Eltayib Hassan killed in Sudan strike",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/al-jazeera-mourns-cameraman-eltayib-hassan-killed-in-sudan-strike?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T08:06:57+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 15,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
   {
    "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
    "summary": "As conflict nears fifth anniversary there is little evidence that the end is in sight despite Trump\u2019s claims Ukrainians prepared to mark a fifth New Year\u2019s Day in the midst of conflict with widespread power outages and the prospect of yet m",
@@ -88,6 +74,20 @@
    "hormuz": false
   },
   {
+   "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+   "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
+   "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+   "source": "CNBC",
+   "published": "2026-12-31T14:37:12+00:00",
+   "place": "Taiwan",
+   "lat": 23.7,
+   "lon": 121,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
    "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
    "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
@@ -127,20 +127,6 @@
    "score": 10,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-   "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
-   "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-   "source": "CNBC",
-   "published": "2026-12-31T05:39:43+00:00",
-   "place": "Taiwan",
-   "lat": 23.7,
-   "lon": 121,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -284,6 +270,34 @@
    "hormuz": false
   },
   {
+   "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
+   "summary": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T13:48:53+00:00",
+   "place": "Iraq",
+   "lat": 33.2,
+   "lon": 43.7,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Protests rock Indian city over \u2018AI-generated exam paper\u2019",
+   "summary": "Hundreds of aspiring teachers are protesting in India's Prayagraj over allegations of AI-generated question papers.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T13:28:29+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
    "summary": "At least 65 people were killed after an avalanche buried a remote village in Indian-controlled Kashmir, an Indian minister said Thursday.",
    "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
@@ -334,20 +348,6 @@
    "place": "Nigeria",
    "lat": 9.1,
    "lon": 8.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "LIVE: At least 65 people dead as avalanche hits India-administered Kashmir",
-   "summary": "At least 65 people killed after avalanche buries Gund Gul Sheikh village in Gurez area of the disputed Himalayan region.",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/live-about-60-feared-dead-as-avalanche-hits-india-administered-kashmir?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T09:03:59+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
    "score": 6,
    "tone": "bad",
    "kind": "world",
