@@ -1,9 +1,81 @@
 {
- "generated": "2026-12-30T23:09:35.758997+00:00",
+ "generated": "2026-12-31T09:52:04.664415+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
  "items": [
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Regulatory perspectives on agentic banking, commerce and the new payments stack",
+   "summary": "Opening remarks by Mr Brian Langrin, Governor of the Bank of Jamaica, for the panel at the TBRX 2026, Green Island, 4 December 2026.",
+   "url": "https://www.bis.org/speeches/20261231-regulatory-perspectives-agentic-banking-commerce-and-new-payments-stack",
+   "published": "2026-12-31T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "The economist serving the policymaker",
+   "summary": "Speech by Ms Agn\u00e8s B\u00e9nassy-Qu\u00e9r\u00e9, Second Deputy Governor of the Bank of France, at the CEPR (Centre for Economic Policy Research) Paris Symposium, Paris, 4 December 2026.",
+   "url": "https://www.bis.org/speeches/20261231-economist-serving-policymaker",
+   "published": "2026-12-31T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Cross currents in the US economy and outlook for monetary policy",
+   "summary": "Speech by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Yale CEO Summit \"Balancing innovation with ideals and integrity: evolution and revolution with lessons from legacies\", hosted by the Chief Executive Leadership Institute, Yale School of Management, New York City, 16 December 2026.",
+   "url": "https://www.bis.org/speeches/20261231-cross-currents-us-economy-and-outlook-monetary-policy",
+   "published": "2026-12-31T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks",
+    "growth"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Opening remarks - Policy Roundtable \u201cA discussion with federal and state financial regulators and industry leaders\u201d",
+   "summary": "Opening remarks by Ms Michelle W Bowman, Vice Chair for Supervision of the Board of Governors of the Federal Reserve System, at the Policy Roundtable \u201cA discussion with federal and state financial regulators and industry leaders\u201d, Little Rock, Arkansas, 18 December 2026.",
+   "url": "https://www.bis.org/speeches/20261231-opening-remarks-policy-roundtable-discussion-federal-and-state-financial-regulators-and-industry-leaders",
+   "published": "2026-12-31T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "Opening remarks - Economics Winter Workshop",
+   "summary": "Opening remarks by Mr Gabriel Makhlouf, Governor of the Central Bank of Ireland, at the Central Bank of Ireland's Economics Winter Workshop, Dublin, 21 December 2026.",
+   "url": "https://www.bis.org/speeches/20261231-opening-remarks-economics-winter-workshop",
+   "published": "2026-12-31T00:00:00+00:00",
+   "topics": [
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
+  },
   {
    "source": "Federal Reserve",
    "kind": "FEDS Notes",
@@ -176,6 +248,21 @@
    ],
    "tone": "neutral",
    "collected": "2026-12-18T14:30:59.000829+00:00"
+  },
+  {
+   "source": "BIS",
+   "kind": "Central bank speech",
+   "who": "",
+   "title": "National Bank of Ukraine press briefing - monetary policy decisions",
+   "summary": "Speech by Mr Andriy Pyshnyy, Governor of the National Bank of Ukraine, at a press briefing on monetary policy decisions, Kyiv, 17 December 2026.",
+   "url": "https://www.bis.org/speeches/20261218-national-bank-ukraine-press-briefing-monetary-policy-decisions",
+   "published": "2026-12-18T00:00:00+00:00",
+   "topics": [
+    "rates",
+    "banks"
+   ],
+   "tone": "neutral",
+   "collected": "2026-12-31T09:52:04.664415+00:00"
   },
   {
    "source": "New York Fed",
