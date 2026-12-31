@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T10:51:42.353079+00:00",
+ "generated": "2026-12-31T11:46:19.702956+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -32,11 +32,11 @@
    "hormuz": false
   },
   {
-   "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
    "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
    "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-31T06:49:42+00:00",
+   "published": "2026-12-31T11:25:36+00:00",
    "place": "Russia",
    "lat": 56,
    "lon": 38,
@@ -78,7 +78,7 @@
    "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
    "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
-   "published": "2026-12-31T10:21:51+00:00",
+   "published": "2026-12-31T10:52:37+00:00",
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
@@ -256,17 +256,31 @@
    "hormuz": true
   },
   {
-   "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
-   "summary": "\u2018Almost all\u2019 policymakers suggest further rate increases to come \u2013 and some open to more than quarter-point rises Nearly all US Federal Reserve officials \u2060at the central bank\u2019s 8-9 December meeting saw the need for further rate hikes in 202",
-   "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation",
+   "title": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
+   "summary": "At least 65 people were killed after an avalanche buried a remote village in Indian-controlled Kashmir, an Indian minister said Thursday.",
+   "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+   "source": "NPR",
+   "published": "2026-12-31T11:13:35+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Dozens feared dead after avalanche \u2018buries\u2019 Kashmir village amid worst winter storm in decades",
+   "summary": "Rescue teams working at Indian Kashmiri village Gund Gul Sheikh have so far recovered 28 bodies At least 60 people are feared to have been killed in a massive avalanche that engulfed a village in Indian Kashmir, amid some of the heaviest sn",
+   "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
    "source": "Guardian",
-   "published": "2026-12-30T21:20:02+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 7,
-   "tone": "good",
-   "kind": "economy",
+   "published": "2026-12-31T11:12:01+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "mixed",
+   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -298,20 +312,6 @@
    "hormuz": false
   },
   {
-   "title": "About 60 feared dead in Kashmir avalanche amid heaviest snowfall in decades",
-   "summary": "Official says many houses in Indian Kashmiri village Gund Gul Sheikh, cut off for a week, likely to have been buried About 60 people are believed to have \u2060been killed in an avalanche in Indian Kashmir, a senior official said, as the heavies",
-   "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
-   "source": "Guardian",
-   "published": "2026-12-31T09:08:50+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
    "title": "Dozens killed after tour bus plunges down slope in Turkiye",
    "summary": "23 people were killed and 25 more injured after a tour bus veered off an icy mountain road and plunged down a slope.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-tour-bus-plunges-down-slope-in-turkiye?traffic_source=rss",
@@ -320,20 +320,6 @@
    "place": "Turkey",
    "lat": 39,
    "lon": 35,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Israel killed one Palestinian every six hours in 2026, B\u2019Tselem says",
-   "summary": "Israeli rights group documents 1,535 Palestinian deaths as demolitions in the occupied West Bank hit a 20-year high.",
-   "url": "https://www.aljazeera.com/news/2026/12/31/israel-killed-one-palestinian-every-six-hours-in-2026-btselem-says?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T06:48:30+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
    "score": 6,
    "tone": "bad",
    "kind": "world",
