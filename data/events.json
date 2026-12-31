@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-31T21:37:00.112113+00:00",
+ "generated": "2026-12-31T22:14:46.716675+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+   "summary": "UN spokesperson Stephane Dujarric condemned a drone strike on a hotel in Sudan that killed Al Jazeera cameraman",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T21:17:56+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 15,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
    "summary": "Brent crude on track to close year 45% higher than at start of 2026 after reports president met national security aides Donald Trump has caused a jump in global oil prices after reportedly meeting with US security officials to discuss the p",
@@ -126,20 +140,6 @@
    "lon": 30,
    "score": 10,
    "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
-   "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
-   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
-   "source": "CNBC",
-   "published": "2026-12-29T04:42:42+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 10,
-   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -292,20 +292,6 @@
    "place": "Pakistan",
    "lat": 30,
    "lon": 70,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-   "summary": "Al Jazeera staff have paid tribute to cameraman Eltayib Hassan, who was killed in a drone strike on a hotel in Gedaref,",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T16:12:15+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
