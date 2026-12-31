@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T19:29:42.932193+00:00",
+ "generated": "2026-12-31T20:12:31.357307+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -32,16 +32,30 @@
    "hormuz": false
   },
   {
-   "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
+   "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
    "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
    "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "source": "CNBC",
-   "published": "2026-12-31T16:52:54+00:00",
+   "published": "2026-12-31T20:07:56+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
    "score": 13,
    "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+   "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T20:05:30+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
+   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -56,20 +70,6 @@
    "lon": 32,
    "score": 11,
    "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-   "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
-   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T14:55:56+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 11,
-   "tone": "good",
    "kind": "conflict",
    "hormuz": false
   },
@@ -186,20 +186,6 @@
    "hormuz": false
   },
   {
-   "title": "Tehran says scientists assassinated: Israel\u2019s history of killings in Iran",
-   "summary": "Assassinations mark the continuation of Israel\u2019s covert operations, alongside open conflict.",
-   "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T12:12:55+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
    "summary": "Following a 48-hour ceasefire around Christmas last week, another two-day truce started at midnight Moscow time. A third holiday ceasefire is set to last from Jan. 6 to Jan. 8 for Orthodox Christmas.",
    "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
@@ -228,6 +214,20 @@
    "hormuz": false
   },
   {
+   "title": "Could the war in Sudan spread beyond its borders?",
+   "summary": "Tensions between Khartoum and Addis Ababa are surging.",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/31/could-the-war-in-sudan-spread-beyond-its-borders?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T19:24:50+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 7,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "2026 in review: Wars, elections and the year\u2019s biggest stories",
    "summary": "From the US raid in Venezuela to its strike on Cuba, the war involving Iran, ongoing genocide in Gaza and the Ukraine.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/2026-year-in-review-biggest-world-news-stories?traffic_source=rss",
@@ -236,6 +236,20 @@
    "place": "Gaza",
    "lat": 31.4,
    "lon": 34.4,
+   "score": 7,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Australian military was authorised to shoot down hijacked planes at 2006 Commonwealth Games, cabinet papers reveal",
+   "summary": "Despite assessing likelihood of an airborne terrorist attack on Melbourne as low, government warned its consequences could be catastrophic Cabinet papers: Nick Minchin casts doubt on 9/11 attacks, saying there is \u2018some dispute\u2019 about Pentag",
+   "url": "https://www.theguardian.com/australia-news/2027/jan/01/australian-military-were-authorised-to-shoot-down-hijacked-planes-at-2006-commonwealth-games-cabinet-papers-reveal",
+   "source": "Guardian",
+   "published": "2026-12-31T13:05:52+00:00",
+   "place": "Australia",
+   "lat": -25,
+   "lon": 134,
    "score": 7,
    "tone": "bad",
    "kind": "conflict",
