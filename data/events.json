@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T11:46:19.702956+00:00",
+ "generated": "2026-12-31T12:52:14.694205+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -74,6 +74,20 @@
    "hormuz": false
   },
   {
+   "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+   "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+   "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T12:33:17+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 10,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
    "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
    "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
@@ -82,20 +96,6 @@
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Oil prices spike after reports Trump considering new strikes on Iran",
-   "summary": "Brent crude rises more than 4 percent following reports the Trump administration could resume major combat operations.",
-   "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T08:39:21+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
    "score": 10,
    "tone": "bad",
    "kind": "conflict",
@@ -155,6 +155,20 @@
    "score": 10,
    "tone": "bad",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Tehran says scientists assassinated: Israel\u2019s history of killings in Iran",
+   "summary": "Assassinations mark the continuation of Israel\u2019s covert operations, alongside open conflict.",
+   "url": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T12:12:55+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
    "hormuz": false
   },
   {
@@ -271,7 +285,7 @@
   },
   {
    "title": "Dozens feared dead after avalanche \u2018buries\u2019 Kashmir village amid worst winter storm in decades",
-   "summary": "Rescue teams working at Indian Kashmiri village Gund Gul Sheikh have so far recovered 28 bodies At least 60 people are feared to have been killed in a massive avalanche that engulfed a village in Indian Kashmir, amid some of the heaviest sn",
+   "summary": "Rescue teams working in Indian Kashmiri village of Gund Gul Sheikh have so far recovered 28 bodies At least 60 people are feared to have been killed in a massive avalanche that engulfed a village in Indian Kashmir, amid some of the heaviest",
    "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
    "source": "Guardian",
    "published": "2026-12-31T11:12:01+00:00",
