@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-31T14:37:30.162802+00:00",
+ "generated": "2026-12-31T15:25:30.584353+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
+   "summary": "Russian attacks came as Trump said call with Putin had left him with \u2018strong feeling\u2019 that Moscow wanted to end war Russia has launched a huge missile and drone attack on Ukraine, shortly before the second of three short ceasefires marking ",
+   "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+   "source": "Guardian",
+   "published": "2026-12-30T23:18:16+00:00",
+   "place": "Ukraine",
+   "lat": 49,
+   "lon": 32,
+   "score": 32,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
   {
    "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
    "summary": "As conflict nears fifth anniversary there is little evidence that the end is in sight despite Trump\u2019s claims Ukrainians prepared to mark a fifth New Year\u2019s Day in the midst of conflict with widespread power outages and the prospect of yet m",
@@ -12,20 +26,6 @@
    "place": "Ukraine",
    "lat": 49,
    "lon": 32,
-   "score": 14,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
-   "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T11:25:36+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
    "score": 14,
    "tone": "bad",
    "kind": "conflict",
@@ -50,7 +50,7 @@
    "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
    "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "source": "CNBC",
-   "published": "2026-12-31T13:02:21+00:00",
+   "published": "2026-12-31T15:12:39+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -60,8 +60,22 @@
    "hormuz": false
   },
   {
+   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+   "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T14:55:56+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Palestinian-American goes on hunger strike in Israeli detention",
-   "summary": "Hatem al-Mohtasib being held without charge in West Bank prison after visiting family in East Jerusalem A Palestinian-American citizen held without charge by Israeli authorities after visiting family in East Jerusalem is on hunger strike in",
+   "summary": "Hatem Mohtaseb being held without charge in West Bank prison after visiting family in East Jerusalem A Palestinian-American citizen held without charge by Israeli authorities after visiting family in East Jerusalem is on hunger strike in pr",
    "url": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
    "source": "Guardian",
    "published": "2026-12-31T13:24:24+00:00",
@@ -78,7 +92,7 @@
    "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
    "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
    "source": "CNBC",
-   "published": "2026-12-31T14:37:12+00:00",
+   "published": "2026-12-31T14:38:59+00:00",
    "place": "Taiwan",
    "lat": 23.7,
    "lon": 121,
@@ -270,6 +284,20 @@
    "hormuz": false
   },
   {
+   "title": "Dozens feared dead after avalanche \u2018buries\u2019 Kashmir village",
+   "summary": "Rescue teams in Indian-administered Kashmir have so far recovered 28 bodies amid worst winter storm in decades At least 65 people are feared to have been killed in a massive avalanche that engulfed a village in Indian-administered Kashmir, ",
+   "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
+   "source": "Guardian",
+   "published": "2026-12-31T14:46:28+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "mixed",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
    "summary": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
@@ -309,20 +337,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Dozens feared dead after avalanche \u2018buries\u2019 Kashmir village amid worst winter storm in decades",
-   "summary": "Rescue teams working in Indian Kashmiri village of Gund Gul Sheikh have so far recovered 28 bodies At least 60 people are feared to have been killed in a massive avalanche that engulfed a village in Indian Kashmir, amid some of the heaviest",
-   "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
-   "source": "Guardian",
-   "published": "2026-12-31T11:12:01+00:00",
-   "place": "India",
-   "lat": 22,
-   "lon": 79,
-   "score": 6,
-   "tone": "mixed",
-   "kind": "disaster",
    "hormuz": false
   },
   {
