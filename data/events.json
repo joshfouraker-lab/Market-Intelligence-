@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T20:56:11.015230+00:00",
+ "generated": "2026-12-31T21:37:00.112113+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -16,20 +16,6 @@
    "tone": "mixed",
    "kind": "conflict",
    "hormuz": true
-  },
-  {
-   "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-   "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day. The mayor of Ukraine's Kharkiv city said a drone attack had killed a 16-year-old boy an",
-   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T20:15:31+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 14,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
   },
   {
    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
@@ -56,6 +42,20 @@
    "lon": 53.7,
    "score": 13,
    "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+   "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T20:15:31+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
@@ -158,6 +158,20 @@
    "hormuz": false
   },
   {
+   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+   "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-31T21:12:28+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Cuba deploys military vehicle in Havana after US strike",
    "summary": "Cuban soldiers and an armoured vehicle were seen in Havana\u2019s Revolution Square after a US strike on a naval shipyard.",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-cuba-military-deployment-havana-us-strike?traffic_source=rss",
@@ -200,20 +214,6 @@
    "hormuz": false
   },
   {
-   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-   "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T08:35:33+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
    "summary": "Ukraine's military says three people killed while Russia reports a reduction in fighting along the front line.",
    "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
@@ -224,6 +224,20 @@
    "lon": 38,
    "score": 8,
    "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Pakistan says 23 soldiers, 45 fighters killed in two provinces",
+   "summary": "Eighteen soldiers died in a drone attack on a security post in Balochistan near the Afghan border, military says.",
+   "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T20:46:16+00:00",
+   "place": "Pakistan",
+   "lat": 30,
+   "lon": 70,
+   "score": 7,
+   "tone": "bad",
    "kind": "conflict",
    "hormuz": false
   },
@@ -270,6 +284,20 @@
    "hormuz": false
   },
   {
+   "title": "Pakistan: Dozens killed as Baloch rebels target army post",
+   "summary": "Pakistan's military said 45 militants and 23 soldiers were killed in two separate \u200cclashes \u2060in Balochistan and another province on the border with Afghanistan.",
+   "url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-world-4025-rdf",
+   "source": "DW",
+   "published": "2026-12-31T21:01:00+00:00",
+   "place": "Pakistan",
+   "lat": 30,
+   "lon": 70,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
    "summary": "Al Jazeera staff have paid tribute to cameraman Eltayib Hassan, who was killed in a drone strike on a hotel in Gedaref,",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
@@ -309,20 +337,6 @@
    "score": 6,
    "tone": "mixed",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
-   "summary": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T13:48:53+00:00",
-   "place": "Iraq",
-   "lat": 33.2,
-   "lon": 43.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
    "hormuz": false
   },
   {
