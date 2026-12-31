@@ -1,8 +1,22 @@
 {
- "generated": "2026-12-31T16:20:38.741326+00:00",
+ "generated": "2026-12-31T17:08:49.643272+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
+  {
+   "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+   "summary": "Brent crude on track to close year 45% higher than at start of 2026 after reports president met national security aides Donald Trump has caused a jump in global oil prices after reportedly meeting with US security officials to discuss the p",
+   "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+   "source": "Guardian",
+   "published": "2026-12-31T17:04:11+00:00",
+   "place": "Iran",
+   "lat": 32.4,
+   "lon": 53.7,
+   "score": 15,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": true
+  },
   {
    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
    "summary": "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks. Oil prices and U.S. sanctions could shape what happens in 2027.",
@@ -22,7 +36,7 @@
    "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
    "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "source": "CNBC",
-   "published": "2026-12-31T15:12:39+00:00",
+   "published": "2026-12-31T16:52:54+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -33,7 +47,7 @@
   },
   {
    "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
-   "summary": "As conflict nears fifth anniversary there is little evidence that the end is in sight despite Trump\u2019s claims Ukrainians prepared to mark a fifth New Year\u2019s Day in the midst of conflict with widespread power outages and the prospect of yet m",
+   "summary": "With conflict nearing fifth anniversary there is little evidence that the end is in sight despite Trump\u2019s claims Ukrainians prepared to mark a fifth New Year\u2019s Day in the midst of conflict with widespread power outages and the prospect of y",
    "url": "https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
    "source": "Guardian",
    "published": "2026-12-31T15:55:50+00:00",
@@ -78,24 +92,10 @@
    "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
    "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
    "source": "CNBC",
-   "published": "2026-12-31T14:38:59+00:00",
+   "published": "2026-12-31T17:03:21+00:00",
    "place": "Taiwan",
    "lat": 23.7,
    "lon": 121,
-   "score": 10,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-   "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
-   "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-31T12:33:17+00:00",
-   "place": "Iran",
-   "lat": 32.4,
-   "lon": 53.7,
    "score": 10,
    "tone": "bad",
    "kind": "conflict",
@@ -116,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
-   "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
-   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
-   "source": "CNBC",
-   "published": "2026-12-29T04:42:42+00:00",
-   "place": "China",
-   "lat": 35,
-   "lon": 105,
-   "score": 10,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
    "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world\u2019s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is ",
    "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
@@ -141,6 +127,20 @@
    "score": 10,
    "tone": "bad",
    "kind": "disaster",
+   "hormuz": false
+  },
+  {
+   "title": "Copper prices surge as Trump puts 15% tariff on refined product",
+   "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
+   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "source": "CNBC",
+   "published": "2026-12-31T17:07:37+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 9,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -183,20 +183,6 @@
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Copper prices surge as Trump puts 15% tariff on refined product",
-   "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
-   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-   "source": "CNBC",
-   "published": "2026-12-31T13:11:15+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
-   "kind": "trade",
    "hormuz": false
   },
   {
@@ -284,17 +270,17 @@
    "hormuz": false
   },
   {
-   "title": "Mother allegedly killed by son helped women \u2018flee the violence of men\u2019, say family",
-   "summary": "Prominent former family lawyer Melanie Carew was found dead at her home in south London on Monday A prominent former family lawyer who was allegedly murdered by her son helped \u201ccountless women flee the violence of men\u201d through her work with",
-   "url": "https://www.theguardian.com/uk-news/2026/dec/31/mother-allegedly-killed-by-son-helped-women-flee-the-violence-of-men-say-family",
-   "source": "Guardian",
-   "published": "2026-12-31T15:02:37+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
+   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+   "summary": "Al Jazeera staff have paid tribute to cameraman Eltayib Hassan, who was killed in a drone strike on a hotel in Gedaref,",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T16:12:15+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
    "score": 6,
    "tone": "bad",
-   "kind": "world",
+   "kind": "conflict",
    "hormuz": false
   },
   {
