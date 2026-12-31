@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T17:08:49.643272+00:00",
+ "generated": "2026-12-31T17:58:39.864589+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -8,7 +8,7 @@
    "summary": "Brent crude on track to close year 45% higher than at start of 2026 after reports president met national security aides Donald Trump has caused a jump in global oil prices after reportedly meeting with US security officials to discuss the p",
    "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
    "source": "Guardian",
-   "published": "2026-12-31T17:04:11+00:00",
+   "published": "2026-12-31T17:05:15+00:00",
    "place": "Iran",
    "lat": 32.4,
    "lon": 53.7,
@@ -116,6 +116,20 @@
    "hormuz": false
   },
   {
+   "title": "Tougher U.S. chip curbs put Washington and Beijing\u2019s trade truce to test",
+   "summary": "The export-controls legislation comes after a six-month extension of the trade truce between Washington and Beijing.",
+   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "source": "CNBC",
+   "published": "2026-12-29T04:42:42+00:00",
+   "place": "China",
+   "lat": 35,
+   "lon": 105,
+   "score": 10,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
    "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world\u2019s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is ",
    "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
@@ -127,20 +141,6 @@
    "score": 10,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Copper prices surge as Trump puts 15% tariff on refined product",
-   "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
-   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-   "source": "CNBC",
-   "published": "2026-12-31T17:07:37+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
-   "kind": "trade",
    "hormuz": false
   },
   {
@@ -214,20 +214,6 @@
    "hormuz": false
   },
   {
-   "title": "Palestinians hope 2027 finally brings peace after years of Israel\u2019s war",
-   "summary": "After more than three years of Israel\u2019s genocidal war on Gaza, Palestinians are hoping 2027 brings peace and security.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/palestinians-hope-2027-finally-brings-peace-after-years-of-israels-war?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T09:51:41+00:00",
-   "place": "Israel",
-   "lat": 31.5,
-   "lon": 34.9,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
    "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
    "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
@@ -256,15 +242,15 @@
    "hormuz": false
   },
   {
-   "title": "UN Condemns U.S. Strikes while Miami cheers",
-   "summary": "International criticism of the U.S. strikes on Cuba is growing, while reactions from Havana and Miami reflect sharply differing views of Washington's actions.",
-   "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
-   "source": "NPR",
-   "published": "2026-12-29T22:11:00+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
+   "title": "2026 in review: Wars, elections and the year\u2019s biggest stories",
+   "summary": "From the US raid in Venezuela to its strike on Cuba, the war involving Iran, ongoing genocide in Gaza and the Ukraine.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/2026-year-in-review-biggest-world-news-stories?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T17:06:28+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 7,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -278,6 +264,20 @@
    "place": "Sudan",
    "lat": 15.5,
    "lon": 30,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Palestinian-American detained by Israel on hunger strike, says family",
+   "summary": "Hatem Mohtaseb's family have had no contact with him since Sunday and say they have been left in the dark.",
+   "url": "https://www.aljazeera.com/news/2026/12/31/palestinian-american-detained-by-israel-on-hunger-strike-says-family?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T15:44:30+00:00",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 34.9,
    "score": 6,
    "tone": "bad",
    "kind": "conflict",
@@ -334,20 +334,6 @@
    "place": "India",
    "lat": 22,
    "lon": 79,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues",
-   "summary": "Al Jazeera has lost 25 colleagues, killed in the line of duty since we started broadcasting in 1996.",
-   "url": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-journalist-killed-in-sudan-remembering-25-fallen-colleagues?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2026-12-31T10:37:01+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
    "score": 6,
    "tone": "bad",
    "kind": "world",
