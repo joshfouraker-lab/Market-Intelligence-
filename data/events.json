@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T17:58:39.864589+00:00",
+ "generated": "2026-12-31T18:44:48.401404+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -144,6 +144,20 @@
    "hormuz": false
   },
   {
+   "title": "Cuba deploys military vehicle in Havana after US strike",
+   "summary": "Cuban soldiers and an armoured vehicle were seen in Havana\u2019s Revolution Square after a US strike on a naval shipyard.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-cuba-military-deployment-havana-us-strike?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2026-12-31T18:16:35+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
    "summary": "Russia reports a reduction in fighting along the front line, but efforts to end the war remain stalled.",
    "url": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
@@ -166,20 +180,6 @@
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
-   "summary": "UK\u2019s blue-chip share index extends its winning streak to a record-equalling six years in a row Business live \u2013 latest updates The FTSE 100 has equalled its longest run of annual gains, rising by more than 10% in 2026 despite war, rising int",
-   "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
-   "source": "Guardian",
-   "published": "2026-12-31T15:45:21+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
@@ -219,20 +219,6 @@
    "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "published": "2026-12-31T08:35:33+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "African states condemn US strikes on Cuba",
-   "summary": "African governments have called for de-escalation following the US strikes on Havana. From supporting liberation movements to providing healthcare, Cuba's longstanding ties with Africa continue to shape the continent.",
-   "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-30T13:29:00+00:00",
    "place": "Cuba",
    "lat": 21.5,
    "lon": -79,
