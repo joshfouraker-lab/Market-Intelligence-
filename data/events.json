@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T12:51:08.789763+00:00",
+ "generated": "2027-01-01T13:45:00.166777+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -74,6 +74,20 @@
    "hormuz": false
   },
   {
+   "title": "Nuclear plant could be built in south Wales without UK government signoff",
+   "summary": "Untested area of devolved planning laws in Wales means plans for \u2018micro\u2019 plant are under way despite safety concerns A \u201cmicro\u201d nuclear energy plant could be built in south Wales without UK government permission under an untested area of dev",
+   "url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+   "source": "Guardian",
+   "published": "2027-01-01T13:00:20+00:00",
+   "place": "United Kingdom",
+   "lat": 53,
+   "lon": -1.5,
+   "score": 12,
+   "tone": "mixed",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "DR Congo agrees one-month \u2018humanitarian\u2019 ceasefire with rebel groups",
    "summary": "Agreement covers areas of country\u2019s east where conflict has made it harder to contain deadly outbreak of Ebola The Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country\u2019s east, wher",
    "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
@@ -97,6 +111,20 @@
    "lat": 56,
    "lon": -106,
    "score": 12,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Russia violated New Year ceasefire killing six people, says Ukraine",
+   "summary": "Army reports local attacks across frontline, as Zelenskyy praises Ukrainian resolve despite \u2018betrayal\u2019 by \u2018some people\u2019 Russia has violated a new year ceasefire and killed six people, Ukraine has said, as Volodymyr Zelenskyy praised his cou",
+   "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+   "source": "Guardian",
+   "published": "2027-01-01T13:26:36+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 11,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -214,20 +242,6 @@
    "hormuz": false
   },
   {
-   "title": "Putin hails war effort as Russians wish for peace",
-   "summary": "Russian President Vladimir Putin has thanked the public for supporting the war in Ukraine and vowed victory.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/putin-hails-war-effort-as-russians-wish-for-peace?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T06:01:15+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Trump hikes Canada auto tariffs to 35%",
    "summary": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
    "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
@@ -281,6 +295,20 @@
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "New year, new wages, healthcare cuts and tariffs in the US",
+   "summary": "Millions of Americans are in line for higher wages and tax relief, while others face new healthcare restrictions.",
+   "url": "https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T13:22:14+00:00",
+   "place": "United States",
+   "lat": 39,
+   "lon": -98,
+   "score": 6,
+   "tone": "bad",
+   "kind": "trade",
    "hormuz": false
   },
   {
@@ -362,6 +390,20 @@
    "place": "Nigeria",
    "lat": 9.1,
    "lon": 8.7,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
+   "title": "Resident investigated after eight killed in German building collapse",
+   "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+   "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2026-12-30T11:30:30+00:00",
+   "place": "Germany",
+   "lat": 51,
+   "lon": 10,
    "score": 6,
    "tone": "bad",
    "kind": "world",
