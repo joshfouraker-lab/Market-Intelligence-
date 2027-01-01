@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T20:59:45.059064+00:00",
+ "generated": "2027-01-01T21:35:14.174251+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -117,7 +117,7 @@
   },
   {
    "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
-   "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 20 Palestinians officials in the devastated territory have said, in the bloodiest singl",
+   "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 20 Palestinians, officials in the devastated territory have said, in the bloodiest sing",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
    "source": "Guardian",
    "published": "2027-01-01T15:56:35+00:00",
