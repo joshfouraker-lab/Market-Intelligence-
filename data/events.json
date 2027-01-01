@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T14:35:34.706617+00:00",
+ "generated": "2027-01-01T15:26:00.796219+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -130,6 +130,20 @@
    "hormuz": false
   },
   {
+   "title": "Israeli strikes in Gaza kill at least 14",
+   "summary": "At least seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 14 Palestinians in one of the bloodiest single days since the new government o",
+   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+   "source": "Guardian",
+   "published": "2027-01-01T15:01:43+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 11,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Russia violated new year ceasefire killing six people, says Ukraine",
    "summary": "Army reports local attacks across frontline as Zelenskyy praises Ukrainian resolve despite \u2018betrayal\u2019 by \u2018some people\u2019 Russia has violated a new year ceasefire and killed six people, Ukraine has said, as Volodymyr Zelenskyy praised his coun",
    "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
@@ -228,6 +242,20 @@
    "hormuz": false
   },
   {
+   "title": "Family rush to rescue coffin as floods sweep away funeral vehicle in Peru",
+   "summary": "Relatives and neighbours waded through waist-deep floodwaters in Tambogrande, northern Peru, to retrieve a coffin",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/family-rush-to-rescue-coffin-as-floods-sweep-away-funeral-vehicle-in-peru?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T14:35:31+00:00",
+   "place": "Peru",
+   "lat": -9.2,
+   "lon": -75,
+   "score": 9,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
    "summary": "War-displaced owners face fraud and extortion while trying to recover stolen vehicles in Sudan.",
    "url": "https://www.aljazeera.com/features/2027/1/1/stolen-cars-lost-livelihoods-sudanese-pledge-to-recover-losses-from-war?traffic_source=rss",
@@ -284,6 +312,20 @@
    "hormuz": false
   },
   {
+   "title": "Lebanon says 24 soldiers, security personnel, wounded by protesters",
+   "summary": "Lebanese army says two people were arrested in connection with Thursday's Hezbollah protests in Beirut.",
+   "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T14:47:35+00:00",
+   "place": "Lebanon",
+   "lat": 33.9,
+   "lon": 35.8,
+   "score": 6,
+   "tone": "bad",
+   "kind": "politics",
+   "hormuz": false
+  },
+  {
    "title": "The new year brings new wages, healthcare cuts and tariffs to the US",
    "summary": "Millions of Americans are in line for higher wages and tax relief, while others face new healthcare restrictions.",
    "url": "https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us?traffic_source=rss",
@@ -323,20 +365,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "Israeli attacks kill 17 Palestinians in deadly start to new year in Gaza",
-   "summary": "The dead include seven members of the same family, all of whom were cousins of a Gaza-based Al Jazeera correspondent.",
-   "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T08:36:29+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
    "hormuz": false
   },
   {
