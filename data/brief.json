@@ -1,42 +1,42 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "updated": "6:50 AM ET",
- "marketsAsOf": "Figures are from the close on Wednesday, Dec 30. Fed rate set Dec 9.",
+ "marketsAsOf": "Figures are from the close on Thursday, Dec 31, the last trading day of 2026. US markets are closed today and reopen Monday, Jan 4.",
  "ticks": [
   {
    "n": "S&P 500",
-   "v": "7,331.44",
-   "c": "-0.84%",
+   "v": "7,265.61",
+   "c": "-0.90%",
    "d": -1
   },
   {
    "n": "Dow",
-   "v": "49,962.51",
-   "c": "-0.98%",
+   "v": "49,520.78",
+   "c": "-0.88%",
    "d": -1
   },
   {
    "n": "Nasdaq",
-   "v": "24,729.82",
-   "c": "-0.83%",
+   "v": "24,493.17",
+   "c": "-0.96%",
    "d": -1
   },
   {
    "n": "Russell 2000",
-   "v": "2,645.18",
-   "c": "-1.53%",
+   "v": "2,621.44",
+   "c": "-0.90%",
    "d": -1
   },
   {
    "n": "10-year yield",
-   "v": "5.06%",
-   "c": "little changed",
+   "v": "5.20%",
+   "c": "up from 5.06%",
    "d": 0
   },
   {
    "n": "VIX",
-   "v": "16.82",
-   "c": "up from 15.55",
+   "v": "17.69",
+   "c": "up from 16.82",
    "d": 0
   },
   {
@@ -48,56 +48,52 @@
  ],
  "sectors": [
   {
+   "n": "Energy",
+   "v": 0.11
+  },
+  {
+   "n": "Consumer Staples",
+   "v": -0.25
+  },
+  {
+   "n": "Materials",
+   "v": -0.43
+  },
+  {
+   "n": "Communication Services",
+   "v": -0.51
+  },
+  {
    "n": "Health Care",
-   "v": -0.56
+   "v": -0.58
   },
   {
    "n": "Consumer Discretionary",
-   "v": -0.62
+   "v": -0.72
   },
   {
-   "n": "Technology",
-   "v": -0.63
-  },
-  {
-   "n": "Energy",
-   "v": -0.7
-  },
-  {
-   "n": "Industrials",
-   "v": -0.73
+   "n": "Utilities",
+   "v": -0.88
   },
   {
    "n": "Financials",
    "v": -0.96
   },
   {
-   "n": "Consumer Staples",
-   "v": -1.28
-  },
-  {
    "n": "Real Estate",
-   "v": -1.29
+   "v": -1.33
   },
   {
-   "n": "Communication Services",
-   "v": -1.31
+   "n": "Technology",
+   "v": -1.37
   },
   {
-   "n": "Utilities",
-   "v": -1.35
-  },
-  {
-   "n": "Materials",
-   "v": -1.7
+   "n": "Industrials",
+   "v": -1.49
   }
  ],
- "sectorNote": "All 11 sectors on Wednesday, Dec 30 (source: Portfolio Terminal).",
+ "sectorNote": "All 11 sectors on Thursday, Dec 31 (source: Portfolio Terminal).",
  "sp5": [
-  {
-   "n": "Wed Dec 23",
-   "v": 0.82
-  },
   {
    "n": "Thu Dec 24",
    "v": 0.71
@@ -113,44 +109,130 @@
   {
    "n": "Wed Dec 30",
    "v": -0.84
+  },
+  {
+   "n": "Thu Dec 31",
+   "v": -0.9
   }
  ],
  "stories": [
   {
    "dept": "markets",
    "art": "market",
-   "title": "Stocks fall a third day after the Fed minutes",
-   "body": "The S&P 500 lost 0.84% on Wednesday, the Dow 0.98% and the Nasdaq 0.83%. Smaller companies fell more, with the Russell 2000 down 1.53%. All 11 sectors declined. S&P 500 futures were down another 0.49% early today, the last trading day of 2026.",
-   "why": "The drop followed Fed minutes that pointed to more rate increases. Even so, the S&P 500 was still up 7.1% for the year through Wednesday.",
-   "source": "Portfolio Terminal; futures and yearly gain from Benzinga",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-30-2026",
-   "date": "2026-12-30",
+   "title": "Stocks end 2026 with a small gain and a slide",
+   "body": "The S&P 500 fell 0.90% on Thursday, its fourth loss in a row, and finished the year up 6.1%. The Nasdaq gained 5.4% in 2026 and the Dow 3.0%. All three had their smallest yearly gains since 2022. The S&P 500 also fell in each of the last four months, which had not happened at the end of a year since 1941.",
+   "why": "The year was positive, but the momentum faded. The S&P 500 closed about 7% below its October 6 record of 7,818.93.",
+   "source": "Stock Analysis, citing Reuters; record level from Portfolio Terminal",
+   "url": "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022",
+   "date": "2026-12-31",
    "lead": true,
-   "short": "The S&P 500 lost 0.84% on Wednesday and every sector fell. Futures are lower again early today."
-  },
-  {
-   "dept": "economy",
-   "art": "dome",
-   "title": "Fed officials say more rate hikes are likely",
-   "body": "Almost all officials at the December 8-9 meeting judged that further increases would likely be appropriate if the economy follows their forecasts. Almost all also saw inflation risks tilted to the upside. A couple said moves bigger than a quarter point could be needed if progress on inflation stalls. The vote to raise the rate to 4–4.25% was 12 to 0.",
-   "why": "Futures put the odds of another increase at the January 26-27 meeting at 85%. Higher rates raise the cost of mortgages, cards and business loans, while savers can earn more on cash.",
-   "source": "Federal Reserve minutes; rate odds from Benzinga",
-   "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
-   "date": "2026-12-30",
-   "lead": true,
-   "short": "Almost all officials expect further increases would be appropriate. The next decision is January 27."
+   "short": "The S&P 500 rose 6.1% in 2026, its smallest gain since 2022, after falling in each of the last four months."
   },
   {
    "dept": "policy",
    "art": "steel",
-   "title": "A 15% tariff on refined copper starts Friday",
-   "body": "The president signed an order putting a 15% tariff on imported refined copper, including copper alloys, from January 1. The rate rises to 30% on January 1, 2028. The Commerce Department is also expected to propose adding more copper products in the coming weeks.",
-   "why": "Copper goes into wiring, plumbing and power equipment, so the tariff could raise costs for builders and homeowners. The White House says it is meant to rebuild US refining. Shares of copper miner Freeport-McMoRan were up about 13% before the open.",
-   "source": "White House fact sheet; share move from Benzinga",
-   "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
-   "date": "2026-12-30",
+   "title": "Canadian car tariff rises to 35%, not 50%",
+   "body": "The president signed an order on Thursday raising the tariff on passenger vehicles and core auto parts from Canada to 35% from 25%. Goods that qualify under the North American trade deal pay only on their non-US content. The start date is not set: it will come within a week of a Commerce Department notice.",
+   "why": "The rate is below the 50% that had been threatened. It could still raise prices on models built in Ontario, such as the Honda CR-V and Toyota RAV4 Hybrid.",
+   "source": "White House fact sheet; model list and earlier threat from StockTitan",
+   "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+   "date": "2026-12-31",
    "lead": true,
-   "short": "The rate rises to 30% in 2028. Copper is used in wiring, plumbing and power equipment."
+   "short": "The order covers passenger vehicles and core parts. It starts within a week of a Commerce Department notice."
+  },
+  {
+   "dept": "economy",
+   "art": "dome",
+   "title": "The 10-year yield jumps to its highest since October",
+   "body": "The 10-year Treasury yield rose to about 5.2% on Thursday from 5.06% the day before. It ended 2025 at 4.18%. Futures now put the chance of another quarter-point Fed increase on January 27 at 87%.",
+   "why": "This yield guides mortgage and business loan rates, so a full point in a year is a large change for borrowers. New bonds pay savers more, while the prices of older bonds fall.",
+   "source": "Stock Analysis",
+   "url": "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022",
+   "date": "2026-12-31",
+   "lead": true,
+   "short": "The yield reached about 5.2%, a full point above where it ended 2025. Another Fed increase is widely expected."
+  },
+  {
+   "dept": "trades",
+   "art": "trades",
+   "title": "Copper tops $6 as the new tariff takes effect",
+   "body": "Copper futures rose more than 10% on Thursday to $6.04 a pound. A 15% tariff on imported refined copper began today and goes to 30% in 2028. It covers the raw metal, not every finished product that contains copper.",
+   "why": "Copper tubing is used in refrigerant lines and coils, so higher metal costs could reach heating and cooling contractors. An ING analyst said large US stockpiles could limit imports for now, and that a 15% tariff does not have to raise US prices by 15%.",
+   "source": "ACHR News, futures price citing the Associated Press",
+   "url": "https://www.achrnews.com/articles/167177-trump-hits-refined-copper-with-15-tariff-sending-prices-higher",
+   "date": "2026-12-31",
+   "lead": true,
+   "short": "Futures jumped more than 10% to $6.04 a pound. The 15% tariff on imported refined copper began today."
+  },
+  {
+   "dept": "benefits",
+   "art": "sail",
+   "title": "What changes today for Social Security and Medicare",
+   "body": "Social Security benefits rise 3.6% for 2027. The standard Medicare Part B premium goes from $202.90 to $209.40 a month. People who collect benefits before full retirement age can earn up to $25,560 before some benefits are held back, up from $24,480.",
+   "why": "For most retirees the Part B premium comes out of the monthly check, so it takes back $6.50 of the raise.",
+   "source": "The Bay Area Brief",
+   "url": "https://thebayareabrief.com/articles/what-changes-january-1-2027-paycheck-social-security-medicare-part-b-minimum-wage-dec-31-2026",
+   "date": "2026-12-31"
+  },
+  {
+   "dept": "policy",
+   "art": "shop",
+   "title": "The 76.5-cent IRS mileage rate starts today",
+   "body": "The rate covers business miles driven from January 1, 2027. The rate for medical driving and qualifying moves is 22.5 cents a mile, and the charity rate is 14 cents.",
+   "why": "At this rate, 1,000 business miles is worth a $765 deduction for a self-employed person who qualifies. A mileage log started today covers the whole year.",
+   "source": "IRS Notice 2027-2; the example is our own calculation",
+   "url": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+   "date": "2027-01-01"
+  },
+  {
+   "dept": "economy",
+   "art": "market",
+   "title": "Oil settles up 5.9% on fears of new Iran strikes",
+   "body": "US crude settled at $80.87 a barrel on Thursday. The jump followed a New York Times report that the president was weighing new strikes on Iran. Energy was the only S&P 500 sector to rise, up 0.11%.",
+   "why": "Crude prices tend to reach gasoline and diesel within weeks. Costlier fuel would also make it harder for the Fed to bring inflation down.",
+   "source": "Stock Analysis; sector move from Portfolio Terminal",
+   "url": "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022",
+   "date": "2026-12-31"
+  },
+  {
+   "dept": "economy",
+   "art": "dome",
+   "title": "Mortgage rates rise to 7.25%",
+   "body": "The average 30-year fixed rate was 7.25% in the week of December 31, up from 7.21% a week earlier. A year ago it was 6.15%.",
+   "why": "On a $300,000 loan, principal and interest at 7.25% come to about $2,047 a month, against about $1,828 at 6.15%. That gap helps explain why home building has slowed.",
+   "source": "Freddie Mac via FRED; payments are our own calculation",
+   "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+   "date": "2026-12-31"
+  },
+  {
+   "dept": "trades",
+   "art": "shop",
+   "title": "Cabinet and furniture tariffs were due to rise today",
+   "body": "Under last year's order, the duty on imported kitchen cabinets and vanities goes from 25% to 50% on January 1, 2027. Upholstered furniture goes from 25% to 30%. We found no announcement of a new delay, and no official confirmation that the higher rates are in force.",
+   "why": "Cabinets are a large part of many kitchen and bath jobs, so the rate affects remodeling quotes. Goods from the EU and Japan are capped at 15%, and Britain has a lower cap.",
+   "source": "GHY International",
+   "url": "https://www.ghy.com/trade-compliance/us-tariffs-lumber-upholstered-furniture-cabinets-vanities/",
+   "date": "2026-01-02"
+  },
+  {
+   "dept": "trades",
+   "art": "steel",
+   "title": "Building spending was flat through October",
+   "body": "Construction spending ran at a $2.216 trillion yearly pace in October, almost the same as in December 2025. Home building fell 6.9% over those months, while nonresidential work rose 5.1%. November figures come out Monday.",
+   "why": "Steady totals hide a split between a weak housing side and a stronger commercial and public side. The work available to a crew depends on which side it serves.",
+   "source": "Census Bureau data via FRED; percentages are our own calculation",
+   "url": "https://fred.stlouisfed.org/series/TTLCONS",
+   "date": "2026-12-31"
+  },
+  {
+   "dept": "benefits",
+   "art": "sail",
+   "title": "More pay is subject to Social Security tax",
+   "body": "The cap on wages taxed for Social Security rises to $192,300 in 2027 from $184,500. Employees who earn above the new cap could pay up to $483.60 more over the year.",
+   "why": "Workers below the old cap see no change from this. Self-employed people pay both halves of the tax, so their added cost can be about twice as much.",
+   "source": "The Bay Area Brief",
+   "url": "https://thebayareabrief.com/articles/what-changes-january-1-2027-paycheck-social-security-medicare-part-b-minimum-wage-dec-31-2026",
+   "date": "2026-12-31"
   },
   {
    "dept": "benefits",
@@ -160,164 +242,82 @@
    "why": "People who get a premium credit are partly shielded, because the credit rises too. Those above the income cutoff, $63,840 for one person or $132,000 for a family of four, pay the full increase.",
    "source": "CoverageMath, citing KFF and IRS figures",
    "url": "https://coveragemath.com/guides/aca-changes-2027/",
-   "date": "2026-11-22",
-   "lead": true,
-   "short": "The average benchmark plan rises from $625 to $703 a month. HealthCare.gov sign-ups run to January 15."
-  },
-  {
-   "dept": "economy",
-   "art": "market",
-   "title": "Oil jumps more than 5% on Iran strike report",
-   "body": "Brent crude was up 5.59% to about $89.03 a barrel early today, and US crude was up 5.72% to about $80.73. The move followed a New York Times report that the president was considering major new strikes on Iran.",
-   "why": "Higher crude tends to reach gasoline and diesel prices within weeks. It also makes the Fed's inflation problem harder.",
-   "source": "Benzinga; reason for the move from a CNBC headline",
-   "url": "https://www.benzinga.com/markets/equities/26/12/64523881/stock-market-today-dow-jones-sp-500-futures-fall-after-fed-minutes-hint-at-further-rate-hikes-fcx-net-cai-in-focus",
-   "date": "2026-12-31"
-  },
-  {
-   "dept": "trades",
-   "art": "shop",
-   "title": "Cabinet tariffs are still set to double tomorrow",
-   "body": "The duty on imported kitchen cabinets and vanities is scheduled to go from 25% to 50% on January 1. Parts such as doors and drawer fronts are included. No delay had been found as of Wednesday morning, but last year's delay was announced on New Year's Eve.",
-   "why": "In one worked example, a remodeler using $8,000 of imported cabinets would face $2,000 more in duty. Goods from Britain, the EU and Japan have lower caps, and softwood lumber stays at 10%.",
-   "source": "The Company Chronicle",
-   "url": "https://thecompanychronicle.com/story/what-january-1-cabinet-tariff-hike-means-for-remodeler-furniture-store-builder",
-   "date": "2026-12-30"
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "Canada car tariff goes down to the wire",
-   "body": "The US has threatened to raise its tariff on Canadian cars from 25% to 50% on January 1. No official order had been issued as of the latest report. The head of a Canadian automakers' group said he was optimistic that a deal was close and that the increase might be delayed.",
-   "why": "The open issues are said to be how to count US-made content and the level of steel tariffs. A deal would remove one source of higher car prices, while an order would add one.",
-   "source": "The Globe and Mail via Bytes Europe",
-   "url": "https://www.byteseu.com/2617525/",
-   "date": "2026-12-31"
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Construction jobs grew in just over half of metros",
-   "body": "Construction employment rose in 190 of 360 metro areas in the year to November and fell in 117. Columbus, Ohio, led with 13,700 more jobs, a 22% gain. The Atlanta area lost the most, at 7,000.",
-   "why": "Hiring is uneven, so conditions for crews and contractors depend heavily on the local mix of projects. A national average can hide a local slump.",
-   "source": "Associated General Contractors data digest",
-   "url": "https://constructioncitizen.com/blog/agcs-data-digest-dec-21-23-2026/2612281",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "trades",
-   "art": "steel",
-   "title": "Commercial projects surge as houses slip",
-   "body": "The value of nonresidential building starts was 38.3% higher in the 12 months through November than in the 12 months before. Manufacturing starts were up 92.1% and commercial starts 67.4%. Single-family home starts were down 6.7%.",
-   "why": "Starts are work that will keep crews busy for months or years. The gap shows money going to large projects while high mortgage rates hold back houses.",
-   "source": "Dodge Construction Network figures, via the AGC data digest",
-   "url": "https://constructioncitizen.com/blog/agcs-data-digest-dec-21-23-2026/2612281",
-   "date": "2026-12-28"
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "Workplace savings limits rise for 2027",
-   "body": "Workers can put up to $25,500 of pay into a 401(k) in 2027, up $1,000. The standard catch-up for people 50 and older is $8,500. For ages 60 to 63 it is $11,750, which allows $37,250 in total.",
-   "why": "Payroll settings do not always adjust on their own, so savers who aim for the maximum may need to update their amount. The IRA limit is $7,500, plus $1,100 for those 50 and older.",
-   "source": "Kiplinger",
-   "url": "https://www.kiplinger.com/retirement/retirement-planning/changes-to-iras-401ks-and-hsas-in-2027",
-   "date": "2026-12-08"
-  },
-  {
-   "dept": "markets",
-   "art": "market",
-   "title": "Nvidia is ending the year about 27% lower",
-   "body": "Nvidia fell 2.46% on Wednesday and took more points off the S&P 500 than any other stock. Its loss for 2026 is now about 27%. Security software went the other way, with CrowdStrike up 3.41% and Palo Alto Networks up 3.00%.",
-   "why": "The S&P 500 is up about 7% for the year even with a very large member falling this much. It shows how gains elsewhere can offset one weak giant.",
-   "source": "Portfolio Terminal; yearly loss from News USA Today",
-   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-30-2026",
-   "date": "2026-12-30"
-  },
-  {
-   "dept": "benefits",
-   "art": "sail",
-   "title": "Retirement plans must send a paper statement",
-   "body": "Plans such as 401(k)s must now provide at least one paper statement a year unless the saver has chosen electronic delivery. For plans that follow the calendar year, the first required one arrives in early 2027 and covers 2026. Plans cannot charge for it.",
-   "why": "A yearly statement on paper is a simple prompt to check the balance, investment mix, address and beneficiaries.",
-   "source": "Kiplinger",
-   "url": "https://www.kiplinger.com/retirement/retirement-planning/changes-to-iras-401ks-and-hsas-in-2027",
-   "date": "2026-12-08"
-  },
-  {
-   "dept": "trades",
-   "art": "trades",
-   "title": "Construction pay is up about 4.6% in a year",
-   "body": "Average hourly pay in construction was $42.11 in November, up from $40.27 a year earlier. Fed officials also noted wage pressure in the skilled trades at their December meeting.",
-   "why": "Pay in the trades is rising faster than consumer prices, which were up about 3.7%. That helps workers and adds to the cost of projects.",
-   "source": "Labor Department data via FRED, wage note from the Fed minutes; the percentage is our own calculation",
-   "url": "https://fred.stlouisfed.org/series/CES2000000003",
-   "date": "2026-12-30"
-  },
-  {
-   "dept": "policy",
-   "art": "dome",
-   "title": "Extra health credits must now be repaid in full",
-   "body": "People who received more advance premium credit than their income allowed must pay back all of the excess. The old caps on repayment are gone, starting with the 2026 tax year. The credit is settled on Form 8962 with the return due April 15, 2027.",
-   "why": "Someone whose 2026 income came in higher than estimated could owe more at tax time than in past years. Keeping the 2027 income estimate current lowers that risk.",
-   "source": "CoverageMath, citing Public Law 119-21",
-   "url": "https://coveragemath.com/guides/aca-changes-2027/",
    "date": "2026-11-22"
   },
   {
+   "dept": "policy",
+   "art": "dome",
+   "title": "New Pennsylvania and Delaware laws start today",
+   "body": "Pennsylvania's corporate income tax rate drops from 7.49% to 6.99%, and its yearly road fee for electric and plug-in cars will now rise with inflation. Delaware's privacy law now covers businesses that handle data on 10,000 consumers, down from 35,000.",
+   "why": "The tax cut is one step toward a 4.99% rate in 2031. The Delaware change brings more small companies under the privacy rules.",
+   "source": "Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-pennsylvania-jersey-delaware-2027-135514542.html",
+   "date": "2026-12-31"
+  },
+  {
+   "dept": "benefits",
+   "art": "health",
+   "title": "Medicaid work requirements begin",
+   "body": "New federal work requirements for Medicaid start today in Pennsylvania, New Jersey and Delaware. A \"hold harmless\" period runs through June 30, 2027, meant to shield people from losing coverage while the rules phase in.",
+   "why": "People covered by the rules may need to show work or other qualifying activity to keep coverage. Notices from the state Medicaid office explain who is affected and what to send.",
+   "source": "Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/laws-pennsylvania-jersey-delaware-2027-135514542.html",
+   "date": "2026-12-31"
+  },
+  {
    "dept": "economy",
-   "art": "shop",
-   "title": "Diesel hit a five-month low before oil's jump",
-   "body": "The national average for diesel fell to $4.79 a gallon on December 21. That was still $1.24, or 35%, more than a year earlier.",
-   "why": "Diesel runs trucks and job-site equipment, so its price feeds into the cost of freight and building. Today's jump in crude could end the recent relief if it lasts.",
-   "source": "Energy Department figures, via the AGC data digest",
-   "url": "https://constructioncitizen.com/blog/agcs-data-digest-dec-21-23-2026/2612281",
-   "date": "2026-12-28"
+   "art": "trades",
+   "title": "Jobless claims stay low at 188,000",
+   "body": "New claims for unemployment benefits rose by 6,000 in the week ending December 26. The four-week average was 186,250.",
+   "why": "Few layoffs are a good sign for paychecks. A firm job market also gives the Fed less reason to hold off on raising rates.",
+   "source": "US Department of Labor",
+   "url": "https://www.dol.gov/newsroom/releases/eta/eta20261231",
+   "date": "2026-12-31"
   },
   {
    "dept": "markets",
    "art": "market",
-   "title": "The dollar is at its highest since early 2025",
-   "body": "The US dollar index reached 106.98 on Wednesday, a level last seen in early 2025. The 10-year Treasury yield was about 5.14% early today, and the 2-year yield was 4.89%.",
-   "why": "A strong dollar makes imports and foreign travel cheaper. It also reduces the value of overseas sales for large US companies.",
-   "source": "News USA Today; Treasury yields from Benzinga",
-   "url": "https://news-usa.today/wall-street-falls-third-straight-fed-minutes-reinforce-rate-hike/",
+   "title": "Chip stocks won the year despite Nvidia's drop",
+   "body": "The main semiconductor index rose 31.9% in 2026, even though it ended 36% below its June high. Nvidia lost 27.7% for the year, while Apple gained 24.1%. Moderna was the S&P 500's best performer, up 764.7%.",
+   "why": "The results show how far a single stock can stray from its group. Technology as a sector fell 16.5% in the last quarter and still ended the year up 6.7%.",
+   "source": "Stock Analysis",
+   "url": "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022",
    "date": "2026-12-31"
   }
  ],
  "talk": {
-  "q": "Almost all Fed officials said in December that more rate increases would likely be appropriate. Futures now put the odds of a January increase at 85%.",
-  "why": "Borrowing costs may stay high well into 2027. Variable-rate debt such as credit cards feels each increase quickly, while cash savings and new bonds pay more."
+  "q": "The 10-year Treasury yield ended 2026 at about 5.2%, up from 4.18% a year earlier. Over the same year, the average 30-year mortgage rate went from 6.15% to 7.25%.",
+  "why": "Interest rates changed household math more than stocks did in 2026. Borrowing costs more as the new year starts, and cash and new bonds pay more."
  },
  "learn": {
-  "t": "Concept of the day: basis point",
-  "b": "A basis point is one hundredth of a percentage point, so 25 basis points equal 0.25%. The term avoids confusion: if a 4% rate rises by 1%, that could mean 4.04% or 5%, but a rise of 100 basis points can only mean 5%. The Fed usually moves in steps of 25. On a $300,000 interest-only loan, 25 basis points is $750 a year."
+  "t": "Concept of the day: price return vs. total return",
+  "b": "Price return counts only the change in an index or share price. Total return adds dividends, assuming they are reinvested. The 6.1% gain reported for the S&P 500 in 2026 is a price return, so an investor who held the index and received dividends did a little better. When comparing funds or years, check that both figures use the same kind of return."
  },
  "calendar": [
   {
-   "date": "2026-12-31",
-   "what": "Jobless claims; last trading day of 2026",
-   "note": "Claims at 8:30 AM ET. The prior week was 181,000"
-  },
-  {
    "date": "2027-01-01",
    "what": "US markets closed for New Year's Day",
-   "note": "Refined copper tariff starts; cabinet tariffs are scheduled to rise to 50%"
+   "note": "Trading resumes Monday, January 4"
+  },
+  {
+   "date": "2027-01-04",
+   "what": "Construction spending for November",
+   "note": "10:00 AM ET. October ran at a $2.216 trillion yearly pace"
   },
   {
    "date": "2027-01-05",
-   "what": "Job openings for November",
-   "note": "10:00 AM ET"
+   "what": "Job openings and factory survey",
+   "note": "10:00 AM ET. November openings, after 7.74 million in October, and the December ISM manufacturing index"
   },
   {
    "date": "2027-01-07",
-   "what": "Full November trade report",
-   "note": "Adds services to the goods figures already released"
+   "what": "Jobless claims, trade report and services survey",
+   "note": "Claims and November trade at 8:30 AM ET; December ISM services index at 10:00 AM"
   },
   {
    "date": "2027-01-08",
    "what": "December jobs report",
-   "note": "8:30 AM ET"
+   "note": "8:30 AM ET. Unemployment was 4.0% in November. Consumer sentiment follows at 10:00 AM"
   },
   {
    "date": "2027-01-15",
@@ -325,5 +325,5 @@
    "note": "For coverage starting February 1; state-run marketplaces set their own dates"
   }
  ],
- "gaps": "No final decision was found on the cabinet or Canadian car tariffs, both set for Friday; today's jobless claims were not out yet; sources differed slightly on Wednesday's 10-year yield (5.06% to 5.08%); the January 5 to 8 calendar entries are carried over from earlier briefs."
+ "gaps": "We could not confirm whether the higher cabinet and furniture tariffs took effect today; sources differed slightly on Thursday's 10-year yield (5.20% to 5.21%); there is no morning futures reading because of the holiday."
 }
