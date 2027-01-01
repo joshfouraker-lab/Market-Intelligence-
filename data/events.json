@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T17:02:49.534665+00:00",
+ "generated": "2027-01-01T17:36:52.019118+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -239,20 +239,6 @@
    "score": 9,
    "tone": "bad",
    "kind": "disaster",
-   "hormuz": false
-  },
-  {
-   "title": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
-   "summary": "War-displaced owners face fraud and extortion while trying to recover stolen vehicles in Sudan.",
-   "url": "https://www.aljazeera.com/features/2027/1/1/stolen-cars-lost-livelihoods-sudanese-pledge-to-recover-losses-from-war?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T11:15:34+00:00",
-   "place": "Sudan",
-   "lat": 15.5,
-   "lon": 30,
-   "score": 9,
-   "tone": "mixed",
-   "kind": "conflict",
    "hormuz": false
   },
   {
