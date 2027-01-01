@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T10:49:59.453105+00:00",
+ "generated": "2027-01-01T11:44:31.654683+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -46,6 +46,20 @@
    "hormuz": false
   },
   {
+   "title": "Ukraine reports six civilians killed during new year truce with Russia",
+   "summary": "Fighting continued on parts of the front line, but the truce largely held for civilians in Ukrainian and Russian cities.",
+   "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T10:43:59+00:00",
+   "place": "Russia",
+   "lat": 56,
+   "lon": 38,
+   "score": 13,
+   "tone": "good",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
    "summary": "A June deal unraveled. The U.S. and Iran are at odds over sanctions and a naval blockade, and analysts differ on the prospects for a ceasefire in 2027",
    "url": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html",
@@ -56,6 +70,20 @@
    "lon": 53.7,
    "score": 13,
    "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "DR Congo agrees one-month \u2018humanitarian\u2019 ceasefire with rebel groups",
+   "summary": "Agreement covers areas of country\u2019s east where conflict has made it harder to contain deadly outbreak of Ebola The Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country\u2019s east, wher",
+   "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+   "source": "Guardian",
+   "published": "2027-01-01T10:45:20+00:00",
+   "place": "Congo",
+   "lat": -2.9,
+   "lon": 23.7,
+   "score": 12,
+   "tone": "mixed",
    "kind": "conflict",
    "hormuz": false
   },
@@ -158,6 +186,20 @@
    "hormuz": false
   },
   {
+   "title": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
+   "summary": "War-displaced owners face fraud and extortion while trying to recover stolen vehicles in Sudan.",
+   "url": "https://www.aljazeera.com/features/2027/1/1/stolen-cars-lost-livelihoods-sudanese-pledge-to-recover-losses-from-war?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T11:15:34+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
    "summary": "Sudan said it has evidence of the RSF launching drone attacks from Ethiopia, raising fears of a larger conflict.",
    "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss",
@@ -183,20 +225,6 @@
    "score": 9,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Trump announces 15 percent tariff on copper imports to US",
-   "summary": "White House says tariff will take effect from Friday and double to 30 percent in January 2028.",
-   "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T01:41:26+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 9,
-   "tone": "bad",
-   "kind": "trade",
    "hormuz": false
   },
   {
@@ -242,20 +270,6 @@
    "hormuz": false
   },
   {
-   "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-   "summary": "Following a 48-hour ceasefire around Christmas last week, another two-day truce started at midnight Moscow time. A third holiday ceasefire is set to last from Jan. 6 to Jan. 8 for Orthodox Christmas.",
-   "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-   "source": "NPR",
-   "published": "2026-12-31T09:56:52+00:00",
-   "place": "Russia",
-   "lat": 56,
-   "lon": 38,
-   "score": 9,
-   "tone": "good",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "African states condemn US strikes on Cuba",
    "summary": "African governments have called for de-escalation following the US strikes on Havana. From supporting liberation movements to providing healthcare, Cuba's longstanding ties with Africa continue to shape the continent.",
    "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
@@ -265,6 +279,20 @@
    "lat": 21.5,
    "lon": -79,
    "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+   "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2027-01-01T11:03:29+00:00",
+   "place": "Gaza",
+   "lat": 31.4,
+   "lon": 34.4,
+   "score": 6,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false

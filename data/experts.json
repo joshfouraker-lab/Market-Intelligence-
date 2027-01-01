@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T10:49:12.613445+00:00",
+ "generated": "2027-01-01T11:43:45.015166+00:00",
  "errors": [
   "St. Louis Fed Research blog: collection failed (TimeoutError)"
  ],
@@ -1989,20 +1989,6 @@
     "inflation",
     "banks",
     "growth"
-   ],
-   "tone": "neutral",
-   "collected": "2026-12-17T20:17:11.448240+00:00"
-  },
-  {
-   "source": "New York Fed",
-   "kind": "Research blog",
-   "who": "",
-   "title": "Jackson Hole: Exploring the Financial Frontier",
-   "summary": "After two days of heady discussions with academics and policymakers from around the world in high-altitude Jackson Hole, Wyoming, I\u2019m now decompressing back at Street Level . The main theme of this year\u2019s Kansas City Fed symposium was financial innovation in the payments space\u2014a fast-evolving topic with major implications for consumers and central bankers alike. In this post, I\u2019ll share\u2026",
-   "url": "https://libertystreeteconomics.newyorkfed.org/2026/09/jackson-hole-exploring-the-financial-frontier/",
-   "published": "2026-09-03T11:00:00+00:00",
-   "topics": [
-    "banks"
    ],
    "tone": "neutral",
    "collected": "2026-12-17T20:17:11.448240+00:00"
