@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T11:44:31.654683+00:00",
+ "generated": "2027-01-01T12:51:08.789763+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -144,17 +144,17 @@
    "hormuz": false
   },
   {
-   "title": "Kim Jong Un urges Cuba to \u2018safeguard its sovereignty\u2019 following US strikes",
-   "summary": "North Korean leader backs Havana after US attack and praises advances in Pyongyang\u2019s missile defence capabilities.",
-   "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
+   "title": "At least 4 killed in flash flooding on Indonesia\u2019s Sulawesi",
+   "summary": "Search and rescue teams continue looking for 13 missing residents, official says.",
+   "url": "https://www.aljazeera.com/news/2027/1/1/at-least-4-killed-in-flash-flooding-on-indonesias-sulawesi?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2027-01-01T02:47:11+00:00",
-   "place": "North Korea",
-   "lat": 40,
-   "lon": 127,
+   "published": "2027-01-01T11:50:58+00:00",
+   "place": "Indonesia",
+   "lat": -2.5,
+   "lon": 118,
    "score": 10,
    "tone": "bad",
-   "kind": "conflict",
+   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -362,20 +362,6 @@
    "place": "Nigeria",
    "lat": 9.1,
    "lon": 8.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Resident investigated after eight killed in German building collapse",
-   "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
-   "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-30T11:30:30+00:00",
-   "place": "Germany",
-   "lat": 51,
-   "lon": 10,
    "score": 6,
    "tone": "bad",
    "kind": "world",
