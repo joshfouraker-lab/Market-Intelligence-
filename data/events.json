@@ -1,11 +1,11 @@
 {
- "generated": "2027-01-01T17:36:52.019118+00:00",
+ "generated": "2027-01-01T18:09:30.076924+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
   {
    "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
-   "summary": "However, the White House fell short of the president\u2019s previous threat to double tariffs on Canadian auto imports \u2060 Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on",
+   "summary": "Move falls short of the president\u2019s previous threat to double tariffs on Canadian auto imports \u2060 Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on Thursday, reigniti",
    "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
    "source": "Guardian",
    "published": "2026-12-31T23:20:27+00:00",
@@ -102,6 +102,20 @@
    "hormuz": false
   },
   {
+   "title": "New Year floods and landslides hit Indonesia",
+   "summary": "Floods and landslides have affected at least six provinces in Indonesia, with at least five people killed",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-floods-and-landslides-hit-indonesia?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T17:11:11+00:00",
+   "place": "Indonesia",
+   "lat": -2.5,
+   "lon": 118,
+   "score": 11,
+   "tone": "bad",
+   "kind": "disaster",
+   "hormuz": false
+  },
+  {
    "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
    "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 18 Palestinians officials in the devastated territory have said, in the bloodiest singl",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
@@ -169,20 +183,6 @@
    "score": 11,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "At least 4 killed in flash flooding on Indonesia\u2019s Sulawesi",
-   "summary": "Search and rescue teams continue looking for 13 missing residents, official says.",
-   "url": "https://www.aljazeera.com/news/2027/1/1/at-least-4-killed-in-flash-flooding-on-indonesias-sulawesi?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T11:50:58+00:00",
-   "place": "Indonesia",
-   "lat": -2.5,
-   "lon": 118,
-   "score": 10,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
