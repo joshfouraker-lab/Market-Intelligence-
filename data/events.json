@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T19:47:14.906241+00:00",
+ "generated": "2027-01-01T20:23:01.519683+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -116,8 +116,8 @@
    "hormuz": false
   },
   {
-   "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
-   "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 18 Palestinians officials in the devastated territory have said, in the bloodiest singl",
+   "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
+   "summary": "Seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 20 Palestinians officials in the devastated territory have said, in the bloodiest singl",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
    "source": "Guardian",
    "published": "2027-01-01T15:56:35+00:00",
@@ -298,6 +298,20 @@
    "hormuz": false
   },
   {
+   "title": "Ethiopia\u2019s PM accuses unnamed \u2018external parties\u2019 of exploiting Sudan war",
+   "summary": "Khartoum has accused Ethiopia of attacking Sudan through the paramilitary RSF - an accusation Addis Ababa rejects.",
+   "url": "https://www.aljazeera.com/news/2027/1/1/ethiopias-pm-accuses-unnamed-external-parties-of-exploiting-sudan-war?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T19:59:05+00:00",
+   "place": "Sudan",
+   "lat": 15.5,
+   "lon": 30,
+   "score": 6,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Government accuses Houthis of shelling mosque in Yemen\u2019s Taiz",
    "summary": "Yemen\u2019s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.",
    "url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss",
@@ -351,20 +365,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "politics",
-   "hormuz": false
-  },
-  {
-   "title": "The new year brings new wages, healthcare cuts and tariffs to the US",
-   "summary": "Millions of Americans are in line for higher wages and tax relief, while others face new healthcare restrictions.",
-   "url": "https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T13:22:14+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
-   "score": 6,
-   "tone": "bad",
-   "kind": "trade",
    "hormuz": false
   },
   {
