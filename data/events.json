@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T21:35:14.174251+00:00",
+ "generated": "2027-01-01T22:11:00.105429+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -41,20 +41,6 @@
    "lat": 32.4,
    "lon": 53.7,
    "score": 14,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Trump raises Canada car tariffs: Why it\u2019s a major escalation of trade war",
-   "summary": "Parts once shielded by a trade deal will now be taxed, adding to the strain on Canada's struggling car plants.",
-   "url": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T14:16:47+00:00",
-   "place": "Canada",
-   "lat": 56,
-   "lon": -106,
-   "score": 13,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -242,31 +228,17 @@
    "hormuz": false
   },
   {
-   "title": "Outcry after Trump seeks use of cold war-era anti-communist law",
-   "summary": "DSA supporters push back after president directs officials to use 1954 Communist Control Act The authorization of a cold war-era anti-communist law that could potentially be used to investigate leftists and members of the Democratic Sociali",
-   "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-anti-communist-law-reaction",
-   "source": "Guardian",
-   "published": "2027-01-01T16:36:22+00:00",
-   "place": "United States",
-   "lat": 39,
-   "lon": -98,
+   "title": "Trump hikes Canada auto tariffs to 35%",
+   "summary": "The White House said Trump's latest tariff action against Canada was taken in response to Canadian actions that undermine U.S. national security.",
+   "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+   "source": "CNBC",
+   "published": "2026-12-31T23:22:08+00:00",
+   "place": "Canada",
+   "lat": 56,
+   "lon": -106,
    "score": 9,
    "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Family rush to rescue coffin as floods sweep away funeral vehicle in Peru",
-   "summary": "Relatives and neighbours waded through waist-deep floodwaters in Tambogrande, northern Peru, to retrieve a coffin",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/family-rush-to-rescue-coffin-as-floods-sweep-away-funeral-vehicle-in-peru?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T14:35:31+00:00",
-   "place": "Peru",
-   "lat": -9.2,
-   "lon": -75,
-   "score": 9,
-   "tone": "bad",
-   "kind": "disaster",
+   "kind": "trade",
    "hormuz": false
   },
   {
