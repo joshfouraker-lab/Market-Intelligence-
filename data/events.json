@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T15:26:00.796219+00:00",
+ "generated": "2027-01-01T16:20:36.758264+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -88,25 +88,11 @@
    "hormuz": false
   },
   {
-   "title": "Nuclear plant could be built in south Wales without UK government signoff",
-   "summary": "Untested area of devolved planning laws in Wales means plans for \u2018micro\u2019 plant are under way despite safety concerns A \u201cmicro\u201d nuclear energy plant could be built in south Wales without UK government permission under an untested area of dev",
-   "url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
-   "source": "Guardian",
-   "published": "2027-01-01T13:00:20+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 12,
-   "tone": "mixed",
-   "kind": "politics",
-   "hormuz": false
-  },
-  {
    "title": "DR Congo agrees one-month \u2018humanitarian\u2019 ceasefire with rebel groups",
    "summary": "Agreement covers areas of country\u2019s east where conflict has made it harder to contain deadly outbreak of Ebola The Democratic Republic of the Congo government and rebel groups have agreed to a one-month ceasefire in the country\u2019s east, wher",
    "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
    "source": "Guardian",
-   "published": "2027-01-01T10:45:20+00:00",
+   "published": "2027-01-01T15:49:49+00:00",
    "place": "Congo",
    "lat": -2.9,
    "lon": 23.7,
@@ -130,11 +116,11 @@
    "hormuz": false
   },
   {
-   "title": "Israeli strikes in Gaza kill at least 14",
-   "summary": "At least seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 14 Palestinians in one of the bloodiest single days since the new government o",
+   "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
+   "summary": "At least seven members of one family killed in strikes in Gaza City, while settlers clash with soldiers in West Bank Israeli strikes in Gaza have killed at least 18 Palestinians officials in the devastated territory have said, in the bloodi",
    "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
    "source": "Guardian",
-   "published": "2027-01-01T15:01:43+00:00",
+   "published": "2027-01-01T15:56:35+00:00",
    "place": "Gaza",
    "lat": 31.4,
    "lon": 34.4,
@@ -312,6 +298,20 @@
    "hormuz": false
   },
   {
+   "title": "Kashmiri man mourns 28 family members killed in avalanche",
+   "summary": "At least 73 people are feared dead after avalanches hit Indian-administered Kashmir\u2019s Gurez Valley.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/1-1-sv-gurez-avalanche-family-loss?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T15:42:13+00:00",
+   "place": "India",
+   "lat": 22,
+   "lon": 79,
+   "score": 6,
+   "tone": "bad",
+   "kind": "world",
+   "hormuz": false
+  },
+  {
    "title": "Lebanon says 24 soldiers, security personnel, wounded by protesters",
    "summary": "Lebanese army says two people were arrested in connection with Thursday's Hezbollah protests in Beirut.",
    "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters?traffic_source=rss",
@@ -337,34 +337,6 @@
    "score": 6,
    "tone": "bad",
    "kind": "trade",
-   "hormuz": false
-  },
-  {
-   "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
-   "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
-   "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2027-01-01T11:03:29+00:00",
-   "place": "Gaza",
-   "lat": 31.4,
-   "lon": 34.4,
-   "score": 6,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "New Year protests erupt in Berlin over house evictions",
-   "summary": "Protests erupted in Berlin, Germany on New Year's Eve over the eviction of people from a long-running squatter site.",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
-   "source": "Al Jazeera",
-   "published": "2027-01-01T09:57:56+00:00",
-   "place": "Germany",
-   "lat": 51,
-   "lon": 10,
-   "score": 6,
-   "tone": "bad",
-   "kind": "politics",
    "hormuz": false
   },
   {
