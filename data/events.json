@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T18:09:30.076924+00:00",
+ "generated": "2027-01-01T19:06:49.662616+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -214,6 +214,34 @@
    "hormuz": false
   },
   {
+   "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+   "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+   "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2027-01-01T18:18:02+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "mixed",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
+   "title": "Inside Havana shipyard targeted by US strikes",
+   "summary": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
+   "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "published": "2027-01-01T17:12:38+00:00",
+   "place": "Cuba",
+   "lat": 21.5,
+   "lon": -79,
+   "score": 9,
+   "tone": "bad",
+   "kind": "conflict",
+   "hormuz": false
+  },
+  {
    "title": "Outcry after Trump seeks use of cold war-era anti-communist law",
    "summary": "DSA supporters push back after president directs officials to use 1954 Communist Control Act The authorization of a cold war-era anti-communist law that could potentially be used to investigate leftists and members of the Democratic Sociali",
    "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-anti-communist-law-reaction",
@@ -256,20 +284,6 @@
    "hormuz": false
   },
   {
-   "title": "After US airstrikes, an uneasy calm in Havana",
-   "summary": "The markets are open, cafes are busy, and Havana appears calm. But after US airstrikes, fear hangs over Cuba's capital. Will Trump strike again, or can diplomacy prevent further escalation?",
-   "url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-31T15:46:00+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 9,
-   "tone": "bad",
-   "kind": "conflict",
-   "hormuz": false
-  },
-  {
    "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
    "summary": "Following a 48-hour ceasefire around Christmas last week, another two-day truce started at midnight Moscow time. A third holiday ceasefire is set to last from Jan. 6 to Jan. 8 for Orthodox Christmas.",
    "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
@@ -284,15 +298,15 @@
    "hormuz": false
   },
   {
-   "title": "African states condemn US strikes on Cuba",
-   "summary": "African governments have called for de-escalation following the US strikes on Havana. From supporting liberation movements to providing healthcare, Cuba's longstanding ties with Africa continue to shape the continent.",
-   "url": "https://www.dw.com/en/african-states-condemn-us-strikes-on-cuba/a-80319339?maca=en-rss-en-world-4025-rdf",
-   "source": "DW",
-   "published": "2026-12-30T13:29:00+00:00",
-   "place": "Cuba",
-   "lat": 21.5,
-   "lon": -79,
-   "score": 9,
+   "title": "Government accuses Houthis of shelling mosque in Yemen\u2019s Taiz",
+   "summary": "Yemen\u2019s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.",
+   "url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss",
+   "source": "Al Jazeera",
+   "published": "2027-01-01T18:19:04+00:00",
+   "place": "Red Sea",
+   "lat": 15.5,
+   "lon": 41.5,
+   "score": 6,
    "tone": "bad",
    "kind": "conflict",
    "hormuz": false
@@ -404,20 +418,6 @@
    "place": "Nigeria",
    "lat": 9.1,
    "lon": 8.7,
-   "score": 6,
-   "tone": "bad",
-   "kind": "world",
-   "hormuz": false
-  },
-  {
-   "title": "Resident investigated after eight killed in German building collapse",
-   "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
-   "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "published": "2026-12-30T11:30:30+00:00",
-   "place": "Germany",
-   "lat": 51,
-   "lon": 10,
    "score": 6,
    "tone": "bad",
    "kind": "world",
