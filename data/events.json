@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T09:52:04.980265+00:00",
+ "generated": "2027-01-01T10:49:59.453105+00:00",
  "note": "Headlines from public world-news feeds, placed by the first country or place they name. Size = keyword read of how big the story is; good/bad = keyword tone. Not a forecast.",
  "errors": [],
  "items": [
@@ -116,20 +116,6 @@
    "hormuz": false
   },
   {
-   "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
-   "summary": "Green levies will initially cover aluminium, cement, fertiliser, hydrogen, iron and steel High-carbon goods imported into the UK are to face financial penalties for the first time, based on their impact on the climate. However, some experts",
-   "url": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
-   "source": "Guardian",
-   "published": "2027-01-01T08:00:13+00:00",
-   "place": "United Kingdom",
-   "lat": 53,
-   "lon": -1.5,
-   "score": 10,
-   "tone": "bad",
-   "kind": "trade",
-   "hormuz": false
-  },
-  {
    "title": "Kim Jong Un urges Cuba to \u2018safeguard its sovereignty\u2019 following US strikes",
    "summary": "North Korean leader backs Havana after US attack and praises advances in Pyongyang\u2019s missile defence capabilities.",
    "url": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
@@ -169,20 +155,6 @@
    "score": 10,
    "tone": "bad",
    "kind": "conflict",
-   "hormuz": false
-  },
-  {
-   "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-   "summary": "People around the world have contended with unprecedented weather events and their fatal effects caused by the climate catastrophe After the world\u2019s hottest summer since records began in 1850, the death toll from extreme weather in 2026 is ",
-   "url": "https://www.theguardian.com/world/2026/nov/14/fires-heat-floods-extreme-weather-2026",
-   "source": "Guardian",
-   "published": "2026-12-28T09:56:40+00:00",
-   "place": "Peru",
-   "lat": -9.2,
-   "lon": -75,
-   "score": 10,
-   "tone": "bad",
-   "kind": "disaster",
    "hormuz": false
   },
   {
@@ -298,17 +270,17 @@
    "hormuz": false
   },
   {
-   "title": "European leaders address war, economic challenges in New Year messages",
-   "summary": "From Ukraine to Italy, leaders call for greater security and reflect on the financial pressures facing households.",
-   "url": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss",
+   "title": "New Year protests erupt in Berlin over house evictions",
+   "summary": "Protests erupted in Berlin, Germany on New Year's Eve over the eviction of people from a long-running squatter site.",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
    "source": "Al Jazeera",
-   "published": "2027-01-01T01:05:39+00:00",
-   "place": "Ukraine",
-   "lat": 49,
-   "lon": 32,
+   "published": "2027-01-01T09:57:56+00:00",
+   "place": "Germany",
+   "lat": 51,
+   "lon": 10,
    "score": 6,
    "tone": "bad",
-   "kind": "conflict",
+   "kind": "politics",
    "hormuz": false
   },
   {
